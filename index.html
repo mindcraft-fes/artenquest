@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ArtenQuest</title>
+<meta name="claude:search" content="ArtenQuest is a school nature-collecting game in German, styled like Pokémon Go. A radar start screen shows nearby species sightings and recent finds from the school, players photograph wild species to have them recognised and unlocked in an ArtenDex with type colours and rarity stars, and daily quests, levels, medals and celebrations reward progress. App-style bottom navigation with a big lens button.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d2620">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ArtenQuest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2620;--bg2:#12332a;--card:#173b30;--card2:#21493c;--ink:#f3f8ef;--mute:#a7c3b4;--gold:#ffcf33;--xp:#4fd1ff;
+--tB:#3d9bff;--tI:#8cc63f;--tS:#9b6bd6;--tP:#2fb36b;--tF:#e8873a;--tM:#d9534f;--tA:#18b3a6;--tW:#e46aa8}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5ec;--bg2:#e1eedf;--card:#ffffff;--card2:#e3efe1;--ink:#11261f;--mute:#4c6b5d}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#eef5ec;--bg2:#e1eedf;--card:#ffffff;--card2:#e3efe1;--ink:#11261f;--mute:#4c6b5d}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 16px;font-weight:800}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{min-height:44px;border-radius:12px;border:2px solid var(--card2);background:var(--card);padding:0 12px;width:100%}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+.note{color:var(--mute);font-size:14px}
+.btn{background:var(--gold);color:#1a1300}.btn2{background:var(--card2);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tB{--tc:var(--tB)}.tI{--tc:var(--tI)}.tS{--tc:var(--tS)}.tP{--tc:var(--tP)}.tF{--tc:var(--tF)}.tM{--tc:var(--tM)}.tA{--tc:var(--tA)}.tW{--tc:var(--tW)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+.stars.q1{color:#a9c4b5}.stars.q2{color:#4aa8ff}.stars.q3{color:#c070ff}.stars.q4{color:#ffcf33;text-shadow:0 0 6px #ffcf3399}
+.rchip{display:inline-block;font-size:12px;font-weight:900;border-radius:8px;padding:1px 8px;margin-right:4px;color:#0b1f19}
+.rchip.q1{background:#a9c4b5}.rchip.q2{background:#4aa8ff}.rchip.q3{background:#c070ff;color:#fff;box-shadow:0 0 10px #c070ff88}.rchip.q4{background:linear-gradient(90deg,#ffcf33,#fff2a8,#ffcf33);box-shadow:0 0 12px #ffcf33aa}
+.blip.q3 .d{filter:drop-shadow(0 0 3px #c070ff)}.blip.q4 .d{filter:drop-shadow(0 0 4px #ffcf33)}
+.blip .qr{fill:none;stroke-width:2.2}
+.blip .halo{fill:none;stroke:#ffcf33;stroke-width:1.4;stroke-dasharray:2 3.2;transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.card.q3:not(.lock){border-color:#c070ff;box-shadow:0 0 0 2px #c070ff,0 0 16px #c070ff66}
+.stars .e{color:color-mix(in srgb,var(--mute) 45%,transparent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.avatar{position:relative;width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xp) calc(var(--p)*1%),var(--card2) 0);}
+.avatar b{width:42px;height:42px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-family:"Baloo 2";font-size:20px}
+.who{line-height:1.15}
+.who b{display:block;font-size:17px}
+.who small{color:var(--mute);font-size:13px}
+.pill{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill span{background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.pill .live{background:#2fb36b;color:#05180e}
+.sndb{background:var(--card);color:var(--ink);border-radius:999px;min-height:30px;width:34px;padding:0;display:grid;place-items:center}
+.pill .streak{color:var(--gold);display:inline-flex;align-items:center;gap:2px;font-size:15px}
+.flame{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.3em;transform-origin:50% 90%;animation:flick 1.6s ease-in-out infinite}
+.flame.f0{animation:none;filter:grayscale(1);opacity:.45}
+.flame.f2{width:1.6em;height:1.6em;animation-duration:1.1s}
+.flame.f3{width:1.8em;height:1.8em;animation-duration:.8s;filter:drop-shadow(0 0 4px #7fd4ff)}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.96,1.06) skewX(-3deg)}50%{transform:scale(1.03,.97) skewX(2deg)}75%{transform:scale(.98,1.04) skewX(-1deg)}}
+.week span .flame{width:70%;height:70%}
+.week span.on{background:#2a1a08}
+.streakbig{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.streakbig .flame{width:72px;height:72px}
+.streakbig b{font-family:"Baloo 2";font-size:44px;line-height:1;color:var(--gold)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="avatar" id="avatar" style="--p:0"><b id="tlvl">1</b></div>
+  <div class="who"><b id="tname">–</b><small id="tsub">–</small></div>
+  <div class="pill"><button class="sndb" id="sndBtn" aria-pressed="true" aria-label="Töne an oder aus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="sndX" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button><span class="streak" id="streak">0 Tage</span><span id="mode">Demo</span></div>
+</div></header>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:0 8px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.nav .in{max-width:560px;margin:0 auto;background:var(--card);border-radius:26px;display:grid;grid-template-columns:1fr 1fr 96px 1fr 1fr;align-items:center;box-shadow:0 10px 30px #0006;pointer-events:auto;height:68px}
+.nav button{background:transparent;color:var(--mute);display:grid;justify-items:center;gap:0;font-size:12px;padding:6px 0;min-height:56px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=page]{color:var(--ink)}
+.nav button[aria-current=page] svg{color:var(--gold)}
+.nav .lensbtn{width:84px;height:84px;margin:-34px auto 0;border-radius:50%;padding:0;background:radial-gradient(circle at 35% 30%,#fff8 0 8%,transparent 9%),radial-gradient(circle,#0b1f19 0 30%,var(--gold) 31% 41%,#0b1f19 42% 52%,#2fb36b 53% 100%);box-shadow:0 0 0 6px var(--card),0 10px 24px #0008;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 10px var(--card),0 10px 24px #0008}}
+</style>
+<nav class="nav" aria-label="Hauptmenü"><div class="in">
+  <button data-v="radar" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12L19 6"/></svg>Radar</button>
+  <button data-v="dex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>ArtenDex</button>
+  <button class="lensbtn" id="obsBtn" aria-label="Beobachten: Foto machen und Art erkennen lassen"></button>
+  <button data-v="quest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Liga</button>
+  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
+</div></nav>
+
+<style>
+.rad{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding-block:14px 22px;align-items:start}
+.radwrap{position:relative}
+.rsearch{grid-column:1/-1;display:flex;gap:8px;position:relative}
+.rsearch input{flex:1}
+.rsres{position:absolute;top:52px;left:0;right:0;background:var(--card);border-radius:16px;box-shadow:0 12px 30px #0008;z-index:7;max-height:60vh;overflow:auto;padding:8px}
+.rsres h3{font-size:15px;margin:8px 8px 4px;color:var(--mute);font-family:Nunito}
+.rsres button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;background:transparent;color:var(--ink);text-align:left;font-weight:700;border-radius:10px;padding:6px 8px}
+.rsres button:hover{background:var(--card2)}
+.rsres i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc,var(--card2));color:#0b1f19}
+.rsres i svg{width:20px;height:20px}
+.rsres small{display:block;color:var(--mute);font-weight:400}
+.focusbar{background:var(--card);border-radius:16px;padding:12px 14px;border-left:6px solid var(--tc);margin-bottom:14px}
+.focusbar b{font-size:18px}
+.focusbar ol{margin:8px 0 0;padding-left:20px}
+.focusbar li button{background:transparent;color:var(--ink);text-align:left;padding:2px 0;min-height:32px;font-weight:700}
+.focusbar li small{color:var(--mute);font-weight:400}
+.zoom{position:absolute;top:4px;right:4px;display:grid;gap:6px;z-index:2}
+.zoom button[aria-pressed=false]{opacity:.55}
+.osm{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:4px}
+.osm a{color:var(--mute)}
+.zoom button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;line-height:1;box-shadow:0 4px 12px #0005}
+.radar{touch-action:none}
+.outhint{text-align:center;margin:6px 0 0;font-weight:800}
+.outhint button{background:transparent;color:var(--gold);min-height:32px;padding:0 6px;text-decoration:underline}
+.radar{width:100%;height:min(68vh,720px);min-height:360px;display:block;margin:0 auto;border-radius:22px;background:var(--r2,#08190f);box-shadow:0 10px 30px #0006}
+@media(max-width:860px){.rad{padding-top:8px}.radwrap{margin:0 -16px}.radar{border-radius:0;height:min(64vh,640px)}}
+.radar .rews{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.rew{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--card2);border-radius:16px;padding:10px;text-align:left;color:var(--ink);font-weight:400;border:2px solid transparent;min-height:76px}
+.rew b{display:block;font-size:15px}.rew small{color:var(--mute);font-size:12.5px;line-height:1.3;display:block}
+.rew .sw{width:56px;height:56px;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:24px}
+.rew .sw::after{content:"";position:absolute;inset:0;background:conic-gradient(from 20deg,transparent 0 300deg,var(--c3) 360deg);opacity:.5}
+.rew.lock{opacity:.55}.rew.lock .sw{filter:grayscale(1)}
+.rew.on{border-color:var(--gold)}.rew .tag{font-size:11px;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.ringc{fill:none;stroke:var(--rs,#57c785);stroke-opacity:.35}
+.radar .rl{fill:#a7c3b4;font-size:6px}
+.sweep{transform-origin:0 0;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{cursor:pointer;outline:none}
+.blip .p{fill:none;stroke-width:1.6;animation:ping 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.blip .d{stroke:#0b1f19;stroke-width:1.2}
+.blip.sel .d,.blip:focus-visible .d{stroke:#fff;stroke-width:2.2}
+.blip .r4{fill:none;stroke:#ffcf33;stroke-width:1.6}
+.typekey{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.typekey span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;background:var(--card);border-radius:999px;padding:3px 10px 3px 4px}
+.typekey span i{width:20px;height:20px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#0b1f19}
+.typekey span i svg{width:13px;height:13px}
+.rad h1{font-size:clamp(28px,4.2vw,42px)}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.status span,.status button{background:var(--card);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:800;min-height:30px}
+.status .ok{background:#2fb36b;color:#05180e}
+.status .warn{background:#ffcf33;color:#1a1300}
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:2px}
+.seg button{background:transparent;color:var(--mute);min-height:38px;padding:0 10px;border-radius:10px;font-size:14px;white-space:nowrap}
+#zoomSeg{max-width:100%;overflow-x:auto}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.sel-box{background:var(--card);border-radius:20px;overflow:hidden;margin:12px 0}
+.sel-box .hd{background:linear-gradient(135deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));padding:14px 16px;display:flex;gap:14px;align-items:center;color:#fff}
+.sel-box .hd .ic{width:64px;height:64px;flex:none;border-radius:50%;background:#ffffff33;display:grid;place-items:center}
+.sel-box .hd .ic svg{width:40px;height:40px}
+.sel-box .hd h3{font-size:26px}.sel-box .hd small{opacity:.9}
+.sel-box .bd{padding:12px 16px 16px}.sel-box p{margin:6px 0}
+.tag{display:inline-block;font-weight:800;font-size:12px;border-radius:8px;padding:1px 8px;margin-right:4px}
+.tag.miss{background:var(--gold);color:#1a1300}
+.tag.school{background:#fff;color:#0b1f19}
+.tag.ok{background:#2fb36b;color:#05180e}
+.slist{list-style:none;margin:0;padding:0}
+.slist button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:transparent;color:var(--ink);text-align:left;font-weight:800;border-bottom:1px solid var(--card2);border-radius:0;padding:7px 2px}
+.slist i{width:40px;height:40px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#0b1f19;position:relative}
+.slist i svg{width:24px;height:24px}
+.slist i.sch::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fff}
+.slist small{color:var(--mute);font-weight:400;display:block}
+@media(max-width:860px){.rad{grid-template-columns:1fr}}
+</style>
+<main id="v-radar"><div class="wrap rad">
+  <form class="rsearch" id="rsForm" role="search"><input id="rsQ" type="search" enterkeyhint="search" placeholder="Ort oder Art suchen, z. B. Neandertal oder Uhu" autocomplete="off" aria-label="Ort oder Art suchen"><button class="btn" type="submit">Suchen</button><div class="rsres hide" id="rsRes"></div></form>
+  <div class="radwrap">
+    <div class="zoom"><button id="zIn" aria-label="Hineinzoomen">+</button><button id="zOut" aria-label="Herauszoomen">−</button><button id="meBtn" class="hide" aria-label="Zurück zu meinem Standort" title="Zu mir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cmpBtn" aria-pressed="false" aria-label="Blickrichtung anzeigen" title="Blickrichtung"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 5l3 7h-6z" fill="currentColor"/><path d="M12 19l-3-7h6z"/></svg></button><button id="mapBtn" aria-pressed="true" aria-label="Karte ein- oder ausblenden" title="Karte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button></div>
+    <svg class="radar" id="radar" viewBox="-112 -112 224 224" role="img" aria-label="Radar mit Artenfunden in deiner Nähe"></svg>
+    <span class="osm" id="osmAttr">Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende</span>
+    <p class="outhint" id="outhint"></p>
+    <div class="typekey" id="typekey"></div>
+    <p class="note" style="text-align:center;margin:8px 0 0">Goldener Puls: fehlt dir · Weißer Ring: Schulfund · Linie: zeigt zum genauen Fundort · Punkte am Rand: außerhalb</p>
+  </div>
+  <div>
+    <div class="focusbar hide" id="focusBar"></div>
+    <h1>Was lebt gerade in deiner Nähe?</h1>
+    <div class="status"><span id="stLoc">Standort …</span><span id="stData">Daten …</span><span id="stSchool">Schulfunde …</span><button id="refresh">Aktualisieren</button></div>
+    <p class="note" id="radarNote"></p>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Zeitraum"><button data-days="1" aria-pressed="false">24 Std</button><button data-days="3" aria-pressed="false">3 Tage</button><button data-days="14" aria-pressed="true">14 Tage</button></div>
+      <div class="seg" role="group" aria-label="Reichweite" id="zoomSeg"><button data-km="0.05" aria-pressed="false">50 m</button><button data-km="0.1" aria-pressed="false">100 m</button><button data-km="0.25" aria-pressed="false">250 m</button><button data-km="0.5" aria-pressed="true">500 m</button><button data-km="1" aria-pressed="false">1 km</button><button data-km="3" aria-pressed="false">3 km</button><button data-km="10" aria-pressed="false">10 km</button></div>
+      <div class="seg" role="group" aria-label="Quelle"><button data-src="all" aria-pressed="true">Alle</button><button data-src="school" aria-pressed="false">Nur Schule</button></div>
+    </div>
+    <div id="sel"></div>
+    <ul class="slist" id="slist"></ul>
+  </div>
+</div></main>
+
+<style>
+.dexhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px 6px}
+.dexhead h1{font-size:clamp(32px,5vw,48px)}
+.dexbar{flex:1 1 260px;max-width:420px}
+.dexbar .t{height:14px;border-radius:9px;background:var(--card2);overflow:hidden}
+.dexbar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff9f1c)}
+.types{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;scroll-snap-type:x proximity}
+.types button{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);padding:0 14px 0 6px;border-radius:999px;scroll-snap-align:start;border:2px solid transparent}
+.types button i{width:32px;height:32px;border-radius:50%;background:var(--tc,var(--card2));display:grid;place-items:center;color:#0b1f19}
+.types button i svg{width:20px;height:20px}
+.types button[aria-pressed=true]{border-color:var(--tc,var(--gold));background:color-mix(in srgb,var(--tc,var(--gold)) 22%,var(--card))}
+.types button.lk{opacity:.55}
+.types small{color:var(--mute);font-weight:700}
+.dexopts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-bottom:24px}
+.card{position:relative;background:var(--card);border-radius:20px;padding:0;text-align:left;font-weight:400;display:flex;flex-direction:column;color:var(--ink);overflow:hidden;border:2px solid color-mix(in srgb,var(--tc) 60%,transparent)}
+.card .art{aspect-ratio:1.2;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--tc) 60%,#fff),var(--tc) 55%,color-mix(in srgb,var(--tc) 60%,#000));color:#fff}
+.card .art svg{width:58%;height:58%;filter:drop-shadow(0 4px 6px #0004)}
+.card .art{overflow:hidden}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .art.hasimg>svg{position:absolute;left:6px;bottom:6px;width:28px;height:28px;padding:4px;border-radius:50%;background:var(--tc);color:#fff;filter:none;box-shadow:0 2px 6px #0006}
+.dlg .bigimg{width:100%;max-height:300px;object-fit:cover;border-radius:16px;display:block;margin:4px 0}
+.card .tx{padding:8px 10px 10px;display:grid;gap:1px}
+.card b{font-family:"Baloo 2";font-size:18px;line-height:1.1}
+.card .sci{font-style:italic;color:var(--mute);font-size:13px;line-height:1.2}
+.card .no{position:absolute;top:8px;left:10px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 2px #0007}
+.card .cnt{position:absolute;top:8px;right:10px;background:#0b1f19cc;color:#fff;border-radius:9px;padding:0 7px;font-size:13px;font-weight:800}
+.card.lock{border-color:var(--card2)}
+.card.lock .art{background:var(--card2);color:#0006}
+:root[data-theme=light] .card.lock .art{color:#0002}
+.card.lock .no{color:var(--mute);text-shadow:none}
+.card.leg{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 22px color-mix(in srgb,var(--gold) 45%,transparent)}
+.card.leg .art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff6 50%,transparent 65%);background-size:250% 100%;animation:shine 3s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.now{color:#2fb36b;font-size:12px;font-weight:900}
+</style>
+<main id="v-dex" class="hide"><div class="wrap">
+  <div class="dexhead"><div><h1>ArtenDex</h1><p class="note" style="margin:4px 0 0">Nur Arten, die die Bilderkennung bestätigt, werden freigeschaltet.</p></div>
+    <div class="dexbar"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Gefangen</span><span id="dexCount">0 / 0</span></div><div class="t"><i id="dexFill" style="width:0"></i></div></div></div>
+  <div class="types" id="types"></div>
+  <div class="dexopts"><div class="seg"><button id="fAll" aria-pressed="true">Alle</button><button id="fGot" aria-pressed="false">Gefangen</button><button id="fMiss" aria-pressed="false">Fehlen</button></div><div class="seg"><button id="fNow" aria-pressed="false">Jetzt aktiv</button></div></div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<style>
+.qhead{padding-block:14px 8px}
+.qhead h1{font-size:clamp(32px,5vw,48px)}
+.quests{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.quest{background:var(--card);border-radius:20px;padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;border-left:6px solid var(--tc,var(--gold))}
+.quest .qi{width:56px;height:56px;border-radius:16px;background:var(--tc,var(--gold));display:grid;place-items:center;color:#0b1f19}
+.quest .qi svg{width:32px;height:32px}
+.quest b{font-size:17px}
+.quest .t{height:10px;border-radius:9px;background:var(--card2);overflow:hidden;margin:6px 0 4px}
+.quest .t i{display:block;height:100%;background:var(--tc,var(--gold))}
+.quest.done{opacity:.75}
+.quest .rw{font-weight:900;color:var(--gold);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.week span{aspect-ratio:1;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--mute)}
+.week span.on{background:var(--gold);color:#1a1300}
+.panel{background:var(--card);border-radius:20px;padding:18px;margin-block:16px}
+</style>
+<style>
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rank li{background:var(--card);border-radius:16px}
+.rank .rrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:transparent;color:var(--ink);text-align:left;font-weight:400;padding:10px 14px;border-radius:16px}
+.rank .rrow:hover{background:var(--card2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+.pgrid .card b{font-size:15px}
+.miss2{position:absolute;top:8px;right:8px;background:var(--gold);color:#1a1300;font-size:11px;font-weight:900;border-radius:7px;padding:0 6px;z-index:2}
+.rank li.me{outline:3px solid var(--gold)}
+.rank .pos{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-size:22px;background:var(--card2)}
+.rank li:nth-child(1) .pos{background:#ffcf33;color:#1a1300}.rank li:nth-child(2) .pos{background:#d7dfe3;color:#1c2a30}.rank li:nth-child(3) .pos{background:#c77b3b;color:#2b1400}
+.rank b{display:block;font-size:17px}.rank small{color:var(--mute)}
+.rank .pts{text-align:right;font-family:"Baloo 2";font-size:24px;line-height:1}.rank .pts small{display:block;font-family:Nunito;font-size:12px}
+.rankbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+</style>
+<main id="v-quest" class="hide"><div class="wrap">
+  <div class="qhead"><h1>Liga</h1><p class="note" style="margin:4px 0 0">Punkte gibt es für jede bestätigte Art, die du teilst: häufig 10, verbreitet 20, selten 50, sehr selten 120. Jede Art zählt pro Person einmal.</p></div>
+  <div class="rankbar"><div class="seg" role="group" aria-label="Ranking"><button data-rk="players" aria-pressed="true">Spieler</button><button data-rk="classes" aria-pressed="false">Klassen</button></div>
+  <div class="seg" role="group" aria-label="Zeitraum Ranking"><button data-rd="7" aria-pressed="true">7 Tage</button><button data-rd="30" aria-pressed="false">30 Tage</button><button data-rd="180" aria-pressed="false">Halbjahr</button></div></div>
+  <p class="note" id="rankNote"></p>
+  <ol class="rank" id="rank"></ol>
+  <div class="qhead" style="margin-top:22px"><h2 style="font-size:32px">Tagesaufgaben</h2><p class="note" style="margin:4px 0 0">Jeden Tag neu. Erledigte Aufgaben bringen Bonus-XP.</p></div>
+  <div class="quests" id="quests"></div>
+  <div class="panel"><h2>Forscher-Serie</h2><div class="streakbig" id="streakBig"></div><p class="note" id="streakTxt"></p><div class="week" id="week"></div></div>
+</div></main>
+
+<style>
+.codebox{font:800 clamp(26px,7vw,36px)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;background:var(--card2);border:2px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;margin:10px 0;user-select:all;overflow-wrap:anywhere}
+.trainer{margin-top:14px;border-radius:24px;padding:20px;background:linear-gradient(135deg,#1d6b4f,#0f3a2d);color:#f3f8ef;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.trainer .big{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xp) calc(var(--p)*1%),#ffffff26 0)}
+.trainer .big b{width:80px;height:80px;border-radius:50%;background:#0f3a2d;display:grid;place-items:center;font-family:"Baloo 2";font-size:38px}
+.trainer h2{font-size:30px}
+.trainer small{opacity:.85}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tstats div{background:#ffffff1a;border-radius:12px;padding:6px 8px;text-align:center}
+.tstats b{display:block;font-family:"Baloo 2";font-size:24px;line-height:1}
+.tstats span{font-size:12px;opacity:.85}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+.medal{text-align:center;background:var(--card2);border-radius:16px;padding:12px 6px}
+.medal .disc{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#0b1f19;position:relative;opacity:.35}
+.medal .disc svg{width:34px;height:34px}
+.medal.m1 .disc,.medal.m2 .disc,.medal.m3 .disc{opacity:1}
+.medal .disc::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:4px solid transparent}
+.medal.m1 .disc::after{border-color:#c77b3b}.medal.m2 .disc::after{border-color:#d7dfe3}.medal.m3 .disc::after{border-color:#ffcf33;box-shadow:0 0 14px #ffcf33}
+.medal b{display:block;font-size:14px}.medal small{color:var(--mute);font-size:12px}
+.row{display:grid;grid-template-columns:28px minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.row i{width:28px;height:28px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#0b1f19}.row i svg{width:18px;height:18px}
+.row .t{height:12px;background:var(--card2);border-radius:9px;overflow:hidden}.row .t i{display:block;width:auto;height:100%;border-radius:0;background:var(--tc)}
+.log{padding:0;margin:0}.log li{padding:6px 0;border-bottom:1px solid var(--card2);list-style:none}
+textarea{width:100%;min-height:80px;border-radius:12px;background:var(--card2);color:var(--ink);border:0;padding:10px;font:13px/1.4 ui-monospace,monospace}
+details.panel summary{cursor:pointer;font-family:"Baloo 2";font-size:22px;font-weight:800}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.tbl td,.tbl th{text-align:left;padding:7px;border-bottom:1px solid var(--card2);vertical-align:top}
+code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer{grid-template-columns:1fr;justify-items:start}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
+</style>
+<main id="v-me" class="hide"><div class="wrap">
+  <section class="trainer" id="trainer" style="--p:0"><div class="big"><b id="pLvl">1</b></div><div><h2 id="pName">–</h2><small id="pSub">–</small><div class="tstats"><div><b id="pXp">0</b><span>XP</span></div><div><b id="pDex">0</b><span>Arten</span></div><div><b id="pRare">0</b><span>selten+</span></div><div><b id="pTypes">0</b><span>Kategorien</span></div></div></div></section>
+  <div class="two">
+    <div class="panel"><h2>Medaillen</h2><p class="note">Bronze ab 3 Arten einer Kategorie, Silber ab 6, Gold ab 10.</p><div class="medals" id="medals"></div></div>
+    <div class="panel"><h2>Kategorien</h2><div id="prog" style="margin-top:10px"></div></div>
+  </div>
+  <section class="panel"><h2>Belohnungen</h2><p class="note" id="rewNext"></p><div class="rews" id="rews"></div></section>
+  <div class="two">
+    <div class="panel"><h2>Tagebuch</h2><ul class="log" id="log"></ul></div>
+    <div class="panel"><h2>Forscher-Code</h2><p class="note">Mit diesem Code holst du deinen ganzen Spielstand auf jedes Handy zurück: beim Start „Ich habe einen Code“ wählen. Schreib ihn ins Heft und verrate ihn niemandem.</p><div class="codebox" id="myCode">–</div><p class="note" id="cloudMsg"></p><div class="btns"><button class="btn" id="copySave">Code kopieren</button><button class="btn2" id="reset">Neu starten</button></div><p class="note" id="saveMsg"></p></div>
+  </div>
+  <details class="panel"><summary>Für Lehrkräfte</summary>
+    <p class="note">Die App erkennt selbst, wo sie läuft. In Claude darf sie weder GPS noch observation.org nutzen und läuft als Demo. Auf einem eigenen HTTPS-Server mit dem Cloudflare-Worker schaltet sie auf Live.</p>
+    <table class="tbl stack"><thead><tr><th>Baustein</th><th>Demo (Claude)</th><th>Live</th></tr></thead><tbody>
+    <tr><td data-l="Baustein">Standort</td><td data-l="Demo">fest: Ratingen</td><td data-l="Live">GPS, läuft beim Gehen mit</td></tr>
+    <tr><td data-l="Baustein">Radar</td><td data-l="Demo">observation.org, Stand 14.12.2026</td><td data-l="Live">observation.org live + Schulfunde</td></tr>
+    <tr><td data-l="Baustein">Erkennung</td><td data-l="Demo">Testmodus: Claude</td><td data-l="Live">ObsIdentify</td></tr>
+    <tr><td data-l="Baustein">Schulfunde</td><td data-l="Demo">nur deine eigenen, nur bei dir</td><td data-l="Live">alle Funde der Schule, ca. 10 m genau, 2 Min verzögert, ohne Namen, nur von ObsIdentify bestätigt</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:14px">Fundliste</h3><p class="note">Schüler:innen kopieren ihre Liste und schicken sie dir.</p><textarea id="report" readonly aria-label="Fundliste"></textarea><div class="btns"><button class="btn" id="copyRep">Fundliste kopieren</button></div><p class="note" id="repMsg"></p>
+  </details>
+</div></main>
+
+<style>
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:16px}
+.dlg{background:var(--card);border-radius:24px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;position:relative}
+.dlg h2{font-size:30px;padding-right:48px}
+.x{position:absolute;top:12px;right:12px;background:var(--card2);color:var(--ink);width:44px;padding:0;z-index:2}
+.field{margin-top:12px}.field label{display:block;font-weight:800;margin-bottom:4px}
+.namerow{display:flex;gap:8px}.namerow input{flex:1}
+.tips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tips span{background:var(--card2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.drop{display:grid;place-items:center;gap:6px;border:3px dashed #2fb36b;border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;margin-top:12px}
+.scan{position:relative;overflow:hidden;border-radius:14px}
+.scan.on::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,#57c78599,transparent);animation:scan 1.2s linear infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.sugg{display:grid;gap:8px;margin-top:12px}
+.sugg button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card2);color:var(--ink);text-align:left;font-weight:800;padding:8px 12px;border-left:6px solid var(--tc)}
+.sugg i{width:44px;height:44px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#0b1f19}.sugg i svg{width:26px;height:26px}
+.sugg small{display:block;font-style:italic;color:var(--mute);font-weight:400}
+.pct{font-family:"Baloo 2";font-size:22px}
+.src{display:inline-block;font-weight:800;font-size:12px;border-radius:8px;padding:1px 8px;background:#2fb36b;color:#05180e}
+.src.test{background:#ff8a65;color:#2b0d00}
+.ring{position:relative;width:min(280px,70vw);aspect-ratio:1;margin:16px auto;display:grid;place-items:center}
+.ring .tgt{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 40%,transparent),var(--card2) 70%);display:grid;place-items:center;color:var(--tc)}
+.ring .tgt svg{width:46%;height:46%}
+.ring .rr{position:absolute;inset:0;border-radius:50%;border:6px solid var(--tc);will-change:transform}
+.ring .zone{position:absolute;inset:29%;border-radius:50%;border:3px dashed var(--gold)}
+.cele{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:16px;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 35%,#0d2620) 0,#050f0cf2 70%);overflow:hidden;text-align:center;color:#f3f8ef}
+.cele .in{position:relative;z-index:2;max-width:420px;width:100%}
+.rays{position:absolute;left:50%;top:44%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:repeating-conic-gradient(var(--tc) 0 6deg,transparent 6deg 18deg);opacity:.3;animation:spin 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 0 28%,transparent 66%);mask:radial-gradient(circle,#000 0 28%,transparent 66%)}
+.cele.q3 .rays{background:repeating-conic-gradient(#c070ff 0 6deg,transparent 6deg 18deg);opacity:.4}.cele.q4 .rays{background:repeating-conic-gradient(#ffcf33 0 6deg,transparent 6deg 18deg);opacity:.5}.cele.q4 .card{box-shadow:0 0 60px #ffcf33}
+.cele .kick{font-family:"Baloo 2";font-weight:800;font-size:24px;color:#fff;animation:rise .5s ease-out both}
+.cele .big{font-family:"Baloo 2";font-size:clamp(42px,9vw,66px);line-height:1;color:var(--gold);animation:rise .5s .15s ease-out both;text-shadow:0 4px 18px #0008}
+.cele .card{max-width:230px;margin:16px auto;animation:pop .7s ease-out both;box-shadow:0 0 40px color-mix(in srgb,var(--tc) 70%,transparent)}
+.cele .gicon{width:170px;height:170px;margin:20px auto;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#fff;animation:pop .8s ease-out both;box-shadow:0 0 0 10px #ffffff22,0 0 70px var(--tc)}
+.cele .gicon svg{width:60%;height:60%}
+.cele .lines{text-align:left;background:#ffffff14;border-radius:14px;padding:10px 14px;margin-top:10px}
+.cele .lines div{display:flex;justify-content:space-between;gap:10px;animation:rise .4s both}
+.cele p{margin:6px 0}
+.tap{color:#c8dccf;font-size:14px;margin-top:14px}
+@keyframes pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;z-index:1;animation:fall var(--t) linear var(--d) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#1a1300;padding:10px 18px;border-radius:14px;font-weight:800;z-index:30;max-width:calc(100vw - 32px)}
+</style>
+<div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
+<div class="toast hide" id="toast" role="status"></div>
+<input type="file" accept="image/*" capture="environment" id="file" class="hide">
+
+<script>
+{
+// ===== Einstellungen für die Live-Version =====
+const CFG={
+  API:'https://observation.org',  // observation.org direkt
+  PROXY:'https://artenquest.florin-28a.workers.dev', // Adresse des Cloudflare-Workers, z. B. 'https://artenquest.NAME.workers.dev'
+  SCHOOL:'FES-Ratingen',           // Schul-Kennung: alle Geräte mit derselben Kennung sehen die Schulfunde
+  FALLBACK:{lat:51.297,lng:6.849,name:'Ratingen'},
+  LOC_GRID:0.0001, DELAY_MIN:2, REFRESH_MIN:3, SCHOOL_REFRESH_S:60, MOVE_M:150, MIN_PROB:0.05, SHARE_PROB:0.6
+};
+const BASE=CFG.PROXY||CFG.API;
+
+const T={B:['Vögel','bird'],I:['Insekten','bug'],S:['Spinnen & Asseln','spider'],P:['Pflanzen','plant'],F:['Pilze & Flechten','fungus'],M:['Säugetiere','mammal'],A:['Amphibien & Reptilien','frog'],W:['Schnecken','snail']};
+const OG={1:'B',2:'M',3:'A',4:'I',5:'I',6:'I',7:'W',8:'I',9:'A',10:'P',11:'F',12:'F',13:'S',14:'I',15:'I',16:'I',17:'I',18:'I',19:'I',20:'S'};
+// Haustiere, Nutztiere und Menschen zählen nicht
+const EXCLUDE=new Set(["Homo sapiens", "Felis catus", "Felis silvestris catus", "Canis familiaris", "Canis lupus familiaris", "Equus caballus", "Equus ferus caballus", "Equus asinus", "Equus africanus asinus", "Bos taurus", "Ovis aries", "Capra hircus", "Sus scrofa domesticus", "Gallus gallus", "Gallus gallus domesticus", "Meleagris gallopavo", "Anser anser domesticus", "Anas platyrhynchos domesticus", "Cavia porcellus", "Mesocricetus auratus", "Oryctolagus cuniculus domesticus", "Chinchilla lanigera", "Melopsittacus undulatus", "Serinus canaria", "Serinus canaria domestica", "Nymphicus hollandicus", "Carassius auratus", "Testudo hermanni", "Trachemys scripta", "Pogona vitticeps"]);
+const RN=['','Häufig','Verbreitet','Selten','Sehr selten'];
+const XP=[0,50,100,250,600];
+// [deutsch, wissenschaftlich, Kategorie, Seltenheit 1-4, aktiv von Monat, bis Monat, Wo suchen?, Wusstest du?]
+const SP=[
+['Amsel','Turdus merula','B',1,1,12,'Rasen, Hecken','Nur das Männchen ist schwarz mit gelbem Schnabel, das Weibchen ist braun.'],
+['Kohlmeise','Parus major','B',1,1,12,'Bäume, Nistkästen','Sie kann über 40 verschiedene Rufe und Gesangsstrophen.'],
+['Blaumeise','Cyanistes caeruleus','B',1,1,12,'Bäume, Futterstellen','Sie turnt oft kopfüber an dünnen Zweigen.'],
+['Rotkehlchen','Erithacus rubecula','B',1,1,12,'Gebüsch, Laub','Rotkehlchen singen auch im Winter, um ihr Revier zu verteidigen.'],
+['Haussperling','Passer domesticus','B',1,1,12,'Gebäude, Schulhof','Spatzen nehmen gern Staubbäder, um Federparasiten loszuwerden.'],
+['Ringeltaube','Columba palumbus','B',1,1,12,'Bäume, Wiesen','Sie ist die größte Taube Europas und hat einen weißen Halsfleck.'],
+['Rabenkrähe','Corvus corone','B',1,1,12,'Wiesen, Sportplatz','Krähen können Gesichter von Menschen wiedererkennen.'],
+['Elster','Pica pica','B',1,1,12,'Bäume, Rasen','Elstern erkennen sich selbst im Spiegel.'],
+['Buchfink','Fringilla coelebs','B',2,1,12,'Bäume, Parks','Sein Gesang endet mit einem typischen Schnörkel.'],
+['Zaunkönig','Troglodytes troglodytes','B',2,1,12,'Dichtes Gebüsch','Einer der kleinsten Vögel Europas, aber sehr laut.'],
+['Halsbandsittich','Psittacula krameri','B',2,1,12,'Parks, hohe Bäume','Diese Papageien leben wild am Rhein, z. B. in Düsseldorf und Köln.'],
+['Buntspecht','Dendrocopos major','B',2,1,12,'Alte Bäume','Er trommelt bis zu 20-mal pro Sekunde gegen Holz.'],
+['Grünspecht','Picus viridis','B',2,1,12,'Rasen, Streuobstwiesen','Er sucht am Boden nach Ameisen, seiner Lieblingsnahrung.'],
+['Mäusebussard','Buteo buteo','B',2,1,12,'Felder, Zaunpfähle','Er sitzt oft lange auf Pfählen und wartet auf Mäuse.'],
+['Graureiher','Ardea cinerea','B',2,1,12,'Teiche, Felder','Er steht oft minutenlang reglos und lauert auf Beute.'],
+['Mauersegler','Apus apus','B',2,5,8,'Himmel über Gebäuden','Mauersegler schlafen sogar im Flug.'],
+['Turmfalke','Falco tinnunculus','B',3,1,12,'Kirchtürme, Felder','Er kann im „Rüttelflug“ an einer Stelle in der Luft stehen.'],
+['Waldkauz','Strix aluco','B',3,1,12,'Alte Bäume, nachts','Das bekannte „Huhu-huhuhu“ stammt meist vom Männchen.'],
+['Eisvogel','Alcedo atthis','B',3,1,12,'Klare Bäche, Teiche','Er stürzt sich kopfüber ins Wasser, um Fische zu fangen.'],
+['Schwarzspecht','Dryocopus martius','B',3,1,12,'Wälder mit alten Buchen','Der größte Specht Europas, so groß wie eine Krähe.'],
+['Wanderfalke','Falco peregrinus','B',4,1,12,'Hohe Gebäude, Brücken','Im Sturzflug ist er eines der schnellsten Tiere der Welt.'],
+['Siebenpunkt-Marienkäfer','Coccinella septempunctata','I',1,3,10,'Wiesen, Brennnesseln','Eine Larve frisst Hunderte Blattläuse.'],
+['Asiatischer Marienkäfer','Harmonia axyridis','I',1,1,12,'Fenster, Hauswände','Er wurde eingeschleppt und hat sehr unterschiedliche Muster.'],
+['Westliche Honigbiene','Apis mellifera','I',1,3,10,'Blüten','Bienen zeigen sich mit einem Schwänzeltanz, wo es Futter gibt.'],
+['Dunkle Erdhummel','Bombus terrestris','I',1,2,10,'Blüten, Böschungen','Hummeln fliegen schon bei kühlen Temperaturen.'],
+['Gemeine Feuerwanze','Pyrrhocoris apterus','I',1,3,10,'Am Fuß von Linden','Sie sitzen oft in großen Gruppen an Baumstämmen.'],
+['Hain-Schwebfliege','Episyrphus balteatus','I',1,3,11,'Blüten','Sie sieht aus wie eine Wespe, ist aber harmlos.'],
+['Tagpfauenauge','Aglais io','I',2,3,10,'Brennnesseln, Blüten','Die Augenflecken auf den Flügeln erschrecken Fressfeinde.'],
+['Kleiner Fuchs','Aglais urticae','I',2,3,10,'Brennnesseln, Blüten','Seine Raupen leben auf Brennnesseln.'],
+['Zitronenfalter','Gonepteryx rhamni','I',2,2,9,'Waldränder, Gärten','Er überwintert ungeschützt im Freien und kann einfrieren, ohne zu sterben.'],
+['Gemeine Florfliege','Chrysoperla carnea','I',2,1,12,'Pflanzen, im Winter in Gebäuden','Ihre Larven heißen „Blattlauslöwen“.'],
+['Blaugrüne Mosaikjungfer','Aeshna cyanea','I',2,6,10,'Teiche, Waldwege','Libellen können in alle Richtungen fliegen, auch rückwärts.'],
+['Taubenschwänzchen','Macroglossum stellatarum','I',3,5,10,'Blüten, Balkonkästen','Ein Schmetterling, der wie ein Kolibri vor Blüten schwebt.'],
+['Hirschkäfer','Lucanus cervus','I',4,5,7,'Alte Eichen, abends','Die Larven leben bis zu fünf Jahre im Totholz.'],
+['Nosferatu-Spinne','Zoropsis spinimana','S',2,1,12,'Hauswände, Keller, Wohnungen','Sie stammt aus dem Mittelmeerraum und breitet sich seit einigen Jahren in Deutschland aus. Sie baut kein Fangnetz, sondern jagt umherlaufend.'],
+['Gartenkreuzspinne','Araneus diadematus','S',1,7,11,'Hecken, Zäune','Auf dem Rücken trägt sie ein helles Kreuz aus Punkten.'],
+['Kellerassel','Porcellio scaber','S',1,1,12,'Unter Steinen, Totholz','Asseln sind keine Insekten, sondern mit Krebsen verwandt.'],
+['Wespenspinne','Argiope bruennichi','S',3,7,10,'Hohe Wiesen','Ihr Netz hat oft ein auffälliges Zickzackband.'],
+['Gänseblümchen','Bellis perennis','P',1,1,12,'Rasen','Es blüht fast das ganze Jahr, sogar im Winter.'],
+['Löwenzahn','Taraxacum officinale','P',1,3,10,'Wiesen, Pflasterritzen','Eine „Pusteblume“ besteht aus über 100 Früchten mit Flugschirm.'],
+['Große Brennnessel','Urtica dioica','P',1,1,12,'Wegränder','Futterpflanze für über 40 Schmetterlingsarten.'],
+['Spitzwegerich','Plantago lanceolata','P',1,4,10,'Wiesen, Wege','Der Saft der Blätter lindert Juckreiz bei Mückenstichen.'],
+['Stieleiche','Quercus robur','P',1,1,12,'Schulhof, Parks','Eine Eiche kann mehrere Hundert Jahre alt werden.'],
+['Rotbuche','Fagus sylvatica','P',1,1,12,'Wald, Parks','Ohne den Menschen wäre Deutschland großteils Buchenwald.'],
+['Bergahorn','Acer pseudoplatanus','P',1,1,12,'Parks, Schulhof','Seine Früchte drehen sich beim Fallen wie Propeller.'],
+['Efeu','Hedera helix','P',1,1,12,'Mauern, Baumstämme','Er blüht erst im Herbst und ist dann wichtiges Insektenfutter.'],
+['Scharbockskraut','Ficaria verna','P',2,2,5,'Feuchte Gebüsche','Eine der ersten Frühlingsblumen mit glänzend gelben Blüten.'],
+['Buschwindröschen','Anemone nemorosa','P',2,3,5,'Laubwald','Es blüht, bevor die Bäume Blätter haben und Schatten werfen.'],
+['Wiesen-Schaumkraut','Cardamine pratensis','P',2,4,6,'Feuchte Wiesen','Die „Spucke“ an den Stängeln stammt von Schaumzikaden-Larven.'],
+['Bärlauch','Allium ursinum','P',2,3,5,'Feuchter Laubwald','Riecht nach Knoblauch, ähnelt aber giftigen Pflanzen. Nie ohne Expertin pflücken!'],
+['Gefleckter Aronstab','Arum maculatum','P',3,4,9,'Schattiger Laubwald','Er lockt Fliegen in eine Kesselfalle zur Bestäubung. Giftig!'],
+['Bienen-Ragwurz','Ophrys apifera','P',4,6,7,'Magerrasen, Brachen','Eine Orchidee, deren Blüte wie eine Biene aussieht.'],
+['Schmetterlings-Tramete','Trametes versicolor','F',1,1,12,'Totholz, Baumstümpfe','Die bunten Ringe erinnern an einen Truthahnschwanz.'],
+['Fliegenpilz','Amanita muscaria','F',2,8,11,'Unter Birken','Giftig! Er lebt in Partnerschaft mit Baumwurzeln.'],
+['Schopf-Tintling','Coprinus comatus','F',2,5,11,'Rasen, Wegränder','Alte Pilze zerfließen zu schwarzer „Tinte“.'],
+['Judasohr','Auricularia auricula-judae','F',2,1,12,'Holunderäste','Fühlt sich an wie ein weiches Ohr.'],
+['Gelbe Lohblüte','Fuligo septica','F',2,5,10,'Rindenmulch','Ein Schleimpilz, der langsam über den Boden kriechen kann.'],
+['Samtfuß-Rübling','Flammulina velutipes','F',3,11,3,'Totholz, im Winter','Ein Winterpilz, der Frost übersteht.'],
+['Eichhörnchen','Sciurus vulgaris','M',1,1,12,'Bäume, Parks','Es vergisst viele seiner Nussverstecke und pflanzt so neue Bäume.'],
+['Wildkaninchen','Oryctolagus cuniculus','M',1,1,12,'Grünflächen, Böschungen','Kaninchen leben in großen unterirdischen Bauen.'],
+['Igel','Erinaceus europaeus','M',2,4,10,'Hecken, Laubhaufen','Ein Igel hat etwa 6.000 bis 8.000 Stacheln.'],
+['Maulwurf (Hügel)','Talpa europaea','M',2,1,12,'Rasen, Sportplatz','Hügel zählen als Spur. Maulwürfe sind fast blind.'],
+['Rotfuchs','Vulpes vulpes','M',3,1,12,'Stadtränder, abends','Füchse leben inzwischen auch mitten in Städten.'],
+['Zwergfledermaus','Pipistrellus pipistrellus','M',3,4,10,'Laternen, Dämmerung','Sie orientiert sich mit Ultraschall-Rufen.'],
+['Erdkröte','Bufo bufo','A',2,3,10,'Teiche, feuchte Ecken','Im Frühling wandern Kröten zu ihrem Geburtsgewässer zurück.'],
+['Grasfrosch','Rana temporaria','A',2,2,10,'Teiche, Wiesen','Er laicht schon im Februar oder März.'],
+['Bergmolch','Ichthyosaura alpestris','A',3,3,9,'Teiche, Tümpel','Der Bauch ist leuchtend orange und ungefleckt.'],
+['Zauneidechse','Lacerta agilis','A',4,4,9,'Sonnige Böschungen','Männchen haben zur Paarungszeit grüne Flanken.'],
+['Hain-Schnirkelschnecke','Cepaea nemoralis','W',1,3,10,'Hecken, Wiesen','Das Gehäuse hat einen dunkelbraunen Rand an der Öffnung.'],
+['Weinbergschnecke','Helix pomatia','W',2,4,10,'Kalkreiche Gärten','Im Winter verschließt sie ihr Haus mit einem Kalkdeckel.'],
+['Silberreiher','Ardea alba','B',2,1,12,'Felder, Ufer','Ganz weiß und fast so groß wie ein Graureiher. Früher war er in Deutschland eine Seltenheit.'],
+['Nilgans','Alopochen aegyptiaca','B',1,1,12,'Teiche, Parks','Sie stammt aus Afrika und hat sich bei uns aus Tierhaltungen ausgebreitet.'],
+['Trauerschwan','Cygnus atratus','B',3,1,12,'Parkteiche','Ein schwarzer Schwan aus Australien, bei uns meist aus Haltungen entflogen.'],
+['Heckenbraunelle','Prunella modularis','B',2,1,12,'Hecken, Gebüsch','Sieht aus wie ein Spatz, hat aber einen dünnen Insektenfresser-Schnabel.'],
+['Nutria','Myocastor coypus','M',2,1,12,'Ufer, Parkteiche','Stammt aus Südamerika. Man erkennt sie an den orangefarbenen Nagezähnen.'],
+['Teichmolch','Lissotriton vulgaris','A',2,2,10,'Teiche, feuchte Verstecke','Unser häufigster Molch. Den Winter verbringt er versteckt an Land.'],
+['Stierkäfer','Typhaeus typhoeus','I',3,1,12,'Sandige Wege, Heide','Das Männchen trägt drei nach vorn gerichtete Hörner.'],
+['Großer Frostspanner','Erannis defoliaria','I',1,10,12,'Laubbäume, Laternen','Ein Nachtfalter des Winters. Die Weibchen haben keine Flügel.'],
+['Kleiner Frostspanner','Operophtera brumata','I',1,10,12,'Laubbäume, Laternen','Die flugunfähigen Weibchen klettern zur Eiablage die Stämme hoch.'],
+['Achateule','Phlogophora meticulosa','I',1,1,12,'Gärten, Hauswände','Ein Nachtfalter, der in Ruhe wie ein welkes Blatt aussieht.'],
+['Platanen-Netzwanze','Corythucha ciliata','I',1,1,12,'Unter Platanenrinde','Winzige Wanze mit Flügeln wie feine Spitze.'],
+['Große Zitterspinne','Pholcus phalangioides','S',1,1,12,'Zimmerecken, Keller','Bei Störung lässt sie sich mitsamt Netz schnell zittern.'],
+['Brückenkreuzspinne','Larinioides sclopetarius','S',1,1,12,'Geländer, Brücken','Sie baut gern an Lampen und Geländern, wo viele Insekten fliegen.'],
+['Gemeine Streifenassel','Philoscia muscorum','S',1,1,12,'Laub, Moos','Eine flinke Assel mit dunklem Streifen auf dem Rücken.'],
+['Gefleckte Weinbergschnecke','Cornu aspersum','W',1,3,11,'Gärten, Mauern','Kleiner als die Weinbergschnecke, mit braun gemustertem Haus.'],
+['Laubholz-Mistel','Viscum album','P',2,1,12,'Kronen von Pappeln und Obstbäumen','Sie zapft als Halbschmarotzer Bäume an. Vögel verbreiten ihre klebrigen Samen.'],
+['Glimmer-Tintling','Coprinellus micaceus','F',1,1,12,'Baumstümpfe','Junge Hüte glitzern wie mit Glimmer bestreut.'],
+['Wulstiger Lackporling','Ganoderma adspersum','F',2,1,12,'Stämme alter Bäume','Er wächst über viele Jahre am Stamm weiter.'],
+['Striegeliger Schichtpilz','Stereum hirsutum','F',1,1,12,'Totholz','Bildet gelb-orange, behaarte Konsolen.'],
+['Gewöhnliche Gelbflechte','Xanthoria parietina','F',1,1,12,'Baumrinde, Mauern','Flechten sind eine Partnerschaft aus Pilz und Alge.']
+].map((s,i)=>({no:i+1,de:s[0],sci:s[1],g:s[2],r:s[3],m1:s[4],m2:s[5],h:s[6],f:s[7]}));
+const IC={
+bird:'<ellipse cx="30" cy="38" rx="18" ry="12"/><circle cx="44" cy="25" r="9"/><path d="M52 23l9 3-9 4z"/><path d="M15 36L2 29l5 13z"/><path d="M27 49l-2 9h3l2-9zM34 49l2 9h3l-2-9z"/>',
+bug:'<ellipse cx="32" cy="38" rx="15" ry="18"/><circle cx="32" cy="16" r="7"/><path d="M17 30L6 24M17 40H5M18 50L8 58M47 30l11-6M47 40h12M46 50l10 8M28 11l-5-7M36 11l5-7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',
+spider:'<circle cx="32" cy="38" r="12"/><circle cx="32" cy="22" r="7"/><path d="M22 32L6 20M21 38H3M22 44L8 58M24 48l-6 12M42 32l16-12M43 38h18M42 44l14 14M40 48l6 12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',
+plant:'<path d="M31 60V28h3v32z"/><path d="M33 46c-12-2-18-9-18-15 10 0 17 6 18 15zM33 40c10-1 16-8 16-14-9 0-15 6-16 14z"/><circle cx="32" cy="17" r="5"/><circle cx="32" cy="7" r="5"/><circle cx="32" cy="27" r="5"/><circle cx="22" cy="17" r="5"/><circle cx="42" cy="17" r="5"/>',
+fungus:'<path d="M6 32C6 16 18 6 32 6s26 10 26 26z"/><path d="M25 32h14l3 26H22z"/>',
+mammal:'<ellipse cx="28" cy="40" rx="17" ry="11"/><circle cx="46" cy="28" r="9"/><path d="M41 21l1-11 6 8zM49 20l4-9 2 10zM54 29l8 3-8 2z"/><path d="M12 38C2 34 2 22 8 18c2 8 6 12 10 14z"/><path d="M18 48l-2 10h4l2-9zM34 49l1 9h4l-1-10z"/>',
+frog:'<ellipse cx="32" cy="38" rx="22" ry="14"/><circle cx="21" cy="22" r="7"/><circle cx="43" cy="22" r="7"/><path d="M10 44L2 56h12l4-8zM54 44l8 12H50l-4-8z"/>',
+snail:'<circle cx="34" cy="30" r="18"/><path d="M4 52c4-8 14-8 46-6 8 1 10 4 10 8H8z"/><path d="M10 46l-4-14M14 46l-1-12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>'};
+const ico=g=>`<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><defs><radialGradient id="coneG" cx="0" cy="0" r="32" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--rm,#4fd1ff)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--rm,#4fd1ff)" stop-opacity="0"/></radialGradient></defs>${IC[T[g][1]]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const PTS=[0,10,20,50,120],QC=['','#a9c4b5','#4aa8ff','#c070ff','#ffcf33'];
+const rchip=r=>`<span class="rchip q${r}">${RN[r]} · ${PTS[r]} P</span>`;
+const stars=r=>`<span class="stars q${r}" aria-label="${RN[r]}">${'★'.repeat(r)}<span class="e">${'★'.repeat(4-r)}</span></span>`;
+const MON=new Date().getMonth()+1;
+const active=s=>!s.m1||(s.m1<=s.m2?(MON>=s.m1&&MON<=s.m2):(MON>=s.m1||MON<=s.m2));
+const MN=['','Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const season=s=>!s.m1?'unbekannt':s.m1===1&&s.m2===12?'ganzjährig':MN[s.m1]+'–'+MN[s.m2];
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+// Forschernamen: nur aus diesen Listen (der Server prüft das; freie Namen erscheinen nicht im Ranking)
+const ADJ=['Flinker','Stiller','Wacher','Mutiger','Schlauer','Leiser','Schneller','Kluger','Wilder','Tapferer','Neugieriger','Listiger','Geduldiger','Munterer','Scharfer','Heller'],TIER=['Dachs','Falke','Igel','Luchs','Specht','Fuchs','Molch','Kauz','Biber','Otter','Hirsch','Reiher','Uhu','Wiesel','Käfer','Frosch'];
+const rndName=()=>ADJ[Math.random()*ADJ.length|0]+' '+TIER[Math.random()*TIER.length|0]+' '+(10+Math.random()*90|0);
+const NAME_RE=new RegExp('^('+ADJ.join('|')+') ('+TIER.join('|')+') [1-9][0-9]$');
+const CODE_CH='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const newCode=name=>{const w=String(name||'Forscher X').split(' ')[1]||'FORSCHER';const r=crypto.getRandomValues(new Uint32Array(5));return w.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/[^A-Z]/g,'').slice(0,8)+'-'+[...r].map(x=>CODE_CH[x%CODE_CH.length]).join('')};
+const newPid=()=>Array.from({length:16},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.random()*36|0]).join('');
+const LT=['Spurensucher','Spurensucher','Entdecker','Entdecker','Naturforscher','Naturforscher','Artenkenner','Artenkenner','Feldbiologe','Feldbiologe','Expeditions-Profi','Legende'];
+const need=l=>Math.round(150*l**1.6);
+function lvlOf(xp){let l=1,t=0;while(xp>=t+need(l)){t+=need(l);l++}return{l,cur:xp-t,nxt:need(l)}}
+const flameLvl=n=>n<=0?0:n<3?1:n<7?2:3;
+function flame(n){const l=flameLvl(n),c=[['#9aa','#cdd'],['#ff7a00','#ffd23f'],['#ff3d00','#ffb300'],['#2f8cff','#bfe9ff']][l];const id='fg'+Math.random().toString(36).slice(2,7);
+  return `<svg class="flame f${l}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M12 1.5c.9 3.4 5.6 6 5.6 11.6A5.6 5.6 0 0 1 6.4 13c0-2.6 1.3-4.3 2.7-5.8-.1 1.6.4 2.8 1.3 3.4.3-3.2.9-6 1.6-9.1z" fill="url(#${id})"/><path d="M12 12.2c1.2 1.4 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.6 1-2.7 2.5-4.6z" fill="${l===3?'#ffffff':'#fff1b8'}"/></svg>`}
+const medal=(got,all)=>got>=Math.min(10,all)?3:got>=Math.min(6,all)?2:got>=3?1:0;
+const rarOf=v=>{const n=+v;return n>=4?4:n===3?3:n===2?2:1};
+
+// ===== Spielstand =====
+const KEY='artenquest.v1';
+let S=null,demo=false;
+const BY=new Map(SP.map(s=>[s.sci,s]));
+const sp=sci=>BY.get(sci)||(S&&S.extra[sci]&&{...S.extra[sci],sci,no:SP.length+Object.keys(S.extra).indexOf(sci)+1})||null;
+const allSp=()=>SP.concat(Object.keys(S.extra).map(k=>sp(k)));
+function migrate(o){o.pid=o.pid||newPid();if(!NAME_RE.test(o.name||''))o.name=rndName();o.code=o.code||newCode(o.name);if(o.quests){const lim=new Date();lim.setDate(lim.getDate()-14);const ls=dstr(lim);for(const k in o.quests)if(k<ls)delete o.quests[k]}o.extra=o.extra||{};o.groups=o.groups||{};o.days=o.days||{};o.quests=o.quests||{};o.mine=o.mine||[];
+  const f={};for(const k in o.finds){const s=/^\d+$/.test(k)?SP[+k]:null;f[s?s.sci:k]=o.finds[k]}o.finds=f;
+  o.log=(o.log||[]).map(e=>typeof e.id==='number'?{sci:SP[e.id].sci,d:e.d,xp:e.xp}:e);
+  for(const k in o.finds){const s=BY.get(k)||o.extra[k];if(s)o.groups[s.g]=1;const d=o.finds[k].d;if(d)o.days[d]=(o.days[d]||0)+1}return o}
+function demoState(){const sc=['Turdus merula','Parus major','Erithacus rubecula','Passer domesticus','Bellis perennis','Coccinella septempunctata','Quercus robur','Trametes versicolor','Sciurus vulgaris','Psittacula krameri'];const finds={};const t=new Date();sc.forEach((s,i)=>{const d=new Date(t);d.setDate(t.getDate()-1-(i%4));finds[s]={n:1+(i%3===0),d:dstr(d)}});return migrate({name:'Flinker Specht 27',cls:'7b',xp:1980,finds,log:sc.slice(-6).reverse().map(s=>({sci:s,d:finds[s].d,xp:XP[BY.get(s).r]}))})}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);const fresh=!o.pid||!o.code||!NAME_RE.test(o.name||'');S=migrate(o);if(fresh)localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){S=null}if(!S){S=demoState();demo=true}}
+let saveT=0,cloud={at:0,err:''};
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500)}
+async function cloudSave(){if(demo||!CFG.PROXY)return renderCloud();
+  try{const r=await fetch(`${CFG.PROXY}/aq/save`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,name:S.name,cls:S.cls,data:JSON.stringify(S)})});let j={};try{j=await r.json()}catch(x){}
+    cloud=r.ok?{at:Date.now(),err:''}:{at:cloud.at,err:j.error||('Fehler '+r.status)}}catch(e){cloud={at:cloud.at,err:'Server nicht erreichbar'}}renderCloud()}
+function renderCloud(){const m=$('cloudMsg');if(!m)return;m.textContent=demo?'Demo-Spielstand: wird nicht gesichert.':!CFG.PROXY?'Sicherung gibt es nur in der Live-Version.':cloud.err?'Sicherung fehlgeschlagen: '+cloud.err+'. Die App versucht es beim nächsten Fang erneut.':cloud.at?'Gesichert um '+new Date(cloud.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.':'Wird gesichert …'}
+function streak(){let n=0,skip=0;const d=new Date(),prot=hasAb('schutz');if(!S.days[dstr(d)])d.setDate(d.getDate()-1);for(;;){if(S.days[dstr(d)]){n++;d.setDate(d.getDate()-1);continue}if(prot&&n>0&&skip<1+Math.floor(n/7)){const p=new Date(d);p.setDate(p.getDate()-1);if(S.days[dstr(p)]){skip++;d.setDate(d.getDate()-1);continue}}break}return n}
+
+// ===== Kopfzeile, ArtenDex, Profil =====
+let dT='all',dF='all',dNow=false;
+function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');$('tsub').textContent=LT[Math.min(L.l-1,11)]+' · '+L.cur+' / '+L.nxt+' XP';const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie'}
+// ===== Fotos von Wikipedia / Wikimedia Commons =====
+const IMG_KEY='artenquest.img';let IMG={};try{IMG=JSON.parse(localStorage.getItem(IMG_KEY)||'{}')}catch(e){}
+const imgQ=[];let imgBusy=0;
+function wantImg(sci){if(IMG[sci]!==undefined||imgQ.includes(sci))return;imgQ.push(sci);pumpImg()}
+function pumpImg(){while(imgBusy<3&&imgQ.length){const sci=imgQ.shift();imgBusy++;fetchImg(sci).finally(()=>{imgBusy--;pumpImg()})}}
+async function fetchImg(sci){let res=null,netErr=false,lang='de';
+  for(const L of ['de','en']){try{const r=await fetch(`https://${L}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(sci)}&redirects=1&prop=pageimages|info&piprop=thumbnail|name&pithumbsize=480&inprop=url&format=json&origin=*`);if(!r.ok)continue;const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];if(!pg||pg.missing!==undefined||!pg.thumbnail||!pg.pageimage)continue;res={src:pg.thumbnail.source,page:pg.fullurl,file:pg.pageimage};lang=L;break}catch(e){netErr=true}}
+  if(res){try{const r=await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(res.file)}&prop=imageinfo&iiprop=extmetadata&format=json&origin=*`);const j=await r.json();const pg=Object.values(j.query.pages)[0];const md=(pg.imageinfo&&pg.imageinfo[0].extmetadata)||{};
+      if(md.NonFree&&String(md.NonFree.value)!=='false')res=null;else{const strip=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();res.author=strip(md.Artist&&md.Artist.value).slice(0,60);res.lic=strip(md.LicenseShortName&&md.LicenseShortName.value);res.filePage='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(res.file.replace(/ /g,'_'))}}catch(e){}}
+  if(!res&&netErr)return;IMG[sci]=res;try{localStorage.setItem(IMG_KEY,JSON.stringify(IMG))}catch(e){}
+  document.querySelectorAll('.art[data-img]').forEach(el=>{if(el.dataset.img===sci)applyImg(el,sci)})}
+function imgTag(sci){const m=IMG[sci];return m&&m.src?`<img src="${esc(m.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+function applyImg(el,sci){if(el.querySelector('img'))return;const t=imgTag(sci);if(t){el.insertAdjacentHTML('afterbegin',t);el.classList.add('hasimg')}}
+function credit(sci){const m=IMG[sci];if(!m||!m.src)return '';return `<p class="note" style="font-size:12px;margin:4px 0 0">Foto: ${esc(m.author||'unbekannt')}${m.lic?' · '+esc(m.lic):''} · <a href="${esc(m.filePage||m.page||'#')}" target="_blank" rel="noopener">Wikimedia Commons</a>${m.page?` · <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`}
+function card(s,show){const f=S.finds[s.sci],lock=!f&&!show;return `<button class="card t${s.g} q${s.r}${lock?' lock':''}${!lock&&s.r===4?' leg':''}" data-sci="${esc(s.sci)}" aria-label="${lock?'Noch nicht gefangen, Nummer '+s.no:esc(s.de)}">${(()=>{if(!lock)wantImg(s.sci);return ""})()}<div class="art${!lock&&IMG[s.sci]&&IMG[s.sci].src?" hasimg":""}" style="position:relative"${lock?"":` data-img="${esc(s.sci)}"`}>${lock?"":imgTag(s.sci)}${ico(s.g)}<span class="no">#${String(s.no).padStart(3,'0')}</span>${f&&f.n>1?`<span class="cnt">×${f.n}</span>`:''}</div><div class="tx"><b>${lock?'???':esc(s.de)}</b><span class="sci">${lock?esc(T[s.g][0]):esc(s.sci)}</span>${stars(s.r)}${!show&&s.m1&&active(s)?'<span class="now">jetzt aktiv</span>':''}</div></button>`}
+function renderDex(){const A=allSp(),got=A.filter(s=>S.finds[s.sci]).length;$('dexCount').textContent=got+' / '+A.length;$('dexFill').style.width=(100*got/A.length)+'%';
+  $('types').innerHTML=`<button data-t="all" aria-pressed="${dT==='all'}"><i>${ico('P')}</i>Alle <small>${got}/${A.length}</small></button>`+Object.keys(T).map(k=>{const all=A.filter(s=>s.g===k),g=all.filter(s=>S.finds[s.sci]).length;return `<button class="t${k}${S.groups[k]?'':' lk'}" data-t="${k}" aria-pressed="${dT===k}"><i>${ico(k)}</i>${T[k][0]} <small>${S.groups[k]?g+'/'+all.length:'gesperrt'}</small></button>`}).join('');
+  const L=A.filter(s=>(dT==='all'||s.g===dT)&&(dF==='all'||(dF==='got')===!!S.finds[s.sci])&&(!dNow||active(s)));
+  $('grid').innerHTML=L.map(s=>card(s)).join('')||'<p class="note">Keine Arten mit diesem Filter.</p>'}
+function renderMe(){const A=allSp(),L=lvlOf(S.xp);$('trainer').style.setProperty('--p',Math.round(100*L.cur/L.nxt));$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pSub').textContent='Klasse '+S.cls+' · '+LT[Math.min(L.l-1,11)]+' · noch '+(L.nxt-L.cur)+' XP bis Level '+(L.l+1);
+  $('pXp').textContent=S.xp;$('pDex').textContent=Object.keys(S.finds).length;$('pRare').textContent=A.filter(s=>S.finds[s.sci]&&s.r>=3).length;$('pTypes').textContent=Object.keys(S.groups).length+'/8';
+  $('medals').innerHTML=Object.keys(T).map(k=>{const all=A.filter(s=>s.g===k).length,g=A.filter(s=>s.g===k&&S.finds[s.sci]).length,m=medal(g,all);return `<div class="medal t${k} m${m}"><div class="disc">${ico(k)}</div><b>${T[k][0]}</b><small>${['Noch keine','Bronze','Silber','Gold'][m]} · ${g}</small></div>`}).join('');
+  $('prog').innerHTML=Object.keys(T).map(k=>{const all=A.filter(s=>s.g===k),g=all.filter(s=>S.finds[s.sci]).length;return `<div class="row t${k}"><i>${ico(k)}</i><span>${T[k][0]}</span><div class="t"><i style="width:${100*g/all.length}%"></i></div><b>${g}/${all.length}</b></div>`}).join('');
+  $('log').innerHTML=S.log.slice(0,10).map(e=>{const s=sp(e.sci);return `<li><b>${esc(s?s.de:e.sci)}</b> · ${esc(e.d)} · +${e.xp} XP</li>`}).join('')||'<li class="note">Noch keine Fänge.</li>';
+  $('myCode').textContent=demo?'— (Demo)':S.code;renderCloud();
+  $('report').value=`ArtenQuest-Fundliste\nName: ${S.name}\nKlasse: ${S.cls}\nForscher-Code: ${demo?'-':S.code}\nLevel ${L.l}, ${S.xp} XP\nArten: ${Object.keys(S.finds).length}\n`+A.filter(s=>S.finds[s.sci]).map(s=>`- ${s.de} (${s.sci}), ${RN[s.r]}, ${S.finds[s.sci].n}x, zuerst ${S.finds[s.sci].d}`).join('\n')}
+
+// ===== Tagesaufgaben =====
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function questsToday(){const d=today(),h=hash(d+S.cls),ks=Object.keys(T).filter(k=>SP.some(s=>s.g===k&&active(s)));const k=ks[h%ks.length];const q=S.quests[d]||(S.quests[d]={});const tf=q.f||[];
+  return [{id:'n3',t:'Fange 3 Arten',g:null,need:3,have:tf.length,xp:150},{id:'ty',t:'Fange eine Art: '+T[k][0],g:k,need:1,have:tf.filter(x=>x.g===k).length,xp:200},{id:'rd',t:'Fange eine Art, die auf dem Radar ist',g:null,need:1,have:tf.filter(x=>x.rad).length,xp:200},{id:'nw',t:'Schalte eine neue Art frei',g:null,need:1,have:tf.filter(x=>x.nw).length,xp:150}].map(x=>({...x,done:!!q['ok_'+x.id]}))}
+function renderQuests(){const qs=questsToday();$('quests').innerHTML=qs.map(q=>`<div class="quest${q.g?' t'+q.g:''}${q.done?' done':''}"><div class="qi">${q.g?ico(q.g):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'}</div><div><b>${esc(q.t)}</b><div class="t"><i style="width:${Math.min(100,100*q.have/q.need)}%"></i></div><span class="note">${Math.min(q.have,q.need)} / ${q.need}</span> · <span class="rw">${q.done?'Erledigt ✓':'+'+q.xp+' XP'}</span></div></div>`).join('');
+  const st=streak();$('streakTxt').textContent=st?`Du forschst seit ${st} ${st===1?'Tag':'Tagen'} am Stück. Ab 3 Tagen gibt es +25 % XP auf jeden Fang.`:'Fange heute eine Art, um deine Serie zu starten. Ab 3 Tagen gibt es +25 % XP.';
+  const W=['So','Mo','Di','Mi','Do','Fr','Sa'];let h='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);h+=`<span class="${S.days[dstr(d)]?'on':''}" title="${W[d.getDay()]}">${S.days[dstr(d)]?flame(Math.max(1,st)):W[d.getDay()]}</span>`}$('week').innerHTML=h;$('streakBig').innerHTML=flame(st)+`<b>${st}</b><span>${st===1?'Tag':'Tage'} am Stück${st>=7?' · Stichflamme!':st>=3?' · +25 % XP':''}</span>`}
+
+// ===== Standort, Radar, Schulfunde =====
+// Echte Meldungen von observation.org (around-point, 10 km um Ratingen, Abruf 14.12.2026): [wiss., deutsch, Kategorie, Seltenheit, Datum, lat, lng]
+const SNAP=[["Pholcus phalangioides","Große Zitterspinne","S",1,"2026-12-13",51.31638,6.95896],["Typhaeus typhoeus","Stierkäfer","I",3,"2026-12-13",51.31387,6.85399],["Ganoderma adspersum","Wulstiger Lackporling","F",2,"2026-12-13",51.33747,6.79134],["Trametes versicolor","Schmetterlings-Tramete","F",1,"2026-12-13",51.33745,6.79127],["Picus viridis","Grünspecht","B",2,"2026-12-13",51.30804,6.75972],["Phlogophora meticulosa","Achateule","I",1,"2026-12-13",51.35879,6.74694],["Erannis defoliaria","Großer Frostspanner","I",1,"2026-12-12",51.29153,6.86704],["Ardea alba","Silberreiher","B",2,"2026-12-12",51.38094,6.88054],["Psittacula krameri","Halsbandsittich","B",2,"2026-12-12",51.22869,6.77777],["Cygnus atratus","Trauerschwan","B",3,"2026-12-12",51.22827,6.77889],["Coprinellus micaceus","Glimmer-Tintling","F",1,"2026-12-12",51.26101,6.74159],["Oryctolagus cuniculus","Wildkaninchen","M",1,"2026-12-12",51.25896,6.75154],["Corvus corone","Rabenkrähe","B",1,"2026-12-12",51.22089,6.79342],["Erannis defoliaria","Großer Frostspanner","I",1,"2026-12-12",51.25116,6.82318],["Myocastor coypus","Nutria","M",2,"2026-12-11",51.22778,6.77948],["Viscum album","Laubholz-Mistel","P",2,"2026-12-11",51.23145,6.77909],["Philoscia muscorum","Gemeine Streifenassel","S",1,"2026-12-11",51.25555,6.74984],["Ichthyosaura alpestris","Bergmolch","A",3,"2026-12-11",51.25618,6.74983],["Lissotriton vulgaris","Teichmolch","A",2,"2026-12-11",51.25618,6.74983],["Alopochen aegyptiaca","Nilgans","B",1,"2026-12-11",51.229,6.78612],["Xanthoria parietina","Gewöhnliche Gelbflechte","F",1,"2026-12-11",51.2571,6.74829],["Corythucha ciliata","Platanen-Netzwanze","I",1,"2026-12-11",51.25763,6.74971],["Fringilla coelebs","Buchfink","B",2,"2026-12-11",51.25611,6.75054],["Psittacula krameri","Halsbandsittich","B",2,"2026-12-11",51.25597,6.75021],["Larinioides sclopetarius","Brückenkreuzspinne","S",1,"2026-12-11",51.27439,6.75239],["Cornu aspersum","Gefleckte Weinbergschnecke","W",1,"2026-12-11",51.2755,6.75145],["Stereum hirsutum","Striegeliger Schichtpilz","F",1,"2026-12-11",51.25611,6.75013],["Prunella modularis","Heckenbraunelle","B",2,"2026-12-11",51.27536,6.75131],["Operophtera brumata","Kleiner Frostspanner","I",1,"2026-12-10",51.25637,6.7502],["Larinioides sclopetarius","Brückenkreuzspinne","S",1,"2026-12-10",51.25644,6.75007]];
+let me={...CFG.FALLBACK,gps:false},live=false,OBS=[],SCH=[],lastFetch=0,lastPos=null,fetching=false,schoolOk=false,schoolAt=0;
+const dist=(a,b)=>{const x=(b.lng-a.lng)*111320*Math.cos(a.lat*Math.PI/180),y=(b.lat-a.lat)*110570;return{x,y,m:Math.hypot(x,y)}};
+const DIRS=['nördlich','nordöstlich','östlich','südöstlich','südlich','südwestlich','westlich','nordwestlich'];
+const kmTxt=k=>k<1?Math.round(k*1000/10)*10+' m':k.toFixed(1).replace('.0','').replace('.',',')+' km';
+const daysAgo=ds=>{const d=new Date(ds+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((n-d)/864e5)};
+const agoTxt=g=>{if(g.ts){const m=Math.round((Date.now()-g.ts)/6e4);return m<60?'vor '+Math.max(1,m)+' Min':m<1440?'vor '+Math.round(m/60)+' Std':'vor '+Math.round(m/1440)+' Tagen'}const a=g.ago;return a<=0?'heute':a===1?'gestern':a<=14?'vor '+a+' Tagen':'am '+fmtDate(g.date)};
+const round200=v=>+(Math.round(v/CFG.LOC_GRID)*CFG.LOC_GRID).toFixed(4);
+function useSnapshot(){OBS=SNAP.map(o=>({sci:o[0],de:o[1],g:o[2],r:o[3],date:o[4],lat:o[5],lng:o[6]}));live=false}
+function setStatus(){const s=(id,t,ok)=>{$(id).textContent=t;$(id).className=ok?'ok':''};
+  const age=Math.round((Date.now()-gpsAt)/1000),rough=gpsAcc>100;
+  s('stLoc',me.gps?(rough?'GPS ungenau ±'+(gpsAcc>=1000?(gpsAcc/1000).toFixed(1).replace('.',',')+' km':Math.round(gpsAcc)+' m'):'GPS ±'+Math.round(gpsAcc)+' m · '+(age<5?'gerade':'vor '+age+' s')):'Standort: '+me.name+' (Ersatz)',me.gps&&!rough);if(me.gps&&rough)$('stLoc').className='warn';
+  s('stData',live?'observation.org live · '+new Date(lastFetch).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'observation.org: Stand 14.12.',live);
+  s('stSchool',schoolOk?'Schulfunde live':'Schulfunde: nur deine (Demo)',schoolOk);
+  $('mode').textContent=live?'Live':'Demo';$('mode').className=live?'live':'';
+  $('radarNote').textContent=(view?'Ziehe den Radar, um dich umzusehen. ':'Tipp: Mit dem Finger kannst du den Radar verschieben und dich woanders umsehen. ')+(me.gps&&gpsAcc>100?'Dein Handy meldet nur einen ungefähren Standort. Erlaube in den Handy-Einstellungen den genauen Standort für den Browser (iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites → Genauer Standort an). ':'')+(live?`Du bist in der Mitte. Zoome von 50 m bis 10 km. Der Radar läuft mit, wenn du gehst, und lädt alle ${CFG.REFRESH_MIN} Minuten neu. Schulfunde siehst du auf ca. 10 m genau, ${CFG.DELAY_MIN} Minuten nach dem Fang.`:'Demo: echte Meldungen von observation.org rund um Ratingen vom 14.12.2026. Deine eigenen Fänge erscheinen als Schulfund. In der Live-Version nutzt der Radar GPS und zeigt die Funde der ganzen Schule.')}
+async function getJSON(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,headers:{'Accept-Language':'de'}});if(!r.ok)throw new Error('Status '+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function fetchObs(){if(fetching)return;fetching=true;
+  try{const out=[];const C0=ctr();obsCtr={lat:C0.lat,lng:C0.lng};let url=`${BASE}/api/v1/observations/around-point/?lat=${C0.lat.toFixed(5)}&lng=${C0.lng.toFixed(5)}&days=14&radius=10000&limit=100`;
+    for(let p=0;p<3&&url;p++){const j=await getJSON(url);
+      for(const o of j.results||[]){const d=o.species_detail||{},pt=o.point&&o.point.coordinates;if(!d.scientific_name||!pt||EXCLUDE.has(d.scientific_name)||/ spec\.|indet|sl,/.test(d.scientific_name))continue;const b=BY.get(d.scientific_name);out.push({sci:d.scientific_name,de:b?b.de:(d.name||d.scientific_name),g:b?b.g:(OG[d.group]||'I'),r:b?b.r:rarOf(o.rarity),date:o.date,lat:pt[1],lng:pt[0]})}
+      url=j.next?(CFG.PROXY&&j.next.startsWith(CFG.API)?j.next.replace(CFG.API,CFG.PROXY):j.next):null}
+    OBS=out;live=true;lastFetch=Date.now();lastPos={...me}}
+  catch(e){if(!live)useSnapshot()}
+  fetching=false;setStatus();autoZoom()}
+async function fetchSchool(){if(!CFG.PROXY){schoolOk=false;return}
+  try{const j=await getJSON(`${CFG.PROXY}/aq/finds?school=${encodeURIComponent(CFG.SCHOOL)}&lat=${ctr().lat.toFixed(3)}&lng=${ctr().lng.toFixed(3)}`);
+    SCH=(j.finds||[]).map(f=>{const b=BY.get(f.sci);return{sci:f.sci,de:b?b.de:f.de,g:b?b.g:(T[f.g]?f.g:'I'),r:b?b.r:(+f.r||1),lat:f.lat,lng:f.lng,ts:f.created,prob:f.prob,school:true,by:f.name||''}});schoolOk=true;schoolAt=Date.now()}
+  catch(e){schoolOk=false}setStatus();renderRadar()}
+let gpsAt=0,gpsAcc=null,watchId=null;
+function startLocation(){
+  let first=true;const go=()=>{fetchObs();fetchSchool()};
+  if(!navigator.geolocation){go();return}
+  const ok=p=>{gpsAt=Date.now();gpsAcc=p.coords.accuracy;me={lat:p.coords.latitude,lng:p.coords.longitude,gps:true,name:'GPS'};const moved=!lastPos||dist(lastPos,me).m>CFG.MOVE_M;if(first||moved){first=false;go()}else{setStatus();if(!view&&!$('v-radar').classList.contains('hide')&&(!lastDraw||dist(lastDraw,me).m>5))renderRadar()}};
+  const bad=()=>{if(first){first=false;go()}};
+  const opts={enableHighAccuracy:true,maximumAge:0,timeout:20000};
+  const watch=()=>{try{if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(ok,bad,opts)}catch(e){bad()}};
+  watch();setTimeout(bad,13000);
+  // Manche Handys liefern nach der ersten Position keine weiteren: dann selbst nachfragen
+  setInterval(()=>{if(document.hidden)return;if(Date.now()-gpsAt>6000){try{navigator.geolocation.getCurrentPosition(ok,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:8000})}catch(e){}}},5000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch()});
+  setInterval(()=>{if(me.gps)setStatus()},2000);
+  setInterval(()=>{if(!$('v-quest').classList.contains('hide')&&Date.now()-rkAt>6e4)fetchRanking()},15000);
+  setInterval(()=>{if(live&&Date.now()-lastFetch>CFG.REFRESH_MIN*6e4)fetchObs();if(CFG.PROXY&&Date.now()-schoolAt>CFG.SCHOOL_REFRESH_S*1000)fetchSchool()},15000)}
+
+let lastDraw=null,view=null,obsCtr=null,dragging=false,noClick=0;const ctr=()=>view||me;
+let rDays=14,rKm=0.5,rSrc='all',rSel=null;const ZL=[0.05,0.1,0.25,0.5,1,3,10];
+let userZoom=false,autoNote='';
+function autoZoom(){if(userZoom)return;const all=sightings();const z=ZL.filter(z=>z>=0.5).find(z=>all.filter(g=>g.km<=z).length>=1)||10;autoNote=z>0.5?`In 500 m wurde in den letzten 14 Tagen nichts gemeldet. Automatisch auf ${kmTxt(z)} gezoomt.`:'';if(z!==rKm)setZoom(z,true);else renderRadar()}
+function setZoom(k,auto){if(!auto){userZoom=true;autoNote=''}rKm=k;document.querySelectorAll('#zoomSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.km===k));renderRadar()}
+function zoomStep(d){const i=ZL.indexOf(rKm);const n=ZL[Math.max(0,Math.min(ZL.length-1,i+d))];if(n!==rKm)setZoom(n)}
+function sightings(){const mine=S.mine.filter(m=>!SCH.some(x=>x.sci===m.sci&&Math.abs((x.ts||0)-m.ts)<9e5)).map(m=>({...m,school:true,own:true}));const src=FOC?FOC.pts.concat(SCH.filter(x=>x.sci===FOC.sci),mine.filter(x=>x.sci===FOC.sci)):(rSrc==='school'?[]:OBS).concat(SCH,mine);
+  const C=ctr();return src.map((o,i)=>{const d=dist(me,o),v=view?dist(C,o):d,deg=(Math.atan2(d.x,d.y)*180/Math.PI+360)%360,ago=o.ts?Math.floor((Date.now()-o.ts)/864e5):daysAgo(o.date);return{...o,i,x:v.x/1000,y:v.y/1000,kmV:v.m/1000,km:d.m/1000,dir:DIRS[Math.round(deg/45)%8],ago}}).filter(g=>(FOC||g.ago<rDays+(rDays===1?0:1))&&g.kmV<=(FOC?60:10)).sort((a,b)=>(b.school-a.school)||(a.kmV-b.kmV))}
+// ===== Kartenhintergrund (OpenStreetMap) =====
+let mapOn=true,mapKey='';try{mapOn=localStorage.getItem('artenquest.map')!=='0'}catch(e){}
+function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
+  if(!mapOn){if(mapKey!=='off'){g.innerHTML='';sh.setAttribute('opacity','0');mapKey='off'}$('mapBtn')&&$('mapBtn').setAttribute('aria-pressed','false');return}
+  $('mapBtn')&&$('mapBtn').setAttribute('aria-pressed','true');sh.setAttribute('opacity','.45');
+  const svgW=$('radar').getBoundingClientRect().width||380,dpr=Math.min(2,window.devicePixelRatio||1);
+  const M=ctr(),cosLat=Math.cos(M.lat*Math.PI/180),pxPerM=(svgW/224)*(100/(rKm*1000));
+  const z=Math.max(3,Math.min(19,Math.round(Math.log2(156543.03*cosLat*pxPerM*dpr))));
+  const n=2**z,mpp=156543.03*cosLat/n,U=100/(rKm*1000); // SVG-Einheiten pro Meter
+  const wx=(M.lng+180)/360*256*n,wy=(1-Math.log(Math.tan(M.lat*Math.PI/180)+1/Math.cos(M.lat*Math.PI/180))/Math.PI)/2*256*n;
+  const key=[z,Math.round(wx/8),Math.round(wy/8),rKm].join(',');if(key===mapKey)return;mapKey=key;
+  const rpx=(Math.hypot(VB.w,VB.h)*1.5)/U/mpp,t0x=Math.floor((wx-rpx)/256),t1x=Math.floor((wx+rpx)/256),t0y=Math.floor((wy-rpx)/256),t1y=Math.floor((wy+rpx)/256),sz=256*mpp*U;let s='';
+  const want=new Map();
+  for(let tx=t0x;tx<=t1x;tx++)for(let ty=t0y;ty<=t1y;ty++){if(ty<0||ty>=n)continue;want.set(`https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png`,[((tx*256-wx)*mpp*U).toFixed(2),((ty*256-wy)*mpp*U).toFixed(2),(sz+0.3).toFixed(2)])}
+  for(const im of [...g.children]){const v=want.get(im.getAttribute('href'));if(v){im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);want.delete(im.getAttribute('href'))}else if(!im.dataset.z||+im.dataset.z!==z){im.dataset.old='1'}}
+  const NS='http://www.w3.org/2000/svg';let pending=0;const dropOld=()=>{[...g.querySelectorAll('image[data-old]')].forEach(i=>i.remove())};
+  for(const [hf,v] of want){const im=document.createElementNS(NS,'image');im.setAttribute('href',hf);im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;pending++;im.addEventListener('load',()=>{if(--pending<=0)dropOld()});im.addEventListener('error',()=>{if(--pending<=0)dropOld()});g.appendChild(im)}
+  [...g.querySelectorAll('image[data-old]')].forEach(i=>{if(+i.dataset.z===z)i.remove()});if(!pending)dropOld();setTimeout(dropOld,4000)}
+// ===== Suche: Orte und Arten =====
+let FOC=null;
+const fmtDate=ds=>{const d=new Date(ds+'T00:00:00');return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})};
+async function doSearch(q){q=q.trim();const box=$('rsRes');if(q.length<2){box.classList.add('hide');return}
+  box.classList.remove('hide');box.innerHTML='<p class="note" style="margin:8px">Suche …</p>';
+  const ql=q.toLowerCase();let sp=allSp().filter(s=>!EXCLUDE.has(s.sci)&&(s.de.toLowerCase().includes(ql)||s.sci.toLowerCase().includes(ql))).slice(0,6).map(s=>({sci:s.sci,de:s.de,g:s.g,r:s.r}));let pl=[];
+  if(CFG.PROXY){const [a,b]=await Promise.allSettled([getJSON(`${CFG.PROXY}/geo?q=${encodeURIComponent(q)}`),getJSON(`${CFG.PROXY}/api/v1/species/search/?q=${encodeURIComponent(q)}`)]);
+    if(a.status==='fulfilled'&&Array.isArray(a.value))pl=a.value;
+    if(b.status==='fulfilled'){const arr=Array.isArray(b.value)?b.value:(b.value.results||[]);for(const x of arr.slice(0,8)){if(!x.scientific_name||EXCLUDE.has(x.scientific_name)||/ spec\.| indet\./.test(x.scientific_name))continue;const e=sp.find(s=>s.sci===x.scientific_name);if(e)e.id=x.id;else if(sp.length<8){const bs=BY.get(x.scientific_name);sp.push({id:x.id,sci:x.scientific_name,de:bs?bs.de:x.name,g:bs?bs.g:(OG[x.group]||'I'),r:bs?bs.r:1})}}}}
+  window._rs={sp,pl};
+  box.innerHTML=(sp.length?'<h3>Arten: wo kommen sie vor?</h3>'+sp.map((s,i)=>`<button type="button" class="t${s.g}" data-rsp="${i}"><i>${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(s.sci)}</small></span></button>`).join(''):'')+
+    (pl.length?'<h3>Orte</h3>'+pl.map((o,i)=>`<button type="button" data-rpl="${i}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f3f8ef" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>${esc(o.name.split(',')[0])}<small>${esc(o.name.split(',').slice(1,4).join(','))}</small></span></button>`).join(''):'')+
+    (!sp.length&&!pl.length?`<p class="note" style="margin:8px">${CFG.PROXY?'Nichts gefunden. Versuch es mit einem anderen Wort.':'Die Suche gibt es in der Live-Version.'}</p>`:'')}
+function goPlace(o){$('rsRes').classList.add('hide');$('rsQ').value=o.name.split(',')[0];const b=o.bbox||[];let span=1;if(b.length===4)span=Math.max((b[1]-b[0])*111,(b[3]-b[2])*111*Math.cos(o.lat*Math.PI/180));
+  userZoom=true;view={lat:o.lat,lng:o.lng,name:'Ansicht'};mapKey='';setZoom(ZL.find(z=>z>=Math.max(0.25,span/2))||10,true);afterPan()}
+async function focusSpecies(s){$('rsRes').classList.add('hide');$('rsQ').value=s.de;const fb=$('focusBar');fb.className='focusbar t'+s.g;fb.innerHTML=`<b>${esc(s.de)}</b> <span class="note">Suche Fundorte …</span>`;
+  if(!CFG.PROXY){fb.innerHTML=`<b>${esc(s.de)}</b><p class="note">Fundorte anzeigen geht nur in der Live-Version.</p><button class="btn2" data-unfocus="1">Schließen</button>`;return}
+  try{let id=s.id;if(!id){const r=await getJSON(`${CFG.PROXY}/api/v1/species/search/?q=${encodeURIComponent(s.sci)}`);const arr=Array.isArray(r)?r:(r.results||[]);const m=arr.find(x=>x.scientific_name===s.sci)||arr[0];id=m&&m.id}
+    if(!id)throw new Error('Art nicht gefunden');
+    const since=new Date();since.setFullYear(since.getFullYear()-1);const pts=[];let total=0;
+    let url=`${CFG.PROXY}/api/v1/species/${id}/observations/?country=DE&date_after=${dstr(since)}&limit=100`;
+    for(let p=0;p<5&&url;p++){const j=await getJSON(url,15000);total=j.count||total;for(const o of j.results||[]){const pt=o.point&&o.point.coordinates;if(!pt)continue;pts.push({sci:s.sci,de:s.de,g:s.g,r:s.r,date:o.date,lat:pt[1],lng:pt[0],loc:(o.location_detail&&o.location_detail.name)||''})}
+      url=j.next?(j.next.startsWith(CFG.API)?j.next.replace(CFG.API,CFG.PROXY):j.next):null}
+    pts.forEach(p=>p.km=dist(me,p).m/1000);pts.sort((a,b)=>a.km-b.km);
+    FOC={...s,pts,total};rSel=null;
+    if(!pts.length){fb.innerHTML=`<b>${esc(s.de)}</b><p class="note">In Deutschland wurde die Art im letzten Jahr bei observation.org nicht gemeldet.</p><button class="btn2" data-unfocus="1">Fokus beenden</button>`;renderRadar();return}
+    const n=pts[0];userZoom=true;
+    const c0=ctr(),d0=dist(c0,n),R0=100/rKm/1000;if(inBox(d0.x*R0,-d0.y*R0,4)&&!view){renderRadar()}else{view={lat:n.lat,lng:n.lng,name:'Nächster Fundort'};mapKey='';setZoom(n.km<1?0.5:1,true);$('meBtn').classList.remove('hide');toast(`Nächster Fundort: ${n.km<1?Math.round(n.km*1000)+' m':n.km.toFixed(n.km<10?1:0).replace('.',',')+' km'} entfernt – Karte springt hin.`)}
+    renderFocus()}
+  catch(e){fb.innerHTML=`<b>${esc(s.de)}</b><p class="note">Fundorte konnten nicht geladen werden (${esc(e.message)}).</p><button class="btn2" data-unfocus="1">Schließen</button>`}}
+function renderFocus(){const fb=$('focusBar');if(!FOC){fb.classList.add('hide');return}fb.classList.remove('hide');const P=FOC.pts,dirOf=p=>{const d=dist(me,p),deg=(Math.atan2(d.x,d.y)*180/Math.PI+360)%360;return DIRS[Math.round(deg/45)%8]};
+  fb.innerHTML=`<b>${esc(FOC.de)}</b> <span class="note">· ${FOC.total} Meldungen in Deutschland im letzten Jahr${P.length<FOC.total?', davon die '+P.length+' neuesten geladen':''}</span>
+  <p style="margin:6px 0 0">Am nächsten: <b>${kmTxt(P[0].km)} ${dirOf(P[0])}</b>${P[0].loc?' bei '+esc(P[0].loc):''}, am ${fmtDate(P[0].date)}</p>
+  <ol>${P.slice(0,6).map((p,i)=>`<li><button data-fj="${i}">${kmTxt(p.km)} ${dirOf(p)} <small>${p.loc?esc(p.loc)+' · ':''}${fmtDate(p.date)}</small></button></li>`).join('')}</ol>
+  <div class="btns"><button class="btn2" data-unfocus="1">Fokus beenden</button></div>`}
+// ===== Blickrichtung (Kompass) =====
+let HEAD=null,headOn=false,headT=0;
+function onHead(e){let hd=null;if(typeof e.webkitCompassHeading==='number')hd=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')hd=360-e.alpha;if(hd==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;hd=(hd+so+360)%360;
+  if(HEAD!=null){let d=hd-HEAD;d=((d+540)%360)-180;hd=(HEAD+d*.35+360)%360}HEAD=hd;
+  const now=performance.now();if(now-headT<50)return;headT=now;const g=document.getElementById('meHead');if(g){g.style.display='';g.setAttribute('transform','rotate('+HEAD.toFixed(1)+')')}}
+async function startHead(auto){try{const D=window.DeviceOrientationEvent;if(!D){if(!auto)toast('Dein Gerät hat keinen Kompass.');return false}
+  if(typeof D.requestPermission==='function'){let r='denied';try{r=await D.requestPermission()}catch(e){}if(r!=='granted'){if(!auto)toast('Ohne Erlaubnis kann die Blickrichtung nicht angezeigt werden.');return false}}
+  if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onHead);else window.addEventListener('deviceorientation',onHead);
+  headOn=true;if(!auto)setTimeout(()=>{if(headOn&&HEAD==null)toast('Kein Kompass-Signal. Am Handy oder Tablet klappt es meist; ggf. Gerät in einer 8 bewegen.')},2500);return true}catch(e){if(!auto)toast('Kompass nicht verfügbar.');return false}}
+function stopHead(){window.removeEventListener('deviceorientationabsolute',onHead);window.removeEventListener('deviceorientation',onHead);headOn=false;HEAD=null;const g=document.getElementById('meHead');if(g)g.style.display='none'}
+// ===== Belohnungen pro Level =====
+const SKINS={std:{n:'Waldgrün',c:['#133a2e','#08190f','#57c785','#4fd1ff']},herbst:{n:'Herbstlaub',c:['#4a2a10','#1d0f05','#ff9a3c','#ffd166']},nacht:{n:'Nachtsicht',c:['#0f3d10','#020d02','#7dff5a','#d6ff7a']},sonne:{n:'Sonnenaufgang',c:['#5a2346','#1e0a1c','#ff7eb3','#ffcf33']},ozean:{n:'Ozean',c:['#0d3557','#03101f','#38c9ff','#9af0ff']},gold:{n:'Gold-Expedition',c:['#4a3b0b','#140f02','#ffcf33','#fff1a8']},polar:{n:'Polarlicht',c:['#123d47','#050b1e','#7bffcb','#c58bff']}};
+const REW=[{l:2,k:'skin',id:'herbst',d:'Radar in warmen Herbstfarben'},{l:3,k:'abil',id:'hand',n:'Ruhige Hand',d:'Der Fokus-Ring läuft 20 % langsamer.'},{l:4,k:'skin',id:'nacht',d:'Radar wie ein Nachtsichtgerät'},{l:5,k:'abil',id:'glueck',n:'Glückstreffer',d:'Bei jedem Fang 10 % Chance auf doppelte XP.'},{l:6,k:'skin',id:'sonne',d:'Radar im Morgenrot'},{l:7,k:'abil',id:'schutz',n:'Serien-Schutz',d:'Ein verpasster Tag pro Woche lässt deine Flammen-Serie nicht abreißen.'},{l:8,k:'skin',id:'ozean',d:'Radar in Tiefseeblau'},{l:9,k:'abil',id:'experte',n:'Expertenblick',d:'+25 % XP auf seltene und legendäre Arten.'},{l:10,k:'skin',id:'gold',d:'Goldenes Expeditions-Radar'},{l:11,k:'abil',id:'schatz',n:'Schatzsucher',d:'+50 XP für deinen ersten Fang jeden Tag.'},{l:12,k:'skin',id:'polar',d:'Radar im Polarlicht'}];
+REW.forEach(r=>{if(r.k==='skin')r.n='Skin „'+SKINS[r.id].n+'“'});
+const hasAb=id=>{const r=REW.find(x=>x.id===id);return !!r&&lvlOf(S.xp).l>=r.l};
+function applySkin(){const k=(S&&S.skin&&SKINS[S.skin]&&(S.skin==='std'||lvlOf(S.xp).l>=REW.find(r=>r.id===S.skin).l))?S.skin:'std',c=SKINS[k].c,st=document.documentElement.style;st.setProperty('--r1',c[0]);st.setProperty('--r2',c[1]);st.setProperty('--rs',c[2]);st.setProperty('--rm',c[3])}
+function rewIcon(r){return r.k==='skin'?'':`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1a1300" stroke-width="2.2">${{hand:'<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 14"/>',glueck:'<path d="M12 12c-3-4-7-3-7 0s4 4 7 0zm0 0c4-3 3-7 0-7s-4 4 0 7zm0 0c3 4 7 3 7 0s-4-4-7 0zm0 0c-4 3-3 7 0 7s4-4 0-7zM12 12l4 9"/>',schutz:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8c1.5 2 3 3 3 5a3 3 0 0 1-6 0c0-1.2.6-2 1.3-2.8"/>',experte:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8l1 2 2 .3-1.5 1.4.4 2.1L11 13l-1.9.8.4-2.1L8 10.3l2-.3z"/>',schatz:'<path d="M4 10h16v10H4zM4 10l2-5h12l2 5M12 10v4M10 14h4"/>'}[r.id]}</svg>`}
+function renderRewards(){const L=lvlOf(S.xp).l,nx=REW.find(r=>r.l>L);
+  $('rewNext').innerHTML=nx?`Nächste Belohnung bei <b>Level ${nx.l}</b>: ${esc(nx.n)} – noch ${(()=>{let x=0,l=1,t=0;while(l<nx.l){t+=need(l);l++}return Math.max(0,t-S.xp)})()} XP.`:'Alle Belohnungen freigeschaltet – du bist eine Legende!';
+  const sk=S.skin||'std';
+  $('rews').innerHTML=[{l:1,k:'skin',id:'std',n:'Skin „Waldgrün“',d:'Das klassische Radar'},...REW].map(r=>{const ok=L>=r.l,sw=r.k==='skin'?`<span class="sw" style="background:radial-gradient(circle at 50% 60%,${SKINS[r.id].c[0]},${SKINS[r.id].c[1]});--c3:${SKINS[r.id].c[2]}"><i style="width:10px;height:10px;border-radius:50%;background:${SKINS[r.id].c[3]};box-shadow:0 0 0 3px #fff;position:relative;z-index:1"></i></span>`:`<span class="sw" style="background:var(--gold);--c3:#fff">${rewIcon(r)}</span>`;
+    const on=r.k==='skin'&&sk===r.id;return `<button class="rew${ok?'':' lock'}${on?' on':''}" ${r.k==='skin'&&ok?`data-skin="${r.id}" aria-pressed="${on}"`:'disabled'}>${sw}<span><span class="tag">${ok?(r.k==='skin'?(on?'Aktiv':'Antippen zum Anlegen'):'Fähigkeit aktiv'):'Ab Level '+r.l}</span><b>${esc(r.n)}</b><small>${esc(r.d)}</small></span></button>`}).join('')}
+function goHome(){view=null;$('meBtn').classList.add('hide');mapKey='';if(obsCtr&&dist(obsCtr,me).m>1500){fetchObs();fetchSchool()}renderRadar()}
+function afterPan(){$('meBtn').classList.toggle('hide',!view);if(!FOC&&view&&(!obsCtr||dist(obsCtr,view).m>1500)){fetchObs();fetchSchool()}}
+let VB={w:112,h:112};
+function fitBox(x,y,m=4){const sx=(VB.w-m)/Math.max(1e-6,Math.abs(x)),sy=(VB.h-m)/Math.max(1e-6,Math.abs(y)),s=Math.min(1,sx,sy);return [x*s,y*s]}
+function inBox(x,y,m=0){return Math.abs(x)<=VB.w-m&&Math.abs(y)<=VB.h-m}
+function meXY(){if(!view)return '0 0';const d=dist(view,me),U=100/(rKm*1000);const [x,y]=fitBox(d.x*U,-d.y*U,8);return x.toFixed(1)+' '+y.toFixed(1)}
+function panNote(){if(!view)return '';const d=dist(me,view),deg=(Math.atan2(d.x,d.y)*180/Math.PI+360)%360;return `<span class="note" style="display:block;font-weight:800">Du schaust ${kmTxt(d.m/1000)} ${DIRS[Math.round(deg/45)%8]} von dir. <button data-home="1">Zurück zu mir</button></span>`}
+function renderRadar(){
+  {const bb=$('radar').getBoundingClientRect();const ar=bb.width>0?bb.height/bb.width:1;VB={w:112,h:+(112*ar).toFixed(2)};$('radar').setAttribute('viewBox',`${-VB.w} ${-VB.h} ${2*VB.w} ${2*VB.h}`);$('radar').setAttribute('preserveAspectRatio','xMidYMid slice')}
+  $('typekey').innerHTML=Object.keys(T).map(k=>`<span class="t${k}"><i>${ico(k)}</i>${T[k][0]}</span>`).join('');
+  const R=100/rKm,all=sightings(),vis=all.filter(g=>inBox(g.x*R,-g.y*R,3)),out=all.filter(g=>!inBox(g.x*R,-g.y*R,3)),seen={};window._vis=all;
+  const nz=ZL.find(z=>z>rKm&&all.some(g=>!inBox(g.x*R,-g.y*R,3)&&inBox(g.x*100/z,-g.y*100/z,3)));
+  $('outhint').innerHTML=panNote()+(autoNote&&!view?`<span class="note" style="display:block;font-weight:700">${autoNote}</span>`:'')+(out.length?`${vis.length?vis.length+' in Reichweite · ':'Hier gerade nichts gemeldet · '}${out.length} weitere außerhalb${nz?` <button data-zoomto="${nz}">auf ${kmTxt(nz)} zoomen</button>`:''}`:'');
+  const edge=out.slice(0,48).map(g=>{const [ex,ey]=fitBox(g.x*R,-g.y*R,4);return `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3.2" fill="var(--t${g.g})" stroke="#0b1f19" stroke-width=".8" opacity=".85"/>`}).join('');
+  const MXY=meXY().split(' ').map(Number),maxR=Math.hypot(VB.w,VB.h)+Math.hypot(MXY[0],MXY[1]);let rings='';for(let k=1;k*20<=maxR;k++){const r=k*20;rings+=`<circle class="ringc" cx="${MXY[0]}" cy="${MXY[1]}" r="${r}"${k%5?' stroke-dasharray="1.5 3"':''}/>`;const ly=MXY[1]-r+6;if(ly>-VB.h+8&&k<=12)rings+=`<text class="rl" x="${MXY[0]+2}" y="${ly}">${kmTxt(rKm*r/100)}</text>`}
+  const rr=7,CELL=26,cells=new Map();
+  for(const g of vis){const k=Math.floor(g.x*R/CELL)+','+Math.floor(-g.y*R/CELL);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(g)}
+  const many=vis.length>30,singles=[],CL=[];
+  for(const arr of cells.values()){const hasSel=arr.some(g=>g.i===rSel);if(arr.length===1||(!many&&arr.length<=2)||(hasSel&&arr.length<=2))singles.push(...arr);else{const cnt={};arr.forEach(g=>cnt[g.g]=(cnt[g.g]||0)+1);CL.push({n:arr.length,m:arr,g:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],x:arr.reduce((a,g)=>a+g.x,0)/arr.length,y:arr.reduce((a,g)=>a+g.y,0)/arr.length,miss:arr.some(g=>!S.finds[g.sci]),sch:arr.some(g=>g.school),q:Math.max(...arr.map(g=>g.r||1))})}}
+  window._cl=CL;
+  const P=singles.map((g,i)=>({g,ox:g.x*R,oy:-g.y*R,x:g.x*R+Math.cos(i*2.4)*0.01,y:-g.y*R+Math.sin(i*2.4)*0.01,rad:rr})).concat(CL.map((c,i)=>({c,ci:i,ox:c.x*R,oy:-c.y*R,x:c.x*R,y:-c.y*R,rad:10+Math.min(5,Math.log2(c.n)*1.5)})));
+  for(let it=0;it<80;it++){let moved=false;for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){const A=P[a],B=P[b];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||0.01;const MINab=A.rad+B.rad+8;if(d<MINab){const push=(MINab-d)/2;dx/=d;dy/=d;A.x-=dx*push;A.y-=dy*push;B.x+=dx*push;B.y+=dy*push;moved=true}}
+    for(const q of P){const [cx,cy]=fitBox(q.x,q.y,q.rad+2);q.x=cx;q.y=cy}if(!moved)break}
+  const PM=new Map(P.filter(q=>q.g).map(q=>[q.g.i,q]));
+  const leaders=P.filter(q=>q.g&&Math.hypot(q.x-q.ox,q.y-q.oy)>3).map(q=>`<line x1="${q.ox.toFixed(1)}" y1="${q.oy.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="#ffffff88" stroke-width=".7"/><circle cx="${q.ox.toFixed(1)}" cy="${q.oy.toFixed(1)}" r="1.4" fill="#fff"/>`).join('');
+  const clusters=P.filter(q=>q.c).map(q=>{const c=q.c,cx=+q.x.toFixed(1),cy=+q.y.toFixed(1),r=q.rad;return `<g class="blip cl q${c.q}" data-cl="${q.ci}" tabindex="0" role="button" aria-label="${c.n} Funde, antippen zum Hineinzoomen">${c.miss?`<circle class="p" cx="${cx}" cy="${cy}" r="${r}" stroke="#ffcf33"/>`:''}${c.q>=2?`<circle class="qr" cx="${cx}" cy="${cy}" r="${r+2}" stroke="${QC[c.q]}"/>`:''}${c.q===4?`<circle class="halo" cx="${cx}" cy="${cy}" r="${r+5}"/>`:''}<circle class="d" cx="${cx}" cy="${cy}" r="${r}" fill="var(--t${c.g})" stroke="#fff" stroke-width="${c.sch?2.2:1.2}"/><text x="${cx}" y="${cy+3.4}" text-anchor="middle" style="font:900 ${c.n>99?7:9}px Nunito,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1f19;stroke-width:1.6px">${c.n}</text></g>`}).join('');
+  const blips=singles.slice().reverse().map(g=>{const q=PM.get(g.i),cx=+q.x.toFixed(1),cy=+q.y.toFixed(1);const op=g.school?1:Math.max(.5,1-g.ago/18).toFixed(2);const miss=!S.finds[g.sci];
+    return `<g class="blip q${g.r}${rSel===g.i?' sel':''}" data-sig="${g.i}" tabindex="0" role="button" aria-label="${g.school?'Schulfund: ':''}${esc(g.de)}, ${kmTxt(g.km)} ${g.dir}, ${agoTxt(g)}" opacity="${op}">${miss?`<circle class="p" cx="${cx}" cy="${cy}" r="${rr}" stroke="#ffcf33"/>`:''}${g.school?`<circle class="p" cx="${cx}" cy="${cy}" r="${rr+2}" stroke="#fff" style="animation-duration:1.4s"/><circle cx="${cx}" cy="${cy}" r="${rr+2.5}" fill="none" stroke="#fff" stroke-width="1.6"/>`:''}${g.r>=2?`<circle class="qr" cx="${cx}" cy="${cy}" r="${rr+1.6}" stroke="${QC[g.r]}"/>`:''}${g.r===4?`<circle class="halo" cx="${cx}" cy="${cy}" r="${rr+4.6}"/>`:''}<circle class="d" cx="${cx}" cy="${cy}" r="${rr}" fill="var(--t${g.g})"/><svg x="${cx-rr*.66}" y="${cy-rr*.66}" width="${rr*1.32}" height="${rr*1.32}" viewBox="0 0 64 64" fill="#0b1f19">${IC[T[g.g][1]]}</svg></g>`}).join('');
+  if(!$('rDyn'))$('radar').innerHTML=`<defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--rs,#57c785)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--rs,#57c785)" stop-opacity=".45"/></linearGradient><radialGradient id="bgr"><stop offset="0" style="stop-color:var(--r1,#133a2e)"/><stop offset="1" style="stop-color:var(--r2,#08190f)"/></radialGradient></defs><rect id="rBg" x="-500" y="-900" width="1000" height="1800" fill="url(#bgr)"/><g id="rMap"></g><rect id="rShade" x="-500" y="-900" width="1000" height="1800" style="fill:var(--r2,#08190f)" opacity="0"/><g id="rDyn"></g><g id="rPts"></g>`;
+  renderMap();
+  $('rDyn').innerHTML=`${rings}<g transform="translate(${MXY[0]} ${MXY[1]})"><g class="sweep" style="animation-delay:-${((Date.now()%4000)/1000).toFixed(2)}s"><path d="M0 0L${maxR.toFixed(0)} 0A${maxR.toFixed(0)} ${maxR.toFixed(0)} 0 0 0 ${(maxR*0.707).toFixed(0)} ${(-maxR*0.707).toFixed(0)}Z" fill="url(#sw)"/></g></g><g transform="translate(0 ${(-VB.h+10).toFixed(1)})"><circle r="7" fill="#08190fcc"/><text y="3" text-anchor="middle" style="font-size:8px;font-weight:900;fill:#f3f8ef">N</text></g>${view?'<path d="M-6 0H6M0-6V6" stroke="#fff" stroke-width="1.4" opacity=".8"/>':''}`;
+  $('rPts').removeAttribute('transform');$('rMap').removeAttribute('transform');
+  $('rPts').innerHTML=`<g transform="translate(${meXY()})"><g id="meHead" transform="rotate(${HEAD==null?0:HEAD})" style="${HEAD==null?'display:none':''}"><path d="M0 0L-11 -30A32 32 0 0 1 11 -30Z" fill="url(#coneG)"/></g><circle r="9" style="fill:var(--rm,#4fd1ff)" opacity=".25"><animate attributeName="r" values="6;12;6" dur="2.4s" repeatCount="indefinite"/></circle><circle r="5" style="fill:var(--rm,#4fd1ff)" stroke="#fff" stroke-width="2"/></g>${edge}${leaders}${clusters}${blips}`;lastDraw={...ctr(),rKm};
+  $('slist').innerHTML=vis.slice(0,40).map(g=>`<li><button data-sig="${g.i}"><i class="t${g.g}${g.school?' sch':''}" style="background:var(--t${g.g})">${ico(g.g)}</i><span>${esc(g.de)} ${g.school?`<span class="tag school">${g.own?'Dein Fund':'Schulfund'}</span>`:''}${S.finds[g.sci]?'':'<span class="tag miss">fehlt dir</span>'}<small>${g.school?(g.own?'von dir · ':g.by?'von '+esc(g.by)+' · ':''):''}${kmTxt(g.km)} ${g.dir} · ${agoTxt(g)}</small></span>${g.r>=3?rchip(g.r):stars(g.r)}</button></li>`).join('')||'<li class="note">Keine Meldungen in diesem Zeitraum und Umkreis.</li>';
+  const g=vis.find(x=>x.i===rSel),s=g&&sp(g.sci);
+  $('sel').innerHTML=g?`<div class="sel-box t${g.g}"><div class="hd"><div class="ic">${ico(g.g)}</div><div><h3>${esc(g.de)}</h3><small><i>${esc(g.sci)}</i> · ${T[g.g][0]}</small><div style="margin-top:4px">${rchip(g.r)}</div></div></div><div class="bd">
+   <p>${g.school?`<span class="tag school">${g.own?'Dein Fund':'Schulfund'}</span><span class="tag ok">bestätigt${g.prob?' · '+Math.round(g.prob*100)+' %':''}</span>`:''}<b>${kmTxt(g.km)} ${g.dir}</b> · ${g.school?'gefunden':'gemeldet'} ${agoTxt(g)}</p>
+   ${g.school?`<p class="note">${g.own?(g.shared===true?'Dein Fang. Für die anderen sichtbar ab '+new Date(g.ts+CFG.DELAY_MIN*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr, Ort auf ca. 10 m genau.':g.shared===false?'Dein Fang, nur bei dir sichtbar. '+esc(g.why||''):'Dein Fang, wird gerade geteilt …'):(g.by?'Gefangen von <b>'+esc(g.by)+'</b>':'Von jemandem aus deiner Schule gefangen')+' und von ObsIdentify erkannt. Ort auf ca. 10 m genau.'}</p>`:''}
+   ${g.loc?`<p class="note">Fundort: ${esc(g.loc)}</p>`:''}${s&&s.f?`<p>${esc(s.f)}</p><p class="note">Suchtipp: ${esc(s.h)}</p>`:''}${S.finds[g.sci]?'<p class="note">Schon in deinem ArtenDex. Jeder weitere Fang bringt XP.</p>':'<p><span class="tag miss">Noch nicht in deinem ArtenDex</span></p>'}
+   <div class="btns"><button class="btn" data-go="1">Hin und fotografieren!</button><a class="btn2" style="display:inline-flex;align-items:center;padding:0 16px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:800;min-height:44px" href="https://observation.org/species/search/?q=${encodeURIComponent(g.sci)}" target="_blank" rel="noopener">observation.org</a></div></div></div>`:'<p class="note">Tippe auf ein Symbol im Radar oder in der Liste.</p>'}
+
+// ===== Töne (werden im Browser erzeugt, keine Dateien nötig) =====
+let sndOn=true;try{sndOn=localStorage.getItem('artenquest.snd')!=='0'}catch(e){}
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type='sine',vol=.16,f2){const c=ac();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05)}
+const SFX={
+  shutter(){tone(2200,0,.04,'square',.06);tone(700,.05,.09,'square',.05)},
+  scan(){tone(420,0,.35,'sine',.05,980)},
+  found(){[660,990].forEach((f,i)=>tone(f,i*.09,.2,'triangle',.13))},
+  err(){tone(260,0,.2,'square',.06,170)},
+  catch(r){const b=[0,523,587,659,784][r||1];[1,1.26,1.5,2].forEach((m,i)=>tone(b*m,i*.09,.32,'triangle',.15));if(r>=3)[2,2.52,3].forEach((m,i)=>tone(b*m,.42+i*.09,.4,'sine',.1));if(r===4)for(let i=0;i<10;i++)tone(1400+Math.random()*1800,.8+i*.055,.16,'sine',.05)},
+  unlock(){[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.45,'triangle',.14));tone(1568,.6,.6,'sine',.08)},
+  medal(){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.12,.55,'sine',.12))},
+  quest(){[523,659,784].forEach((f,i)=>tone(f,i*.07,.22,'square',.06))},
+  streak(){tone(180,0,.55,'sawtooth',.05,620);tone(880,.35,.35,'triangle',.12)},
+  level(){[523,659,784,1047,0,1047,1319].forEach((f,i)=>f&&tone(f,i*.12,.38,'triangle',.15))},
+  reward(){[880,1109,1319,1760].forEach((f,i)=>tone(f,i*.08,.5,'sine',.11))}
+};
+function sfx(n,a){if(!sndOn)return;try{SFX[n](a)}catch(e){}}
+// ===== Dialoge =====
+const ov=$('ov'),dlg=$('dlg');let raf=0,lastFocus=null;
+function open(html){lastFocus=document.activeElement;dlg.innerHTML='<button class="x" data-close aria-label="Schließen">✕</button>'+html;ov.classList.remove('hide');(dlg.querySelector('input,label.drop,button:not(.x)')||dlg.querySelector('.x')).focus()}
+function close(){cancelAnimationFrame(raf);ov.classList.add('hide');dlg.innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hide'),3200)}
+function welcome(){open(`<h2>Willkommen bei ArtenQuest</h2><p class="note">Kein Konto, kein echter Name. Neu hier? Dann starte mit dem Klassen-Code deiner Lehrkraft.</p>
+<div class="seg" role="group" aria-label="Start" style="margin-top:8px"><button type="button" id="wtNew" aria-pressed="true">Neu hier</button><button type="button" id="wtOld" aria-pressed="false">Ich habe einen Code</button></div>
+<form id="wf"><div class="field"><label for="wc">Klassen-Code</label><input id="wc" required maxlength="12" placeholder="z. B. 7b"></div>
+<div class="field"><label for="wn">Dein Forschername</label><div class="namerow"><input id="wn" required readonly aria-describedby="wnh"><button type="button" class="btn2" id="wr">Würfeln</button></div><p class="note" id="wnh" style="margin:4px 0 0">Würfle so lange, bis dir ein Name gefällt. Echte Namen erscheinen nirgends.</p></div>
+<div class="btns"><button class="btn" type="submit">Los geht’s</button><button class="btn2" type="button" data-close>Erst Demo ansehen</button></div></form>
+<form id="wo" class="hide"><div class="field"><label for="wcode">Dein Forscher-Code</label><input id="wcode" required placeholder="z. B. FUCHS-7K3MQ" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+<p class="note" id="wmsg">Du findest ihn in deinem Heft oder im Profil auf deinem alten Handy.</p><div class="btns"><button class="btn" type="submit" id="wload">Spielstand laden</button></div></form>`);
+$('wn').value=rndName();$('wr').onclick=()=>$('wn').value=rndName();
+const tab=old=>{$('wtNew').setAttribute('aria-pressed',!old);$('wtOld').setAttribute('aria-pressed',old);$('wf').classList.toggle('hide',old);$('wo').classList.toggle('hide',!old);(old?$('wcode'):$('wc')).focus()};
+$('wtNew').onclick=()=>tab(false);$('wtOld').onclick=()=>tab(true);
+$('wo').onsubmit=async e=>{e.preventDefault();const m=$('wmsg'),btn=$('wload');if(!CFG.PROXY){m.textContent='Spielstände laden geht nur in der Live-Version.';return}
+  btn.disabled=true;m.textContent='Suche Spielstand …';
+  try{const r=await fetch(`${CFG.PROXY}/aq/restore`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,code:$('wcode').value})});const j=await r.json();
+    if(!r.ok){m.textContent=j.error==='Code nicht gefunden'?'Diesen Code gibt es nicht. Prüfe die Schreibweise, z. B. 0 und O.':'Laden fehlgeschlagen: '+(j.error||r.status);btn.disabled=false;return}
+    const o=JSON.parse(j.data);o.pid=j.pid;o.code=j.code;S=migrate(o);demo=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}cloud={at:Date.now(),err:''};close();renderAll();toast('Willkommen zurück, '+S.name+'!')}
+  catch(x){m.textContent='Server nicht erreichbar. Versuch es gleich noch einmal.';btn.disabled=false}};
+$('wf').onsubmit=e=>{e.preventDefault();S=migrate({name:$('wn').value.trim()||rndName(),cls:$('wc').value.trim(),xp:0,finds:{},log:[]});demo=false;save();close();renderAll();showCode(true)}}
+function showCode(first){open(`<h2>${first?'Dein Forscher-Code':'Forscher-Code'}</h2><p>Hallo <b>${esc(S.name)}</b>! Mit diesem Code holst du deinen Spielstand auf jedes Handy zurück.</p><div class="codebox">${esc(S.code)}</div><p class="note">Schreib ihn jetzt in dein Heft und verrate ihn niemandem. Du findest ihn auch später im Profil.</p><div class="btns"><button class="btn" data-close>Hab ich aufgeschrieben</button><button class="btn2" id="cpCode">Kopieren</button></div><p class="note" id="cpMsg"></p>`);$('cpCode').onclick=()=>copy(S.code,'cpMsg')}
+function detail(sci){const s=sp(sci),f=S.finds[sci];
+ if(!f){open(`<div style="max-width:220px;margin:0 auto">${card(s)}</div><h2 style="margin-top:12px">Noch nicht gefangen</h2><p><b>Kategorie:</b> ${T[s.g][0]}<br><b>Seltenheit:</b> ${RN[s.r]} ${stars(s.r)}<br><b>Saison:</b> ${season(s)}${s.m1&&active(s)?' · jetzt aktiv':''}${s.h?`<br><b>Tipp:</b> ${esc(s.h)}`:''}</p><p class="note">Fotografiere sie und lass sie erkennen, um die Karte freizuschalten.</p>`);return}
+ wantImg(sci);open(`${IMG[sci]&&IMG[sci].src?`<img class="bigimg" src="${esc(IMG[sci].src)}" alt="${esc(s.de)}" referrerpolicy="no-referrer">${credit(sci)}`:`<div style="max-width:220px;margin:0 auto">${card(s,1)}</div>`}<h2 style="margin-top:12px">${esc(s.de)} ${rchip(s.r)}</h2><p style="font-style:italic;color:var(--mute);margin:2px 0 10px">${esc(s.sci)}</p>${s.f?`<p><b>Wusstest du?</b> ${esc(s.f)}</p>`:''}<p class="note">${T[s.g][0]} · ${RN[s.r]} · Saison: ${season(s)}${s.h?' · Lebensraum: '+esc(s.h):''}<br>Zuerst gefangen am ${esc(f.d)}, ${f.n}× beobachtet</p><a href="https://observation.org/species/search/?q=${encodeURIComponent(s.sci)}" target="_blank" rel="noopener">Auf observation.org ansehen</a>`)}
+
+// ===== Beobachten: Foto -> Erkennung -> Fokus-Ring =====
+let photoFile=null,photoUrl=null;
+function observe(){photoFile=null;open(`<h2>Beobachten</h2><p class="note">Nur eine erkannte Art wird freigeschaltet.</p><div class="tips"><span>Nah ran</span><span>Scharf stellen</span><span>Spinnen & Käfer von oben</span><span>Pflanzen: Blüte und Blatt</span></div>
+<label class="drop" for="file" id="drop" tabindex="0"><b style="font-size:20px">Foto aufnehmen</b><span class="note">oder ein Bild auswählen</span></label>
+<div class="btns"><button class="btn" id="recog" disabled>Art erkennen lassen</button></div><div id="sugg"></div>`)}
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;photoFile=f;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);const d=$('drop');if(d){d.outerHTML=`<div class="scan" id="drop"><img src="${photoUrl}" alt="Dein Foto" style="width:100%;max-height:300px;object-fit:cover;display:block"></div>`;$('recog').disabled=false;$('recog').focus()}};
+async function shrink(file,max=1280){try{const img=await createImageBitmap(file);const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.9))}catch(e){return file}}
+function parseNia(j){const arr=j.predictions||j.results||(Array.isArray(j)?j:[]);const tok={};(j.aq||[]).forEach(a=>tok[a.sci]=a);const spi={};(j.species||[]).forEach(s=>{if(s&&s.scientific_name)spi[s.scientific_name]=s});
+  return arr.map(p=>{const t=p.taxon||p.species||p.species_detail||p;const sci=t.scientific_name||t.name_scientific||t.name;const sd=spi[sci]||{};return{sci,de:sd.name||t.vernacular_name||(t.scientific_name&&t.name!==sci?t.name:null)||sci,group:sd.group||t.group,prob:+(p.probability??p.score??p.confidence??0),tok:tok[sci]||null,src:'obs'}}).filter(p=>p.sci&&!EXCLUDE.has(p.sci)&&!/ spec\.| indet\.| sp\.$|\bindet\b/.test(p.sci)&&p.sci.trim().includes(' ')&&p.prob>=CFG.MIN_PROB).slice(0,5)}
+async function claudeId(file){
+  const sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;if(!sample)throw new Error('keine Erkennung erreichbar');
+  try{const lim=await sample.limits();if(lim&&!lim.images)throw 0}catch(e){if(e===0)throw new Error('Bilder werden hier nicht unterstützt')}
+  const img=await shrink(file,1568);
+  const prompt=`Du bist Expertin für die Bestimmung von Tieren, Pflanzen und Pilzen in Mitteleuropa und hilfst einer Schul-App in Nordrhein-Westfalen.
+Bestimme das Lebewesen auf dem Foto so genau wie möglich bis zur Art.
+
+Gehe so vor:
+1. Beschreibe kurz die sichtbaren Bestimmungsmerkmale (Körperbau, Zeichnung, Farben, Proportionen, Beine/Augen bei Spinnen, Blattform bei Pflanzen, Lebensraum im Bild).
+2. Vergleiche mit ähnlichen Arten, die in NRW vorkommen, auch mit eingewanderten Arten, die sich hier ausgebreitet haben (z. B. Nosferatu-Spinne Zoropsis spinimana, Asiatischer Marienkäfer, Halsbandsittich, Nilgans), und nenne das entscheidende Unterscheidungsmerkmal.
+3. Lege dich erst danach fest. Wenn die Art nicht sicher ist, verteile die Wahrscheinlichkeit ehrlich auf mehrere Kandidaten.
+
+Wenn kein wildes Lebewesen zu sehen ist (Mensch, Haustier, Gegenstand, Zimmerpflanze) oder das Foto unbrauchbar ist, gib eine leere Liste zurück.
+
+Schreibe ganz am Ende eine Zeile, die mit ERGEBNIS: beginnt, gefolgt von genau diesem JSON (bis zu 3 Kandidaten, prob 0 bis 1, zusammen höchstens 1):
+ERGEBNIS: {"candidates":[{"sci":"Vulpes vulpes","de":"Rotfuchs","group":"M","rarity":2,"prob":0.93}]}
+Verwende gültige wissenschaftliche Artnamen und gebräuchliche deutsche Namen.
+group: B=Vögel, I=Insekten, S=Spinnen/Asseln/Tausendfüßer, P=Pflanzen, F=Pilze/Flechten, M=Säugetiere, A=Amphibien/Reptilien/Fische, W=Schnecken/Muscheln/Würmer.
+rarity für NRW: 1=häufig, 2=verbreitet, 3=selten, 4=sehr selten.`;
+  const grab=t=>{t=String(t||'');const m=t.lastIndexOf('ERGEBNIS');if(m>=0)t=t.slice(m);t=t.replace(/```(?:json)?/gi,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)return null;try{return JSON.parse(t.slice(a,b+1))}catch(e){return null}};
+  const msgs=[{role:'user',content:prompt}];
+  let r=await sample(msgs,{images:[img],modelTier:'complex'}),out=grab(r&&r.text);
+  if(!out){msgs.push({role:'assistant',content:String(r&&r.text||'').slice(0,2000)||'…'},{role:'user',content:'Bitte gib jetzt nur noch die Zeile ERGEBNIS: mit dem JSON-Objekt {"candidates":[...]} aus.'});r=await sample(msgs,{images:[img],modelTier:'complex'});out=grab(r&&r.text)}
+  if(!out)throw new Error('Antwort nicht lesbar: '+String(r&&r.text||'leer').slice(0,80));
+  const list=Array.isArray(out.candidates)?out.candidates:Array.isArray(out)?out:[];
+  return list.filter(c=>c&&typeof c.sci==='string'&&!EXCLUDE.has(c.sci)&&+c.prob>=CFG.MIN_PROB).slice(0,3).map(c=>{const b=BY.get(c.sci);const g=T[c.group]?c.group:'I';return{sci:c.sci,prob:+c.prob,src:'claude',tmp:b?null:{de:String(c.de||c.sci),g,r:Math.min(4,Math.max(1,Math.round(+c.rarity)||1))}}})}
+async function recognise(){const b=$('recog');b.disabled=true;b.textContent='Erkenne …';sfx('scan');$('drop').classList.add('on');let res=null,err='';
+  try{const fd=new FormData();fd.append('image',await shrink(photoFile),'foto.jpg');if(me.gps)fd.append('coordinates',me.lat+','+me.lng);
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);const r=await fetch(`${BASE}/api/identify-proxy/v1/`,{method:'POST',body:fd,signal:c.signal});clearTimeout(t);if(!r.ok)throw new Error('Status '+r.status);const jj=await r.json();res=parseNia(jj);const top=(jj.predictions||[])[0],tsci=top&&top.taxon&&(top.taxon.scientific_name||top.taxon.name);window._pet=!!(tsci&&EXCLUDE.has(tsci)&&+top.probability>=0.5)}
+  catch(e){err=e.message}
+  if(!res&&!live){try{res=await claudeId(photoFile)}catch(e){err=e.message||String(e)}}
+  $('drop').classList.remove('on');b.textContent='Art erkennen lassen';
+  if(!res){$('sugg').innerHTML=`<p class="note">Die Erkennung ist gerade nicht erreichbar (${esc(err)}). Versuch es gleich noch einmal.</p>`;b.disabled=false;return}
+  if(!res.length){sfx('err');$('sugg').innerHTML=window._pet?'<p style="font-weight:800">Haustiere zählen nicht, such wilde Arten!</p><p class="note">Katzen, Hunde, Nutztiere und Menschen kommen nicht in den ArtenDex.</p>':'<p class="note">Keine Art sicher erkannt. Geh näher ran oder fotografiere aus einem anderen Winkel.</p>';window._pet=false;b.disabled=false;return}
+  res.forEach(p=>{if(!BY.get(p.sci)&&!S.extra[p.sci]&&!p.tmp)p.tmp={de:p.de||p.sci,g:OG[p.group]||'I',r:1}});window._sugg=res;sfx('found');
+  const test=res[0].src==='claude';
+  $('sugg').innerHTML=`<p style="margin:14px 0 0;font-weight:800">Welche Art ist auf deinem Foto? <span class="src${test?' test':''}">${test?'Testmodus: bestimmt von Claude':'Erkannt von ObsIdentify'}</span></p><div class="sugg">${res.map((p,i)=>{const s=sp(p.sci)||{...p.tmp,sci:p.sci};return `<button class="t${s.g}" data-sugg="${i}"><i>${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(p.sci)}</small>${stars(s.r)}</span><span class="pct">${Math.round(p.prob*100)} %</span></button>`}).join('')}</div><p class="note">Stimmt keine? Dann neues Foto machen.</p>`}
+
+function focusGame(p){const s=sp(p.sci)||{...p.tmp,sci:p.sci};
+ open(`<h2>Fokus-Ring</h2><p class="note">Tippe auf „Auslösen“, wenn der Ring im gelben Kreis ist. Je seltener die Art, desto schneller der Ring.</p>
+<div class="ring t${s.g}"><div class="tgt">${ico(s.g)}</div><div class="zone"></div><div class="rr" id="rr"></div></div>
+<div class="btns" style="justify-content:center"><button class="btn" id="shoot" style="min-width:200px;font-size:20px">Auslösen!</button></div>`);
+ const rr=$('rr');let sc=1;const spd=[0,1.6,2.1,2.8,3.6][s.r]*(hasAb('hand')?.8:1);const t0=performance.now();
+ const loop=t=>{sc=0.35+0.65*Math.abs(Math.cos((t-t0)/1000*spd*Math.PI/2));rr.style.transform=`scale(${sc})`;raf=requestAnimationFrame(loop)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){sc=.55;rr.style.transform='scale(.55)'}else raf=requestAnimationFrame(loop);
+ $('shoot').onclick=()=>{cancelAnimationFrame(raf);sfx('shutter');reward(p,sc<0.47?2:sc<0.62?1:0)}}
+
+async function shareFind(p,s){if(!CFG.PROXY)return{ok:false,why:'Kein Server eingetragen, Fund nur bei dir.'};if(!p.tok)return{ok:false,why:p.src==='claude'?'Testerkennung: Fund wird nicht geteilt.':'Erkennung ohne Bestätigung: Fund wird nicht geteilt.'};if(p.prob<CFG.SHARE_PROB)return{ok:false,why:'Erkennung unter '+Math.round(CFG.SHARE_PROB*100)+' %: Fund wird nicht geteilt.'};if(!me.gps)return{ok:false,why:'Kein GPS: Standort erlauben, damit Funde geteilt werden.'};
+  try{const r=await fetch(`${CFG.PROXY}/aq/find`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,sci:p.sci,de:s.de,g:s.g,r:s.r,lat:round200(me.lat),lng:round200(me.lng),tok:p.tok,pid:S.pid,name:S.name,cls:S.cls})});if(r.ok)return{ok:true};let e='';try{e=(await r.json()).error}catch(x){}return{ok:false,why:'Fund nicht geteilt: '+(e||('Fehler '+r.status))}}catch(e){return{ok:false,why:'Fund nicht geteilt: Server nicht erreichbar.'}}}
+
+function reward(p,q){
+ if(demo){S=JSON.parse(JSON.stringify(S))}
+ const sci=p.sci;if(!sp(sci)&&p.tmp)S.extra[sci]=p.tmp;
+ const s=sp(sci),had=!!S.finds[sci],L0=lvlOf(S.xp).l,A0=allSp(),st0=streak();
+ const gotBefore=A0.filter(x=>x.g===s.g&&S.finds[x.sci]).length,all=A0.filter(x=>x.g===s.g).length,newGroup=!S.groups[s.g];
+ const onRadar=(window._vis||sightings()).some(g=>g.sci===sci&&!g.own);
+ const base=XP[s.r],lines=[['Fang · '+RN[s.r],base]];
+ if(!had)lines.push(['Neu im ArtenDex',base]);
+ if(p.prob>=.8)lines.push(['Sichere Erkennung',20]);
+ const sub=lines.reduce((a,l)=>a+l[1],0),qb=[0,Math.round(sub*.2),Math.round(sub*.5)][q];if(qb)lines.push([q===2?'Perfekter Fokus':'Guter Fokus',qb]);
+ if(st0>=3)lines.push(['Serie '+st0+' Tage · +25 %',Math.round(sub*.25)]);
+ if(s.r>=3&&hasAb('experte'))lines.push(['Expertenblick · +25 %',Math.round(sub*.25)]);
+ if(hasAb('schatz')&&!S.days[today()])lines.push(['Schatzsucher · erster Fang heute',50]);
+ if(newGroup)lines.push(['Neue Kategorie',150]);
+ const d=today();S.days[d]=(S.days[d]||0)+1;
+ const Q=S.quests[d]||(S.quests[d]={});(Q.f=Q.f||[]).push({g:s.g,rad:onRadar,nw:!had});
+ const before=questsToday();const doneQ=before.filter(x=>!x.done&&x.have>=x.need);doneQ.forEach(x=>{Q['ok_'+x.id]=1;lines.push(['Aufgabe: '+x.t,x.xp])});
+ if(hasAb('glueck')&&Math.random()<.1){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Glückstreffer! Doppelte XP',t0])}
+ const tot=lines.reduce((a,l)=>a+l[1],0);
+ S.xp+=tot;S.groups[s.g]=1;S.finds[sci]=had?{...S.finds[sci],n:S.finds[sci].n+1}:{n:1,d};S.log.unshift({sci,d,xp:tot});S.log=S.log.slice(0,50);
+ S.mine.unshift({sci,de:s.de,g:s.g,r:s.r,lat:round200(me.lat),lng:round200(me.lng),ts:Date.now(),prob:p.prob});S.mine=S.mine.slice(0,30);save();
+ S.mine[0].shared=null;const mineRef=S.mine[0];shareFind(p,s).then(res=>{mineRef.shared=res.ok;if(res.ok)rkAt=0;mineRef.why=res.ok?'':res.why;save();setTimeout(()=>toast(res.ok?'Geteilt! Dein Fund erscheint in '+CFG.DELAY_MIN+' Minuten auf dem Schul-Radar der anderen.':res.why),2500);setTimeout(fetchSchool,1000);renderRadar()});
+ const L1=lvlOf(S.xp).l,m0=medal(gotBefore,all),m1=medal(gotBefore+(had?0:1),all);
+ close();renderAll();
+ const seq=[{g:s.g,q:s.r,snd:'catch',html:`<div class="kick">${['','Gefangen!','Gefangen!','Seltener Fang!','Legendärer Fund!'][s.r]} ${['Okay','Gut gemacht','Perfekt'][q]}!</div><div class="big" data-count="${tot}">+0 XP</div>${had?'':'<p style="font-weight:900;color:var(--gold);font-size:18px">Neu im ArtenDex!</p>'}<p>${rchip(s.r)}${had?'':'<span style="font-size:13px">für die Liga, sobald geteilt</span>'}</p>${card(s,1)}<div class="lines">${lines.map((l,i)=>`<div style="animation-delay:${.6+i*.12}s"><span>${esc(l[0])}</span><b>+${l[1]}</b></div>`).join('')}</div>`,conf:had?40:s.r>=3?170:100}];
+ if(newGroup)seq.push({g:s.g,snd:'unlock',html:`<div class="kick" style="color:var(--gold)">Neue Kategorie freigeschaltet!</div><div class="gicon">${ico(s.g)}</div><div class="big" style="font-size:clamp(34px,8vw,54px);color:#fff">${T[s.g][0]}</div><p>Ab jetzt sammelst du ${T[s.g][0]} in deinem ArtenDex. Noch ${all-1} warten auf dich.</p>`,conf:190});
+ if(m1>m0)seq.push({g:s.g,snd:'medal',html:`<div class="kick" style="color:var(--gold)">Medaille verdient!</div><div class="gicon" style="box-shadow:0 0 0 10px ${['','#c77b3b','#d7dfe3','#ffcf33'][m1]},0 0 70px var(--tc)">${ico(s.g)}</div><div class="big" style="font-size:44px">${['','Bronze','Silber','Gold'][m1]}</div><p>für ${T[s.g][0]}</p>`,conf:130});
+ doneQ.forEach(x=>seq.push({g:x.g||s.g,snd:'quest',html:`<div class="kick" style="color:var(--gold)">Aufgabe geschafft!</div><div class="gicon" style="background:var(--gold);color:#1a1300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div><div class="big" style="font-size:34px;color:#fff">${esc(x.t)}</div><p style="font-weight:900;color:var(--gold)">+${x.xp} XP</p>`,conf:90}));
+ if(streak()>st0&&streak()>=2)seq.push({g:s.g,snd:'streak',html:`<div class="kick" style="color:var(--gold)">Serie verlängert!</div><div class="gicon" style="background:#2a1a08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:44px;font-weight:800;color:#ffcf33;line-height:1">${flame(streak()).replace('class="flame','style="width:96px;height:96px" class="flame')}${streak()}</div><div class="big" style="font-size:36px;color:#fff">Tage am Stück</div>${streak()>=3?'<p>Ab jetzt +25 % XP auf jeden Fang.</p>':'<p>Ab 3 Tagen gibt es +25 % XP.</p>'}`,conf:80});
+ if(L1>L0)seq.push({g:s.g,snd:'level',html:`<div class="kick" style="color:var(--gold)">Level aufgestiegen!</div><div class="gicon" style="background:var(--xp);color:#0b1f19;font-family:'Baloo 2';font-size:80px;font-weight:800">${L1}</div><div class="big" style="font-size:40px">${LT[Math.min(L1-1,11)]}</div>`,conf:160});
+ if(L1>L0)REW.filter(r=>r.l>L0&&r.l<=L1).forEach(r=>seq.push({g:s.g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Belohnung freigeschaltet!</div><div class="gicon" style="${r.k==='skin'?`background:radial-gradient(circle at 50% 60%,${SKINS[r.id].c[0]},${SKINS[r.id].c[1]});box-shadow:0 0 0 8px ${SKINS[r.id].c[2]},0 0 60px ${SKINS[r.id].c[2]}`:'background:var(--gold)'}">${r.k==='skin'?'':rewIcon(r).replace('width="30" height="30"','width="90" height="90"')}</div><div class="big" style="font-size:34px;color:#fff">${esc(r.n)}</div><p>${esc(r.d)}${r.k==='skin'?' – im Profil unter „Belohnungen“ anlegen.':''}</p>`,conf:140}));
+ celebrate(seq,()=>{if(demo)toast('Demo-Spielstand: Fang nicht gespeichert. Starte mit deinem Klassen-Code.')})}
+function celebrate(seq,done){const c=$('cele');let i=0;
+ const show=()=>{if(i>=seq.length){c.classList.add('hide');c.innerHTML='';done&&done();return}const st=seq[i++];
+  c.className='cele t'+st.g+(st.q?' q'+st.q:'');c.innerHTML=`<div class="rays"></div><div class="in">${st.html}<p class="tap">${i<seq.length?'Tippe für mehr':'Tippe zum Weitersammeln'}</p></div>`;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cols=['#ffcf33','#2fb36b','#3d9bff','#9b6bd6','#e8873a','#ffffff','#e46aa8'];for(let k=0;k<st.conf;k++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${cols[k%7]};--t:${2+Math.random()*2.5}s;--d:${Math.random()*.8}s;--dx:${(Math.random()-.5)*220}px;--rot:${Math.random()*900}deg`;c.appendChild(e)}}
+  const big=c.querySelector('[data-count]');if(big){const n=+big.dataset.count,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);big.textContent='+'+Math.round(n*k*(2-k))+' XP';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  if(st.snd)sfx(st.snd,st.q);c.focus();c._ready=Date.now()};
+ c.onclick=()=>{if(Date.now()-c._ready>500)show()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();show()}};
+ show()}
+
+let rk='players',rd=7,RK=null,rkAt=0,rkErr='';
+async function fetchRanking(){if(!CFG.PROXY){rkErr='Das Ranking gibt es in der Live-Version mit Server.';renderRanking();return}
+  try{RK=await getJSON(`${CFG.PROXY}/aq/ranking?school=${encodeURIComponent(CFG.SCHOOL)}&days=${rd}`);rkErr='';rkAt=Date.now()}catch(e){rkErr=live?'Ranking gerade nicht erreichbar.':'Das Ranking gibt es in der Live-Version mit Server.'}renderRanking()}
+function renderRanking(){const box=$('rank');if(!box)return;
+  if(!RK||rkErr){box.innerHTML='';$('rankNote').textContent=rkErr||'Lade Ranking …';if(rkErr&&!demo)box.innerHTML=`<li class="me"><div class="pos">–</div><div><b>${esc(S.name)}</b><small>Klasse ${esc(S.cls)}</small></div><div class="pts">${Object.keys(S.finds).length}<small>Arten</small></div></li>`;return}
+  const per={7:'der letzten 7 Tage',30:'der letzten 30 Tage',180:'des Halbjahres'}[rd];
+  if(rk==='players'){const L=RK.players||[];const isMe=p=>p.pid===S.pid||(p.pids||[]).includes(S.pid)||(p.name===S.name&&String(p.cls||'')===String(S.cls||'').trim().toLowerCase());const mine=L.findIndex(isMe);
+    $('rankNote').textContent=L.length?`Bestenliste ${per}. ${mine>=0?'Du bist auf Platz '+(mine+1)+'.':'Teile einen Fund, um in die Liste zu kommen.'}`:'Noch keine geteilten Funde in diesem Zeitraum.';
+    box.innerHTML=L.map((p,i)=>`<li class="${isMe(p)?'me':''}"><button class="rrow" data-pk="${esc(p.key||('pid:'+p.pid))}" aria-label="Sammlung von ${esc(p.name)} ansehen"><div class="pos">${i+1}</div><div><b>${esc(p.name)}${isMe(p)?' (du)':''}</b><small>${p.cls?'Klasse '+esc(p.cls)+' · ':''}${p.species?p.species+' '+(p.species==1?'Art':'Arten'):'noch kein geteilter Fund'}</small></div><div class="pts">${p.points}<small>Punkte</small></div></button></li>`).join('')}
+  else{const L=RK.classes||[];const my=String(S.cls||'').trim().toLowerCase();
+    $('rankNote').textContent=L.length?`Klassenwertung ${per}: alle Punkte einer Klasse zusammen.`:'Noch keine Klassen in diesem Zeitraum.';
+    box.innerHTML=L.map((c,i)=>`<li class="${c.cls===my?'me':''}"><div class="pos">${i+1}</div><div><b>Klasse ${esc(c.cls)}</b><small>${c.players} ${c.players==1?'Forscher:in':'Forscher:innen'} · ${c.species} ${c.species==1?'Art':'Arten'}</small></div><div class="pts">${c.points}<small>Punkte</small></div></li>`).join('')}}
+async function showPlayer(key){open(`<h2>Sammlung</h2><p class="note">Lade …</p>`);
+  try{const j=await getJSON(`${CFG.PROXY}/aq/player?school=${encodeURIComponent(CFG.SCHOOL)}&key=${encodeURIComponent(key)}`);
+    const L=lvlOf(j.xp||0);const items=(j.finds||[]).map(f=>{const b=BY.get(f.sci),e=(j.extra||{})[f.sci]||{};return{sci:f.sci,de:b?b.de:(e.de||f.sci),g:b?b.g:(T[e.g]?e.g:'I'),r:b?b.r:(e.r||1),no:b?b.no:'–',m1:0,d:f.d,n:f.n}}).sort((a,b)=>(b.r-a.r)||String(b.d||'').localeCompare(String(a.d||'')));
+    const miss=items.filter(s=>!S.finds[s.sci]).length,rare=items.filter(s=>s.r>=3).length;
+    dlg.querySelector('h2').textContent=j.name;
+    dlg.querySelector('.note').outerHTML=`<p class="note">${j.cls?'Klasse '+esc(j.cls)+' · ':''}Level ${L.l} · ${items.length} Arten${rare?' · '+rare+' seltene':''}${miss&&j.name!==S.name?` · <b style="color:var(--gold)">${miss} davon fehlen dir</b>`:''}</p>
+      <div class="pgrid">${items.map(s=>{const c=card({...s},1).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card');return S.finds[s.sci]||j.name===S.name?c:c.replace('<div class="tx">','<span class="miss2">fehlt dir</span><div class="tx">')}).join('')||'<p class="note">Noch keine Arten.</p>'}</div>`}
+  catch(e){dlg.querySelector('.note').textContent=CFG.PROXY?'Sammlung gerade nicht erreichbar.':'Sammlungen gibt es in der Live-Version.'}}
+function renderAll(){applySkin();renderTop();renderDex();renderMe();renderRewards();renderQuests();renderRadar()}
+function showView(v){if(v==='quest')fetchRanking();document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+
+// ===== Ereignisse =====
+document.addEventListener('click',e=>{if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
+ if(t.hasAttribute('data-close'))return close();
+ if(t.dataset.v){showView(t.dataset.v);return}
+ if(t.dataset.t){dT=t.dataset.t;renderDex();return}
+ if(t.dataset.skin){S.skin=t.dataset.skin;save();applySkin();renderRewards();renderRadar();sfx('reward');toast('Skin „'+SKINS[S.skin].n+'“ angelegt.');return}
+ if(t.dataset.pk){showPlayer(t.dataset.pk);return}
+ if(t.dataset.sci2){const sci=t.dataset.sci2;if(!sp(sci)){toast('Diese Art steht noch nicht in deinem ArtenDex. Fang sie selbst!');return}close();detail(sci);return}
+ if(t.dataset.rk){rk=t.dataset.rk;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderRanking();return}
+ if(t.dataset.rd){rd=+t.dataset.rd;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));RK=null;renderRanking();fetchRanking();return}
+ if(t.dataset.days){rDays=+t.dataset.days;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderRadar();return}
+ if(t.dataset.km){setZoom(+t.dataset.km);return}
+ if(t.dataset.zoomto){setZoom(+t.dataset.zoomto);return}
+ if(t.id==='meBtn'||t.dataset.home){goHome();return}
+ if(t.dataset.rsp){focusSpecies(window._rs.sp[+t.dataset.rsp]);return}
+ if(t.dataset.rpl){goPlace(window._rs.pl[+t.dataset.rpl]);return}
+ if(t.dataset.fj){const p=FOC.pts[+t.dataset.fj];userZoom=true;view={lat:p.lat,lng:p.lng,name:'Ansicht'};mapKey='';setZoom(rKm>1?1:rKm,true);afterPan();$('radar').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.unfocus){FOC=null;$('rsQ').value='';renderFocus();$('focusBar').classList.add('hide');renderRadar();return}
+ if(t.id==='mapBtn'){mapOn=!mapOn;try{localStorage.setItem('artenquest.map',mapOn?'1':'0')}catch(e){}mapKey='';renderMap();$('osmAttr').classList.toggle('hide',!mapOn);return}
+ if(t.id==='zIn'){zoomStep(-1);return}
+ if(t.id==='zOut'){zoomStep(1);return}
+ if(t.dataset.src){rSrc=t.dataset.src;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderRadar();return}
+ if(t.dataset.cl){const c=(window._cl||[])[+t.dataset.cl];if(c){const lat=c.m.reduce((a,g)=>a+g.lat,0)/c.n,lng=c.m.reduce((a,g)=>a+g.lng,0)/c.n,cen={lat,lng};const far=Math.max(...c.m.map(g=>dist(cen,g).m))/1000;userZoom=true;view={lat,lng,name:'Ansicht'};const z=ZL.find(z=>z>=far*1.4&&z<rKm)||ZL[Math.max(0,ZL.indexOf(rKm)-1)];mapKey='';setZoom(z,true);afterPan()}return}
+ if(t.dataset.sig){rSel=+t.dataset.sig;renderRadar();if(innerWidth<860)$('sel').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.go){observe();return}
+ if(t.id==='recog'){recognise();return}
+ if(t.dataset.sugg){focusGame(window._sugg[+t.dataset.sugg]);return}
+ if(t.classList.contains('card')&&t.closest('#grid')){detail(t.dataset.sci);return}
+});
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.blip,label.drop');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(b.classList.contains('drop'))$('file').click();else if(b.dataset.cl)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));else{rSel=+b.dataset.sig;renderRadar()}return}if(e.key==='Escape'&&!ov.classList.contains('hide'))close()});
+$('obsBtn').onclick=observe;
+$('cmpBtn').onclick=async()=>{if(headOn){stopHead();$('cmpBtn').setAttribute('aria-pressed','false');try{localStorage.setItem('artenquest.cmp','0')}catch(e){}}else if(await startHead()){$('cmpBtn').setAttribute('aria-pressed','true');try{localStorage.setItem('artenquest.cmp','1')}catch(e){}}};
+try{if(localStorage.getItem('artenquest.cmp')!=='0'&&window.DeviceOrientationEvent)startHead(true).then(ok=>ok&&$('cmpBtn').setAttribute('aria-pressed','true'))}catch(e){}
+const sndUI=()=>{$('sndBtn').setAttribute('aria-pressed',sndOn);$('sndWave').style.display=sndOn?'':'none';$('sndX').style.display=sndOn?'none':''};sndUI();
+$('sndBtn').onclick=()=>{sndOn=!sndOn;try{localStorage.setItem('artenquest.snd',sndOn?'1':'0')}catch(e){}sndUI();if(sndOn)sfx('found')};
+document.addEventListener('pointerdown',()=>{if(sndOn)ac()},{once:true});
+try{new ResizeObserver(()=>{if(!$('v-radar').classList.contains('hide')&&!dragging){mapKey='';renderRadar()}}).observe($('radar'))}catch(e){}
+$('rsForm').onsubmit=e=>{e.preventDefault();doSearch($('rsQ').value)};
+$('rsQ').addEventListener('keydown',e=>{if(e.key==='Escape')$('rsRes').classList.add('hide')});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rsForm'))$('rsRes').classList.add('hide')});
+{const rd=$('radar');let wt=0;rd.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-wt<250)return;wt=n;zoomStep(e.deltaY>0?1:-1)},{passive:false});
+ const pts=new Map();let d0=0;const dd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ let st=null,rq=0;
+ rd.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dd();st=null}else{st={x:e.clientX,y:e.clientY,c:{...ctr()},moved:false,id:e.pointerId}}});
+ rd.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1&&st){const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.moved&&Math.hypot(dx,dy)<6)return;if(!st.moved){try{rd.setPointerCapture(st.id)}catch(x){}}st.moved=true;dragging=true;userZoom=true;const u=224/(rd.getBoundingClientRect().width||380),mpu=rKm*1000/100;view={lat:st.c.lat+dy*u*mpu/110570,lng:st.c.lng-dx*u*mpu/(111320*Math.cos(st.c.lat*Math.PI/180)),name:'Ansicht'};const tr=`translate(${(dx*u).toFixed(1)} ${(dy*u).toFixed(1)})`;$('rPts').setAttribute('transform',tr);$('rMap').setAttribute('transform',tr);return}if(pts.size===2&&d0){const r=dd()/d0;if(r>1.35){zoomStep(-1);d0=dd()}else if(r<0.74){zoomStep(1);d0=dd()}}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0;if(st&&st.moved){noClick=Date.now()+300;dragging=false;afterPan();renderRadar()}if(!pts.size)st=null};rd.addEventListener('pointerup',up);rd.addEventListener('pointercancel',up)}
+$('refresh').onclick=()=>{fetchObs();fetchSchool()};
+const segDex=(id,fn)=>{$(id).onclick=e=>{e.currentTarget.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));fn();renderDex()}};
+segDex('fAll',()=>dF='all');segDex('fGot',()=>dF='got');segDex('fMiss',()=>dF='miss');
+$('fNow').onclick=e=>{dNow=!dNow;e.currentTarget.setAttribute('aria-pressed',dNow);renderDex()};
+const copy=(txt,msg)=>{navigator.clipboard.writeText(txt).then(()=>$(msg).textContent='Kopiert.',()=>$(msg).textContent='Kopieren nicht möglich – bitte Text markieren und kopieren.')};
+$('copySave').onclick=()=>copy(S.code,'saveMsg');
+$('copyRep').onclick=()=>copy($('report').value,'repMsg');
+$('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand verschwindet von diesem Handy. Mit deinem Forscher-Code <b>${esc(demo?'':S.code)}</b> kannst du ihn jederzeit zurückholen.</p><div class="btns"><button class="btn" id="resetYes">Ja, neu starten</button><button class="btn2" data-close>Abbrechen</button></div>`);$('resetYes').onclick=()=>{clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}S=demoState();demo=true;close();renderAll();welcome()}};
+load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();if(demo)welcome();else setTimeout(cloudSave,4000);
+}
+</script>
+</body>
+</html>
