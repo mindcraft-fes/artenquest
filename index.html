@@ -576,6 +576,28 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 .duel .mon.fig.hit .dfig{filter:brightness(2.4) drop-shadow(0 0 14px #fff)}
 .duel .mon.fig::after{bottom:-8%!important}
 .rothint{width:calc(100% - 24px);border:0;min-height:0;cursor:pointer}
+
+.figb{position:absolute;top:-4px;right:-4px;font-size:14px;filter:drop-shadow(0 1px 2px #000)}
+.pk .pi{position:relative}
+.phasebar{grid-template-columns:auto 1fr auto!important}.phasebar .pst{grid-row:1/3;grid-column:3;display:grid;gap:3px;justify-items:end}
+.phasebar .pst i{font-style:normal;font-size:12px;font-weight:900;background:#0005;border-radius:8px;padding:1px 8px;white-space:nowrap}.phasebar .pst i.ok{background:#2fd37a;color:#08351c}
+.rres{position:absolute;inset:0;z-index:30;display:grid;align-content:center;justify-items:center;gap:10px;padding:16px;background:radial-gradient(circle at 50% 40%,#2a1d7acc,#0c0b2ef2);animation:denter .35s cubic-bezier(.2,1.4,.4,1)}
+.rres.go{opacity:0;transform:scale(.95);transition:.3s}
+.rres h2{font-size:clamp(32px,9vw,48px);color:#fff;margin:0}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(720px,100%)}
+.rcard{display:grid;justify-items:center;text-align:center;gap:3px;padding:12px 10px;border-radius:20px;border:4px solid #10140f;box-shadow:0 6px 0 #0008;color:#fff}
+.rcard.ok{background:linear-gradient(160deg,#2fbf6a,#13703a)}.rcard.bad{background:linear-gradient(160deg,#ff5a4a,#8e1d16)}
+.rcard .rwho{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.95}
+.rcard .rbig{font-size:44px;line-height:1}.rcard b{font-family:"Baloo 2";font-size:22px;line-height:1}
+.rcard p{margin:0;font-size:12.5px;line-height:1.3}.rcard .rq{opacity:.85}
+.rcard .rcons{margin-top:6px;background:#0006;border-radius:12px;padding:5px 8px;font-weight:900;font-size:13px}
+.rtap{margin:0;opacity:.8;font-weight:800;animation:breath 1.6s ease-in-out infinite}
+@media (orientation:landscape) and (max-height:560px){.rcard .rbig{font-size:34px}.rres{gap:6px}}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 6px;background:#0005;border-radius:18px;padding:5px}
+.ltabs button{position:relative;min-height:46px;border-radius:14px;background:transparent;color:var(--mute);font-weight:900;font-size:15px}
+.ltabs button[aria-selected=true]{background:var(--card2);color:#fff;box-shadow:0 3px 0 #0006}
+.ltb{position:absolute;top:-4px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:#ff4a3a;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid #10140f}
+.phasebar b{grid-column:2;grid-row:1}.phasebar small{grid-column:2;grid-row:2}
 </style>
 </head>
 <body>
@@ -591,7 +613,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 4.5 · 16.12.2026</p>
+  <p class="sp-ver">Version 4.6 · 16.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -989,17 +1011,21 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 <main id="v-quest" class="hide"><div class="wrap">
   <div class="qhead"><h1>Liga</h1><p class="note" style="margin:4px 0 0">Punkte gibt es für jede bestätigte Art, die du teilst: häufig 10, verbreitet 20, selten 50, sehr selten 120. Jede Art zählt pro Person einmal.</p></div>
 
+  <div class="ltabs" role="tablist"><button role="tab" data-lt="rank" aria-selected="true">🏆 Rangliste</button><button role="tab" data-lt="goals" aria-selected="false">🎯 Aufgaben &amp; Ziele<span class="ltb" id="ltBadge"></span></button></div>
+  <div id="lt-rank">
+  <div class="rankbar"><div class="seg" role="group" aria-label="Ranking"><button data-rk="players" aria-pressed="true">Spieler</button><button data-rk="classes" aria-pressed="false">Klasse gegen Klasse</button></div>
+  <div class="seg" role="group" aria-label="Zeitraum Ranking" id="rankbarDays"><button data-rd="7" aria-pressed="true">7 Tage</button><button data-rd="30" aria-pressed="false">30 Tage</button><button data-rd="180" aria-pressed="false">Halbjahr</button></div></div>
+  <p class="note" id="rankNote"></p>
+  <ol class="rank" id="rank"></ol>
+  </div>
+  <div id="lt-goals" class="hide">
   <section class="sgoal" id="goalBox"></section>
   <h2 class="dh">Diese Woche</h2><div class="weekc" id="weekBox"></div>
   <div class="qhead" style="margin-top:14px"><h2 style="font-size:32px">Tagesaufgaben</h2><p class="note" style="margin:4px 0 0">Jeden Tag 3 neue Aufgaben. Schaffst du alle, öffnet sich die Tagestruhe.</p></div>
   <div class="quests" id="quests"></div>
   <div class="panel"><h2>Forscher-Serie</h2><div class="streakbig" id="streakBig"></div><p class="note" id="streakTxt"></p><div class="week" id="week"></div></div>
-  <h2 class="dh">Rangliste</h2>
-  <div class="rankbar"><div class="seg" role="group" aria-label="Ranking"><button data-rk="players" aria-pressed="true">Spieler</button><button data-rk="classes" aria-pressed="false">Klasse gegen Klasse</button></div>
-  <div class="seg" role="group" aria-label="Zeitraum Ranking" id="rankbarDays"><button data-rd="7" aria-pressed="true">7 Tage</button><button data-rd="30" aria-pressed="false">30 Tage</button><button data-rd="180" aria-pressed="false">Halbjahr</button></div></div>
-  <p class="note" id="rankNote"></p>
-  <ol class="rank" id="rank"></ol>
-</div></main>
+</div>  </div>
+</main>
 
 <style>
 .codebox{font:800 clamp(26px,7vw,36px)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;background:var(--card2);border:2px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;margin:10px 0;user-select:all;overflow-wrap:anywhere}
@@ -1419,7 +1445,7 @@ function questFinish(Q,g){const lines=[],seq=[];const qs=questsToday(),now=qs.fi
   return {lines,seq}}
 function renderQuests(){const qs=questsToday();$('quests').innerHTML=qs.map(q=>`<div class="quest${q.g?' t'+q.g:''}${q.done?' done':''}"><div class="qi">${q.g?ico(q.g):q.ic?`<span style="font-size:30px">${q.ic}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'}</div><div><b>${esc(q.t)}</b><div class="t"><i style="width:${Math.min(100,100*q.have/q.need)}%"></i></div><span class="note">${Math.min(q.have,q.need)} / ${q.need}</span> · <span class="rw">${q.done?'Erledigt ✓':'+'+q.xp+' XP'}</span></div></div>`).join('');
   {const d=today(),Q=S.quests[d]||{},n=qs.filter(q=>q.done).length;$('quests').insertAdjacentHTML('beforeend',`<div class="quest chestq${Q.chest?' done open':''}"><div class="qi">${CHEST_SVG}</div><div><b>${Q.chest?'Tagestruhe geöffnet!':'Tagestruhe'}</b><div class="t"><i style="width:${100*n/qs.length}%"></i></div><span class="note">${n} / ${qs.length} Aufgaben</span> · <span class="rw">${Q.chest?(typeof Q.chest==='number'?'+'+Q.chest+' XP':'Episch-Drop')+' ✓':'Episch-Drop'}</span></div></div>`)}
-  renderWeek();
+  renderWeek();{const n=qs.filter(q=>!q.done).length,b=$('ltBadge');if(b){b.textContent=n||'';b.style.display=n?'':'none'}}
   const st=streak();$('streakTxt').textContent=st?`Du forschst seit ${st} ${st===1?'Tag':'Tagen'} am Stück. Ab 3 Tagen gibt es +25 % XP auf jeden Fang.`:'Fange heute eine Art, um deine Serie zu starten. Ab 3 Tagen gibt es +25 % XP.';
   const W=['So','Mo','Di','Mi','Do','Fr','Sa'];let h='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);h+=`<span class="${S.days[dstr(d)]?'on':''}" title="${W[d.getDay()]}">${S.days[dstr(d)]?flame(Math.max(1,st)):W[d.getDay()]}</span>`}$('week').innerHTML=h;$('streakBig').innerHTML=flame(st)+`<b>${st}</b><span>${st===1?'Tag':'Tage'} am Stück${st>=7?' · Stichflamme!':st>=3?' · +25 % XP':''}</span>`}
 
@@ -1595,8 +1621,8 @@ function duelPick(join,opt){opt=opt||{};window._pickOpt=opt;if(demo||!CFG.PROXY)
   ani.forEach(s=>wantImg(s.sci));cards.forEach(s=>wantImg(s.sci));window._pick=[];window._cards=[];window._pickJoin=join;window._mine=ani;window._cardList=cards;window._ptab='team';
   open(`<h2>${opt.bot?'Training gegen '+esc(opt.name):opt.target?'Herausforderung an '+esc(opt.name):opt.code?'Herausforderung von '+esc(opt.name):join?'Duell beitreten':'Duell erstellen'}</h2>${join&&!opt.code?'<input class="codein" id="duelCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4-stelliger Duell-Code">':''}
    <div class="seg ptabs" role="tablist"><button data-ptab="team" aria-pressed="true">1. Tier-Team <span id="ptN">0/3</span></button><button data-ptab="cards" aria-pressed="false">2. Naturkarten <span id="pcN">0/2</span></button></div>
-   <div id="ptTeam"><p class="note">Wähle 3 Tiere. Die erste Art kämpft zuerst. Selbst gefangene Arten haben einen <b>Forscher-Bonus</b> von bis zu +20 %.</p><input id="pickQ" class="pickq" type="search" placeholder="Tier suchen" aria-label="Tier suchen"><div class="pick" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><span><b>${esc(s.de)}</b><small>${SH[s.g]} · LP ${st.max} · Angr. ${st.atk}</small>${own?`<small class="bon">Forscher-Bonus +${st.bonus} %</small>`:''}</span></button>`}).join('')}</div></div>
-   <div id="ptCards" class="hide"><p class="note">Wähle bis zu 2 Pflanzen oder Pilze. Jede Karte kannst du im Duell einmal statt eines Angriffs einsetzen. Ihre Wirkung passt zu einem echten Merkmal.</p><div class="pick cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><span><b>${esc(s.de)}</b><small class="fx">${esc(CARDINFO[s.sci][0])}</small><small><i>weil: ${esc(CARDINFO[s.sci][1])}</i></small></span></button>`).join('')}</div></div>
+   <div id="ptTeam"><p class="note">Wähle 3 Tiere. Die erste Art kämpft zuerst. Selbst gefangene Arten haben einen <b>Forscher-Bonus</b> von bis zu +20 %.</p><input id="pickQ" class="pickq" type="search" placeholder="Tier suchen" aria-label="Tier suchen"><div class="pick" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span><b>${esc(s.de)}</b><small>${SH[s.g]} · LP ${st.max} · Angr. ${st.atk}</small>${own?`<small class="bon">Forscher-Bonus +${st.bonus} %</small>`:''}</span></button>`}).join('')}</div></div>
+   <div id="ptCards" class="hide"><p class="note">Wähle bis zu 2 Pflanzen oder Pilze. Jede Karte kannst du im Duell einmal statt eines Angriffs einsetzen. Ihre Wirkung passt zu einem echten Merkmal.</p><div class="pick cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span><b>${esc(s.de)}</b><small class="fx">${esc(CARDINFO[s.sci][0])}</small><small><i>weil: ${esc(CARDINFO[s.sci][1])}</i></small></span></button>`).join('')}</div></div>
    <div class="btns"><button class="btn" id="duelGo" disabled>${opt.bot?'Los geht\'s!':opt.target?'Herausfordern!':opt.code?'Annehmen und los!':join?'Beitreten':'Duell erstellen'}</button><button class="btn2" id="duelHelp2">Wer frisst wen?</button></div><p class="note" id="duelErr"></p>`);
   dlg.classList.add('wide');refreshAllPhotos(dlg);
   $('pickQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#pick .pk').forEach(b=>b.classList.toggle('hide',!!q&&!b.dataset.q.includes(q)))});
@@ -1605,7 +1631,7 @@ function pickUI(){document.querySelectorAll('[data-card]').forEach(b=>{const k=w
   const ci=$('duelCode');$('duelGo').disabled=window._pick.length!==3||!!(ci&&ci.value.length!==4)}
 async function duelSend(path,body){const r=await fetch(`${CFG.PROXY}/aq/duel/${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,...body})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('Fehler '+r.status));return j}
 async function duelGo(){const team=window._pick.map(i=>window._mine[i]).map(s=>({sci:s.sci,de:s.de,g:s.g,r:s.r})),cards=window._cards.map(i=>window._cardList[i].sci),char=lookOf(S).char;const join=window._pickJoin;$('duelGo').disabled=true;$('duelErr').textContent='Verbinde …';
-  try{await cloudSave();const stage=stageOf(myCount()),o=window._pickOpt||{},j=o.bot?await duelSend('bot',{level:o.bot,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):o.target?await duelSend('challenge',{target:o.target,targetName:o.name,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):join?await duelSend('join',{duel:o.code||$('duelCode').value,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):await duelSend('new',{team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))});close();duelOpen(j)}catch(e){$('duelErr').textContent=e.message;$('duelGo').disabled=false}}
+  try{await cloudSave();const stage=stageOf(myCount()),o=window._pickOpt||{},j=o.bot?await duelSend('bot',{level:o.bot,pref:[...DIMG],team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):o.target?await duelSend('challenge',{target:o.target,targetName:o.name,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):join?await duelSend('join',{duel:o.code||$('duelCode').value,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):await duelSend('new',{team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))});close();duelOpen(j)}catch(e){$('duelErr').textContent=e.message;$('duelGo').disabled=false}}
 function duelOpen(st){let el=$('duel');if(!el){el=document.createElement('div');el.id='duel';el.className='duel';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Nahrungsnetz-Duell');document.body.appendChild(el)}
   document.body.classList.add('enc-open','induel');duelPreload(st);DUEL={code:st.code,s:st,shownLog:0,busy:false,acted:0,timer:null,ended:false,recvAt:Date.now(),selCard:-1,selSwap:-1,uiKey:''};
   if(st.status==='fight'){DUEL.shownLog=0;duelIntro();duelPoll();return}
@@ -1667,7 +1693,7 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if(old.status==='wait'&&j.status==='fight'){DUEL.shownLog=0;duelIntro();return}
   if(j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
-const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata"]);
+const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata", "Buteo buteo", "Falco tinnunculus", "Strix aluco", "Prunella modularis"]);
 function monHTML(t,side){if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
@@ -1696,11 +1722,11 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
   $('mon-op').dataset.sci=O.team[O.act].sci;$('mon-me').dataset.sci=M.team[M.act].sci;
   $('dTurn').textContent='Runde '+s.turn+(s.phase==='answer'?' · Antworten':' · Frage wählen');duelActions();refreshAllPhotos($('duel'))}
 const QT={img:['📷','Foto erkennen'],hab:['🏞️','Lebensraum'],fact:['💡','Was stimmt?'],grp:['🧩','Gruppe']};
-function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;if(!b)return;const T={ask:['❓','FRAGE-RUNDE','Such eine Frage für deinen Gegner aus'],answer:['🧠','ANTWORT-RUNDE','Beantworte die Frage deines Gegners'],fight:['⚔️','ANGRIFF','Jetzt wird gekämpft!']}[p];if(T)b.innerHTML=`<span class="pi">${T[0]}</span><b>${T[1]}</b><small>${T[2]}</small>`}
+function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;if(!b)return;const ME=DUEL&&me_(),OP=DUEL&&op_(),st=(p==='ask'||p==='answer')&&ME&&OP?`<span class="pst"><i class="${ME.ready?'ok':''}">Du ${ME.ready?'✓':'…'}</i><i class="${OP.ready?'ok':''}">${esc(OP.name.split(' ')[0])} ${OP.ready?'✓':'…'}</i></span>`:'';const T={ask:['❓','FRAGE-RUNDE','Such eine Frage für deinen Gegner aus'],answer:['🧠','ANTWORT-RUNDE','Beantworte die Frage deines Gegners'],fight:['⚔️','ANGRIFF','Jetzt wird gekämpft!']}[p];if(T)b.innerHTML=`<span class="pi">${T[0]}</span><b>${T[1]}</b><small>${T[2]}</small>${st}`}
 function phaseFlash(p){const el=$('duel');if(!el)return;const T={fight:['⚔️ ANGRIFF!','#ff4a3a'],ask:['❓ FRAGE!','#3d8bff'],answer:['🧠 ANTWORTEN!','#a64dff']}[p];if(!T)return;const d=document.createElement('div');d.className='pflash';d.style.setProperty('--pc',T[1]);d.innerHTML=`<b class="bst">${T[0]}</b>`;el.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.busy){box.innerHTML='';DUEL.uiKey='';setPhase('fight');return}
   {const el=$('duel');if(el&&el.dataset.phase!==s.phase&&s.status==='fight'){phaseFlash(s.phase)}setPhase(s.phase)}
-  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,DUEL.selCard,DUEL.selSwap].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
+  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
   const msg=$('dMsg');
   if(M.ready){box.innerHTML=`<button class="a3" disabled>Warte auf ${esc(O.name)} …</button>`;if(msg)msg.innerHTML=s.phase==='ask'?`Deine Frage ist gewählt. ${esc(O.name)} sucht noch eine Frage für dich aus …`:`Antwort abgegeben. ${esc(O.name)} überlegt noch …`;return}
   if(s.phase==='answer'&&s.q){const q=s.q;if(q.sci)wantImg(q.sci);const m=q.sci&&IMG[q.sci]&&IMG[q.sci].src;
@@ -1745,7 +1771,7 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if((e.t==='move'||e.t==='spec'||e.t==='counter')&&atk){atk.classList.remove('lunge');void atk.offsetWidth;atk.classList.add('lunge');sfx('atk',e.g)}
     if(e.t==='hit'&&def){def.classList.remove('hit');void def.offsetWidth;def.classList.add('hit');def.insertAdjacentHTML('beforeend',`<div class="dmg${e.m>1?' eff':''}">−${e.dmg}</div><div class="impact${e.crit?' crit':''}"></div>`);setTimeout(()=>{def.querySelectorAll('.impact').forEach(x=>x.remove())},700);sfx('hit',e);duelBar(side(1-e.w),e.hp,e.max);const ar=document.querySelector('.duel .arena');if(ar&&(e.crit||e.m>1)){ar.classList.remove('shake');void ar.offsetWidth;ar.classList.add('shake')}}
     if(e.t==='ask'){sfx('tick',3);await wait(1200);continue}
-    if(e.t==='quiz'){sfx(e.ok===(e.w===you)?'quest':'err');msg.classList.toggle('good',!!e.ok);msg.classList.toggle('bad',!e.ok);await wait(e.w===you?1500:1100);msg.classList.remove('good','bad');continue}
+    if(e.t==='quiz'){const idx=DUEL.shownLog-1;DUEL.qSkip=DUEL.qSkip||new Set();if(DUEL.qSkip.has(idx))continue;const Q=[e];for(let k=DUEL.shownLog;k<DUEL.s.log.length;k++){const x=DUEL.s.log[k];if(x.t==='turn'||x.t==='ask'||x.t==='end')break;if(x.t==='quiz'){Q.push(x);DUEL.qSkip.add(k)}}await duelResult(Q,you);continue}
     if(e.t==='card'){await duelCardShow(e,e.w===you);const tgtSide=['poison','trap','blind','slow','drain','break'].includes(e.fx)?side(1-e.w):side(e.w);duelFx(tgtSide,e.fx);}
     if(e.t==='card'){sfx('reward');const m=$('mon-'+side(e.w));if(e.h&&m){m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`)}duelBar(side(e.w),e.hp,e.max);if(e.dmg){const d=$('mon-'+side(1-e.w));d&&(d.classList.remove('hit'),void d.offsetWidth,d.classList.add('hit'),d.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(1-e.w),e.dhp,e.dmax)}}
     if(['heal','sun','shell','regen'].includes(e.t)){const m=$('mon-'+side(e.w));m&&m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);sfx('quest');duelBar(side(e.w),e.hp,e.max)}
@@ -1754,9 +1780,16 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
     if(e.t==='swap'){await wait(150);const P=DUEL.s.p[e.w],idx=P.team.findIndex(x=>x.de===e.a);if(idx>=0){const m=$('mon-'+side(e.w));const t=P.team[idx];m&&(m.outerHTML=monHTML(t,side(e.w)));const nm=$('mon-'+side(e.w));nm.classList.add('enter');nm.dataset.sci=t.sci;const pl=$('plate-'+side(e.w));if(pl){const tmp={...P,act:idx,team:P.team.map(x=>x===t?{...t,hp:t.hp}:x)};pl.outerHTML=plateHTML(tmp,side(e.w))}}}
     if(e.t==='end'){sfx(e.w===you?'level':'err')}
-    await wait(e.t==='hit'||e.t==='faint'?1100:900)}
+    await wait(e.t==='hit'||e.t==='faint'?1300:1050)}
   musDuck(false);if(!DUEL)return;DUEL.busy=false;duelRender(DUEL.s.status==='end');if(DUEL.s.status==='end'){fetchDuelRank();if(!DUEL.qd){DUEL.qd=1;duelQuest()}}}
 let quitAsk=0;function confirmQuit(){if(Date.now()-quitAsk<4000)return true;quitAsk=Date.now();toast('Nochmal tippen zum Aufgeben. Dann gewinnt dein Gegner.');return false}
+function duelResult(Q,you){return new Promise(res=>{const el=$('duel');if(!el)return res();const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_();
+  const card=(q,me)=>q?`<div class="rcard ${q.ok?'ok':'bad'}"><div class="rwho">${me?'Deine Antwort':esc(O.name)+' antwortet'}</div><div class="rbig">${q.ok?'✅':'❌'}</div><b>${q.ok?'Richtig!':'Falsch!'}</b>
+    <p class="rq">${esc(q.q||'')}</p><p class="ra">${q.chosen?`Antwort: <b>${esc(q.chosen)}</b>`:'<b>Keine Antwort – Zeit abgelaufen</b>'}</p>${q.ok?'':`<p class="rr">Richtig wäre: <b>${esc(q.right)}</b></p>`}
+    <div class="rcons">${q.ok?(me?'⚔️ Dein Tier greift an!':'⚔️ Sein Tier greift dich an!'):(me?'💥 Du wirst getroffen!':'💥 Dein Tier greift an!')}</div></div>`:'';
+  el.insertAdjacentHTML('beforeend',`<div class="rres" id="rRes"><h2 class="bst">Auswertung</h2><div class="rgrid">${card(mine,true)}${card(theirs,false)}</div><p class="rtap">Tippen zum Weiter</p></div>`);
+  sfx(mine&&mine.ok?'quest':'err');setTimeout(()=>{if(theirs)sfx(theirs.ok?'err':'quest')},500);
+  const ov=$('rRes');let done=false;const fin=()=>{if(done)return;done=true;ov.classList.add('go');setTimeout(()=>{ov.remove();res()},300)};ov.addEventListener('click',fin);setTimeout(fin,5200)})}
 function duelCardShow(e,mine){return new Promise(res=>{const el=$('duel');if(!el)return res();const info=CARDINFO[e.sci]||['',''],m=IMG[e.sci]&&IMG[e.sci].src,g=(BY.get(e.sci)||{g:'P'}).g;if(!m)wantImg(e.sci);
   el.insertAdjacentHTML('beforeend',`<div class="pcard ${mine?'mine':'theirs'} t${g}" id="pcard"><div class="pc-in"><div class="pc-who">${mine?'Deine Naturkarte':esc(DUEL.s.p[e.w].name)+' spielt'}</div><div class="pc-img" data-pimg="${esc(e.sci)}">${ico(g)}</div><b>${esc(e.card)}</b><div class="pc-fx">${esc(info[0])}</div><div class="pc-why">weil: ${esc(info[1])}</div></div></div>`);
   refreshAllPhotos($('pcard'));sfx('unlock');setTimeout(()=>{const c=$('pcard');c&&c.classList.add('go');setTimeout(()=>{c&&c.remove();res()},450)},2300)})}
@@ -1764,7 +1797,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='4.5';
+const APPVER='4.6';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2258,6 +2291,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.invno){const c=t.dataset.invno;$('invBar')&&$('invBar').remove();duelSend('decline',{duel:c}).catch(()=>{});toast('Herausforderung abgelehnt.');return}
  if(t.id==='duelX2'){duelClose();return}
  if(t.dataset.rot){goLandscape();return}
+ if(t.dataset.lt){const g=t.dataset.lt==='goals';$('lt-goals').classList.toggle('hide',!g);$('lt-rank').classList.toggle('hide',g);document.querySelectorAll('[data-lt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(g){fetchSchoolGoal()}sfx('tick',1);return}
  if(t.id==='dropBtn'){dropOpen();return}
  if(t.id==='dOrb'){dropTap();return}
  if(t.id==='emoBtn'){emoMenu();return}
