@@ -598,6 +598,115 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 .ltabs button[aria-selected=true]{background:var(--card2);color:#fff;box-shadow:0 3px 0 #0006}
 .ltb{position:absolute;top:-4px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:#ff4a3a;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid #10140f}
 .phasebar b{grid-column:2;grid-row:1}.phasebar small{grid-column:2;grid-row:2}
+
+/* ===== Kopf-Kreis: Gesicht + XP-Ring + Level + Aufgaben ===== */
+.top .avatar{width:48px!important;height:48px!important;position:relative;overflow:visible}
+.top .avatar img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;object-position:50% 25%;background:#2a2f7a}
+.top .avatar b{position:absolute;right:-5px;bottom:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1a1300;font-size:12px!important;display:grid;place-items:center;padding:0 4px;border:2px solid #10140f;line-height:1}
+.qbadge{position:absolute;top:-5px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:#ff4a3a;color:#fff;font:900 11px/19px Nunito,sans-serif;text-align:center;padding:0 4px;border:2px solid #10140f;font-style:normal;animation:breath 1.6s ease-in-out infinite}
+/* ===== Profil: Figur auf der Bühne ===== */
+.pstage{position:relative;margin-top:10px;padding:14px;border-radius:26px;background:radial-gradient(70% 60% at 30% 30%,#7a4dff66,transparent 70%),linear-gradient(160deg,#2c1b62,#160f3c);border:2px solid #ffffff1a;display:grid;grid-template-columns:44% 1fr;gap:6px 14px;align-items:center;overflow:hidden}
+.pfig{position:relative;height:min(46vw,250px);display:grid;place-items:end center}
+.pfig::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:16%;border-radius:50%;background:radial-gradient(closest-side,#b48cff88,#7a4dff33 60%,transparent);z-index:0}
+.pstage .heroimg{position:relative!important;inset:auto!important;border-radius:0!important;overflow:visible!important;width:100%;height:100%;z-index:1}
+.pstage .heroimg img{width:100%;height:100%;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 10px 14px #0009)}
+.pstage .heroimg .stg{top:auto;bottom:-2px;left:50%;background:#0008;border-radius:10px;padding:1px 8px;font-size:11.5px;white-space:nowrap;z-index:4}
+.pstage .heroimg .gd.gb{font-size:clamp(28px,9vw,48px)!important;left:-6%;bottom:2%}
+.pstage .heroimg .gd.gs{font-size:clamp(20px,6vw,34px)!important;right:10%;top:22%}
+.pstage .pinfo{min-width:0}.pstage h1{font-size:clamp(22px,6vw,32px)}
+.plvrow{display:flex;align-items:center;gap:8px;margin-top:8px}.plvb{flex:none;background:var(--gold);color:#1a1300;border-radius:10px;padding:2px 8px;font-weight:900;font-size:13px}.plvb b{font-size:15px}
+.plvrow .xpbar{flex:1;margin:0!important}
+.pstage .pstats{grid-column:1/-1}
+.pstage .pnext{margin-top:8px}
+@media (max-width:440px){.pstage{grid-template-columns:42% 1fr}.pstage .ptitle{font-size:11px}}
+.ptabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 8px;background:#0005;border-radius:18px;padding:4px;position:sticky;top:62px;z-index:5;backdrop-filter:blur(8px)}
+.ptabs button{position:relative;display:grid;justify-items:center;gap:0;min-height:52px;padding:4px 2px;border-radius:14px;background:transparent;color:var(--mute);font-weight:900;font-size:11.5px}
+.ptabs button span{font-size:20px;line-height:1.2}
+.ptabs button[aria-selected=true]{background:var(--card2);color:#fff;box-shadow:0 3px 0 #0006}
+.ptabs .ltb{position:absolute;top:-3px;right:2px;min-width:20px;height:20px;border-radius:10px;background:#ff4a3a;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px;border:2px solid #10140f;font-style:normal}
+/* Aussehen als Übersicht: waagerecht blättern statt endlos scrollen */
+#pt-look .chars,#pt-look .gads{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(84px,96px);grid-template-columns:none!important;grid-template-rows:auto;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}
+#pt-look .oslot h3{margin:10px 0 6px;font-size:16px}
+#pt-look .evo{overflow-x:auto}
+.rews{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+/* Duell-Seite */
+.duelmore{justify-content:center;margin:6px 0 0}
+/* ===== ArtenDex-Logbuch ===== */
+.dtabs{grid-template-columns:repeat(3,1fr)!important}
+.logb{display:grid;gap:8px}
+.lgi{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:18px;padding:8px 10px 8px 8px;color:var(--ink);font-weight:400;border-left:6px solid var(--tc);box-shadow:0 4px 0 #0005}
+.lgp{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--tc);display:grid;place-items:center;color:#151843}.lgp svg{width:36px;height:36px}.lgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lgt b{display:block;font-size:16px;line-height:1.15}.lgt b em{font-style:normal;font-size:11px;background:#ffcf33;color:#1a1300;border-radius:6px;padding:0 5px;vertical-align:2px}
+.lgt small{display:block;color:var(--mute);font-size:12px}
+.lgd{display:block;margin-top:3px;font-size:12px;font-weight:800;line-height:1.3}.lgd.an{color:#ffb38a}.lgd.cd{color:#8fe3a4}.lgd.kn{color:#b9bce8}
+.lgr{align-self:start}
+.albs.grid2{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;overflow:visible!important}
+
+.pstage{grid-template-columns:1fr!important;justify-items:center;text-align:center}
+.pfig{width:min(70vw,260px);height:min(62vw,280px)!important}
+.pstage .pinfo{width:100%}.pstage .ptitle{margin-inline:auto}
+.pstage .pnext{text-align:left;max-width:420px;margin-inline:auto}
+.pstage .heroimg .gd.gb{left:-14%!important}
+.pstage .heroimg .stg{bottom:-10px!important}
+.pstage .heroimg{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
+.pstage .heroimg img{display:block;max-height:100%}
+
+.pfig{height:min(48vw,196px)!important;width:min(56vw,210px)!important}
+.pstage{padding:10px 12px 12px!important;gap:4px!important}
+.pstage h1{font-size:24px!important}
+.pstage .pnext{grid-template-columns:40px 1fr!important;padding:4px 10px 4px 4px!important;margin-top:6px!important}
+.pstage .pnext .mini{width:40px!important;height:40px!important}
+.pstage .pnext b{font-size:13.5px!important}
+.pstage .pstats>div{padding:4px 0!important}.pstage .pstats b{font-size:20px!important}
+.pstage .xptxt{font-size:12.5px}
+.pstage .pinfo{margin-top:14px}
+
+/* ===== Frage-Auswahl schlicht ===== */
+.asktitle{font-weight:800;font-size:14.5px;margin:2px 2px 8px;color:#fff}
+.qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qp{display:grid;justify-items:center;gap:4px;padding:6px 6px 10px;border-radius:18px;background:#fff;color:#1a1c3d;border:3px solid #10140f;box-shadow:0 5px 0 #10140f;font-weight:400;text-align:center}
+.qp:active{transform:translateY(3px);box-shadow:0 2px 0 #10140f}
+.qpi{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#dcdff8;display:grid;place-items:center}
+.qpi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.qpi svg{width:46%;height:46%;color:#5d6188}
+.qpi.qpe{font-size:40px;background:linear-gradient(160deg,#ffe58a,#ffcf33)}
+.qpl{font-size:11px;font-weight:900;color:#4b4fc4;line-height:1.1}
+.qp b{font-size:14px;line-height:1.15}
+.xtog{width:100%;margin-top:10px;min-height:36px;border-radius:12px;background:#0004;color:#d9dbf7;font-weight:800;font-size:13px;text-align:left;padding:0 12px}
+.xtog .xon{background:var(--gold);color:#1a1300;border-radius:8px;padding:0 6px;margin-left:6px;font-size:11px}
+.duel .offers,.duel .xhead{display:none}
+@media (orientation:landscape) and (max-height:560px){.qpi{aspect-ratio:4/3}.qp b{font-size:12.5px}}
+/* ===== Ergebnis direkt über den Tieren ===== */
+.qres{position:fixed;z-index:60;transform:translate(-50%,-100%);display:grid;justify-items:center;padding:6px 14px;border-radius:16px;border:3px solid #10140f;box-shadow:0 5px 0 #0008;color:#fff;pointer-events:none;animation:qres 2.3s cubic-bezier(.2,1.4,.4,1) forwards;white-space:nowrap}
+.qres.ok{background:#22b85f}.qres.bad{background:#e8402f}
+.qres b{font:800 20px/1.1 "Baloo 2"}.qres small{font-size:12px;font-weight:800;opacity:.95}
+@keyframes qres{0%{transform:translate(-50%,-60%) scale(.3);opacity:0}15%{transform:translate(-50%,-100%) scale(1.12);opacity:1}25%{transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{transform:translate(-50%,-130%);opacity:0}}
+.duel[data-phase=fight] .d-act{display:none}
+/* ===== Fundtruhe ===== */
+.lchest{position:relative;width:min(190px,48vw);margin:8px auto}
+.lchest svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 12px 18px #0009)}
+.lchest.t2 svg{filter:grayscale(1) brightness(1.35) contrast(1.1) drop-shadow(0 0 18px #dfe8ff)}
+.lchest.t3 svg{filter:saturate(1.6) brightness(1.15) drop-shadow(0 0 26px #ffcf33)}
+.lchest.t4 svg{filter:hue-rotate(230deg) saturate(1.8) brightness(1.15) drop-shadow(0 0 34px #c070ff)}
+.lchest.shk svg{animation:cshake 1.1s ease-in-out infinite}
+@keyframes cshake{0%,55%,100%{transform:none}62%{transform:rotate(-7deg) scale(1.05)}70%{transform:rotate(7deg) scale(1.08)}78%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}}
+.lchest.open .lid{transform-origin:8px 30px;animation:lidopen .7s .05s cubic-bezier(.2,1.6,.4,1) both}
+.lrays{position:absolute;inset:-60%;z-index:1;background:repeating-conic-gradient(#ffe58a55 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%);animation:spin 8s linear infinite}
+.loot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.loot>div{display:grid;justify-items:center;gap:2px;min-width:96px;padding:10px 12px;border-radius:18px;background:#fff;color:#1a1c3d;border:3px solid #10140f;box-shadow:0 5px 0 #10140f;animation:lootpop .55s cubic-bezier(.2,1.6,.4,1) both}
+.loot span{font-size:38px;line-height:1}.loot b{font:800 16px/1.1 "Baloo 2"}
+@keyframes lootpop{from{transform:translateY(40px) scale(.2);opacity:0}}
+.tap2{font-weight:900;color:var(--gold);animation:breath 1.2s ease-in-out infinite}
+/* ===== Aufgaben-Pop-up ===== */
+.qpop{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));z-index:85;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 14px;border-radius:18px;background:linear-gradient(135deg,#ffcf33,#ff9d2e);color:#1a1300;border:3px solid #10140f;box-shadow:0 6px 0 #0008;animation:qpin .45s cubic-bezier(.2,1.5,.4,1)}
+.qpop.out{transition:.4s;transform:translate(-50%,-140%);opacity:0}
+.qpop>span{font-size:28px}.qpop small{display:block;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.qpop b{display:block;font-size:14.5px;line-height:1.2}
+.qpop i{display:block;height:7px;border-radius:5px;background:#0003;margin-top:4px;overflow:hidden}.qpop em{display:block;height:100%;background:#1a1300}
+.qpop strong{font:800 22px/1 "Baloo 2"}
+@keyframes qpin{from{transform:translate(-50%,-150%)}}
+.duel[data-phase=ask] .d-msg{display:none}
+.qpi{aspect-ratio:4/3!important}
+.asktitle .eff{color:#ffe066}.asktitle .weak{color:#ffb39a}
+@media (orientation:portrait){.duel[data-phase=ask] .rothint,.duel[data-phase=answer] .rothint{display:none!important}}
 </style>
 </head>
 <body>
@@ -613,7 +722,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 4.6 · 16.12.2026</p>
+  <p class="sp-ver">Version 4.8 · 16.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -645,7 +754,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 .streakbig b{font-family:"Baloo 2";font-size:44px;line-height:1;color:var(--gold)}
 </style>
 <header class="top"><div class="wrap">
-  <button class="toprof" data-v="me" aria-label="Profil öffnen"><div class="avatar" id="avatar" style="--p:0"><b id="tlvl">1</b></div>
+  <button class="toprof" data-v="me" aria-label="Profil öffnen"><div class="avatar" id="avatar" style="--p:0"><img id="tface" alt=""><b id="tlvl">1</b><i class="qbadge" id="qBadge"></i></div>
   <div class="who"><b id="tname">–</b><small id="tsub">–</small><small class="profhint">Profil ›</small></div></button>
   <div class="pill"><button class="sndb" id="sndBtn" aria-pressed="true" aria-label="Töne an oder aus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="sndX" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button><span class="streak" id="streak">0 Tage</span><button class="dropbtn hide" id="dropBtn" aria-label="Natur-Drops öffnen"><span class="dgem"></span><b id="dropN">0</b></button><span id="mode">Demo</span></div>
 </div></header>
@@ -958,11 +1067,15 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 <main id="v-dex" class="hide"><div class="wrap">
   <div class="dexhead"><div><h1>ArtenDex</h1><p class="note" style="margin:4px 0 0">Nur Arten, die die Bilderkennung bestätigt, werden freigeschaltet.</p></div>
     <div class="dexbar"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Gefangen</span><span id="dexCount">0 / 0</span></div><div class="t"><i id="dexFill" style="width:0"></i></div></div></div>
-  <h2 class="dh" style="margin-top:10px">Lebensraum-Alben</h2><div class="albs" id="albs"></div>
+  <div class="ltabs dtabs" role="tablist"><button role="tab" data-dtab="log" aria-selected="true">📖 Logbuch</button><button role="tab" data-dtab="all" aria-selected="false">🗂️ Alle Arten</button><button role="tab" data-dtab="hab" aria-selected="false">🌳 Lebensräume</button></div>
+  <div id="dx-log"><p class="note" id="logNote" style="margin:4px 0 8px"></p><div class="logb" id="logb"></div></div>
+  <div id="dx-hab" class="hide"><p class="note" style="margin:4px 0 8px">Sammle alle Arten eines Lebensraums: Bei der Hälfte gibt es +100 XP, für das volle Album +400 XP und ein goldenes Siegel.</p><div class="albs grid2" id="albs"></div></div>
+  <div id="dx-all" class="hide">
   <div class="types" id="types"></div>
   <div class="dexsearch"><input id="dexQ" type="search" placeholder="Name oder Nummer suchen" aria-label="Art im ArtenDex suchen" autocomplete="off"><select id="dexSort" aria-label="Sortieren"><option value="no">Nr. aufsteigend</option><option value="noD">Nr. absteigend</option><option value="az">A bis Z</option><option value="za">Z bis A</option><option value="rar">Seltenste zuerst</option><option value="new">Zuletzt gefangen</option></select><button class="btn" id="dexRnd">Überrasch mich!</button></div>
   <div class="dexopts"><div class="seg"><button id="fAll" aria-pressed="true">Alle</button><button id="fGot" aria-pressed="false">Gefangen</button><button id="fMiss" aria-pressed="false">Fehlen</button></div><div class="seg"><button id="fNow" aria-pressed="false">Jetzt aktiv</button></div></div>
   <div class="grid" id="grid"></div>
+  </div>
 </div></main>
 
 <style>
@@ -998,34 +1111,24 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 .rankbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 </style>
 <main id="v-duel" class="hide"><div class="wrap">
-  <div class="qhead"><h1>Duell</h1><p class="note" style="margin:4px 0 0">Fordere jemanden heraus, der gerade online ist. Wer Arten erkennt und das Nahrungsnetz kennt, gewinnt.</p></div>
-  <section class="trocard" id="troBox"></section>
-  <section class="duelcard"><div class="dc-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 52L40 24M40 24l4-14 10-2-2 10-14 4M52 52L24 24M24 24l-4-14-10-2 2 10 14 4" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 52l-4 4M52 52l4 4" stroke="#ffcf33" stroke-width="6" stroke-linecap="round"/></svg></div>
-   <div><h2>Nahrungsnetz-Duell</h2><p>Tippe unten auf eine Person, wähle 3 Tiere und stelle dir gegenseitig Fragen.</p><div class="btns"><button class="btn2" id="duelHelp">Wer frisst wen?</button><button class="btn2" id="duelCodeMenu">Mit Code spielen</button></div></div></section>
-  <h2 class="dh">Training gegen Bots</h2>
+  <div class="qhead"><h1>Duell</h1><p class="note" style="margin:4px 0 0">Wähle deinen Gegner: einen Bot zum Üben oder jemanden, der gerade online ist.</p></div>
+  <h2 class="dh" style="margin-top:8px">Gegen Bots</h2>
   <div class="bots"><button class="botb" data-bot="1" style="--bc:#3fc35a"><span>🐦</span><b>Spatz-Bot</b><small>Leicht</small></button><button class="botb" data-bot="2" style="--bc:#ff9d2e"><span>🦊</span><b>Fuchs-Bot</b><small>Mittel</small></button><button class="botb" data-bot="3" style="--bc:#b14ef0"><span>🦉</span><b>Uhu-Bot</b><small>Schwer</small></button></div>
-  <p class="note">Gegen Bots kannst du jederzeit üben, auch wenn niemand online ist. Es gibt XP, aber keine Trophäen.</p>
-  <h2 class="dh">Gerade online</h2><div class="online" id="onlineList"></div><p class="note" id="onlineNote">Lade …</p>
+  <h2 class="dh">Gegen Spieler:innen</h2><div class="online" id="onlineList"></div><p class="note" id="onlineNote">Lade …</p>
+  <section class="trocard" id="troBox"></section>
+  <div class="btns duelmore"><button class="btn2" id="duelHelp">🍽️ Wer frisst wen?</button><button class="btn2" id="duelCodeMenu">🔢 Mit Code spielen</button></div>
   <h2 class="dh">Duell-Rangliste</h2><p class="note" id="dRankNote"></p><ol class="rank" id="dRank"></ol>
-</div></main>
+</main>
 <main id="v-quest" class="hide"><div class="wrap">
   <div class="qhead"><h1>Liga</h1><p class="note" style="margin:4px 0 0">Punkte gibt es für jede bestätigte Art, die du teilst: häufig 10, verbreitet 20, selten 50, sehr selten 120. Jede Art zählt pro Person einmal.</p></div>
 
-  <div class="ltabs" role="tablist"><button role="tab" data-lt="rank" aria-selected="true">🏆 Rangliste</button><button role="tab" data-lt="goals" aria-selected="false">🎯 Aufgaben &amp; Ziele<span class="ltb" id="ltBadge"></span></button></div>
   <div id="lt-rank">
   <div class="rankbar"><div class="seg" role="group" aria-label="Ranking"><button data-rk="players" aria-pressed="true">Spieler</button><button data-rk="classes" aria-pressed="false">Klasse gegen Klasse</button></div>
   <div class="seg" role="group" aria-label="Zeitraum Ranking" id="rankbarDays"><button data-rd="7" aria-pressed="true">7 Tage</button><button data-rd="30" aria-pressed="false">30 Tage</button><button data-rd="180" aria-pressed="false">Halbjahr</button></div></div>
   <p class="note" id="rankNote"></p>
   <ol class="rank" id="rank"></ol>
   </div>
-  <div id="lt-goals" class="hide">
-  <section class="sgoal" id="goalBox"></section>
-  <h2 class="dh">Diese Woche</h2><div class="weekc" id="weekBox"></div>
-  <div class="qhead" style="margin-top:14px"><h2 style="font-size:32px">Tagesaufgaben</h2><p class="note" style="margin:4px 0 0">Jeden Tag 3 neue Aufgaben. Schaffst du alle, öffnet sich die Tagestruhe.</p></div>
-  <div class="quests" id="quests"></div>
-  <div class="panel"><h2>Forscher-Serie</h2><div class="streakbig" id="streakBig"></div><p class="note" id="streakTxt"></p><div class="week" id="week"></div></div>
-</div>  </div>
-</main>
+  </main>
 
 <style>
 .codebox{font:800 clamp(26px,7vw,36px)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;background:var(--card2);border:2px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;margin:10px 0;user-select:all;overflow-wrap:anywhere}
@@ -1059,15 +1162,26 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 @media(max-width:600px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer{grid-template-columns:1fr;justify-items:start}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
 </style>
 <main id="v-me" class="hide"><div class="wrap">
-  <section class="phero" id="phero"><div class="pava"><div id="heroAva" class="heroimg"></div><div class="plv"><span>Level</span><b id="pLvl">1</b></div></div>
-   <div class="pinfo"><h1 id="pName">–</h1><div class="ptitle" id="pTitle"></div><div class="xpbar"><i id="pXpFill"></i></div><div class="xptxt" id="pXpTxt"></div><div id="pNext"></div></div>
-   <div class="pstats"><div><b id="pDex">0</b><span>Arten</span></div><div><b id="pRare">0</b><span>seltene</span></div><div><b id="pOrd">0</b><span>Orden</span></div><div><b id="pStreak">0</b><span>Tage Serie</span></div></div></section>
+  <section class="pstage" id="phero">
+   <div class="pfig"><div id="heroAva" class="heroimg"></div></div>
+   <div class="pinfo"><h1 id="pName">–</h1><div class="ptitle" id="pTitle"></div>
+    <div class="plvrow"><span class="plvb">Level <b id="pLvl">1</b></span><div class="xpbar"><i id="pXpFill"></i></div></div><div class="xptxt" id="pXpTxt"></div><div id="pNext"></div></div>
+   <div class="pstats"><div><b id="pDex">0</b><span>Arten</span></div><div><b id="pRare">0</b><span>seltene</span></div><div><b id="pOrd">0</b><span>Orden</span></div><div><b id="pStreak">0</b><span>Tage Serie</span></div></div>
+  </section>
+  <div class="ptabs" role="tablist"><button role="tab" data-pt="tasks" aria-selected="true"><span>🎯</span>Aufgaben<i class="ltb" id="ptBadge"></i></button><button role="tab" data-pt="look" aria-selected="false"><span>🎨</span>Aussehen</button><button role="tab" data-pt="ord" aria-selected="false"><span>🏅</span>Orden</button><button role="tab" data-pt="rew" aria-selected="false"><span>🎁</span>Belohnung</button><button role="tab" data-pt="more" aria-selected="false"><span>⚙️</span>Mehr</button></div>
+  <div id="pt-tasks">
+  <h2 class="dh" style="margin-top:6px">Tagesaufgaben</h2><p class="note" style="margin:0 0 8px">Jeden Tag 3 neue Aufgaben. Schaffst du alle, gibt es einen Episch-Drop.</p>
+  <div class="quests" id="quests"></div>
+  <h2 class="dh">Diese Woche</h2><div class="weekc" id="weekBox"></div>
+  <h2 class="dh">Schulziel</h2><section class="sgoal" id="goalBox"></section>
+  <div class="panel"><h2>Forscher-Serie</h2><div class="streakbig" id="streakBig"></div><p class="note" id="streakTxt"></p><div class="week" id="week"></div></div>
   <section class="panel"><h2>Fast geschafft!</h2><div class="goals" id="goals"></div></section>
-  <section class="panel"><h2>Orden-Vitrine</h2><p class="note" id="ordSum"></p><div class="orden" id="medals"></div></section>
-  <section class="panel"><h2>Belohnungspfad</h2><p class="note">Bis Level 30 wartet auf jeder Stufe etwas Neues. Ab Level 20 wird es episch, ab 25 legendär.</p><div class="rpath" id="rpath"></div></section>
-  <section class="panel"><h2>Dein Charakter</h2><div id="outSlots"></div></section>
-  <section class="panel"><h2>Radar-Skins & Fähigkeiten</h2><p class="note" id="rewNext"></p><div class="rews" id="rews"></div></section>
-  <details class="panel"><summary>Spielstand, Tagebuch & Einstellungen</summary>
+  </div>
+  <div id="pt-look" class="hide"><section class="panel"><div id="outSlots"></div></section></div>
+  <div id="pt-ord" class="hide"><section class="panel"><h2>Orden-Vitrine</h2><p class="note" id="ordSum"></p><div class="orden" id="medals"></div></section></div>
+  <div id="pt-rew" class="hide"><section class="panel"><h2>Belohnungspfad</h2><p class="note">Bis Level 30 wartet auf jeder Stufe etwas Neues. Ab Level 20 wird es episch, ab 25 legendär.</p><div class="rpath" id="rpath"></div></section>
+   <section class="panel"><h2>Radar-Skins & Fähigkeiten</h2><p class="note" id="rewNext"></p><div class="rews" id="rews"></div></section></div>
+  <div id="pt-more" class="hide"><section class="panel">
    <div class="sub"><h2>Töne</h2><div class="btns"><button class="btn2" id="sndTest">Ton testen</button><button class="btn2 tog" id="sndMute" aria-pressed="false">Töne auch im Stummmodus (iPhone)</button><button class="btn2 tog" id="musTog" aria-pressed="true">🎵 Hintergrundmusik</button></div><p class="note">Am iPhone bleiben Webseiten stumm, wenn der Stummschalter an ist. Mit dieser Einstellung spielt ArtenQuest trotzdem Töne (ab iOS 17). Im Unterricht besser aus lassen.</p></div>
   <div class="two">
     <div class="sub"><h2>Tagebuch</h2><ul class="log" id="log"></ul></div>
@@ -1076,7 +1190,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
   <section class="sub"><h2>Hinweise auf seltene Arten</h2><p class="note">Die App meldet sich, wenn in deiner Nähe eine seltene oder legendäre Art gesichtet wurde, solange ArtenQuest geöffnet ist.</p>
     <div class="seg" id="alertSeg" style="margin-top:10px"><button data-al="0">Aus</button><button data-al="0.5">500 m</button><button data-al="1">1 km</button><button data-al="3">3 km</button></div>
     <div class="btns"><button class="btn2" id="notifBtn">Auch als Handy-Mitteilung</button></div><p class="note" id="notifMsg"></p></section>
-  </details>
+  </section>
   <details class="panel"><summary>Für Lehrkräfte</summary>
     <p class="note">Die App erkennt selbst, wo sie läuft. In Claude darf sie weder GPS noch observation.org nutzen und läuft als Demo. Auf einem eigenen HTTPS-Server mit dem Cloudflare-Worker schaltet sie auf Live.</p>
     <table class="tbl stack"><thead><tr><th>Baustein</th><th>Demo (Claude)</th><th>Live</th></tr></thead><tbody>
@@ -1086,8 +1200,8 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
     <tr><td data-l="Baustein">Schulfunde</td><td data-l="Demo">nur deine eigenen, nur bei dir</td><td data-l="Live">alle Funde der Schule, ca. 10 m genau, 2 Min verzögert, ohne Namen, nur von ObsIdentify bestätigt</td></tr>
     </tbody></table>
     <h3 style="margin-top:14px">Fundliste</h3><p class="note">Schüler:innen kopieren ihre Liste und schicken sie dir.</p><textarea id="report" readonly aria-label="Fundliste"></textarea><div class="btns"><button class="btn" id="copyRep">Fundliste kopieren</button></div><p class="note" id="repMsg"></p>
-  </details>
-</div></main>
+  </details></div>
+</main>
 
 <style>
 .ov{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:16px}
@@ -1363,7 +1477,7 @@ function streak(){let n=0,skip=0;const d=new Date(),prot=hasAb('schutz');if(!S.d
 
 // ===== Kopfzeile, ArtenDex, Profil =====
 let dT='all',dF='all',dNow=false;
-function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');$('tsub').textContent=L.cur+' / '+L.nxt+' XP';const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]));db.style.setProperty('--rc',RAR[mx][1])}}
+function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');{const st=stageOf(myCount()),c=lookOf(S).char;$('tsub').textContent='Stufe '+st+' '+'★'.repeat(st)+' · '+L.cur+'/'+L.nxt+' XP';const tf=$('tface');if(tf&&tf.dataset.c!==c){tf.dataset.c=c;tf.src='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp'}}const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]));db.style.setProperty('--rc',RAR[mx][1])}}
 // ===== Fotos von Wikipedia / Wikimedia Commons =====
 const IMG_KEY='artenquest.img3';let IMG={};const ALT={};try{localStorage.removeItem('artenquest.img');localStorage.removeItem('artenquest.img2');const o=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');for(const k in o){const v=o[k];if(v&&v.src){IMG[k]=v;if(v.alt)ALT[v.src]=v.alt}else if(v&&v.none&&Date.now()-v.t<3*864e5)IMG[k]=null}}catch(e){}
 const imgFail={};
@@ -1406,7 +1520,7 @@ function rewThumb(r){if(r.k==='item'&&r.slot==='char')return `<img src="v3-evo-$
 const rewName=r=>r.k==='item'?r.n:r.n;
 function scrollPath(){const r=$('rpath'),c=r&&(r.querySelector('.cur')||r.querySelector('.lock')||r.lastElementChild);if(c&&r.offsetParent)r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
 function renderMe(){const A=allSp(),L=lvlOf(S.xp),O=ordenList(),st=streak();
-  {const L=lookOf(S);$('heroAva').innerHTML=`<img src="${evoImg(L.char,L.stage)}" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">${'★'.repeat(L.stage)}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=title(L.l)+(S.cls?' · Klasse '+S.cls:'');
+  {const L=lookOf(S);$('heroAva').innerHTML=`<img src="v3-char-${L.char}${L.stage===5?'-5':''}.webp" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=title(L.l)+(S.cls?' · Klasse '+S.cls:'');
   $('pXpFill').style.width=Math.max(3,Math.round(100*L.cur/L.nxt))+'%';$('pXpTxt').innerHTML=L.l>=30&&false?'':`<b>${L.cur} / ${L.nxt} XP</b> · noch <b>${L.nxt-L.cur} XP</b> bis Level ${L.l+1}`;
   let nl=L.l+1,nr=[];while(nl<=30&&!(nr=rewardsAt(nl)).length)nl++;
   $('pNext').innerHTML=nr.length?`<button class="pnext" data-gopath="1"><span class="mini">${rewThumb(nr[0])}</span><span><small>Nächste Belohnung · Level ${nl}</small><b>${esc(nr.map(rewName).join(' + '))}</b></span></button>`:'';
@@ -1445,7 +1559,7 @@ function questFinish(Q,g){const lines=[],seq=[];const qs=questsToday(),now=qs.fi
   return {lines,seq}}
 function renderQuests(){const qs=questsToday();$('quests').innerHTML=qs.map(q=>`<div class="quest${q.g?' t'+q.g:''}${q.done?' done':''}"><div class="qi">${q.g?ico(q.g):q.ic?`<span style="font-size:30px">${q.ic}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'}</div><div><b>${esc(q.t)}</b><div class="t"><i style="width:${Math.min(100,100*q.have/q.need)}%"></i></div><span class="note">${Math.min(q.have,q.need)} / ${q.need}</span> · <span class="rw">${q.done?'Erledigt ✓':'+'+q.xp+' XP'}</span></div></div>`).join('');
   {const d=today(),Q=S.quests[d]||{},n=qs.filter(q=>q.done).length;$('quests').insertAdjacentHTML('beforeend',`<div class="quest chestq${Q.chest?' done open':''}"><div class="qi">${CHEST_SVG}</div><div><b>${Q.chest?'Tagestruhe geöffnet!':'Tagestruhe'}</b><div class="t"><i style="width:${100*n/qs.length}%"></i></div><span class="note">${n} / ${qs.length} Aufgaben</span> · <span class="rw">${Q.chest?(typeof Q.chest==='number'?'+'+Q.chest+' XP':'Episch-Drop')+' ✓':'Episch-Drop'}</span></div></div>`)}
-  renderWeek();{const n=qs.filter(q=>!q.done).length,b=$('ltBadge');if(b){b.textContent=n||'';b.style.display=n?'':'none'}}
+  renderWeek();{const n=qs.filter(q=>!q.done).length;['ptBadge','qBadge'].forEach(id=>{const b=$(id);if(b){b.textContent=n||'';b.style.display=n?'':'none'}})}
   const st=streak();$('streakTxt').textContent=st?`Du forschst seit ${st} ${st===1?'Tag':'Tagen'} am Stück. Ab 3 Tagen gibt es +25 % XP auf jeden Fang.`:'Fange heute eine Art, um deine Serie zu starten. Ab 3 Tagen gibt es +25 % XP.';
   const W=['So','Mo','Di','Mi','Do','Fr','Sa'];let h='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);h+=`<span class="${S.days[dstr(d)]?'on':''}" title="${W[d.getDay()]}">${S.days[dstr(d)]?flame(Math.max(1,st)):W[d.getDay()]}</span>`}$('week').innerHTML=h;$('streakBig').innerHTML=flame(st)+`<b>${st}</b><span>${st===1?'Tag':'Tage'} am Stück${st>=7?' · Stichflamme!':st>=3?' · +25 % XP':''}</span>`}
 
@@ -1726,7 +1840,7 @@ function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;i
 function phaseFlash(p){const el=$('duel');if(!el)return;const T={fight:['⚔️ ANGRIFF!','#ff4a3a'],ask:['❓ FRAGE!','#3d8bff'],answer:['🧠 ANTWORTEN!','#a64dff']}[p];if(!T)return;const d=document.createElement('div');d.className='pflash';d.style.setProperty('--pc',T[1]);d.innerHTML=`<b class="bst">${T[0]}</b>`;el.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.busy){box.innerHTML='';DUEL.uiKey='';setPhase('fight');return}
   {const el=$('duel');if(el&&el.dataset.phase!==s.phase&&s.status==='fight'){phaseFlash(s.phase)}setPhase(s.phase)}
-  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
+  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap,DUEL.xOpen].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
   const msg=$('dMsg');
   if(M.ready){box.innerHTML=`<button class="a3" disabled>Warte auf ${esc(O.name)} …</button>`;if(msg)msg.innerHTML=s.phase==='ask'?`Deine Frage ist gewählt. ${esc(O.name)} sucht noch eine Frage für dich aus …`:`Antwort abgegeben. ${esc(O.name)} überlegt noch …`;return}
   if(s.phase==='answer'&&s.q){const q=s.q;if(q.sci)wantImg(q.sci);const m=q.sci&&IMG[q.sci]&&IMG[q.sci].src;
@@ -1735,11 +1849,13 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     setTimeout(()=>refreshAllPhotos(box),0);
     return}
   if(s.phase==='ask'&&s.offers){const t=M.team[M.act],O2=O.team[O.act],mm=(EATS[t.g].includes(O2.g)?2:1)*(EATS[O2.g].includes(t.g)?.5:1);
-    if(msg)msg.innerHTML=`Welche Frage soll <b>${esc(O.name)}</b> beantworten? ${mm>1?`<span class="eff">${eats(t.g,O2.g)}: deine Treffer wirken doppelt!</span>`:mm<1?`<span class="weak">${eats(O2.g,t.g)}: Vorsicht, du bist hier im Nachteil.</span>`:''}`;
+    if(msg)msg.innerHTML=`${mm>1?`<span class="eff">${eats(t.g,O2.g)}: deine Treffer wirken doppelt!</span>`:mm<1?`<span class="weak">${eats(O2.g,t.g)}: Vorsicht, du bist hier im Nachteil.</span>`:'Wähle eine Frage aus.'}`;
     const free=(M.cards||[]).map((c,i)=>({c,i})).filter(x=>!x.c.used),others=M.team.map((x,i)=>({x,i})).filter(o=>o.x.hp>0&&o.i!==M.act);
+    const QL={img:['📷','Welche Art ist das?'],fact:['💡','Wissensfrage'],hab:['🏞️','Wo lebt es?']};
     box.innerHTML=`<div class="askp" style="grid-column:1/-1">
-      <div class="offers">${s.offers.map((o,k)=>`<button class="offer" data-offer="${k}">${o.sci?`<span class="othumb" data-pimg="${esc(o.sci)}"></span>`:`<span class="othumb oicon">${QT[o.type][0]}</span>`}<span class="ot">${QT[o.type][0]} ${QT[o.type][1]}</span><b>${esc(o.about)}</b><small>${esc(o.from)}</small><small class="sol">Lösung: ${esc(o.sol.length>70?o.sol.slice(0,68)+'…':o.sol)}</small></button>`).join('')}</div><div class="xhead">Zusätzlich (freiwillig): Naturkarte spielen oder Tier wechseln</div>${free.length||others.length?`<div class="extras">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''} title="${esc((CARDINFO[c.sci]||[''])[0])}">🌿 ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}${others.map(({x,i})=>`<button class="xchip sw${DUEL.selSwap===i?' on':''}" data-selswap="${i}">⇄ ${esc(x.de)}</button>`).join('')}</div>`:''}
-      ${DUEL.selCard>=0?`<p class="xnote">Naturkarte: ${esc((CARDINFO[(M.cards[DUEL.selCard]||{}).sci]||[''])[0])}</p>`:''}
+      <div class="asktitle">Tippe eine Frage an – <b>${esc(O.name)}</b> muss sie beantworten.${mm>1?` <span class="eff">${eats(t.g,O2.g)}: doppelter Schaden!</span>`:mm<1?` <span class="weak">${eats(O2.g,t.g)}: Vorsicht!</span>`:''}</div>
+      <div class="qpick">${s.offers.map((o,k)=>{const L=QL[o.type]||['❓','Frage'];return `<button class="qp" data-offer="${k}">${o.sci?`<span class="qpi" data-pimg="${esc(o.sci)}"></span>`:`<span class="qpi qpe">${L[0]}</span>`}<span class="qpl">${L[0]} ${L[1]}</span><b>${esc(o.about)}</b></button>`}).join('')}</div>
+      ${free.length||others.length?`<button class="xtog" data-xtog="1">${DUEL.xOpen?'▾':'▸'} Naturkarte oder Tier wechseln${DUEL.selCard>=0||DUEL.selSwap>=0?' <span class="xon">1 gewählt</span>':''}</button>${DUEL.xOpen?`<div class="extras">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}>🌿 ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}${others.map(({x,i})=>`<button class="xchip sw${DUEL.selSwap===i?' on':''}" data-selswap="${i}">⇄ ${esc(x.de)}</button>`).join('')}</div>${DUEL.selCard>=0?`<p class="xnote">${esc((CARDINFO[(M.cards[DUEL.selCard]||{}).sci]||[''])[0])}</p>`:''}`:''}`:''}
       </div>`;
     setTimeout(()=>refreshAllPhotos(box),0);return}
   box.innerHTML=''}
@@ -1783,13 +1899,11 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     await wait(e.t==='hit'||e.t==='faint'?1300:1050)}
   musDuck(false);if(!DUEL)return;DUEL.busy=false;duelRender(DUEL.s.status==='end');if(DUEL.s.status==='end'){fetchDuelRank();if(!DUEL.qd){DUEL.qd=1;duelQuest()}}}
 let quitAsk=0;function confirmQuit(){if(Date.now()-quitAsk<4000)return true;quitAsk=Date.now();toast('Nochmal tippen zum Aufgeben. Dann gewinnt dein Gegner.');return false}
-function duelResult(Q,you){return new Promise(res=>{const el=$('duel');if(!el)return res();const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_();
-  const card=(q,me)=>q?`<div class="rcard ${q.ok?'ok':'bad'}"><div class="rwho">${me?'Deine Antwort':esc(O.name)+' antwortet'}</div><div class="rbig">${q.ok?'✅':'❌'}</div><b>${q.ok?'Richtig!':'Falsch!'}</b>
-    <p class="rq">${esc(q.q||'')}</p><p class="ra">${q.chosen?`Antwort: <b>${esc(q.chosen)}</b>`:'<b>Keine Antwort – Zeit abgelaufen</b>'}</p>${q.ok?'':`<p class="rr">Richtig wäre: <b>${esc(q.right)}</b></p>`}
-    <div class="rcons">${q.ok?(me?'⚔️ Dein Tier greift an!':'⚔️ Sein Tier greift dich an!'):(me?'💥 Du wirst getroffen!':'💥 Dein Tier greift an!')}</div></div>`:'';
-  el.insertAdjacentHTML('beforeend',`<div class="rres" id="rRes"><h2 class="bst">Auswertung</h2><div class="rgrid">${card(mine,true)}${card(theirs,false)}</div><p class="rtap">Tippen zum Weiter</p></div>`);
-  sfx(mine&&mine.ok?'quest':'err');setTimeout(()=>{if(theirs)sfx(theirs.ok?'err':'quest')},500);
-  const ov=$('rRes');let done=false;const fin=()=>{if(done)return;done=true;ov.classList.add('go');setTimeout(()=>{ov.remove();res()},300)};ov.addEventListener('click',fin);setTimeout(fin,5200)})}
+function duelResult(Q,you){return new Promise(res=>{const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_();
+  const pop=(side,q)=>{if(!q)return;const m=$('mon-'+side);if(!m)return;const r=m.getBoundingClientRect(),d=document.createElement('div');d.className='qres '+(q.ok?'ok':'bad');d.innerHTML=`<b>${q.ok?'✅ Richtig':'❌ Falsch'}</b>${q.ok?'':`<small>${esc(q.right)}</small>`}`;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2300)};
+  pop('me',mine);setTimeout(()=>pop('op',theirs),250);
+  const msg=$('dMsg');if(msg)msg.innerHTML=`${mine?(mine.ok?'✅ Du hattest recht!':`❌ Du lagst falsch – richtig: <b>${esc(mine.right)}</b>`):''}<br>${theirs?(theirs.ok?`✅ ${esc(O.name)} wusste es.`:`❌ ${esc(O.name)} lag falsch.`):''}`;
+  sfx(mine&&mine.ok?'quest':'err');setTimeout(res,1900)})}
 function duelCardShow(e,mine){return new Promise(res=>{const el=$('duel');if(!el)return res();const info=CARDINFO[e.sci]||['',''],m=IMG[e.sci]&&IMG[e.sci].src,g=(BY.get(e.sci)||{g:'P'}).g;if(!m)wantImg(e.sci);
   el.insertAdjacentHTML('beforeend',`<div class="pcard ${mine?'mine':'theirs'} t${g}" id="pcard"><div class="pc-in"><div class="pc-who">${mine?'Deine Naturkarte':esc(DUEL.s.p[e.w].name)+' spielt'}</div><div class="pc-img" data-pimg="${esc(e.sci)}">${ico(g)}</div><b>${esc(e.card)}</b><div class="pc-fx">${esc(info[0])}</div><div class="pc-why">weil: ${esc(info[1])}</div></div></div>`);
   refreshAllPhotos($('pcard'));sfx('unlock');setTimeout(()=>{const c=$('pcard');c&&c.classList.add('go');setTimeout(()=>{c&&c.remove();res()},450)},2300)})}
@@ -1797,7 +1911,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='4.6';
+const APPVER='4.8';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2195,8 +2309,8 @@ function reward(p,q){
  if(hasAb('schatz')&&!S.days[today()])lines.push(['Schatzsucher · erster Fang heute',50]);
  if(newGroup)lines.push(['Neue Kategorie',150]);
  const d=today();S.days[d]=(S.days[d]||0)+1;
- const Q=S.quests[d]||(S.quests[d]={});(Q.f=Q.f||[]).push({g:s.g,rad:onRadar,nw:!had,al:albOf(sci).map(a=>a.id)});
- const QF=questFinish(Q,s.g);lines.push(...QF.lines);
+ const qb0=questsToday();const Q=S.quests[d]||(S.quests[d]={});(Q.f=Q.f||[]).push({g:s.g,rad:onRadar,nw:!had,al:albOf(sci).map(a=>a.id)});
+ const QF=questFinish(Q,s.g);lines.push(...QF.lines);{const qa=questsToday();qa.forEach(x=>{const b0=qb0.find(y=>y.id===x.id);if(b0&&!x.done&&x.have>b0.have)(window._qpop=window._qpop||[]).push(x)})}
  if(hasAb('glueck')&&Math.random()<.1){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Glückstreffer! Doppelte XP',t0])}
  const tot=lines.reduce((a,l)=>a+l[1],0);
  S.xp+=tot;S.groups[s.g]=1;S.finds[sci]=had?{...S.finds[sci],n:S.finds[sci].n+1}:{n:1,d};S.log.unshift({sci,d,xp:tot});S.log=S.log.slice(0,50);
@@ -2209,6 +2323,12 @@ function reward(p,q){
  if(m1>m0){const o=ordenList().find(x=>x.id===s.g);seq.push({g:s.g,snd:'medal',html:`<div class="kick" style="color:var(--gold)">Orden verdient!</div><div class="obig">${ordenSvg(o,1)}</div><div class="big" style="font-size:40px">${o.n}</div><p>Stufe <b>${OTIER[m1]}</b> für ${T[s.g][0]}</p>`,conf:150})}
  if(raidHit)seq.push({g:s.g,snd:'medal',html:`<div class="kick" style="color:var(--gold)">Schul-Raid geknackt!</div><div class="gicon" style="background:#e8572a;font-size:84px">🎯</div><div class="big" style="font-size:34px;color:#fff">Du hast die Raid-Art gefunden!</div><p>+300 XP für dich. Und die ganze Schule bekommt eine Belohnung, sobald dein Fund geteilt ist.</p>`,conf:220});
  albUp.forEach(([a,full])=>seq.push({g:s.g,snd:full?'medal':'unlock',html:`<div class="kick" style="color:var(--gold)">${full?'Album komplett!':'Album zur Hälfte voll!'}</div><div class="gicon" style="background:${a.c};font-size:84px">${a.e}</div><div class="big" style="font-size:36px;color:#fff">${esc(a.n)}</div><p>${full?'Du hast alle '+a.sp.length+' Arten dieses Lebensraums gefunden. +400 XP und ein goldenes Siegel im ArtenDex!':'Schon '+(albGot(a))+' von '+a.sp.length+' Arten. +100 XP'}</p>`,conf:full?220:100}));
+  {const tier=Math.min(4,(s.r||1)+(had?0:1)),lx=[0,25,50,100,200][tier],lt=[['⭐','+'+lx+' Bonus-XP']];S.xp+=lx;
+   if(Math.random()<[0,.25,.4,.65,1][tier]){const r=Math.max(0,Math.min(4,tier-1));giveDrop(r);lt.push(['💎',RAR[r][0]+'-Drop'])}
+   if(tier>=3){const pool=PINS[Math.min(4,tier-1)].filter(e=>!S.pins.includes(e));if(pool.length&&Math.random()<.4){const e=pool[Math.floor(Math.random()*pool.length)];S.pins.push(e);lt.push([e,'Neuer Pin'])}}
+   const TN=['','Holztruhe','Silbertruhe','Goldtruhe','Legendäre Truhe'][tier];
+   seq.splice(1,0,{g:s.g,snd:'appear',html:`<div class="kick">Fundtruhe!</div><div class="lchest t${tier} shk">${CHEST_SVG}</div><div class="big bst" style="font-size:38px;color:#fff">${TN}</div><p class="tap2">Tippe zum Öffnen!</p>`,conf:0},
+     {g:s.g,snd:tier>=3?'medal':'reward',html:`<div class="kick" style="color:var(--gold)">${TN} geöffnet!</div><div class="lchest t${tier} open"><div class="lrays"></div>${CHEST_SVG}</div><div class="loot">${lt.map((x,i)=>`<div style="animation-delay:${.3+i*.25}s"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`,conf:60+tier*40})}
  seq.push(...QF.seq);
  if(streak()>st0&&streak()>=2)seq.push({g:s.g,snd:'streak',html:`<div class="kick" style="color:var(--gold)">Serie verlängert!</div><div class="gicon" style="background:#2a1a08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:44px;font-weight:800;color:#ffcf33;line-height:1">${flame(streak()).replace('class="flame','style="width:96px;height:96px" class="flame')}${streak()}</div><div class="big" style="font-size:36px;color:#fff">Tage am Stück</div>${streak()>=3?'<p>Ab jetzt +25 % XP auf jeden Fang.</p>':'<p>Ab 3 Tagen gibt es +25 % XP.</p>'}`,conf:80});
  if(L1>L0)seq.push({g:s.g,snd:'level',html:`<div class="kick" style="color:var(--gold)">Level aufgestiegen!</div><div class="gicon" style="background:var(--xp);color:#151843;font-family:'Baloo 2';font-size:80px;font-weight:800">${L1}</div><div class="big" style="font-size:40px">${title(L1)}</div>`,conf:160});
@@ -2217,7 +2337,8 @@ function reward(p,q){
    if(newIt.length){const L=lookOf(S);seq.push({g:s.g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Neu für deine Figur!</div><svg viewBox="-16 -31 32 34" style="width:150px;height:160px;display:block;margin:8px auto">${avatarSvg(Object.assign({},L,{xp:undefined},newIt.some(([k])=>!['char','pet','aura'].includes(k))?{char:'figur'}:{},Object.fromEntries(newIt.map(([k,id])=>[k,id]))),'')}</svg><div class="big" style="font-size:30px;color:#fff">${newIt.map(([k,id])=>esc(OUT[k].it[id][0])).join(' · ')}</div><p>Im Profil unter „Forscher-Outfit“ anziehen.</p>`,conf:120})}}
  if(L1>L0)REW.filter(r=>r.l>L0&&r.l<=L1).forEach(r=>seq.push({g:s.g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Belohnung freigeschaltet!</div><div class="gicon" style="${r.k==='skin'?`background:radial-gradient(circle at 50% 60%,${SKINS[r.id].c[0]},${SKINS[r.id].c[1]});box-shadow:0 0 0 8px ${SKINS[r.id].c[2]},0 0 60px ${SKINS[r.id].c[2]}`:'background:var(--gold)'}">${r.k==='skin'?'':rewIcon(r).replace('width="30" height="30"','width="90" height="90"')}</div><div class="big" style="font-size:34px;color:#fff">${esc(r.n)}</div><p>${esc(r.d)}${r.k==='skin'?' – im Profil unter „Belohnungen“ anlegen.':''}</p>`,conf:140}));
  celebrate(seq,()=>{if(demo)toast('Demo-Spielstand: Fang nicht gespeichert. Starte mit deinem Klassen-Code.')})}
-function celebrate(seq,done){const c=$('cele');let i=0;musDuck(true);const done0=done;done=()=>{musDuck(false);done0&&done0()};
+function qPops(){const L=window._qpop||[];window._qpop=[];L.forEach((x,k)=>setTimeout(()=>{const d=document.createElement('div');d.className='qpop';d.innerHTML=`<span>🎯</span><div><small>Aufgabe</small><b>${esc(x.t)}</b><i><em style="width:${100*Math.min(1,x.have/x.need)}%"></em></i></div><strong>${Math.min(x.have,x.need)}/${x.need}</strong>`;document.body.appendChild(d);sfx('tick',2);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3100)},k*900))}
+function celebrate(seq,done){const c=$('cele');let i=0;musDuck(true);const done0=done;done=()=>{musDuck(false);setTimeout(qPops,250);done0&&done0()};
  const show=()=>{if(i>=seq.length){c.classList.add('hide');c.innerHTML='';done&&done();return}const st=seq[i++];
   c.className='cele t'+st.g+(st.q?' q'+st.q:'');c.innerHTML=`<div class="rays"></div><div class="in">${st.html}<p class="tap">${i<seq.length?'Tippe für mehr':'Tippe zum Weitersammeln'}</p></div>`;
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cols=['#ffcf33','#2fb36b','#3d9bff','#9b6bd6','#e8873a','#ffffff','#e46aa8'];for(let k=0;k<st.conf;k++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${cols[k%7]};--t:${2+Math.random()*2.5}s;--d:${Math.random()*.8}s;--dx:${(Math.random()-.5)*220}px;--rot:${Math.random()*900}deg`;c.appendChild(e)}}
@@ -2252,7 +2373,7 @@ async function showPlayer(key){open(`<h2>Sammlung</h2><p class="note">Lade …</
       <div class="pgrid">${items.map(s=>{const c=card({...s},1).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card');return S.finds[s.sci]||j.name===S.name?c:c.replace('<div class="tx">','<span class="miss2">fehlt dir</span><div class="tx">')}).join('')||'<p class="note">Noch keine Arten.</p>'}</div>`}
   catch(e){dlg.querySelector('.note').textContent=CFG.PROXY?'Sammlung gerade nicht erreichbar.':'Sammlungen gibt es in der Live-Version.'}}
 function renderAll(){try{const b=document.getElementById('sndMute');b&&b.setAttribute('aria-pressed',localStorage.getItem('artenquest.sndMute')==='1')}catch(e){}try{const m=document.getElementById('musTog');m&&m.setAttribute('aria-pressed',MUS.on)}catch(e){}
-applySkin();renderTop();renderDex();renderAlbums();renderMe();renderRewards();alertUI();updateNav();renderQuests();renderRadar()}
+applySkin();renderTop();renderDex();renderAlbums();renderLogbook();renderMe();renderRewards();alertUI();updateNav();renderQuests();renderRadar()}
 async function fetchSchoolGoal(){if(!CFG.PROXY||demo){renderGoal();return}try{const r=raidSp();SGD=await getJSON(`${CFG.PROXY}/aq/school?school=${encodeURIComponent(CFG.SCHOOL)}&raid=${encodeURIComponent(r?r.sci:'')}`)}catch(e){}renderGoal();renderWeek()}
 function renderGoal(){const b=$('goalBox');if(!b)return;if(!SGD){b.innerHTML=`<div class="gl"><span class="ge">🏆</span><div><h2>Schulziel</h2><p>${CFG.PROXY&&!demo?'Lade …':'Das gemeinsame Schulziel gibt es in der Live-Version mit deinem Klassen-Code.'}</p></div></div>`;return}
   const g=SGD.goal,n=SGD.species,pc=Math.min(100,100*n/g),done=n>=g;
@@ -2267,10 +2388,18 @@ function renderWeek(){const b=$('weekBox');if(!b)return;const w=wotw(),r=raidSp(
      ${fnd.length?`<p class="rf">🎯 Gefunden von ${fnd.slice(0,5).map(x=>esc(x.name)+(x.cls?' ('+esc(x.cls)+')':'')).join(', ')}${fnd.length>5?' und '+(fnd.length-5)+' weiteren':''}</p>`:'<p class="rf">Noch hat niemand die Raid-Art gefunden. Wirst du die oder der Erste?</p>'}
      ${mine?'<p class="rf ok">Du hast den Raid geknackt! ✓</p>':fnd.length?(claimed?'<p class="rf ok">Belohnung abgeholt ✓</p>':'<button class="btn" data-raidclaim>Belohnung abholen: +100 XP</button>'):''}</div>`:'');
   refreshAllPhotos(b)}
+function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entries(S.finds).map(([sci,f])=>({s:BY.get(sci)||sp(sci),f})).filter(x=>x.s&&!EXCLUDE.has(x.s.sci)).sort((a,b)=>String(b.f.d||'').localeCompare(String(a.f.d||''))||(b.f.n||1)-(a.f.n||1));
+  $('logNote').textContent=L.length?`${L.length} ${L.length==1?'Art':'Arten'} in deinem Logbuch. Tiere kämpfen im Duell für dich, Pflanzen werden zu Naturkarten. Tippe auf einen Eintrag für alle Infos.`:'Noch leer. Fotografiere mit dem runden Knopf unten eine Art – sie landet sofort hier.';
+  L.forEach(x=>wantImg(x.s.sci));
+  box.innerHTML=L.map(({s,f})=>{const an='BISMAW'.includes(s.g),d=an?dStats(s):null,card=CFX[s.sci]&&CARDINFO[s.sci];
+    const use=an?`<span class="lgd an">⚔️ ${d.max} LP · ${d.atk} Angriff${EATS[s.g]&&EATS[s.g].length?' · frisst '+EATS[s.g].map(x=>SH[x]).join(', '):''}${d.bonus?' · Forscher-Bonus +'+d.bonus+' %':''}</span>`:card?`<span class="lgd cd">🌿 Naturkarte: ${esc(CARDINFO[s.sci][0])}</span>`:`<span class="lgd kn">❓ Kommt in Wissensfragen im Duell vor</span>`;
+    const dt=f.d?new Date(f.d).toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'';
+    return `<button class="lgi t${s.g}" data-det="${esc(s.sci)}"><span class="lgp" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><span class="lgt"><b>${esc(s.de)}${DIMG.has(s.sci)?' <em>✨ Figur</em>':''}</b><small>${T[s.g]?T[s.g][0]:''} · ${f.n||1}× gefangen${dt?' · zuletzt '+dt:''}</small>${use}</span><span class="lgr">${stars(s.r||1)}</span></button>`}).join('');
+  refreshAllPhotos(box)}
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){document.body.dataset.view=v;if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
+function showView(v){document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -2291,7 +2420,9 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.invno){const c=t.dataset.invno;$('invBar')&&$('invBar').remove();duelSend('decline',{duel:c}).catch(()=>{});toast('Herausforderung abgelehnt.');return}
  if(t.id==='duelX2'){duelClose();return}
  if(t.dataset.rot){goLandscape();return}
- if(t.dataset.lt){const g=t.dataset.lt==='goals';$('lt-goals').classList.toggle('hide',!g);$('lt-rank').classList.toggle('hide',g);document.querySelectorAll('[data-lt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(g){fetchSchoolGoal()}sfx('tick',1);return}
+ if(t.dataset.xtog){if(DUEL){DUEL.xOpen=!DUEL.xOpen;duelActions(true)}return}
+ if(t.dataset.pt){['tasks','look','ord','rew','more'].forEach(k=>$('pt-'+k).classList.toggle('hide',k!==t.dataset.pt));document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(t.dataset.pt==='tasks')fetchSchoolGoal();if(t.dataset.pt==='rew')setTimeout(scrollPath,60);sfx('tick',1);return}
+ if(t.dataset.dtab){['log','all','hab'].forEach(k=>$('dx-'+k).classList.toggle('hide',k!==t.dataset.dtab));document.querySelectorAll('[data-dtab]').forEach(x=>x.setAttribute('aria-selected',x===t));sfx('tick',1);return}
  if(t.id==='dropBtn'){dropOpen();return}
  if(t.id==='dOrb'){dropTap();return}
  if(t.id==='emoBtn'){emoMenu();return}
