@@ -522,22 +522,75 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   .phasebar{margin:2px 12px}.phasebar .pi{font-size:20px}.phasebar b{font-size:15px}.phasebar small{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.pflash{animation-duration:.01s}.duel .mon.faint .dring{animation-duration:.3s}}
+
+/* ===== Kompakter Kopfbereich ===== */
+.top .wrap{gap:8px!important;padding-block:6px!important}
+.top .avatar{width:42px!important;height:42px!important}
+.top .avatar b{font-size:16px}
+.toprof{gap:9px!important}
+.toprof .who b{font-size:15.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toprof .who b::after{content:" ›";color:var(--gold)}
+.toprof .who small#tsub{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toprof .profhint{display:none!important}
+.top .pill{gap:4px}
+@media (max-width:380px){.top .sndb{width:34px;height:34px}.streak{font-size:13px}}
+/* ===== Radar: Karte ganz sichtbar ===== */
+.rad{gap:10px!important;padding-top:6px!important}
+.radar{min-height:280px!important}
+@media (max-width:899px){.rad .radwrap .note:last-child{display:none}}
+/* ===== Navigation: Bereiche hervorheben, Kamera dezenter ===== */
+.nav .in{grid-template-columns:1fr 1fr 70px 1fr 1fr!important;height:66px!important;padding:0 4px}
+.nav .lensbtn{width:56px!important;height:56px!important;margin:-14px auto 0!important;box-shadow:0 4px 0 #0007,0 0 0 3px #ffffff22!important}
+.nav button[data-v]{gap:2px!important;font-size:11.5px!important;font-weight:800;color:#c9cbf0!important;min-height:58px}
+.nav button[data-v=radar]{--tc:#2ec5e8}.nav button[data-v=dex]{--tc:#ff4a6a}.nav button[data-v=duel]{--tc:#ff9d2e}.nav button[data-v=quest]{--tc:#4f8bff}
+.nav button[data-v] svg{width:38px!important;height:30px!important;padding:4px 8px;border-radius:12px;color:var(--tc)!important;background:color-mix(in srgb,var(--tc) 20%,transparent);transition:background .2s,transform .2s}
+.nav button[data-v][aria-current=page]{color:#fff!important}
+.nav button[data-v][aria-current=page] svg{background:var(--tc);color:#fff!important;transform:translateY(-2px);box-shadow:0 3px 0 #0006}
+/* ===== Profil auf schmalen Handys untereinander ===== */
+@media (max-width:440px){
+  .phero{grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:10px!important}
+  .phero .pava{width:min(150px,44vw)}
+  .phero .pinfo{width:100%}
+  .phero .ptitle{margin-inline:auto}
+  .pnext{text-align:left}
+}
+.pnext b{overflow-wrap:anywhere}
+/* ===== Startbildschirm: nichts überlappt ===== */
+.splash{display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:calc(34px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(120% 90% at 50% 40%,#3b2a9e,#0c0b2e 72%)!important;overflow-y:auto}
+.sp-main{flex:1 0 auto;align-content:center;padding:8px!important}
+.sp-logo{width:min(170px,40vw,24vh)!important}
+.sp-title{font-size:clamp(34px,10vw,56px)!important}
+.sp-sub{margin:4px 0 14px!important;color:#d9dbf7!important}
+.sp-tip{position:relative!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;margin-top:10px!important;font-size:13px!important;color:#c9cbf0!important}
+.sp-ver{color:#c9cbf0!important}
+.sp-rings i{border-color:#7ad7ff!important}
+.sp-tease{font-size:15px!important}
+.sp-go{min-height:56px!important;font-size:22px!important}
+.sgoal .ge{flex:none;font-size:44px!important}.sgoal .gl>div{min-width:0}.sgbar .mk{z-index:1}.sgbar b{z-index:2}
+
+/* ===== Ausgeschnittene Tierfiguren im Duell ===== */
+.duel .mon.fig .dfig{position:absolute;left:-18%;width:136%;bottom:2%;height:128%;object-fit:contain;object-position:center bottom;z-index:1;pointer-events:none}
+.duel .mon.fig.me .dfig{filter:drop-shadow(0 0 10px #4fd1ffaa) drop-shadow(0 8px 6px #0008)}
+.duel .mon.fig.op .dfig{filter:drop-shadow(0 0 10px #ff5a6aaa) drop-shadow(0 8px 6px #0008)}
+.duel .mon.fig.faint .dfig{animation:dfall 1.2s cubic-bezier(.5,-.4,.9,.5) forwards}
+.duel .mon.fig.hit .dfig{filter:brightness(2.4) drop-shadow(0 0 14px #fff)}
+.duel .mon.fig::after{bottom:-8%!important}
 </style>
 </head>
 <body>
 <div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="ArtenQuest lädt">
  <div class="sp-rings"><i></i><i></i><i></i></div><div class="sp-leaves"><i style="left:2%;animation-delay:0.0s;animation-duration:7s"></i><i style="left:25%;animation-delay:0.7s;animation-duration:8s"></i><i style="left:48%;animation-delay:1.4s;animation-duration:9s"></i><i style="left:71%;animation-delay:2.1s;animation-duration:10s"></i><i style="left:94%;animation-delay:2.8s;animation-duration:7s"></i><i style="left:21%;animation-delay:3.5s;animation-duration:8s"></i><i style="left:44%;animation-delay:4.2s;animation-duration:9s"></i><i style="left:67%;animation-delay:4.9s;animation-duration:10s"></i><i style="left:90%;animation-delay:5.6s;animation-duration:7s"></i></div>
  <div class="sp-main">
-  <svg class="sp-logo" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="spg" cx="50%" cy="45%"><stop offset="0" stop-color="#2f8a55"/><stop offset="1" stop-color="#0b2a1c"/></radialGradient><linearGradient id="spw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dff9a" stop-opacity="0"/><stop offset="1" stop-color="#7dff9a" stop-opacity=".7"/></linearGradient><clipPath id="spc"><circle cx="100" cy="100" r="78"/></clipPath></defs>
+  <svg class="sp-logo" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="spg" cx="50%" cy="45%"><stop offset="0" stop-color="#5a4bd6"/><stop offset="1" stop-color="#1a1250"/></radialGradient><linearGradient id="spw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ad7ff" stop-opacity="0"/><stop offset="1" stop-color="#7ad7ff" stop-opacity=".75"/></linearGradient><clipPath id="spc"><circle cx="100" cy="100" r="78"/></clipPath></defs>
    <circle cx="100" cy="100" r="92" fill="#ffcf33"/><circle cx="100" cy="100" r="84" fill="#0d2430"/><circle cx="100" cy="100" r="78" fill="url(#spg)"/>
-   <g clip-path="url(#spc)" fill="none" stroke="#7dff9a" stroke-opacity=".35"><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="52"/><path d="M100 22v156M22 100h156"/>
+   <g clip-path="url(#spc)" fill="none" stroke="#7ad7ff" stroke-opacity=".4"><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="52"/><path d="M100 22v156M22 100h156"/>
     <path class="sp-sweep" d="M100 100L100 22A78 78 0 0 1 167.5 61Z" fill="url(#spw)" stroke="none"/></g>
    <g class="sp-blips"><circle cx="138" cy="70" r="6" fill="#ffcf33"/><circle cx="70" cy="128" r="5" fill="#4aa8ff"/><circle cx="62" cy="64" r="4.5" fill="#c070ff"/></g>
    <g class="sp-leaf"><path d="M100 58C128 70 134 104 116 126C106 138 90 140 80 134C80 104 86 76 100 58Z" fill="#fff" stroke="#0d2430" stroke-width="5" stroke-linejoin="round"/><path d="M82 132C92 112 100 96 112 84" stroke="#0d2430" stroke-width="5" stroke-linecap="round" fill="none"/></g>
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 4.2 · 16.12.2026</p>
+  <p class="sp-ver">Version 4.4 · 16.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1283,7 +1336,7 @@ function streak(){let n=0,skip=0;const d=new Date(),prot=hasAb('schutz');if(!S.d
 
 // ===== Kopfzeile, ArtenDex, Profil =====
 let dT='all',dF='all',dNow=false;
-function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');$('tsub').textContent=title(L.l)+' · '+L.cur+' / '+L.nxt+' XP';const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]));db.style.setProperty('--rc',RAR[mx][1])}}
+function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');$('tsub').textContent=L.cur+' / '+L.nxt+' XP';const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]));db.style.setProperty('--rc',RAR[mx][1])}}
 // ===== Fotos von Wikipedia / Wikimedia Commons =====
 const IMG_KEY='artenquest.img3';let IMG={};const ALT={};try{localStorage.removeItem('artenquest.img');localStorage.removeItem('artenquest.img2');const o=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');for(const k in o){const v=o[k];if(v&&v.src){IMG[k]=v;if(v.alt)ALT[v.src]=v.alt}else if(v&&v.none&&Date.now()-v.t<3*864e5)IMG[k]=null}}catch(e){}
 const imgFail={};
@@ -1528,7 +1581,7 @@ function renderOnline(){const box=$('onlineList');if(!box||!ONL)return;
   $('onlineNote').textContent=ONL.length?'Tippe auf eine Person, um sie herauszufordern. Die Liste aktualisiert sich von selbst.':'Gerade ist niemand sonst online. Wer ArtenQuest geöffnet hat, erscheint hier.';
   box.innerHTML=ONL.map(p=>`<button class="ol" data-chal="${esc(p.pid)}" data-cname="${esc(p.name)}" ${p.busy?'disabled':''}><span class="olf"><img src="v3-char-${CHAR[p.char]?p.char:'wanderer'}-face.webp" alt=""></span><span class="oln"><b>${esc(p.name)}</b><small>${p.cls?'Klasse '+esc(p.cls)+' · ':''}Stufe ${p.stage} ${'★'.repeat(p.stage)}</small></span><span class="olb">${p.busy?'im Duell':'Herausfordern'}</span></button>`).join('')}
 async function duelPing(){if(demo||!CFG.PROXY||!S.code)return;try{const r=await fetch(`${CFG.PROXY}/aq/duel/ping`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,char:lookOf(S).char,stage:stageOf(myCount()),busy:!!DUEL})});if(!r.ok)return;const j=await r.json();INV=(j.invites||[]).filter(x=>!invSeen[x.code]);showInvite()}catch(e){}}
-lockOri('portrait');setInterval(duelPing,10000);setTimeout(duelPing,5000);setTimeout(fetchSchoolGoal,3000);
+lockOri('portrait');setTimeout(fitRadar,400);setTimeout(fitRadar,1500);setInterval(duelPing,10000);setTimeout(duelPing,5000);setTimeout(fetchSchoolGoal,3000);
 function showInvite(){if(DUEL||$('invBar')||!INV.length)return;const x=INV[0];invSeen[x.code]=1;sfx('medal');try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}
   document.body.insertAdjacentHTML('beforeend',`<div class="invbar" id="invBar" role="alertdialog" aria-label="Herausforderung"><span class="olf"><img src="v3-char-${CHAR[x.char]?x.char:'wanderer'}-face.webp" alt=""></span><div><b>⚔️ ${esc(x.name)} fordert dich heraus!</b><small>${x.cls?'Klasse '+esc(x.cls)+' · ':''}Stufe ${x.stage}</small><div class="btns"><button class="btn" data-invok="${x.code}" data-invname="${esc(x.name)}">Annehmen</button><button class="btn2" data-invno="${x.code}">Ablehnen</button></div></div></div>`);
   setTimeout(()=>{const b=$('invBar');b&&b.remove()},110000)}
@@ -1571,6 +1624,9 @@ function duelTrophies(win,draw){if(DUEL.T)return DUEL.T;const T={d:0,tot:S.tro||
   if(seq.length)window._pendCele=[...(window._pendCele||[]),...seq];save();renderTop();if(!$('v-duel').classList.contains('hide'))renderTrophy();return DUEL.T=T}
 function vpReset(){const m=document.querySelector('meta[name=viewport]');if(!m)return;const c='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';m.setAttribute('content',c+', minimum-scale=1');setTimeout(()=>m.setAttribute('content',c),300);window.scrollTo(0,window.scrollY)}
 addEventListener('orientationchange',()=>setTimeout(vpReset,250));try{screen.orientation&&screen.orientation.addEventListener('change',()=>setTimeout(vpReset,250))}catch(e){}
+function fitRadar(){const r=$('radar'),v=$('v-radar');if(!r||!v||v.classList.contains('hide'))return;const nav=document.querySelector('.nav .in');const top=r.getBoundingClientRect().top+scrollY;const navTop=nav?nav.getBoundingClientRect().top+scrollY:innerHeight;
+  const wide=innerWidth>=900;const want=wide?Math.min(720,innerHeight-top-24):Math.max(300,Math.round(navTop-top-8));if(Math.abs(r.getBoundingClientRect().height-want)>4)r.style.height=want+'px'}
+addEventListener('resize',()=>setTimeout(fitRadar,120));
 function lockOri(k){try{const o=screen.orientation;if(o&&o.lock)o.lock(k).catch(()=>{})}catch(e){}}
 // Pins im Duell
 function emoMenu(){const old=$('emoPop');if(old){old.remove();return}const b=$('emoBtn');if(!b)return;const r=b.getBoundingClientRect();
@@ -1608,7 +1664,8 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if(old.status==='wait'&&j.status==='fight'){DUEL.shownLog=0;duelIntro();return}
   if(j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
-function monHTML(t,side){wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
+const DIMG=new Set(["Aeshna cyanea", "Aglais io", "Aglais urticae", "Apis mellifera", "Apus apus", "Araneus diadematus", "Bombus terrestris", "Bufo bufo", "Buteo buteo", "Cepaea nemoralis", "Chrysoperla carnea", "Coccinella septempunctata", "Columba palumbus", "Corvus corone", "Cyanistes caeruleus", "Dendrocopos major", "Episyrphus balteatus", "Erinaceus europaeus", "Erithacus rubecula", "Falco tinnunculus", "Fringilla coelebs", "Gonepteryx rhamni", "Harmonia axyridis", "Helix pomatia", "Ichthyosaura alpestris", "Lacerta agilis", "Lissotriton vulgaris", "Macroglossum stellatarum", "Oryctolagus cuniculus", "Parus major", "Passer domesticus", "Pholcus phalangioides", "Pica pica", "Pipistrellus pipistrellus", "Porcellio scaber", "Prunella modularis", "Pyrrhocoris apterus", "Rana temporaria", "Sciurus vulgaris", "Strix aluco", "Talpa europaea", "Troglodytes troglodytes", "Turdus merula", "Vulpes vulpes"]);
+function monHTML(t,side){if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
 const faceOf=c=>`<img src="v3-char-${CHAR[c]?c:'wanderer'}-face.webp" alt="">`;
@@ -1704,7 +1761,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='4.2';
+const APPVER='4.4';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2177,7 +2234,7 @@ function renderWeek(){const b=$('weekBox');if(!b)return;const w=wotw(),r=raidSp(
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){document.body.dataset.view=v;if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
+function showView(v){document.body.dataset.view=v;if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
