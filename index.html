@@ -575,6 +575,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 .duel .mon.fig.faint .dfig{animation:dfall 1.2s cubic-bezier(.5,-.4,.9,.5) forwards}
 .duel .mon.fig.hit .dfig{filter:brightness(2.4) drop-shadow(0 0 14px #fff)}
 .duel .mon.fig::after{bottom:-8%!important}
+.rothint{width:calc(100% - 24px);border:0;min-height:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -590,7 +591,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 4.4 · 16.12.2026</p>
+  <p class="sp-ver">Version 4.5 · 16.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1581,7 +1582,7 @@ function renderOnline(){const box=$('onlineList');if(!box||!ONL)return;
   $('onlineNote').textContent=ONL.length?'Tippe auf eine Person, um sie herauszufordern. Die Liste aktualisiert sich von selbst.':'Gerade ist niemand sonst online. Wer ArtenQuest geöffnet hat, erscheint hier.';
   box.innerHTML=ONL.map(p=>`<button class="ol" data-chal="${esc(p.pid)}" data-cname="${esc(p.name)}" ${p.busy?'disabled':''}><span class="olf"><img src="v3-char-${CHAR[p.char]?p.char:'wanderer'}-face.webp" alt=""></span><span class="oln"><b>${esc(p.name)}</b><small>${p.cls?'Klasse '+esc(p.cls)+' · ':''}Stufe ${p.stage} ${'★'.repeat(p.stage)}</small></span><span class="olb">${p.busy?'im Duell':'Herausfordern'}</span></button>`).join('')}
 async function duelPing(){if(demo||!CFG.PROXY||!S.code)return;try{const r=await fetch(`${CFG.PROXY}/aq/duel/ping`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,char:lookOf(S).char,stage:stageOf(myCount()),busy:!!DUEL})});if(!r.ok)return;const j=await r.json();INV=(j.invites||[]).filter(x=>!invSeen[x.code]);showInvite()}catch(e){}}
-lockOri('portrait');setTimeout(fitRadar,400);setTimeout(fitRadar,1500);setInterval(duelPing,10000);setTimeout(duelPing,5000);setTimeout(fetchSchoolGoal,3000);
+setTimeout(fitRadar,400);setTimeout(fitRadar,1500);setInterval(duelPing,10000);setTimeout(duelPing,5000);setTimeout(fetchSchoolGoal,3000);
 function showInvite(){if(DUEL||$('invBar')||!INV.length)return;const x=INV[0];invSeen[x.code]=1;sfx('medal');try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}
   document.body.insertAdjacentHTML('beforeend',`<div class="invbar" id="invBar" role="alertdialog" aria-label="Herausforderung"><span class="olf"><img src="v3-char-${CHAR[x.char]?x.char:'wanderer'}-face.webp" alt=""></span><div><b>⚔️ ${esc(x.name)} fordert dich heraus!</b><small>${x.cls?'Klasse '+esc(x.cls)+' · ':''}Stufe ${x.stage}</small><div class="btns"><button class="btn" data-invok="${x.code}" data-invname="${esc(x.name)}">Annehmen</button><button class="btn2" data-invno="${x.code}">Ablehnen</button></div></div></div>`);
   setTimeout(()=>{const b=$('invBar');b&&b.remove()},110000)}
@@ -1627,7 +1628,9 @@ addEventListener('orientationchange',()=>setTimeout(vpReset,250));try{screen.ori
 function fitRadar(){const r=$('radar'),v=$('v-radar');if(!r||!v||v.classList.contains('hide'))return;const nav=document.querySelector('.nav .in');const top=r.getBoundingClientRect().top+scrollY;const navTop=nav?nav.getBoundingClientRect().top+scrollY:innerHeight;
   const wide=innerWidth>=900;const want=wide?Math.min(720,innerHeight-top-24):Math.max(300,Math.round(navTop-top-8));if(Math.abs(r.getBoundingClientRect().height-want)>4)r.style.height=want+'px'}
 addEventListener('resize',()=>setTimeout(fitRadar,120));
-function lockOri(k){try{const o=screen.orientation;if(o&&o.lock)o.lock(k).catch(()=>{})}catch(e){}}
+function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}catch(e){}}
+// Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
+async function goLandscape(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){toast('Dreh dein Handy einfach quer. Falls nichts passiert: „Automatisch drehen“ in den Handy-Einstellungen einschalten.')}}
 // Pins im Duell
 function emoMenu(){const old=$('emoPop');if(old){old.remove();return}const b=$('emoBtn');if(!b)return;const r=b.getBoundingClientRect();
   document.body.insertAdjacentHTML('beforeend',`<div class="emopop" id="emoPop" style="top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px">${myPins().map(e=>`<button data-emo="${e}">${e}</button>`).join('')}<small>${(S.pins||[]).length?'':'Mehr Pins gibt es im Trophäenpfad und in Natur-Drops.'}</small></div>`)}
@@ -1664,7 +1667,7 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if(old.status==='wait'&&j.status==='fight'){DUEL.shownLog=0;duelIntro();return}
   if(j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
-const DIMG=new Set(["Aeshna cyanea", "Aglais io", "Aglais urticae", "Apis mellifera", "Apus apus", "Araneus diadematus", "Bombus terrestris", "Bufo bufo", "Buteo buteo", "Cepaea nemoralis", "Chrysoperla carnea", "Coccinella septempunctata", "Columba palumbus", "Corvus corone", "Cyanistes caeruleus", "Dendrocopos major", "Episyrphus balteatus", "Erinaceus europaeus", "Erithacus rubecula", "Falco tinnunculus", "Fringilla coelebs", "Gonepteryx rhamni", "Harmonia axyridis", "Helix pomatia", "Ichthyosaura alpestris", "Lacerta agilis", "Lissotriton vulgaris", "Macroglossum stellatarum", "Oryctolagus cuniculus", "Parus major", "Passer domesticus", "Pholcus phalangioides", "Pica pica", "Pipistrellus pipistrellus", "Porcellio scaber", "Prunella modularis", "Pyrrhocoris apterus", "Rana temporaria", "Sciurus vulgaris", "Strix aluco", "Talpa europaea", "Troglodytes troglodytes", "Turdus merula", "Vulpes vulpes"]);
+const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata"]);
 function monHTML(t,side){if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
@@ -1686,7 +1689,7 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
      <p style="font-size:16px;margin:0">${win?`Du hast ${esc(O.name)} besiegt.`:draw?'Beide Teams sind gleich stark.':`${esc(O.name)} hat gewonnen. Fang mehr Arten und trainiere dein Team!`}</p><p class="note" style="color:#d9dbf7;margin:0">${s.log.length&&s.log[s.log.length-1].why&&s.log[s.log.length-1].why!=='besiegt'?'Grund: '+esc(s.log[s.log.length-1].why):''}</p>
      <div class="btns"><button class="btn bsbtn" id="duelDone">Weiter</button><button class="btn2" id="duelRank">Duell-Rangliste</button></div></div>`;
     const c=el.querySelector('[data-cnt]');if(c&&!DUEL.cnted){DUEL.cnted=1;const a=+c.dataset.from,b=+c.dataset.cnt,t0=performance.now();setTimeout(()=>{if(b!==a)sfx(b>a?'reward':'err');const st=()=>{const k=Math.min(1,(performance.now()-t0-600)/900);c.textContent=Math.round(a+(b-a)*Math.max(0,k));if(k<1)requestAnimationFrame(st)};st()},600)}else if(c)c.textContent=c.dataset.cnt;return}
-  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell aufgeben">×</button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button><button class="btn2" id="duelHelp3" style="min-height:36px;font-size:13px;padding:0 12px">Wer frisst wen?</button></span></div><div class="rothint">📱↻ Dreh dein Handy für die Arena-Ansicht</div>
+  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell aufgeben">×</button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button><button class="btn2" id="duelHelp3" style="min-height:36px;font-size:13px;padding:0 12px">Wer frisst wen?</button></span></div><button class="rothint" data-rot="1">📱↻ Tippen oder drehen: Arena-Ansicht</button>
     <div class="d-field arena"><div class="fighter me"><div class="who">Du</div>${monHTML(M.team[M.act],'me')}${plateHTML(M,'me')}</div><div class="vsb">VS</div><div class="fighter op"><div class="who">${esc(O.name)}</div>${monHTML(O.team[O.act],'op')}${plateHTML(O,'op')}</div></div>
     <div class="d-mid"><div class="phasebar" id="dPhase"></div><div class="timer"><i id="dTimer"></i></div><div class="d-msg" id="dMsg">Das Duell beginnt!</div></div><div class="d-act" id="dAct"></div>`}
   else{$('plate-op').outerHTML=plateHTML(O,'op');$('plate-me').outerHTML=plateHTML(M,'me');const mo=$('mon-op'),mm=$('mon-me');if(mo.dataset.sci!==O.team[O.act].sci){mo.outerHTML=monHTML(O.team[O.act],'op');$('mon-op').classList.add('enter')}if(mm.dataset.sci!==M.team[M.act].sci){mm.outerHTML=monHTML(M.team[M.act],'me');$('mon-me').classList.add('enter')}}
@@ -1761,7 +1764,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='4.4';
+const APPVER='4.5';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2254,6 +2257,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.invok){const c=t.dataset.invok,n=t.dataset.invname;$('invBar')&&$('invBar').remove();duelPick(true,{code:c,name:n});return}
  if(t.dataset.invno){const c=t.dataset.invno;$('invBar')&&$('invBar').remove();duelSend('decline',{duel:c}).catch(()=>{});toast('Herausforderung abgelehnt.');return}
  if(t.id==='duelX2'){duelClose();return}
+ if(t.dataset.rot){goLandscape();return}
  if(t.id==='dropBtn'){dropOpen();return}
  if(t.id==='dOrb'){dropTap();return}
  if(t.id==='emoBtn'){emoMenu();return}
