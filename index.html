@@ -731,7 +731,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   background:linear-gradient(160deg,#2b2b2b,#0d0d0d);border:2px solid #000;box-shadow:0 10px 24px #000b,inset 0 0 0 2px #6b6b6b;color:#1a1300;font-weight:400;
   transform:translateX(calc(var(--k) * 58%)) translateY(var(--y)) rotate(calc(var(--k) * 12deg));transform-origin:50% 110%;transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s;animation:deal .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc((var(--k) + 1) * .12s)}
 @keyframes deal{from{transform:translateY(120%) rotate(0) scale(.6);opacity:0}}
-.mcard:hover,.mcard:focus-visible{transform:translateX(calc(var(--k) * 58%)) translateY(-18px) rotate(calc(var(--k) * 6deg)) scale(1.06);z-index:3;box-shadow:0 18px 34px #000c,0 0 0 3px var(--fc),inset 0 0 0 2px #6b6b6b}
+.mcard:focus-visible{transform:translateX(calc(var(--k) * 58%)) translateY(-18px) rotate(calc(var(--k) * 6deg)) scale(1.06);z-index:3;box-shadow:0 18px 34px #000c,0 0 0 3px var(--fc),inset 0 0 0 2px #6b6b6b}
 .mcard>*{position:relative}
 .mtitle{display:flex;justify-content:space-between;align-items:center;gap:4px;background:linear-gradient(#f4ead2,#d8c9a3);border:2px solid #000;border-radius:7px 7px 4px 4px;padding:2px 6px;font:800 clamp(11px,3.1vw,14px)/1.1 "Baloo 2";text-align:left;box-shadow:0 0 0 2px var(--fc)}
 .mtitle i{font-style:normal;font-size:clamp(12px,3.4vw,16px)}
@@ -981,6 +981,168 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 .fxv{position:absolute;inset:0;pointer-events:none;z-index:40;box-shadow:inset 0 0 90px 20px #ffcf33aa;animation:fxv .7s ease-out forwards}.fxv.crit{box-shadow:inset 0 0 120px 40px #ff2a2acc}
 @keyframes fxv{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.fxs,.fxp{display:none}}
+
+/* ===== v6.0 Duell: feste Bottom-Sheets im Hochformat ===== */
+.hand.out,.qov.out{opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s}
+@media not ((orientation:landscape) and (max-height:560px)){
+ #hand,#qov{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:auto!important;max-height:calc(100% - 50px);display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(180deg,#1b1450,#0d0b2e 40%)!important;border-radius:24px 24px 0 0;border-top:2px solid #ffffff2a;box-shadow:0 -12px 30px #000a;z-index:30;overflow:hidden!important}
+ #hand .hhead{flex:none;display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+ #hand .hhead b{font:800 16px/1.2 Nunito,system-ui!important}
+ #hand .fan{--w0:min(31vw,21vh,150px);flex:none!important;height:calc(var(--w0) * 1.42 + 26px)!important;width:100%;margin:2px 0}
+ #hand .fan .mcard{--w:var(--w0)!important}
+ #hand .playbtn{flex:none;margin:0!important;min-height:42px!important}
+ #hand .hx{flex:none}
+ #hand .htimer,#qov .htimer{flex:none;width:100%;margin:2px 0 0}
+ #qov{max-height:calc(100% - 46px)}
+}
+/* Frage-Karte */
+.qs{position:relative;width:min(100%,420px);display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:16px;background:linear-gradient(160deg,var(--fc2),var(--fc) 55%,#1a1300);box-shadow:0 0 0 2px #111,0 0 0 4px #d9b65c,0 10px 26px #000a;min-height:0}
+.qs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff2a 47%,transparent 60%);background-size:250% 100%;animation:cshine 4.5s ease-in-out infinite}
+.qs.foil{box-shadow:0 0 0 2px #111,0 0 0 4px #ff9be6,0 0 20px #ff7ad9aa,0 10px 26px #000a}
+.qs.incoming{animation:qin .6s cubic-bezier(.2,1.1,.3,1) both}
+.qs-h{display:flex;align-items:center;gap:7px;background:linear-gradient(#fbf3dc,#e9dbb3);border-radius:9px;padding:5px 9px;color:#1a1300;box-shadow:inset 0 0 0 1px #0005}
+.qs-h b{font:800 16px/1.15 'Baloo 2',Georgia,serif;flex:1;min-width:0}
+.qs-h small{font:700 11px/1.1 Nunito;color:#5a4a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.qs-ic{font-size:18px}
+.qs-art{height:min(26vh,190px);border-radius:10px;overflow:hidden;background:#0004;display:grid;place-items:center;font-size:40px;box-shadow:inset 0 0 0 2px #0007,inset 0 0 18px #0008}
+.qs-art img{width:100%;height:100%;object-fit:cover}
+.qs-q{display:flex;gap:8px;align-items:center;background:#fffaf0;border-radius:9px;padding:7px 9px;color:#1a1300;font:700 14.5px/1.3 Nunito,system-ui;box-shadow:inset 0 0 0 1px #0004;hyphens:auto;overflow-wrap:anywhere}
+.qs-th{width:46px;height:46px;flex:none;border-radius:8px;overflow:hidden;background:#0002;display:grid;place-items:center;font-size:22px}
+.qs-th img{width:100%;height:100%;object-fit:cover}
+.qs-a{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qs-a.one{grid-template-columns:1fr}
+.qs-a button{display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 8px;border-radius:10px;background:#fffdf4;border:2px solid #1a1300;box-shadow:0 3px 0 #1a1300;color:#1a1300;font:800 13.5px/1.2 Nunito,system-ui;text-align:left;hyphens:auto;overflow-wrap:anywhere;cursor:pointer}
+.qs-a.sm button{font-size:12.5px;min-height:38px}
+.qs-a button i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--fc);color:#fff;font:800 12px Nunito;font-style:normal}
+.qs-a button span{min-width:0}
+.qs-a button:active,.qs-a button.pick{background:#ffcf33;transform:translateY(2px);box-shadow:0 1px 0 #1a1300}
+@media (orientation:landscape) and (max-height:560px){
+ .qs{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr auto;gap:6px;width:100%;height:100%}
+ .qs-h{grid-column:1/-1}.qs-art{grid-row:2/4;height:auto}.qs:not(.isimg) .qs-q{grid-column:1/-1}.qs:not(.isimg) .qs-a{grid-column:1/-1}
+ .qs.isimg .qs-a{grid-column:2;grid-row:2/4;align-content:center;grid-template-columns:1fr}
+ .qs-a button{min-height:34px;font-size:12.5px}
+ .qs-q{font-size:13px}
+}
+/* Auswertung */
+.rbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;width:min(88vw,380px);display:grid;gap:8px;padding:12px;border-radius:20px;background:#0f0c33f2;border:2px solid #ffffff30;box-shadow:0 14px 40px #000c;animation:rin .35s cubic-bezier(.2,1.4,.4,1) both}
+.rbox.out{animation:rout .3s forwards}
+@keyframes rin{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}@keyframes rout{to{transform:translate(-50%,-50%) scale(.9);opacity:0}}
+.rh{text-align:center;font-size:20px;color:#ffe066;letter-spacing:.04em}
+.rr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;color:#fff}
+.rr.ok{background:linear-gradient(90deg,#1f8f4e,#1f8f4e55)}.rr.bad{background:linear-gradient(90deg,#b8322a,#b8322a55)}
+.rr .ri{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 24px/1 Nunito;background:#fff;color:#1f8f4e}.rr.bad .ri{color:#b8322a}
+.rr .rt{display:grid;gap:1px;min-width:0}.rr b{font:800 16px/1.2 Nunito}.rr small{font:700 13px/1.25 Nunito;color:#fff}.rr em{font-style:normal;color:#ffe066}
+.rbox.nk .nkr{display:flex;gap:10px;align-items:center;color:#fff}.nki{width:56px;height:56px;flex:none;border-radius:12px;overflow:hidden;background:#0004;display:grid;place-items:center;font-size:26px}.nki img{width:100%;height:100%;object-fit:cover}
+.rbox.nk b{font:800 16px Nunito;display:block}.rbox.nk small{font:700 13px/1.3 Nunito;color:#d9dbf7}
+.qres{display:none!important}
+
+/* ===== v6.0 Aufräumen ===== */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none}
+.toprof,.toprof:active,.toprof:focus{background:none!important;box-shadow:none!important;outline:none}
+.toprof:active .avatar{transform:scale(.9);transition:transform .1s}
+.toprof .avatar{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.toprof:focus-visible .avatar{outline:3px solid var(--gold);outline-offset:3px;border-radius:50%}
+h1,h2,h3{line-height:1.18;overflow-wrap:anywhere}
+.bst{line-height:1.12}
+.note,p,small,li{overflow-wrap:anywhere}
+.tips{margin:6px 0 10px;padding:0;list-style:none;display:grid;gap:8px}.tips li{background:#ffffff0d;border-radius:12px;padding:9px 11px;line-height:1.35}.tips b{display:block;margin-bottom:2px}
+.hx2 summary{cursor:pointer;font-weight:800;padding:8px 0}.hx2 p{line-height:1.4;margin:6px 0}
+/* Drops & Rucksack */
+.dposs{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;color:#fff}
+.dposs small{width:100%;text-align:center;opacity:.7;font-weight:800}.dposs span{background:#ffffff1a;border-radius:999px;padding:4px 10px;font:800 12px Nunito,system-ui}
+.dsrc{display:block;opacity:.75;margin-top:6px}
+.dbtns{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:5}
+.dfr{width:92px;height:128px;margin:0 auto 8px;border-radius:12px;display:grid;place-items:center;font-size:40px;background:#1a1d4a}
+.dti{font-size:30px;color:#ffe066;margin-bottom:6px}
+.invdrops{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3b2a8a,#1d1650);border-radius:16px;padding:12px;margin-bottom:6px}
+.invdrops>div:nth-child(2){flex:1;min-width:0;display:grid}.invdrops small{opacity:.75}
+.idl{display:flex}.idl .dgem{margin-left:-10px}.idl .dgem:first-child{margin-left:0}
+.frgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.frb{display:grid;justify-items:center;gap:3px;padding:8px 4px;border-radius:14px;background:#ffffff0d;border:2px solid transparent;color:inherit}
+.frb[aria-pressed=true]{border-color:var(--gold);background:#ffcf3322}.frb.lk{opacity:.45}.frb small{opacity:.75;font-size:11px}
+.mini{display:inline-block;width:34px;height:46px;border-radius:6px;background:#2a2d6a}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}.tchip{border-radius:999px;padding:6px 12px;background:#ffffff12;border:2px solid var(--rc);color:#fff;font:800 13px Nunito,system-ui}.tchip[aria-pressed=true]{background:var(--rc);color:#111}.tchip.lk{opacity:.4;border-color:#666}
+.pinrow{display:flex;flex-wrap:wrap;gap:6px;font-size:26px}.pinrow .lk{filter:grayscale(1) brightness(.4)}
+.invlog{list-style:none;padding:0;margin:0;display:grid;gap:6px}.invlog li{display:flex;gap:10px;align-items:center;background:#ffffff0d;border-radius:12px;padding:7px 10px}.invlog li>span:nth-child(2){flex:1;display:grid;min-width:0}.invlog small{opacity:.7}
+.invlog .ii{width:36px;height:36px;display:grid;place-items:center;font-size:22px}
+.ltb.on{display:grid}
+/* Rahmen */
+.fr-std{--frc:#d9b65c;--frg:linear-gradient(#e8cf8a,#a8853a)}
+.fr-holz{--frc:#a8743a;--frg:repeating-linear-gradient(100deg,#8a5a2b 0 6px,#a8743a 6px 11px,#7a4e25 11px 14px)}
+.fr-silber{--frc:#d8e0ea;--frg:linear-gradient(135deg,#f4f7fb,#9aa6b8 50%,#e9eef5)}
+.fr-nacht{--frc:#3a4ea8;--frg:radial-gradient(circle at 20% 20%,#fff 0 1px,transparent 2px) 0 0/14px 14px,linear-gradient(#1b2470,#0a0f33)}
+.fr-gold{--frc:#ffcf33;--frg:linear-gradient(135deg,#fff3a0,#ffcf33 40%,#b07d00 70%,#ffe680)}
+.fr-holo{--frc:#ff7ad9;--frg:linear-gradient(120deg,#ff7ad9,#7ad7ff,#ffe066,#7affb3,#ff7ad9)}
+.fr-regen{--frc:#7affb3;--frg:linear-gradient(90deg,#ff4a4a,#ffb347,#ffe066,#5fdc6f,#3d9bff,#a64dff)}
+.mini[class*=fr-],.dfr[class*=fr-]{background:var(--frg);box-shadow:inset 0 0 0 4px #0003,0 2px 6px #0006}
+/* Endbildschirm */
+.endbox{align-content:start!important;justify-items:center;overflow-y:auto!important;max-height:100%;padding:12px 12px 90px!important;gap:8px!important}
+.endbox h2{font-size:clamp(44px,13vw,72px)!important;line-height:1!important;margin:4px 0 0!important}
+.endbox.win h2{color:#ffe066;text-shadow:0 4px 0 #a35b00,0 0 30px #ffb300}
+.endbox.lose h2{color:#c9cdf5}
+.endchar img{height:min(20vh,150px)!important}
+.endbox .btns{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0d0b2e 35%);justify-content:center;z-index:5;margin:0}
+.enddrop{display:flex;align-items:center;gap:10px;background:#ffffff14;border:2px solid #ffcf3388;border-radius:16px;padding:8px 12px;color:#fff;font:800 15px Nunito,system-ui}
+
+/* ===== ArtenDex Karten ===== */
+.dx2head{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.dx2head h1{margin:0;flex:1}
+.dxc{display:grid;gap:3px;justify-items:end;min-width:110px}.dxc b{font:800 15px Nunito,system-ui}
+.dxbar{display:block;width:110px;height:7px;border-radius:5px;background:#ffffff1c;overflow:hidden}.dxbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf33,#ff8a3d)}
+.dxchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}.dxchips::-webkit-scrollbar{display:none}
+.dxchips button{flex:none;display:flex;align-items:center;gap:4px;border-radius:999px;padding:6px 12px;background:#ffffff12;border:2px solid #ffffff22;color:#fff;font:800 13px Nunito,system-ui;white-space:nowrap}
+.dxchips button i{width:16px;height:16px;display:inline-grid}.dxchips button i svg{width:16px;height:16px}
+.dxchips button[aria-pressed=true]{background:var(--gold,#ffcf33);color:#1a1300;border-color:transparent}
+.dxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding-bottom:20px}
+.sc{position:relative;aspect-ratio:63/88;border-radius:10px;padding:4px;background:var(--frg,linear-gradient(#e8cf8a,#a8853a));box-shadow:0 4px 10px #0008,inset 0 0 0 1px #0006;border:0;color:#1a1300;text-align:left;overflow:hidden;cursor:pointer}
+.sc-in{display:flex;flex-direction:column;height:100%;border-radius:7px;background:linear-gradient(170deg,#fbf3dc,#e9dbb3);overflow:hidden;box-shadow:inset 0 0 0 1px #0005}
+.sc-top{display:flex;align-items:center;gap:3px;padding:3px 5px;background:#fffaf0;border-bottom:1px solid #0003}.sc-top b{flex:1;min-width:0;font:800 11px/1.15 Nunito,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-gem{display:flex;gap:1px}.sc-gem i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--gc,#3d9bff))}
+.sc.r3 .sc-gem i,.scb.r3 .sc-gem i{--gc:#b14ef0}.sc.r4 .sc-gem i,.scb.r4 .sc-gem i{--gc:#ffcf33}
+.sc-art{position:relative;flex:1;min-height:0;margin:3px;border-radius:5px;overflow:hidden;background:#0003;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #0006}
+.sc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sc-art svg{width:40%;height:auto;opacity:.6}
+.sc-n{position:absolute;right:3px;bottom:3px;z-index:2;background:#000a;color:#fff;font:800 10px Nunito;padding:1px 4px;border-radius:5px}
+.sc-type{padding:1px 5px;font:700 9px/1.2 Nunito,system-ui;color:#5a4a20;border-top:1px solid #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-st{display:flex;justify-content:space-between;gap:2px;padding:2px 5px 4px;font:800 9.5px/1.2 Nunito,system-ui}.sc-st.nk{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#21864a}
+.sc.foil::after,.scb.foil::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ff7ad944 40%,#7ad7ff44 50%,#ffe06644 60%,transparent 75%);background-size:250% 100%;animation:cshine 3.5s ease-in-out infinite}
+.sc.lock{background:linear-gradient(135deg,#2a2d6a,#151842);color:#fff}
+.sc-back{height:100%;border-radius:7px;display:grid;place-items:center;align-content:center;gap:4px;background:repeating-linear-gradient(45deg,#ffffff08 0 6px,transparent 6px 12px),radial-gradient(circle,#3b3f8f,#1a1c4d);box-shadow:inset 0 0 0 2px #ffffff22;text-align:center;color:#fff}
+.sc-back b{font:900 34px/1 'Baloo 2',system-ui;opacity:.5}.sc-back small{opacity:.6;font:800 10px Nunito,system-ui}.sc-back em{font:800 9px Nunito;font-style:normal;background:#3fc35a;color:#06210f;border-radius:6px;padding:2px 5px}
+.sc:active{transform:scale(.96)}
+/* Kartenansicht zum Wischen */
+.scv{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 40%,#2b2370,#07060f 75%);display:flex;flex-direction:column}
+.scx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:#ffffff1c;color:#fff;font-size:20px;border:0}
+.scv-t{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}.scv-t::-webkit-scrollbar{display:none}
+.scv-s{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:calc(60px + env(safe-area-inset-top)) 16px 8px;min-height:0}
+.scv-n{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px 0 calc(14px + env(safe-area-inset-bottom));color:#fff;font:800 14px Nunito,system-ui}
+.scv-n button{width:48px;height:48px;border-radius:50%;background:#ffffff1c;color:#fff;font-size:28px;border:0}
+.scb{position:relative;width:min(100%,360px,calc((100dvh - 170px) * .66));aspect-ratio:63/88;border-radius:18px;padding:8px;background:var(--frg,linear-gradient(#e8cf8a,#a8853a));box-shadow:0 18px 40px #000c,inset 0 0 0 1px #0006;overflow:hidden;color:#1a1300}
+.scb .sc-in{border-radius:12px}
+.scb .sc-top{padding:7px 10px}.scb .sc-top b{font:800 clamp(16px,5vw,20px)/1.15 'Baloo 2',Nunito,system-ui}.scb .sc-gem i{width:10px;height:10px}
+.scb .sc-art{flex:0 0 38%;margin:6px}
+.scb .sc-type{font-size:11px;padding:3px 10px;display:flex;justify-content:space-between;gap:6px}.scb .sc-type i{font-style:italic;opacity:.7;overflow:hidden;text-overflow:ellipsis}
+.sc-body{flex:1;min-height:0;overflow-y:auto;padding:6px 10px;display:grid;align-content:start;gap:5px;font:700 12.5px/1.35 Nunito,system-ui}
+.sc-bst{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sc-bst span{display:grid;justify-items:center;background:#fffaf0;border-radius:8px;padding:3px;box-shadow:inset 0 0 0 1px #0002}.sc-bst small{font-size:10px;color:#5a4a20}.sc-bst b{font:800 17px/1.1 Nunito,system-ui}
+.sc-xp{height:6px;border-radius:4px;background:#0002;overflow:hidden}.sc-xp i{display:block;height:100%;background:linear-gradient(90deg,#ffcf33,#ff8a3d)}
+.sc-xpt{font-size:11px;color:#5a4a20}.sc-nk{background:#e3f5e8;border-radius:8px;padding:6px}.sc-nk small{display:block;color:#2f6b40}
+.sc-h,.sc-f,.sc-meta{margin:0}.sc-f{font-style:italic}.sc-meta{font-size:11px;color:#5a4a20}
+.sc-more{margin:4px 8px 8px;min-height:36px!important;font-size:13px!important;color:#1a1300!important;background:#fffaf0!important}
+.scb.lock{background:linear-gradient(135deg,#2a2d6a,#151842)}.sc-back.big b{font-size:80px}.sc-back.big p{margin:0 10px;font:700 13px/1.35 Nunito,system-ui;opacity:.8}
+@media (orientation:landscape) and (max-height:560px){.scb{width:min(92vw,620px);aspect-ratio:auto;height:calc(100dvh - 120px)}.scb .sc-in{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr auto auto}.scb .sc-top{grid-column:1/-1}.scb .sc-art{grid-row:2/5;flex:none}.scb .sc-type{grid-column:2}.scv-s{padding-top:12px}}
+/* Trophäen-Kachel */
+.tr2{display:flex;align-items:center;gap:10px}.tr2 .tcup{font-size:40px}.tr2n{display:grid}.tr2n b{font-size:38px;line-height:1}.tr2n small{opacity:.8;font-weight:800}
+.tr2nx{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.tr2nx .ri{width:40px;height:40px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;font-size:22px}.tr2nx>span:last-child{display:grid}.tr2nx small{opacity:.75}
+.trocard .road{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 4px;scrollbar-width:none}.trocard .road::-webkit-scrollbar{display:none}
+.trocard .rn{flex:0 0 72px!important;width:72px!important;min-height:0!important;padding:6px 4px!important;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;text-align:center}
+.trocard .rn b{font-size:13px}.trocard .rn small{font-size:10px!important;line-height:1.15;overflow-wrap:anywhere}.trocard .rn .ri{font-size:22px}
+.ptabs{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important}
+.ptabs button{min-width:0!important;padding:6px 1px!important;font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dropov.rev .dkick,.dropov.rev .drar,.dropov.rev .dtap{opacity:0;transition:opacity .3s}
+.dropov.rev .drew{top:40%;background:radial-gradient(circle,#0f0c33ee 55%,transparent 72%);padding:40px 30px;border-radius:50%}
+.dropov.rev .drew{width:min(86vw,340px);border-radius:28px;background:#0f0c33e6;padding:22px 16px}
+.invdrops .btn{flex:none;min-height:42px!important;font-size:15px!important;padding:0 16px!important}
+.invdrops small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dPhase{display:none!important}
 </style>
 </head>
 <body>
@@ -996,7 +1158,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 5.5 · 17.12.2026</p>
+  <p class="sp-ver">Version 6.0 · 17.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1339,17 +1501,21 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 .now{color:#2fb36b;font-size:12px;font-weight:900}
 </style>
 <main id="v-dex" class="hide"><div class="wrap">
-  <div class="dexhead"><div><h1>ArtenDex</h1><p class="note" style="margin:4px 0 0">Nur Arten, die die Bilderkennung bestätigt, werden freigeschaltet.</p></div>
-    <div class="dexbar"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Gefangen</span><span id="dexCount">0 / 0</span></div><div class="t"><i id="dexFill" style="width:0"></i></div></div></div>
-  <div class="ltabs dtabs" role="tablist"><button role="tab" data-dtab="log" aria-selected="true">📖 Logbuch</button><button role="tab" data-dtab="all" aria-selected="false">🗂️ Alle Arten</button><button role="tab" data-dtab="hab" aria-selected="false">🌳 Lebensräume</button></div>
+  <div class="dx2head"><h1>ArtenDex</h1><span class="dxc"><b id="dexCount">0 / 0</b><i class="dxbar"><i id="dexFill" style="width:0"></i></i></span></div>
+  <div class="dxchips" id="dxChips"></div>
+  <div class="dxgrid" id="dxGrid"></div>
+  <div class="dexold" hidden>
+  <div class="ltabs dtabs" role="tablist"><button role="tab" data-dtab="log" aria-selected="true">Logbuch</button><button role="tab" data-dtab="all" aria-selected="false">Alle</button><button role="tab" data-dtab="hab" aria-selected="false">Lebensräume</button></div>
   <div id="dx-log"><p class="note" id="logNote" style="margin:4px 0 8px"></p><div class="logb" id="logb"></div></div>
-  <div id="dx-hab" class="hide"><p class="note" style="margin:4px 0 8px">Sammle alle Arten eines Lebensraums: Bei der Hälfte gibt es +100 XP, für das volle Album +400 XP und ein goldenes Siegel.</p><div class="albs grid2" id="albs"></div></div>
+  <div id="dx-hab"></div>
   <div id="dx-all" class="hide">
   <div class="types" id="types"></div>
   <div class="dexsearch"><input id="dexQ" type="search" placeholder="Name oder Nummer suchen" aria-label="Art im ArtenDex suchen" autocomplete="off"><select id="dexSort" aria-label="Sortieren"><option value="no">Nr. aufsteigend</option><option value="noD">Nr. absteigend</option><option value="az">A bis Z</option><option value="za">Z bis A</option><option value="rar">Seltenste zuerst</option><option value="new">Zuletzt gefangen</option></select><button class="btn" id="dexRnd">Überrasch mich!</button></div>
   <div class="dexopts"><div class="seg"><button id="fAll" aria-pressed="true">Alle</button><button id="fGot" aria-pressed="false">Gefangen</button><button id="fMiss" aria-pressed="false">Fehlen</button></div><div class="seg"><button id="fNow" aria-pressed="false">Jetzt aktiv</button></div></div>
   <div class="grid" id="grid"></div>
   </div>
+  </div>
+  <div id="dxAlb" class="hide"><div class="albs grid2" id="albs"></div></div>
 </div></main>
 
 <style>
@@ -1385,16 +1551,16 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 .rankbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 </style>
 <main id="v-duel" class="hide"><div class="wrap">
-  <div class="qhead"><h1>Duell</h1><p class="note" style="margin:4px 0 0">Wähle deinen Gegner: einen Bot zum Üben oder jemanden, der gerade online ist.</p></div>
+  <div class="qhead"><h1>Duell</h1></div>
   <h2 class="dh" style="margin-top:8px">Gegen Bots</h2>
   <div class="bots"><button class="botb" data-bot="1" style="--bc:#3fc35a"><span>🐦</span><b>Spatz-Bot</b><small>Leicht</small></button><button class="botb" data-bot="2" style="--bc:#ff9d2e"><span>🦊</span><b>Fuchs-Bot</b><small>Mittel</small></button><button class="botb" data-bot="3" style="--bc:#b14ef0"><span>🦉</span><b>Uhu-Bot</b><small>Schwer</small></button></div>
   <h2 class="dh">Gegen Spieler:innen</h2><div class="online" id="onlineList"></div><p class="note" id="onlineNote">Lade …</p>
   <section class="trocard" id="troBox"></section>
-  <div class="btns duelmore"><button class="btn2" id="duelHelp">🍽️ Wer frisst wen?</button><button class="btn2" id="duelCodeMenu">🔢 Mit Code spielen</button></div>
+  <div class="btns duelmore"><button class="btn2" id="duelCodeMenu">🔢 Mit Code spielen</button></div>
   <h2 class="dh">Duell-Rangliste</h2><p class="note" id="dRankNote"></p><ol class="rank" id="dRank"></ol>
 </main>
 <main id="v-quest" class="hide"><div class="wrap">
-  <div class="qhead"><h1>Liga</h1><p class="note" style="margin:4px 0 0">Punkte gibt es für jede bestätigte Art, die du teilst: häufig 10, verbreitet 20, selten 50, sehr selten 120. Jede Art zählt pro Person einmal.</p></div>
+  <div class="qhead"><h1>Liga</h1></div>
 
   <div id="lt-rank">
   <div class="rankbar"><div class="seg" role="group" aria-label="Ranking"><button data-rk="players" aria-pressed="true">Spieler</button><button data-rk="classes" aria-pressed="false">Klasse gegen Klasse</button></div>
@@ -1442,20 +1608,25 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
     <div class="plvrow"><span class="plvb">Level <b id="pLvl">1</b></span><div class="xpbar"><i id="pXpFill"></i></div></div><div class="xptxt" id="pXpTxt"></div><div id="pNext"></div></div>
    <div class="pstats"><div><b id="pDex">0</b><span>Arten</span></div><div><b id="pRare">0</b><span>seltene</span></div><div><b id="pOrd">0</b><span>Orden</span></div><div><b id="pStreak">0</b><span>Tage Serie</span></div></div>
   </section>
-  <div class="ptabs" role="tablist"><button role="tab" data-pt="tasks" aria-selected="true"><span>🎯</span>Aufgaben<i class="ltb" id="ptBadge"></i></button><button role="tab" data-pt="look" aria-selected="false"><span>🎨</span>Aussehen</button><button role="tab" data-pt="ord" aria-selected="false"><span>🏅</span>Orden</button><button role="tab" data-pt="rew" aria-selected="false"><span>🎁</span>Belohnung</button><button role="tab" data-pt="more" aria-selected="false"><span>⚙️</span>Mehr</button></div>
+  <div class="ptabs" role="tablist"><button role="tab" data-pt="tasks" aria-selected="true"><span>🎯</span>Aufgaben<i class="ltb" id="ptBadge"></i></button><button role="tab" data-pt="look" aria-selected="false"><span>🎨</span>Aussehen</button><button role="tab" data-pt="ord" aria-selected="false"><span>🏅</span>Orden</button><button role="tab" data-pt="inv" aria-selected="false"><span>🎒</span>Rucksack<i class="ltb" id="invBadge"></i></button><button role="tab" data-pt="rew" aria-selected="false"><span>🎁</span>Belohnung</button><button role="tab" data-pt="more" aria-selected="false"><span>❓</span>Hilfe</button></div>
   <div id="pt-tasks">
-  <h2 class="dh" style="margin-top:6px">Tagesaufgaben</h2><p class="note" style="margin:0 0 8px">Jeden Tag 3 neue Aufgaben. Schaffst du alle, gibt es einen Episch-Drop.</p>
+  <h2 class="dh" style="margin-top:6px">Tagesaufgaben</h2>
   <div class="quests" id="quests"></div>
   <h2 class="dh">Diese Woche</h2><div class="weekc" id="weekBox"></div>
   <h2 class="dh">Schulziel</h2><section class="sgoal" id="goalBox"></section>
   <div class="panel"><h2>Forscher-Serie</h2><div class="streakbig" id="streakBig"></div><p class="note" id="streakTxt"></p><div class="week" id="week"></div></div>
   <section class="panel"><h2>Fast geschafft!</h2><div class="goals" id="goals"></div></section>
   </div>
+  <div id="pt-inv" class="hide"><section class="panel" id="invBox"></section></div>
   <div id="pt-look" class="hide"><section class="panel"><div id="outSlots"></div></section></div>
   <div id="pt-ord" class="hide"><section class="panel"><h2>Orden-Vitrine</h2><p class="note" id="ordSum"></p><div class="orden" id="medals"></div></section></div>
-  <div id="pt-rew" class="hide"><section class="panel"><h2>Belohnungspfad</h2><p class="note">Bis Level 30 wartet auf jeder Stufe etwas Neues. Ab Level 20 wird es episch, ab 25 legendär.</p><div class="rpath" id="rpath"></div></section>
+  <div id="pt-rew" class="hide"><section class="panel"><h2>Belohnungspfad</h2><div class="rpath" id="rpath"></div></section>
    <section class="panel"><h2>Radar-Skins & Fähigkeiten</h2><p class="note" id="rewNext"></p><div class="rews" id="rews"></div></section></div>
-  <div id="pt-more" class="hide"><section class="panel">
+  <div id="pt-more" class="hide"><section class="panel help">
+   <h2>Tipps, um besser zu werden</h2>
+   <ul class="tips"><li><b>🍽️ Nutze das Nahrungsnetz.</b> Schick ein Tier in den Kampf, das den Gegner frisst (z. B. Vogel gegen Insekt): Treffer zählen doppelt. Wechsle sonst rechtzeitig.</li><li><b>📸 Fang dieselbe Art mehrmals.</b> Jeder weitere Fund gibt deinem Tier bis zu +20 % Forscher-Bonus.</li><li><b>⭐ Lass deine Tiere kämpfen.</b> Nur wer kämpft, sammelt XP und steigt im Level auf.</li><li><b>🧠 Lies die Steckbriefe im ArtenDex.</b> Die Duell-Fragen kommen genau daraus.</li><li><b>🌿 Spar Naturkarten auf.</b> Heilkarten wirken am besten, wenn dein Tier schon viel LP verloren hat.</li><li><b>🔥 Bleib dran.</b> Jeden Tag eine Art erhält deine Serie und bringt Bonus-XP.</li></ul>
+   <details class="hx2"><summary>So funktioniert ArtenQuest</summary><p>Fotografiere Pflanzen, Tiere und Pilze. Erkennt die Bilderkennung die Art, landet sie als Karte in deinem ArtenDex.</p><p><b>Duell:</b> Beide wählen eine Frage-Karte für den Gegner. Wer richtig antwortet, greift an. Wer falsch antwortet, wird getroffen.</p><p><b>Liga:</b> Geteilte Funde bringen Punkte: häufig 10, verbreitet 20, selten 50, sehr selten 120. Jede Art zählt pro Person einmal.</p><p><b>Trophäen:</b> Sieg +8 (+1 pro Sieg in Folge, bis +5). Niederlage ab 50 Trophäen −3, ab 200 −5.</p><p><b>Drops:</b> Für Siege und erledigte Aufgaben. Darin: XP, Pins, Kartenrahmen und Titel. Alles findest du im Rucksack.</p><p><b>Wer frisst wen?</b> Vögel fressen Insekten, Spinnen, Schnecken. Säugetiere fressen Insekten, Schnecken, Amphibien. Amphibien fressen Insekten, Schnecken, Spinnen. Spinnen fressen Insekten.</p></details>
+  </section><section class="panel">
    <div class="sub"><h2>Töne</h2><div class="btns"><button class="btn2" id="sndTest">Ton testen</button><button class="btn2 tog" id="sndMute" aria-pressed="false">Töne auch im Stummmodus (iPhone)</button><button class="btn2 tog" id="musTog" aria-pressed="true">🎵 Hintergrundmusik</button></div><p class="note">Am iPhone bleiben Webseiten stumm, wenn der Stummschalter an ist. Mit dieser Einstellung spielt ArtenQuest trotzdem Töne (ab iOS 17). Im Unterricht besser aus lassen.</p></div>
   <div class="two">
     <div class="sub"><h2>Tagebuch</h2><ul class="log" id="log"></ul></div>
@@ -1558,7 +1729,8 @@ const myPins=()=>[...PIN0,...(S.pins||[])];
 const ROAD=[[10,'drop',0],[25,'pin','🦊'],[40,'xp',200],[60,'drop',1],[80,'pin','🐸'],[100,'drop',2],[130,'pin','🦉'],[160,'xp',400],[200,'drop',2],[250,'pin','🦋'],[300,'drop',3],[375,'pin','🐝'],[450,'xp',800],[550,'drop',3],[650,'pin','👑'],[800,'drop',4],[1000,'pin','🏆']];
 const roadIcon=r=>r[1]==='drop'?`<span class="dgem sm" style="--rc:${RAR[r[2]][1]}"></span>`:r[1]==='pin'?r[2]:'⭐';
 const roadTxt=r=>r[1]==='drop'?RAR[r[2]][0]+'-Drop':r[1]==='pin'?'Pin '+r[2]:'+'+r[2]+' XP';
-function giveDrop(r){S.drops=S.drops||[];S.drops.push(r|0);renderTop()}
+function giveDrop(r,src){S.drops=S.drops||[];S.drops.push({r:r|0,src:src||'Belohnung',d:today()});renderTop()}
+const dropR=d=>typeof d==='object'&&d?d.r|0:d|0;
 const albOf=sci=>ALB.filter(a=>a.sp.includes(sci));
 const albGot=a=>a.sp.filter(x=>S.finds[x]).length;
 function weekStartD(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dstr(d)}
@@ -1751,7 +1923,7 @@ function streak(){let n=0,skip=0;const d=new Date(),prot=hasAb('schutz');if(!S.d
 
 // ===== Kopfzeile, ArtenDex, Profil =====
 let dT='all',dF='all',dNow=false;
-function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');{const st=stageOf(myCount()),c=lookOf(S).char;$('tsub').textContent='Stufe '+st+' '+'★'.repeat(st)+' · '+L.cur+'/'+L.nxt+' XP';const tf=$('tface');if(tf&&tf.dataset.c!==c){tf.dataset.c=c;tf.src='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp'}}const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]));db.style.setProperty('--rc',RAR[mx][1])}}
+function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');{const st=stageOf(myCount()),c=lookOf(S).char;$('tsub').textContent='Stufe '+st+' '+'★'.repeat(st)+' · '+L.cur+'/'+L.nxt+' XP';const tf=$('tface');if(tf&&tf.dataset.c!==c){tf.dataset.c=c;tf.src='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp'}}const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]).map(dropR));db.style.setProperty('--rc',RAR[mx][1])}}
 // ===== Fotos von Wikipedia / Wikimedia Commons =====
 const IMG_KEY='artenquest.img3';let IMG={};const ALT={};try{localStorage.removeItem('artenquest.img');localStorage.removeItem('artenquest.img2');const o=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');for(const k in o){const v=o[k];if(v&&v.src){IMG[k]=v;if(v.alt)ALT[v.src]=v.alt}else if(v&&v.none&&Date.now()-v.t<3*864e5)IMG[k]=null}}catch(e){}
 const imgFail={};
@@ -1779,6 +1951,36 @@ const RNs=['','Häufig','Mittel','Selten','Legendär'];
 const pill=(g)=>`<span class="pill t${g}">${T[g][0]}</span>`;
 function card(s,show){const f=S.finds[s.sci],lock=!f&&!show;if(!lock)wantImg(s.sci);const img=!lock&&IMG[s.sci]&&IMG[s.sci].src;
  return `<button class="card dx t${s.g} q${s.r}${lock?' lock':''}${!lock&&s.r===4?' leg':''}" data-sci="${esc(s.sci)}" aria-label="${lock?'Noch nicht entdeckt, Nummer '+s.no:esc(s.de)}"><div class="art${img?' hasimg':''}"${lock?'':` data-img="${esc(s.sci)}"`}>${lock?'':imgTag(s.sci)}${ico(s.g)}${f&&f.n>1?`<span class="cnt">×${f.n}</span>`:''}${!show&&s.m1&&active(s)&&lock?'<span class="now">jetzt aktiv</span>':''}</div><div class="tx"><span class="no">Nr. ${String(s.no).padStart(3,'0')}</span><b>${lock?'???':esc(s.de)}</b><div class="pills">${pill(s.g)}${s.r>=2?`<span class="pill qp${s.r}">${RNs[s.r]}</span>`:''}</div></div></button>`}
+
+let DX2={f:'all'};
+function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),d=an&&!lock?dStats(s):null,fr=S.frame||'std',no=String(s.no).padStart(3,'0');
+  if(lock&&!big)return `<button class="sc lock" data-sc="${esc(s.sci)}" aria-label="Noch nicht entdeckt, Nummer ${s.no}"><span class="sc-back"><b>?</b><small>Nr. ${no}</small>${active(s)&&s.m1?'<em>jetzt aktiv</em>':''}</span></button>`;
+  if(!lock)wantImg(s.sci);
+  const gems='<i></i>'.repeat(Math.max(1,s.r)),card=CFX[s.sci]&&CARDINFO[s.sci];
+  const stat=d?`<span class="sc-st"><span>⭐ Lv ${d.lv}</span><span>❤ ${d.max}</span><span>⚔ ${d.atk}</span></span>`:card?`<span class="sc-st nk">🌿 ${esc(CARDINFO[s.sci][0])}</span>`:`<span class="sc-st nk">❓ Wissenskarte</span>`;
+  if(!big)return `<button class="sc fr-${fr} t${s.g} r${s.r}${s.r>=3?' foil':''}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}"><span class="sc-in"><span class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></span><span class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}${f.n>1?`<span class="sc-n">×${f.n}</span>`:''}</span><span class="sc-type">${SH[s.g]} · ${no}</span>${stat}</span></button>`;
+  const dt=f&&f.d?new Date(f.d).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'';
+  if(lock)return `<div class="scb lock"><div class="sc-back big"><b>?</b><small>Nr. ${no} · ${SH[s.g]}</small><p>${s.h?'Lebensraum: '+esc(s.h):''}</p>${s.m1?`<p>${active(s)?'🟢 Jetzt aktiv – geh suchen!':'Aktiv: '+MON[s.m1-1]+' bis '+MON[s.m2-1]}</p>`:''}</div></div>`;
+  const L=an?monLv(s.sci):null;
+  return `<div class="scb fr-${fr} t${s.g} r${s.r}${s.r>=3?' foil':''}"><div class="sc-in">
+   <div class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></div>
+   <div class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}</div>
+   <div class="sc-type">${SH[s.g]} · ${RNs[s.r]||'Häufig'} · Nr. ${no}<i>${esc(s.sci)}</i></div>
+   <div class="sc-body">${d?`<div class="sc-bst"><span><small>Level</small><b>${d.lv}</b></span><span><small>Leben</small><b>${d.max}</b></span><span><small>Angriff</small><b>${d.atk}</b></span></div><div class="sc-xp"><i style="width:${L.pc}%"></i></div><small class="sc-xpt">${L.lv>=10?'Max. Level':'noch '+L.need+' XP bis Level '+(L.lv+1)}${EATS[s.g]&&EATS[s.g].length?' · frisst '+EATS[s.g].map(x=>SH[x]).join(', '):''}</small>`:card?`<div class="sc-nk">🌿 <b>Naturkarte:</b> ${esc(CARDINFO[s.sci][0])}<small>weil: ${esc(CARDINFO[s.sci][1])}</small></div>`:''}
+    ${s.h?`<p class="sc-h">🏞️ ${esc(s.h)}</p>`:''}${s.f?`<p class="sc-f">„${esc(s.f)}“</p>`:''}
+    <p class="sc-meta">📸 ${f.n||1}× gefunden${dt?' · zuletzt '+dt:''}</p></div>
+   <button class="btn2 sc-more" data-scdet="${esc(s.sci)}">Mehr: Fundorte & Infos</button></div></div>`}
+function dx2List(){const A=allSp().slice().sort((a,b)=>a.no-b.no);const f=DX2.f;return A.filter(s=>f==='all'||(f==='got'?!!S.finds[s.sci]:s.g===f))}
+function renderDex2(){const g=$('dxGrid'),c=$('dxChips');if(!g||!c)return;const A=allSp(),got=A.filter(s=>S.finds[s.sci]).length;
+  const grp=[...new Set(A.map(s=>s.g))].filter(k=>T[k]);
+  c.innerHTML=[['all','Alle'],['got','Meine '+got],...grp.map(k=>[k,T[k][0]])].map(([k,n])=>`<button data-dxf="${k}" aria-pressed="${DX2.f===k}">${k.length===1?`<i>${ico(k)}</i>`:''}${esc(n)}</button>`).join('')+`<button data-dxf="alb" aria-pressed="${DX2.f==='alb'}">📚 Alben</button>`;
+  const alb=DX2.f==='alb';$('dxAlb').classList.toggle('hide',!alb);g.classList.toggle('hide',alb);if(alb){typeof renderAlbums==='function'&&renderAlbums();return}
+  const L=dx2List();g.innerHTML=L.map(s=>spCard(s)).join('');setTimeout(()=>refreshAllPhotos(g),0)}
+function scOpen(sci){const L=dx2List(),i=Math.max(0,L.findIndex(s=>s.sci===sci));DX2.L=L;
+  document.body.insertAdjacentHTML('beforeend',`<div class="scv" id="scv" role="dialog" aria-label="Karten ansehen"><button class="scx" data-scx="1" aria-label="Schließen">✕</button><div class="scv-t" id="scvT">${L.map((s,k)=>`<div class="scv-s" data-k="${k}"></div>`).join('')}</div><div class="scv-n"><button data-scnav="-1" aria-label="Vorherige Karte">‹</button><span id="scvN"></span><button data-scnav="1" aria-label="Nächste Karte">›</button></div></div>`);
+  const t=$('scvT');const fill=k=>{for(let j=k-1;j<=k+1;j++){const sl=t.children[j];if(sl&&!sl.dataset.f){sl.dataset.f=1;sl.innerHTML=spCard(L[j],1);refreshAllPhotos(sl)}}$('scvN').textContent=(k+1)+' / '+L.length};
+  t.addEventListener('scroll',()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==DX2.k){DX2.k=k;fill(k);sfx('tick',1)}},{passive:true});
+  requestAnimationFrame(()=>{t.scrollLeft=i*t.clientWidth;DX2.k=i;fill(i)});sfx('appear',L[i]&&L[i].r)}
 function renderDex(){const A=allSp(),got=A.filter(s=>S.finds[s.sci]).length;$('dexCount').textContent=got+' / '+A.length;$('dexFill').style.width=(100*got/A.length)+'%';
   $('types').innerHTML=`<button data-t="all" aria-pressed="${dT==='all'}"><i>${ico('P')}</i>Alle <small>${got}/${A.length}</small></button>`+Object.keys(T).map(k=>{const all=A.filter(s=>s.g===k),g=all.filter(s=>S.finds[s.sci]).length;return `<button class="t${k}${S.groups[k]?'':' lk'}" data-t="${k}" aria-pressed="${dT===k}"><i>${ico(k)}</i>${T[k][0]} <small>${S.groups[k]?g+'/'+all.length:'gesperrt'}</small></button>`}).join('');
   const q=($('dexQ').value||'').trim().toLowerCase(),qn=parseInt(q,10);
@@ -1786,7 +1988,7 @@ function renderDex(){const A=allSp(),got=A.filter(s=>S.finds[s.sci]).length;$('d
   const srt=$('dexSort').value,nm=s=>S.finds[s.sci]?s.de:'~'+s.no;
   L.sort({no:(a,b)=>a.no-b.no,noD:(a,b)=>b.no-a.no,az:(a,b)=>nm(a).localeCompare(nm(b),'de'),za:(a,b)=>nm(b).localeCompare(nm(a),'de'),rar:(a,b)=>b.r-a.r||a.no-b.no,new:(a,b)=>String((S.finds[b.sci]||{}).d||'').localeCompare(String((S.finds[a.sci]||{}).d||''))||a.no-b.no}[srt]||((a,b)=>a.no-b.no));
   window._dexList=L.map(s=>s.sci);
-  $('grid').innerHTML=L.map(s=>card(s)).join('')||'<p class="note">Keine Arten mit diesem Filter.</p>'}
+  $('grid').innerHTML=L.map(s=>card(s)).join('')||'<p class="note">Keine Arten mit diesem Filter.</p>';renderDex2()}
 function rewardsAt(l){const out=[];for(const k in OUT)for(const id in OUT[k].it){const it=OUT[k].it[id];if(lvNeed(k,id)===l&&l>1)out.push({k:'item',slot:k,id,n:it[0]})}REW.filter(r=>r.l===l).forEach(r=>out.push(r));return out}
 function rewThumb(r){if(r.k==='item'&&r.slot==='char')return `<img src="v3-evo-${r.id}-1.webp" alt="" style="width:100%;height:100%;object-fit:cover">`;if(r.k==='item'){const c=lookOf(S),L=Object.assign({},c,{[r.slot]:r.id});return `<svg viewBox="-17 -32 34 35">${avatarSvg(L,'')}</svg>`}
   if(r.k==='skin'){const c=SKINS[r.id].c;return `<svg viewBox="0 0 96 84"><defs><radialGradient id="sw${r.id}"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient></defs><rect width="96" height="84" fill="url(#sw${r.id})"/><circle cx="48" cy="42" r="30" fill="none" stroke="${c[2]}" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="48" cy="42" r="16" fill="none" stroke="${c[2]}" stroke-opacity=".5"/><path d="M48 42L48 12A30 30 0 0 1 74 27Z" fill="${c[2]}" opacity=".35"/><circle cx="48" cy="42" r="5" fill="${c[3]}" stroke="#fff" stroke-width="2"/></svg>`}
@@ -1794,7 +1996,7 @@ function rewThumb(r){if(r.k==='item'&&r.slot==='char')return `<img src="v3-evo-$
 const rewName=r=>r.k==='item'?r.n:r.n;
 function scrollPath(){const r=$('rpath'),c=r&&(r.querySelector('.cur')||r.querySelector('.lock')||r.lastElementChild);if(c&&r.offsetParent)r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
 function renderMe(){const A=allSp(),L=lvlOf(S.xp),O=ordenList(),st=streak();
-  {const L=lookOf(S);$('heroAva').innerHTML=`<img src="v3-char-${L.char}${L.stage===5?'-5':''}.webp" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=title(L.l)+(S.cls?' · Klasse '+S.cls:'');
+  {const L=lookOf(S);$('heroAva').innerHTML=`<img src="v3-char-${L.char}${L.stage===5?'-5':''}.webp" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=(S.title||title(L.l))+(S.cls?' · Klasse '+S.cls:'');{const ib=$('invBadge');if(ib){const n=(S.drops||[]).length;ib.textContent=n||'';ib.classList.toggle('on',!!n)}}
   $('pXpFill').style.width=Math.max(3,Math.round(100*L.cur/L.nxt))+'%';$('pXpTxt').innerHTML=L.l>=30&&false?'':`<b>${L.cur} / ${L.nxt} XP</b> · noch <b>${L.nxt-L.cur} XP</b> bis Level ${L.l+1}`;
   let nl=L.l+1,nr=[];while(nl<=30&&!(nr=rewardsAt(nl)).length)nl++;
   $('pNext').innerHTML=nr.length?`<button class="pnext" data-gopath="1"><span class="mini">${rewThumb(nr[0])}</span><span><small>Nächste Belohnung · Level ${nl}</small><b>${esc(nr.map(rewName).join(' + '))}</b></span></button>`:'';
@@ -1827,7 +2029,7 @@ function questsToday(){const d=today(),h=hash(d+S.cls),ks=Object.keys(T).filter(
   const i1=(h>>>5)%pool.length,i2=(i1+1+((h>>>9)%(pool.length-1)))%pool.length;
   return [{id:'n3',t:'Fange 3 Arten',g:null,need:3,have:tf.length,xp:150},pool[i1],pool[i2]].map(x=>({...x,done:!!q['ok_'+x.id]}))}
 function questFinish(Q,g){const lines=[],seq=[];const qs=questsToday(),now=qs.filter(x=>!x.done&&x.have>=x.need);
-  now.forEach(x=>{Q['ok_'+x.id]=1;lines.push(['Aufgabe: '+x.t,x.xp]);giveDrop(0);seq.push({g:x.g||g,snd:'quest',html:`<div class="kick" style="color:var(--gold)">Aufgabe geschafft!</div><div class="gicon" style="background:var(--gold);color:#1a1300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div><div class="big" style="font-size:34px;color:#fff">${esc(x.t)}</div><p style="font-weight:900;color:var(--gold)">+${x.xp} XP · <span class="dgem sm" style="--rc:${RAR[0][1]}"></span> Selten-Drop</p>`,conf:90})});
+  now.forEach(x=>{Q['ok_'+x.id]=1;lines.push(['Aufgabe: '+x.t,x.xp]);giveDrop(0,'Tagesaufgabe');seq.push({g:x.g||g,snd:'quest',html:`<div class="kick" style="color:var(--gold)">Aufgabe geschafft!</div><div class="gicon" style="background:var(--gold);color:#1a1300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div><div class="big" style="font-size:34px;color:#fff">${esc(x.t)}</div><p style="font-weight:900;color:var(--gold)">+${x.xp} XP · <span class="dgem sm" style="--rc:${RAR[0][1]}"></span> Selten-Drop</p>`,conf:90})});
   if(now.length&&!Q.chest&&questsToday().every(x=>x.done)){Q.chest='drop';giveDrop(2);
     seq.push({g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Alle Tagesaufgaben geschafft!</div><div class="chestbig">${CHEST_SVG}</div><div class="big" style="font-size:40px;color:#fff">Tagestruhe: Episch-Drop!</div><p>Tippe oben auf den leuchtenden Drop, um ihn zu öffnen. Morgen gibt es neue Aufgaben.</p>`,conf:200})}
   return {lines,seq}}
@@ -1997,7 +2199,7 @@ async function fetchOnline(){clearTimeout(onlT);if(!CFG.PROXY||demo){$('onlineNo
   try{const j=await getJSON(`${CFG.PROXY}/aq/duel/online?school=${encodeURIComponent(CFG.SCHOOL)}&pid=${encodeURIComponent(S.pid)}`);ONL=j.players||[]}catch(e){}renderOnline();
   if(!$('v-duel').classList.contains('hide'))onlT=setTimeout(fetchOnline,8000)}
 function renderOnline(){const box=$('onlineList');if(!box||!ONL)return;
-  $('onlineNote').textContent=ONL.length?'Tippe auf eine Person, um sie herauszufordern. Die Liste aktualisiert sich von selbst.':'Gerade ist niemand sonst online. Wer ArtenQuest geöffnet hat, erscheint hier.';
+  $('onlineNote').textContent=ONL.length?'Tippe auf eine Person, um sie herauszufordern. Die Liste aktualisiert sich von selbst.':'Gerade ist niemand online.';
   box.innerHTML=ONL.map(p=>`<button class="ol" data-chal="${esc(p.pid)}" data-cname="${esc(p.name)}" ${p.busy?'disabled':''}><span class="olf"><img src="v3-char-${CHAR[p.char]?p.char:'wanderer'}-face.webp" alt=""></span><span class="oln"><b>${esc(p.name)}</b><small>${p.cls?'Klasse '+esc(p.cls)+' · ':''}Stufe ${p.stage} ${'★'.repeat(p.stage)}</small></span><span class="olb">${p.busy?'im Duell':'Herausfordern'}</span></button>`).join('')}
 async function duelPing(){if(demo||!CFG.PROXY||!S.code)return;try{const r=await fetch(`${CFG.PROXY}/aq/duel/ping`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,char:lookOf(S).char,stage:stageOf(myCount()),busy:!!DUEL})});if(!r.ok)return;const j=await r.json();INV=(j.invites||[]).filter(x=>!invSeen[x.code]);showInvite()}catch(e){}}
 setTimeout(fitRadar,400);setTimeout(fitRadar,1500);setInterval(duelPing,10000);setTimeout(duelPing,5000);setTimeout(fetchSchoolGoal,3000);
@@ -2015,7 +2217,7 @@ function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo||
    <div class="seg ptabs" role="tablist"><button data-ptab="team" aria-pressed="true">1. Tier-Team <span id="ptN">0/3</span></button><button data-ptab="cards" aria-pressed="false">2. Naturkarten <span id="pcN">0/2</span></button></div>
    <div id="ptTeam"><p class="note">Wähle 3 Tiere. Die erste Art kämpft zuerst. Selbst gefangene Arten haben einen <b>Forscher-Bonus</b> von bis zu +20 %.</p><input id="pickQ" class="pickq" type="search" placeholder="Tier suchen" aria-label="Tier suchen"><div class="pick" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span class="pklv">Lv ${st.lv}<i style="width:${st.pc}%"></i></span><span><b>${esc(s.de)}</b><small>${SH[s.g]} · LP ${st.max} · Angr. ${st.atk}</small>${own?`<small class="bon">Forscher-Bonus +${st.bonus} %</small>`:''}</span></button>`}).join('')}</div></div>
    <div id="ptCards" class="hide"><p class="note">Wähle bis zu 2 Pflanzen oder Pilze. Jede Karte kannst du im Duell einmal statt eines Angriffs einsetzen. Ihre Wirkung passt zu einem echten Merkmal.</p><div class="pick cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span><b>${esc(s.de)}</b><small class="fx">${esc(CARDINFO[s.sci][0])}</small><small><i>weil: ${esc(CARDINFO[s.sci][1])}</i></small></span></button>`).join('')}</div></div>
-   <div class="btns"><button class="btn" id="duelGo" disabled>${opt.bot?'Los geht\'s!':opt.target?'Herausfordern!':opt.code?'Annehmen und los!':join?'Beitreten':'Duell erstellen'}</button><button class="btn2" id="duelHelp2">Wer frisst wen?</button></div><p class="note" id="duelErr"></p>`);
+   <div class="btns"><button class="btn" id="duelGo" disabled>${opt.bot?'Los geht\'s!':opt.target?'Herausfordern!':opt.code?'Annehmen und los!':join?'Beitreten':'Duell erstellen'}</button></div><p class="note" id="duelErr"></p>`);
   dlg.classList.add('wide');refreshAllPhotos(dlg);
   $('pickQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#pick .pk').forEach(b=>b.classList.toggle('hide',!!q&&!b.dataset.q.includes(q)))});
   const ci=$('duelCode');if(ci){ci.focus();ci.addEventListener('input',()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,4);pickUI()})}}
@@ -2034,11 +2236,11 @@ function duelIntro(){const s=DUEL.s,M=me_(),O=op_(),el=$('duel');DUEL.busy=true;
   setTimeout(()=>{if(!DUEL)return;DUEL.busy=false;duelRender(true);duelPlay()},2600)}
 function duelPreload(j){try{if(j.q&&j.q.sci)wantImg(j.q.sci);(j.offers||[]).forEach(o=>o.sci&&wantImg(o.sci));(j.p||[]).forEach(P=>{P.team.forEach(t=>wantImg(t.sci));(P.cards||[]).forEach(c=>wantImg(c.sci))})}catch(e){}}
 function duelTrophies(win,draw){if(DUEL.T)return DUEL.T;const T={d:0,tot:S.tro||0,streak:S.wstreak||0,drop:0};if(demo)return DUEL.T=T;
-  if(DUEL.s.bot){const lv=DUEL.s.bot;T.bot=lv;T.xp=win?[0,40,70,110][lv]:draw?20:10;S.xp+=T.xp;save();renderTop();return DUEL.T=T}
-  if(win){S.wstreak=(S.wstreak||0)+1;T.d=8+Math.min(5,S.wstreak-1);const d=today();S.dropDay={[d]:(S.dropDay[d]||0)};if(S.dropDay[d]<3){S.dropDay[d]++;giveDrop(0);T.drop=1}}
+  if(DUEL.s.bot){const lv=DUEL.s.bot;T.bot=lv;T.xp=win?[0,40,70,110][lv]:draw?20:10;S.xp+=T.xp;if(win){const d=today();S.dropDay=S.dropDay||{};S.dropDay={[d]:(S.dropDay[d]||0)};if(S.dropDay[d]<3){S.dropDay[d]++;giveDrop(lv===3?1:0,'Sieg gegen '+['','Spatz','Fuchs','Uhu'][lv]+'-Bot');T.drop=1}}save();renderTop();return DUEL.T=T}
+  if(win){S.wstreak=(S.wstreak||0)+1;T.d=8+Math.min(5,S.wstreak-1);const d=today();S.dropDay={[d]:(S.dropDay[d]||0)};if(S.dropDay[d]<3){S.dropDay[d]++;giveDrop(Math.random()<.25?1:0,'Duell-Sieg');T.drop=1}}
   else if(draw)T.d=2;else{S.wstreak=0;T.d=S.tro<50?0:S.tro<200?-3:-5}
   const before=S.tro||0;S.tro=Math.max(0,before+T.d);S.troBest=Math.max(S.troBest||0,S.tro);T.tot=S.tro;T.streak=S.wstreak;
-  const seq=[];while(S.road<ROAD.length&&S.troBest>=ROAD[S.road][0]){const r=ROAD[S.road++];if(r[1]==='drop')giveDrop(r[2]);else if(r[1]==='pin'){if(!S.pins.includes(r[2]))S.pins.push(r[2])}else S.xp+=r[2];
+  const seq=[];while(S.road<ROAD.length&&S.troBest>=ROAD[S.road][0]){const r=ROAD[S.road++];if(r[1]==='drop')giveDrop(r[2],'Trophäenpfad');else if(r[1]==='pin'){if(!S.pins.includes(r[2]))S.pins.push(r[2])}else S.xp+=r[2];
     seq.push({g:'B',snd:'medal',html:`<div class="kick" style="color:var(--gold)">Trophäenpfad: ${r[0]} 🏆</div><div class="gicon" style="background:${r[1]==='drop'?RAR[r[2]][1]:'#e8572a'};font-size:84px">${r[1]==='drop'?'💎':r[1]==='pin'?r[2]:'⭐'}</div><div class="big bst" style="font-size:40px;color:#fff">${roadTxt(r)}</div><p>${r[1]==='pin'?'Neuer Pin! Schick ihn im Duell an deinen Gegner.':r[1]==='drop'?'Tippe oben auf den Drop, um ihn zu öffnen.':'Extra-XP für deinen Forscher-Level.'}</p>`,conf:180})}
   if(seq.length)window._pendCele=[...(window._pendCele||[]),...seq];save();renderTop();if(!$('v-duel').classList.contains('hide'))renderTrophy();return DUEL.T=T}
 function vpReset(){const m=document.querySelector('meta[name=viewport]');if(!m)return;const c='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';m.setAttribute('content',c+', minimum-scale=1');setTimeout(()=>m.setAttribute('content',c),300);window.scrollTo(0,window.scrollY)}
@@ -2049,7 +2251,7 @@ addEventListener('resize',()=>setTimeout(fitRadar,120));
 function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}catch(e){}}
 // Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
 function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySelector('.d-field'),tb=el.querySelector('.d-top');if(!ar)return;const a=ar.getBoundingClientRect(),t=tb?tb.getBoundingClientRect():{bottom:0};
-  const land=matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+  const land=matchMedia('(orientation:landscape) and (max-height:560px)').matches;if(!land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
   const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
 const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
@@ -2079,24 +2281,38 @@ async function emoSend(e){$('emoPop')&&$('emoPop').remove();if(!DUEL)return;cons
 function emoCheck(j){if(!j.em||j.you<0)return;DUEL.emSeen=DUEL.emSeen||{};const o=1-j.you,x=j.em[o];if(x&&x.t!==DUEL.emSeen[o]){const first=DUEL.emSeen[o]===undefined&&Date.now()-x.t>8000;DUEL.emSeen[o]=x.t;if(!first)emoShow('op',x.e)}}
 // Natur-Drops (wie Starr Drops)
 let DROP=null;
-function dropOpen(){if(DROP||!(S.drops||[]).length)return;const r=S.drops.shift();save();renderTop();DROP={r,taps:0,done:false};
-  document.body.insertAdjacentHTML('beforeend',`<div class="dropov" id="dropOv" role="dialog" aria-label="Natur-Drop öffnen"><div class="dkick">Natur-Drop</div><button class="dorb" id="dOrb" style="--rc:${RAR[r][1]}" aria-label="Tippen"><span class="dgem xl"></span></button><div class="drar bst" id="dRar" style="color:${RAR[r][1]}">${RAR[r][0]}</div><p class="dtap" id="dTap">Tippe auf den Drop!</p></div>`);sfx('appear')}
+function dropOpen(){if(DROP||!(S.drops||[]).length)return;const d0=S.drops.shift(),r=dropR(d0);save();renderTop();DROP={r,taps:0,done:false,src:(d0&&d0.src)||'Belohnung'};
+  document.body.insertAdjacentHTML('beforeend',`<div class="dropov" id="dropOv" role="dialog" aria-label="Natur-Drop öffnen"><div class="dkick">Natur-Drop</div><button class="dorb" id="dOrb" style="--rc:${RAR[r][1]}" aria-label="Tippen"><span class="dgem xl"></span></button><div class="drar bst" id="dRar" style="color:${RAR[r][1]}">${RAR[r][0]}</div><p class="dtap" id="dTap">Tippe auf den Drop!</p><div class="dposs"><small>Darin kann sein</small><span>⭐ XP</span><span>📌 Pin</span><span>🃏 Kartenrahmen</span><span>🏷️ Titel</span></div></div>`);sfx('appear')}
 function dropTap(){if(!DROP)return;const o=$('dOrb');if(DROP.done){dropClose();return}if(DROP.lock)return;DROP.lock=1;DROP.taps++;
-  const up=DROP.r<4&&Math.random()<[.5,.42,.32,.22][DROP.r];o.classList.remove('shake','pulse');void o.offsetWidth;o.classList.add('shake');
+  const up=DROP.r<4&&Math.random()<[.5,.42,.32,.22][DROP.r];o.classList.remove('shake','pulse');void o.offsetWidth;o.classList.add('shake');sfx('boxshake',DROP.taps);
   setTimeout(()=>{DROP.lock=0;if(up&&DROP.taps<5){DROP.r++;o.style.setProperty('--rc',RAR[DROP.r][1]);o.classList.add('pulse');const t=$('dRar');t.textContent=RAR[DROP.r][0];t.style.color=RAR[DROP.r][1];t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');sfx(DROP.r>=3?'level':'unlock');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}else dropReveal()},420)}
-function dropReveal(){const r=DROP.r;DROP.done=true;let rw;const pool=PINS[r].filter(e=>!S.pins.includes(e));
-  if(r>=1&&pool.length&&Math.random()<.4){const e=pool[Math.floor(Math.random()*pool.length)];S.pins.push(e);const x=[0,60,120,250,500][r];S.xp+=x;rw=`<div class="dpin">${e}</div><b class="bst">Neuer Pin!</b><small>Schick ihn im Duell an deinen Gegner${x?' · +'+x+' XP':''}</small>`}
-  else{const x=[60,120,250,500,1000][r];S.xp+=x;rw=`<div class="dxp bst">+${x}</div><b class="bst">XP</b>`}
-  save();renderAll();sfx(r>=2?'medal':'reward');const o=$('dOrb');o.classList.add('burst');
-  const ov=$('dropOv');ov.insertAdjacentHTML('beforeend',`<div class="drew" style="--rc:${RAR[r][1]}">${rw}</div>`);$('dTap').textContent=(S.drops||[]).length?'Tippe für den nächsten Drop':'Tippe zum Schließen';
+const FRAMES={std:['Klassik',0,'#d9b65c'],holz:['Holz',0,'#a8743a'],silber:['Silber',1,'#d8e0ea'],nacht:['Nachtwald',2,'#3a4ea8'],gold:['Gold',2,'#ffcf33'],holo:['Holo',3,'#ff7ad9'],regen:['Regenbogen',4,'#7affb3']};
+const TITLES=[['Laubläufer',0],['Wiesenwächter',0],['Käferkenner',0],['Spurenleser',1],['Moosmeister',1],['Pilzprofi',1],['Vogelflüsterer',2],['Nachtfalter',2],['Waldgeist',3],['Artenjäger',3],['Naturlegende',4]];
+function invAdd(t,v,r,src){S.inv=S.inv||[];S.inv.unshift({t,v,r,src:src||'Drop',d:today()});S.inv=S.inv.slice(0,40)}
+function dropReveal(){const r=DROP.r;DROP.done=true;let rw;S.frames=S.frames||['std'];S.titles=S.titles||[];const roll=Math.random();
+  const fr=Object.keys(FRAMES).filter(k=>FRAMES[k][1]<=r&&!S.frames.includes(k)),ti=TITLES.filter(t=>t[1]<=r&&!S.titles.includes(t[0])),pool=PINS[r].filter(e=>!S.pins.includes(e));
+  if(fr.length&&roll<.22){const k=fr[Math.floor(Math.random()*fr.length)];S.frames.push(k);invAdd('frame',k,r,DROP.src);rw=`<div class="dfr fr-${k}"><span>🃏</span></div><b class="bst">Kartenrahmen „${FRAMES[k][0]}“</b><small>Für deine Karten im ArtenDex</small>`}
+  else if(ti.length&&roll<.45){const t=ti[Math.floor(Math.random()*ti.length)][0];S.titles.push(t);invAdd('title',t,r,DROP.src);rw=`<div class="dti bst">„${esc(t)}“</div><b class="bst">Neuer Titel!</b><small>Zeig ihn in deinem Profil</small>`}
+  else if(r>=1&&pool.length&&roll<.7){const e=pool[Math.floor(Math.random()*pool.length)];S.pins.push(e);const x=[0,60,120,250,500][r];S.xp+=x;invAdd('pin',e,r,DROP.src);rw=`<div class="dpin">${e}</div><b class="bst">Neuer Pin!</b><small>Schick ihn im Duell an deinen Gegner${x?' · +'+x+' XP':''}</small>`}
+  else{const x=[60,120,250,500,1000][r];S.xp+=x;invAdd('xp',x,r,DROP.src);rw=`<div class="dxp bst">+${x}</div><b class="bst">XP</b>`}
+  save();renderAll();sfx('boxopen',r);const o=$('dOrb');o.classList.add('burst');
+  const ov=$('dropOv');ov.classList.add('rev');ov.querySelector('.dposs')&&ov.querySelector('.dposs').remove();ov.insertAdjacentHTML('beforeend',`<div class="drew" style="--rc:${RAR[r][1]}">${rw}<small class="dsrc">aus: ${esc(DROP.src)}</small></div><div class="dbtns"><button class="btn bsbtn" data-dnext="1">${(S.drops||[]).length?'Nächster Drop ('+S.drops.length+')':'Super!'}</button><button class="btn2" data-dinv="1">🎒 Rucksack</button></div>`);$('dTap').textContent='';
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let k=0;k<40+r*30;k++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${['#ffcf33','#fff',RAR[r][1]][k%3]};--t:${2+Math.random()*2}s;--d:${Math.random()*.5}s;--dx:${(Math.random()-.5)*220}px;--rot:${Math.random()*900}deg`;ov.appendChild(e)}}
-function dropClose(){const ov=$('dropOv');ov&&ov.remove();DROP=null;if((S.drops||[]).length)setTimeout(dropOpen,150)}
+function renderInv(){const b=$('invBox');if(!b)return;S.frames=S.frames||['std'];S.titles=S.titles||[];const D=S.drops||[],I=S.inv||[];
+  const fdate=d=>d?new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'';
+  const iname=x=>x.t==='frame'?'Kartenrahmen „'+FRAMES[x.v][0]+'“':x.t==='title'?'Titel „'+x.v+'“':x.t==='pin'?'Pin '+x.v:'+'+x.v+' XP';
+  const iic=x=>x.t==='frame'?`<span class="mini fr-${x.v}"></span>`:x.t==='title'?'🏷️':x.t==='pin'?x.v:'⭐';
+  b.innerHTML=`<div class="invdrops">${D.length?`<div class="idl">${D.slice(0,8).map(d=>`<span class="dgem" style="--rc:${RAR[dropR(d)][1]}"></span>`).join('')}</div><div><b>${D.length} ${D.length===1?'Drop':'Drops'} bereit</b><small>${esc((D[0]&&D[0].src)||'')}</small></div><button class="btn bsbtn" data-dopen="1">Öffnen</button>`:`<div class="idl"><span class="dgem" style="--rc:#555"></span></div><div><b>Keine Drops</b><small>Gewinne Duelle und schaff Tagesaufgaben!</small></div>`}</div>
+   <h3 class="dh">Kartenrahmen</h3><div class="frgrid">${Object.keys(FRAMES).map(k=>{const own=S.frames.includes(k),on=(S.frame||'std')===k;return `<button class="frb fr-${k}${own?'':' lk'}" ${own?`data-frame="${k}"`:'disabled'} aria-pressed="${on}"><span class="mini fr-${k}"></span><b>${FRAMES[k][0]}</b><small>${own?(on?'aktiv':'wählen'):'🔒 '+RAR[FRAMES[k][1]][0]}</small></button>`}).join('')}</div>
+   <h3 class="dh">Titel</h3><div class="tchips">${TITLES.map(([t,r])=>{const own=S.titles.includes(t);return `<button class="tchip${own?'':' lk'}" ${own?`data-titel="${esc(t)}"`:'disabled'} aria-pressed="${S.title===t}" style="--rc:${RAR[r][1]}">${own?esc(t):'🔒 ???'}</button>`}).join('')}</div>
+   <h3 class="dh">Pins</h3><div class="pinrow">${[...PIN0,...PINS.flat()].map(e=>`<span class="${myPins().includes(e)?'':'lk'}">${e}</span>`).join('')}</div>
+   <h3 class="dh">Zuletzt bekommen</h3>${I.length?`<ul class="invlog">${I.slice(0,15).map(x=>`<li><span class="ii">${iic(x)}</span><span><b>${esc(iname(x))}</b><small>aus ${esc(x.src)} · ${fdate(x.d)}</small></span><i class="dgem sm" style="--rc:${RAR[x.r|0][1]}"></i></li>`).join('')}</ul>`:'<p class="note">Noch nichts – öffne deinen ersten Drop!</p>'}`}
+function dropClose(go){const ov=$('dropOv');ov&&ov.remove();DROP=null;renderInv();if(go){if(DUEL&&DUEL.s&&DUEL.s.status==='end')duelClose();showView('me');setTimeout(()=>{const b=document.querySelector('[data-pt="inv"]');b&&b.click()},50);return}if((S.drops||[]).length)setTimeout(dropOpen,150)}
 // Trophäen-Karte auf der Duell-Seite
 function renderTrophy(){const b=$('troBox');if(!b)return;const t=S.tro||0,nx=ROAD[S.road||0];const prev=(S.road||0)?ROAD[S.road-1][0]:0;
-  b.innerHTML=`<div class="trohead"><div class="trobig"><span class="tcup">🏆</span><b class="bst">${t}</b><small>Trophäen</small></div><div class="trost">${S.wstreak>1?`<span class="chip2">🔥 ${S.wstreak} Siege in Folge</span>`:''}<span class="chip2">Bestwert ${S.troBest||0}</span><span class="chip2">${myPins().length} Pins</span></div></div>
-   ${nx?`<p class="trnext">Nächste Belohnung bei <b>${nx[0]} 🏆</b>: ${roadTxt(nx)}</p><div class="trbar"><i style="width:${Math.min(100,100*((S.troBest||0)-prev)/Math.max(1,nx[0]-prev))}%"></i></div>`:'<p class="trnext">Du hast den ganzen Trophäenpfad geschafft! 👑</p>'}
-   <div class="road" id="road">${ROAD.map((r,i)=>`<div class="rn${i<(S.road||0)?' got':i===(S.road||0)?' next':''}"><span class="ri">${roadIcon(r)}</span><b>${r[0]}</b><small>${roadTxt(r)}</small></div>`).join('')}</div>
-   <p class="note" style="margin:8px 0 0">Sieg: +8 🏆 (+1 pro Sieg in Folge, bis +5). Niederlage: ab 50 🏆 −3, ab 200 🏆 −5. Jeder Sieg bringt einen Natur-Drop (bis zu 3 am Tag).</p>`;
+  b.innerHTML=`<div class="tr2"><span class="tcup">🏆</span><span class="tr2n"><b class="bst">${t}</b><small>Trophäen · Bestwert ${S.troBest||0}${S.wstreak>1?' · 🔥 '+S.wstreak:''}</small></span></div>
+   ${nx?`<div class="tr2nx"><span class="ri">${roadIcon(nx)}</span><span><small>Nächste Belohnung bei ${nx[0]} 🏆</small><b>${roadTxt(nx)}</b></span></div><div class="trbar"><i style="width:${Math.min(100,100*((S.troBest||0)-prev)/Math.max(1,nx[0]-prev))}%"></i></div>`:'<p class="trnext">Trophäenpfad geschafft! 👑</p>'}
+   <div class="road" id="road">${ROAD.map((r,i)=>`<div class="rn${i<(S.road||0)?' got':i===(S.road||0)?' next':''}"><span class="ri">${roadIcon(r)}</span><b>${r[0]}</b><small>${roadTxt(r)}</small></div>`).join('')}</div>`;
   const rd=$('road'),cur=rd&&rd.children[Math.max(0,(S.road||0)-1)];if(cur)rd.scrollLeft=cur.offsetLeft-20}
 function duelQuest(){if(demo)return;const d=today(),Q=S.quests[d]||(S.quests[d]={});Q.du=(Q.du||0)+1;const QF=questFinish(Q,'B');if(QF.lines.length){S.xp+=QF.lines.reduce((a,l)=>a+l[1],0);window._pendCele=QF.seq}save();renderAll()}
 function duelClose(){$('hand')&&$('hand').remove();$('qov')&&$('qov').remove();musMood('explore');if(DUEL&&DUEL.s.status==='fight'&&DUEL.s.you>=0&&!DUEL.T)duelTrophies(false,false);document.body.classList.remove('induel');lockOri('portrait');$('emoPop')&&$('emoPop').remove();if(window._pendCele){const q=window._pendCele;window._pendCele=null;setTimeout(()=>celebrate(q),350)}if(!DUEL)return;clearTimeout(DUEL.timer);if(DUEL.s.status!=='end'&&DUEL.s.status!=='declined'){duelSend('leave',{duel:DUEL.code}).catch(()=>{})}DUEL=null;const el=$('duel');el&&el.remove();document.body.classList.remove('enc-open');fetchDuelRank()}
@@ -2122,16 +2338,16 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
     el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Schließen">×</button><span class="d-turn">Runde ${s.turn-1}</span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div><div class="endbox bs ${win?'win':draw?'draw':'lose'}">
      <h2 class="bst">${win?'SIEG!':draw?'UNENTSCHIEDEN':'NIEDERLAGE'}</h2>
      <div class="endchar"><img src="v3-char-${lookOf(S).char}${lookOf(S).stage===5?'-5':''}.webp" alt="">${gadHTML(lookOf(S))}</div>
-     ${T.bot?`<div class="trorow"><span class="tro">⭐ +${T.xp} XP</span></div><p class="note" style="color:#d9dbf7;margin:0">Training gegen den Bot – Trophäen gibt es nur gegen echte Spieler:innen.</p>`:`<div class="trorow"><span class="tro">🏆 <b data-cnt="${T.tot}" data-from="${T.tot-T.d}">${T.tot-T.d}</b></span><span class="trod ${T.d>0?'up':T.d<0?'down':''}">${T.d>0?'+':''}${T.d}</span></div>`}
+     ${T.bot?`<div class="trorow"><span class="tro">⭐ +${T.xp} XP</span></div>`:`<div class="trorow"><span class="tro">🏆 <b data-cnt="${T.tot}" data-from="${T.tot-T.d}">${T.tot-T.d}</b></span><span class="trod ${T.d>0?'up':T.d<0?'down':''}">${T.d>0?'+':''}${T.d}</span></div>`}
      ${duelGain(s.gain)}
      ${T.streak>1&&win?`<p class="wst">🔥 ${T.streak} Siege in Folge! Serienbonus +${Math.min(5,T.streak-1)}</p>`:''}
-     ${T.bot?'':T.drop?`<p class="wst"><span class="dgem sm" style="--rc:${RAR[0][1]}"></span> +1 Natur-Drop</p>`:win&&!T.drop?'<p class="note" style="color:#d9dbf7">Heute schon 3 Sieg-Drops bekommen. Morgen gibt es neue!</p>':''}
+     ${T.drop?`<button class="enddrop" data-drop="1"><span class="dgem" style="--rc:${RAR[0][1]}"></span> Natur-Drop gewonnen! <b style="color:#ffe066">Öffnen</b></button>`:win&&!T.drop?'<p class="note" style="color:#d9dbf7">Heute schon 3 Sieg-Drops bekommen. Morgen gibt es neue!</p>':''}
      ${!T.bot&&T.d===0&&!win&&!draw?'<p class="note" style="color:#d9dbf7">Unter 50 Trophäen verlierst du nichts. Weiter so!</p>':''}
      <p style="font-size:16px;margin:0">${win?`Du hast ${esc(O.name)} besiegt.`:draw?'Beide Teams sind gleich stark.':`${esc(O.name)} hat gewonnen. Fang mehr Arten und trainiere dein Team!`}</p><p class="note" style="color:#d9dbf7;margin:0">${s.log.length&&s.log[s.log.length-1].why&&s.log[s.log.length-1].why!=='besiegt'?'Grund: '+esc(s.log[s.log.length-1].why):''}</p>
      <div class="btns"><button class="btn bsbtn" id="duelDone">Weiter</button><button class="btn2" id="duelRank">Duell-Rangliste</button></div></div>`;
-    if(s.gain&&!DUEL.gained){DUEL.gained=1;s.gain.forEach(x=>{MONS[x.sci]=x.xp});try{localStorage.setItem('aq_mons',JSON.stringify(MONS))}catch(e){}if(s.gain.some(x=>x.lv>x.lv0))setTimeout(()=>sfx('level'),900)}setTimeout(()=>refreshAllPhotos(el),0);
+    if(s.gain&&!DUEL.gained){DUEL.gained=1;s.gain.forEach(x=>{MONS[x.sci]=x.xp});try{localStorage.setItem('aq_mons',JSON.stringify(MONS))}catch(e){}if(s.gain.some(x=>x.lv>x.lv0))setTimeout(()=>sfx('level'),2600)}setTimeout(()=>refreshAllPhotos(el),0);
     const c=el.querySelector('[data-cnt]');if(c&&!DUEL.cnted){DUEL.cnted=1;const a=+c.dataset.from,b=+c.dataset.cnt,t0=performance.now();setTimeout(()=>{if(b!==a)sfx(b>a?'reward':'err');const st=()=>{const k=Math.min(1,(performance.now()-t0-600)/900);c.textContent=Math.round(a+(b-a)*Math.max(0,k));if(k<1)requestAnimationFrame(st)};st()},600)}else if(c)c.textContent=c.dataset.cnt;return}
-  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell aufgeben">×</button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button><button class="btn2" id="duelHelp3" style="min-height:36px;font-size:13px;padding:0 12px">Wer frisst wen?</button></span></div><button class="rothint" data-rot="1">📱↻ Tippen oder drehen: Arena-Ansicht</button>
+  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell aufgeben">×</button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div>
     <div class="d-field arena"><div class="fighter me"><div class="who">Du</div>${monHTML(M.team[M.act],'me')}${plateHTML(M,'me')}</div><div class="vsb">VS</div><div class="fighter op"><div class="who">${esc(O.name)}</div>${monHTML(O.team[O.act],'op')}${plateHTML(O,'op')}</div></div>
     <div class="d-mid"><div class="phasebar" id="dPhase"></div><div class="timer"><i id="dTimer"></i></div><div class="d-msg" id="dMsg">Das Duell beginnt!</div></div><div class="d-act" id="dAct"></div>`}
   else{$('plate-op').outerHTML=plateHTML(O,'op');$('plate-me').outerHTML=plateHTML(M,'me');const mo=$('mon-op'),mm=$('mon-me');if(mo.dataset.sci!==O.team[O.act].sci){mo.outerHTML=monHTML(O.team[O.act],'op');$('mon-op').classList.add('enter')}if(mm.dataset.sci!==M.team[M.act].sci){mm.outerHTML=monHTML(M.team[M.act],'me');$('mon-me').classList.add('enter')}}
@@ -2140,7 +2356,7 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
 const QT={img:['📷','Foto erkennen'],hab:['🏞️','Lebensraum'],fact:['💡','Was stimmt?'],grp:['🧩','Gruppe']};
 function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;if(!b)return;const ME=DUEL&&me_(),OP=DUEL&&op_(),st=(p==='ask'||p==='answer')&&ME&&OP?`<span class="pst"><i class="${ME.ready?'ok':''}">Du ${ME.ready?'✓':'…'}</i><i class="${OP.ready?'ok':''}">${esc(OP.name.split(' ')[0])} ${OP.ready?'✓':'…'}</i></span>`:'';const T={ask:['❓','FRAGE-RUNDE','Such eine Frage für deinen Gegner aus'],answer:['🧠','ANTWORT-RUNDE','Beantworte die Frage deines Gegners'],fight:['⚔️','ANGRIFF','Jetzt wird gekämpft!']}[p];if(T)b.innerHTML=`<span class="pi">${T[0]}</span><b>${T[1]}</b><small>${T[2]}</small>${st}`}
 function phaseFlash(p){const el=$('duel');if(!el)return;const T={fight:['⚔️ ANGRIFF!','#ff4a3a'],ask:['❓ FRAGE!','#3d8bff'],answer:['🧠 ANTWORTEN!','#a64dff']}[p];if(!T)return;const d=document.createElement('div');d.className='pflash';d.style.setProperty('--pc',T[1]);d.innerHTML=`<b class="bst">${T[0]}</b>`;el.appendChild(d);setTimeout(()=>d.remove(),1300)}
-function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.selTurn!==s.turn+s.phase){DUEL.selTurn=s.turn+s.phase;DUEL.selOffer=-1}{const hd=$('hand');if(hd&&!(s.phase==='ask'&&s.offers&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!hd.classList.contains('fly'))hd.remove();const qo=$('qov');if(qo&&!(s.phase==='answer'&&s.q&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!qo.classList.contains('done'))qo.remove()}if(DUEL.busy){box.innerHTML='';DUEL.uiKey='';setPhase('fight');return}
+function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.selTurn!==s.turn+s.phase){DUEL.selTurn=s.turn+s.phase;DUEL.selOffer=-1}{const hd=$('hand');if(hd&&!(s.phase==='ask'&&s.offers&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!hd.classList.contains('fly'))hd.remove();const qo=$('qov');if(qo&&!(s.phase==='answer'&&s.q&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!qo.classList.contains('out'))qo.remove()}if(DUEL.busy){box.innerHTML='';DUEL.uiKey='';setPhase('fight');return}
   {const el=$('duel');if(el&&el.dataset.phase!==s.phase&&s.status==='fight'){phaseFlash(s.phase)}setPhase(s.phase)}
   const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap,DUEL.xOpen,DUEL.selOffer].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
   const msg=$('dMsg');
@@ -2150,10 +2366,8 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     box.innerHTML=`<div class="quiz qz2" style="grid-column:1/-1"><div class="qq${q.type==='img'?' wimg':''}">${q.type==='img'?`<div class="qimg" data-pimg="${esc(q.sci)}"><span class="qhint">Foto lädt …</span></div>`:''}<div class="qtx"><small>❓ Frage von ${esc(O.name)}</small><b>${esc(q.text)}</b></div></div><div class="qopts">${q.opts.map((o,k)=>`<button data-qans="${k}"><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div></div>`;
     const QL2=[(CTYPE[q.type]||['❓'])[0]];
     box.innerHTML=`<p class="askwait">Beantworte die Karte oben …</p>`;
-    {const el=$('duel');let ov=$('qov');if(ov&&ov.dataset.k===s.turn+'|answer')return;const fresh=!ov;if(!ov){ov=document.createElement('div');ov.id='qov';ov.className='hand qov';el.appendChild(ov);sfx('atk','B')}ov.dataset.k=s.turn+'|answer';setTimeout(()=>placeOv(ov),0);
-     ov.innerHTML=`<div class="hhead"><b><span class="hk">📩</span> <em>${esc(O.name)}</em> spielt eine Frage-Karte!</b><small>Richtig: du greifst an · Falsch: du wirst getroffen</small></div>
-      <div class="qcwrap">${mtgCard(q,{cls:'qcard qbig'+(fresh?' incoming':''),answers:1,title:q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':(q.about||'Frage'),from:'von '+O.name,pt:'❓'})}</div>
-      <div class="htimer"><i id="hTimer"></i></div>`;
+    {const el=$('duel');let ov=$('qov');if(DUEL.answered===s.turn){ov&&!ov.classList.contains('out')&&ov.remove();return}if(ov&&ov.dataset.k===s.turn+'|answer')return;const fresh=!ov;if(!ov){ov=document.createElement('div');ov.id='qov';ov.className='hand qov';el.appendChild(ov);sfx('atk','B')}ov.dataset.k=s.turn+'|answer';setTimeout(()=>placeOv(ov),0);
+     ov.innerHTML=qSheet(q,O.name,fresh)+'<div class="htimer"><i id="hTimer"></i></div>';
      setTimeout(()=>refreshAllPhotos(ov),0)}
     return}
   if(s.phase==='ask'&&s.offers){const t=M.team[M.act],O2=O.team[O.act],mm=(EATS[t.g].includes(O2.g)?2:1)*(EATS[O2.g].includes(t.g)?.5:1);
@@ -2161,11 +2375,11 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     const free=(M.cards||[]).map((c,i)=>({c,i})).filter(x=>!x.c.used),others=M.team.map((x,i)=>({x,i})).filter(o=>o.x.hp>0&&o.i!==M.act);
     const QL={img:['📷','Bestimmungsfrage','muss erkennen, welche Art auf dem Foto ist.','#3d8bff'],fact:['💡','Wissensfrage','muss eine Frage zu dieser Art beantworten.','#e0a400'],hab:['🏞️','Lebensraumfrage','muss sagen, wo diese Art lebt.','#2fa85a']};
     box.innerHTML=`<div class="askp" style="grid-column:1/-1"><p class="askwait">Wähle oben eine Karte …</p></div>`;
-    const el=$('duel');let hd=$('hand');const hk=s.turn+'|ask';
-    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>Tippe ein Tier zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<div class="brow nk">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}>🌿 ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}</div>`:''}</div>`;
+    const el=$('duel');let hd=$('hand');const hk=s.turn+'|ask';if(DUEL.played===s.turn){hd&&hd.remove();return}
+    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>⇄ antippen zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<div class="brow nk">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}>🌿 ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}</div>`:''}</div>`;
     if(hd&&hd.dataset.k===hk){hd.querySelectorAll('[data-ofsel]').forEach(b=>b.classList.toggle('sel',+b.dataset.ofsel===DUEL.selOffer));const fan=hd.querySelector('.fan');fan&&fan.classList.toggle('hassel',DUEL.selOffer>=0);const pb=hd.querySelector('[data-play]');if(pb){pb.disabled=DUEL.selOffer<0;pb.textContent=DUEL.selOffer>=0?'🃏 Karte ausspielen':'Tippe eine Karte an'}const bw=hd.querySelector('.hx');if(bw){bw.innerHTML=bench();refreshAllPhotos(bw)}return}
     if(!hd){hd=document.createElement('div');hd.id='hand';hd.className='hand';el.appendChild(hd);sfx('appear')}hd.dataset.k=hk;hd.classList.remove('dealt');setTimeout(()=>{hd.classList.add('dealt')},1100);setTimeout(()=>placeOv(hd),0);
-    hd.innerHTML=`<div class="hhead"><b><span class="hk">🃏</span> Welche Karte spielst du gegen <em>${esc(O.name)}</em>?</b>${mm>1?`<small class="eff">${eats(t.g,O2.g)}: dein Treffer wirkt doppelt!</small>`:mm<1?`<small class="weak">${eats(O2.g,t.g)}: Vorsicht!</small>`:''}</div>
+    hd.innerHTML=`<div class="hhead"><b>Frage für <em>${esc(O.name)}</em> wählen</b>${mm>1?`<small class="eff">⚔ Treffer doppelt</small>`:mm<1?`<small class="weak">⚔ Treffer halb</small>`:''}</div>
       <div class="fan${DUEL.selOffer>=0?' hassel':''}">${s.offers.map((o,k)=>mtgCard(o,{tag:'button',cls:DUEL.selOffer===k?'sel':'',attr:`data-ofsel="${k}"`,style:`--k:${k-1};--y:${k===1?0:14}px;`,sol:1,pt:`⚔ ${mm>1?'2×':mm<1?'½×':'1×'}`})).join('')}</div>
       <button class="btn bsbtn playbtn" data-play="1" ${DUEL.selOffer>=0?'':'disabled'}>${DUEL.selOffer>=0?'🃏 Karte ausspielen':'Tippe eine Karte an'}</button>
       <div class="hx">${bench()}</div>
@@ -2195,13 +2409,16 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
   if(!$('mon-me')&&DUEL.s.status!=='wait')duelRender(true);
   const wait=ms=>new Promise(r=>setTimeout(r,ms)),side=w=>w===you?'me':'op';
   setPhase('fight');{const b=$('dAct');if(b){b.innerHTML='';DUEL.uiKey=''}}let flashed=false;
-  while(DUEL&&DUEL.shownLog<DUEL.s.log.length){const e=DUEL.s.log[DUEL.shownLog++];if(e.t==='turn')continue;
-    if(!flashed&&(e.t==='move'||e.t==='spec'||e.t==='counter')){flashed=true;phaseFlash('fight');musDuck(true);await wait(900)}const txt=evText(e,you),msg=$('dMsg');if(!txt||!msg)continue;msg.innerHTML=txt;
+  const PRI={card:0,swap:1,ask:2,quiz:3};
+  const order=L=>{const out=[];let seg=[];const fl=()=>{const fq=seg.findIndex(e=>e.t==='quiz');if(fq<0){out.push(...seg);seg=[];return}const pre=seg.filter((e,i)=>i<fq&&(e.t==='card'||e.t==='swap'||e.t==='ask')),qz=seg.filter(e=>e.t==='quiz'),rest=seg.filter(e=>!pre.includes(e)&&!qz.includes(e));out.push(...pre,...qz,...rest);seg=[]};for(const e of L){if(e.t==='turn'){fl();out.push(e)}else seg.push(e)}fl();return out};
+  let QUEUE=[];const skip=new Set();
+  while(DUEL&&(QUEUE.length||DUEL.shownLog<DUEL.s.log.length)){if(!QUEUE.length){QUEUE=order(DUEL.s.log.slice(DUEL.shownLog));DUEL.shownLog=DUEL.s.log.length}const e=QUEUE.shift();if(e.t==='turn'||skip.has(e))continue;
+    if(!flashed&&(e.t==='move'||e.t==='spec'||e.t==='counter')){flashed=true;phaseFlash('fight');musDuck(true);await wait(1000)}const txt=evText(e,you),msg=$('dMsg');if(!txt||!msg)continue;msg.innerHTML=txt;
     const atk=$('mon-'+side(e.w)),def=$('mon-'+side(1-e.w));
     if((e.t==='move'||e.t==='spec'||e.t==='counter')&&atk){atk.classList.remove('lunge');void atk.offsetWidth;atk.classList.add('lunge');sfx('atk',e.g)}
     if(e.t==='hit'&&def){bigHit(atk,def,e);def.classList.remove('hit');void def.offsetWidth;def.classList.add('hit');def.insertAdjacentHTML('beforeend',`<div class="dmg${e.m>1?' eff':''}">−${e.dmg}</div><div class="impact${e.crit?' crit':''}"></div>`);setTimeout(()=>{def.querySelectorAll('.impact').forEach(x=>x.remove())},700);sfx('hit',e);duelBar(side(1-e.w),e.hp,e.max);const ar=document.querySelector('.duel .arena');if(ar&&(e.crit||e.m>1)){ar.classList.remove('shake');void ar.offsetWidth;ar.classList.add('shake')}}
-    if(e.t==='ask'){sfx('tick',3);await wait(1200);continue}
-    if(e.t==='quiz'){const idx=DUEL.shownLog-1;DUEL.qSkip=DUEL.qSkip||new Set();if(DUEL.qSkip.has(idx))continue;const Q=[e];for(let k=DUEL.shownLog;k<DUEL.s.log.length;k++){const x=DUEL.s.log[k];if(x.t==='turn'||x.t==='ask'||x.t==='end')break;if(x.t==='quiz'){Q.push(x);DUEL.qSkip.add(k)}}await duelResult(Q,you);continue}
+    if(e.t==='ask')continue;
+    if(e.t==='quiz'){const Q=[e];for(const x of QUEUE){if(x.t==='turn')break;if(x.t==='quiz'){Q.push(x);skip.add(x)}}await duelResult(Q,you);continue}
     if(e.t==='card'){await duelCardShow(e,e.w===you);const tgtSide=['poison','trap','blind','slow','drain','break'].includes(e.fx)?side(1-e.w):side(e.w);duelFx(tgtSide,e.fx);}
     if(e.t==='card'){sfx('reward');const m=$('mon-'+side(e.w));if(e.h&&m){m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`)}duelBar(side(e.w),e.hp,e.max);if(e.dmg){const d=$('mon-'+side(1-e.w));d&&(d.classList.remove('hit'),void d.offsetWidth,d.classList.add('hit'),d.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(1-e.w),e.dhp,e.dmax)}}
     if(['heal','sun','shell','regen'].includes(e.t)){const m=$('mon-'+side(e.w));m&&m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);sfx('quest');duelBar(side(e.w),e.hp,e.max)}
@@ -2209,7 +2426,7 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if(e.t==='faint'){const m=$('mon-'+side(e.w));m&&m.classList.add('faint');sfx('faint');await wait(1300)}
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
     if(e.t==='swap'){await wait(150);const P=DUEL.s.p[e.w],idx=P.team.findIndex(x=>x.de===e.a);if(idx>=0){const m=$('mon-'+side(e.w));const t=P.team[idx];m&&(m.outerHTML=monHTML(t,side(e.w)));const nm=$('mon-'+side(e.w));nm.classList.add('enter');nm.dataset.sci=t.sci;const pl=$('plate-'+side(e.w));if(pl){const tmp={...P,act:idx,team:P.team.map(x=>x===t?{...t,hp:t.hp}:x)};pl.outerHTML=plateHTML(tmp,side(e.w))}}}
-    if(e.t==='end'){sfx(e.w===you?'level':'err')}
+    if(e.t==='end'){sfx(e.w===you?'win':'lose')}
     await wait(e.t==='hit'||e.t==='faint'?1300:1050)}
   musDuck(false);if(!DUEL)return;DUEL.busy=false;duelRender(DUEL.s.status==='end');if(DUEL.s.status==='end'){fetchDuelRank();if(!DUEL.qd){DUEL.qd=1;duelQuest()}}}
 
@@ -2240,19 +2457,31 @@ function bigHit(atk,def,e){try{
 function duelGain(g){if(!g||!g.length)return '';const ups=g.filter(x=>x.lv>x.lv0);
   return `<div class="gainbox">${ups.length?`<div class="lvup bst">⬆ LEVEL UP!</div>`:''}${g.map(x=>{const a=lvXP(x.lv),b=lvXP(x.lv+1),pc=x.lv>=10?100:Math.round(100*(x.xp-a)/(b-a)),p0=x.lv>x.lv0?0:Math.max(0,Math.round(100*(x.xp-x.g-a)/(b-a)));return `<div class="gn${x.lv>x.lv0?' up':''}"><span class="bp" data-pimg="${esc(x.sci)}"></span><span class="gt"><b>${esc(x.de)} <em>Lv ${x.lv}</em>${x.lv>x.lv0?' <span class="nu">NEU!</span>':''}</b><i class="gb"><i style="--p0:${p0}%;--p1:${pc}%"></i></i></span><span class="gx">${x.g?'+'+x.g+' XP':'–'}</span></div>`}).join('')}${ups.length?`<p class="note" style="color:#ffe066;margin:4px 0 0">${ups.map(x=>esc(x.de)).join(', ')} ${ups.length>1?'sind':'ist'} jetzt stärker: mehr LP und Angriff!</p>`:'<p class="note" style="color:#d9dbf7;margin:4px 0 0">Tiere, die kämpfen, sammeln XP und werden stärker.</p>'}</div>`}
 let quitAsk=0;function confirmQuit(){if(Date.now()-quitAsk<4000)return true;quitAsk=Date.now();toast('Nochmal tippen zum Aufgeben. Dann gewinnt dein Gegner.');return false}
-function duelResult(Q,you){return new Promise(res=>{const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_();
-  const pop=(side,q)=>{if(!q)return;const m=$('mon-'+side);if(!m)return;const r=m.getBoundingClientRect(),d=document.createElement('div');d.className='qres '+(q.ok?'ok':'bad');d.innerHTML=`<b>${q.ok?'✅ Richtig':'❌ Falsch'}</b>${q.ok?'':`<small>${esc(q.right)}</small>`}`;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2300)};
-  pop('me',mine);setTimeout(()=>pop('op',theirs),250);
-  const msg=$('dMsg');if(msg)msg.innerHTML=`${mine?(mine.ok?'✅ Du hattest recht!':`❌ Du lagst falsch – richtig: <b>${esc(mine.right)}</b>`):''}<br>${theirs?(theirs.ok?`✅ ${esc(O.name)} wusste es.`:`❌ ${esc(O.name)} lag falsch.`):''}`;
-  sfx(mine&&mine.ok?'quest':'err');setTimeout(res,1900)})}
-function duelCardShow(e,mine){return new Promise(res=>{const el=$('duel');if(!el)return res();const info=CARDINFO[e.sci]||['',''],m=IMG[e.sci]&&IMG[e.sci].src,g=(BY.get(e.sci)||{g:'P'}).g;if(!m)wantImg(e.sci);
-  el.insertAdjacentHTML('beforeend',`<div class="pcard ${mine?'mine':'theirs'} t${g}" id="pcard"><div class="pc-in"><div class="pc-who">${mine?'Deine Naturkarte':esc(DUEL.s.p[e.w].name)+' spielt'}</div><div class="pc-img" data-pimg="${esc(e.sci)}">${ico(g)}</div><b>${esc(e.card)}</b><div class="pc-fx">${esc(info[0])}</div><div class="pc-why">weil: ${esc(info[1])}</div></div></div>`);
-  refreshAllPhotos($('pcard'));sfx('unlock');setTimeout(()=>{const c=$('pcard');c&&c.classList.add('go');setTimeout(()=>{c&&c.remove();res()},450)},2300)})}
+
+function qSheet(q,from,fresh){const T_=CTYPE[q.type]||['❓','Frage','#555','#999'],sid=q.sci||q.sp,s=sid?(BY.get(sid)||sp(sid)):null;
+  const showArt=q.type==='img'?q.sci:(['fact','hab','sci','rare','tf'].includes(q.type)&&sid);
+  const L=Math.max(...q.opts.map(o=>String(o).length)),one=L>34||(q.type==='hab'&&L>24),small=L>60;
+  const title=q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':q.type==='tf'?'Stimmt das?':T_[1];
+  let txt=String(q.text||'');if(q.type==='img')txt='';
+  return `<div class="qs${fresh?' incoming':''}${q.type==='img'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
+   <div class="qs-h"><span class="qs-ic">${T_[0]}</span><b>${esc(title)}</b><small>von ${esc(from)}</small></div>
+   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}
+   ${txt?`<div class="qs-q">${showArt?`<span class="qs-th" data-pimg="${esc(sid)}">${ico((s&&s.g)||'B')}</span>`:''}<span>${esc(txt)}</span></div>`:''}
+   <div class="qs-a${one?' one':''}${small?' sm':''}">${q.opts.map((o,k)=>`<button data-qans="${k}" lang="de"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+  </div>`}
+function duelResult(Q,you){return new Promise(res=>{const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_(),el=$('duel');if(!el)return res();
+  const row=(who,q,me)=>q?`<div class="rr ${q.ok?'ok':'bad'}"><span class="ri">${q.ok?'✓':'✗'}</span><span class="rt"><b>${who}</b><small>${q.ok?(me?'Richtig! Dein Tier greift an.':'Richtig – greift an.'):(me?'Falsch – richtig wäre: <em>'+esc(q.right)+'</em>':'Falsch – du greifst an!')}</small></span></div>`:'';
+  el.insertAdjacentHTML('beforeend',`<div class="rbox" id="rbox"><div class="rh bst">Auswertung</div>${row('Du',mine,1)}${row(esc(O.name),theirs,0)}</div>`);
+  sfx(mine&&mine.ok?'correct':'wrong');setTimeout(()=>{if(theirs)sfx('tick',theirs.ok?4:1)},700);
+  setTimeout(()=>{const b=$('rbox');b&&b.classList.add('out');setTimeout(()=>{b&&b.remove();res()},300)},3000)})}
+function duelCardShow(e,mine){return new Promise(res=>{const el=$('duel');if(!el)return res();const info=CARDINFO[e.sci]||['',''],g=(BY.get(e.sci)||{g:'P'}).g;if(!(IMG[e.sci]&&IMG[e.sci].src))wantImg(e.sci);
+  el.insertAdjacentHTML('beforeend',`<div class="rbox nk ${mine?'mine':'theirs'}" id="pcard"><div class="rh bst">🌿 ${mine?'Deine Naturkarte':esc(DUEL.s.p[e.w].name)+' spielt Naturkarte'}</div><div class="nkr"><span class="nki" data-pimg="${esc(e.sci)}">${ico(g)}</span><span><b>${esc(e.card)}</b><small>${esc(info[0])}</small></span></div></div>`);
+  refreshAllPhotos($('pcard'));sfx('unlock');setTimeout(()=>{const c=$('pcard');c&&c.classList.add('out');setTimeout(()=>{c&&c.remove();res()},300)},2200)})}
 function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.createElement('div');o.className='fxo fx-'+fx;o.innerHTML='<i></i>'.repeat(10);m.appendChild(o);setTimeout(()=>o.remove(),1600)}
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='5.5';
+const APPVER='6.0';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2490,6 +2719,12 @@ const SFX={
   quest(){mallet(76,0,.15);mallet(81,.12,.17);noise(0,.25,{type:'highpass',f:6000,vol:.04,rev:.5})},
   streak(){noise(0,.7,{f:300,fTo:2400,q:1.5,vol:.12,att:.2});for(let i=0;i<7;i++)noise(.15+i*.07+Math.random()*.04,.03,{f:3000+Math.random()*2000,q:6,vol:.08});mallet(79,.55,.15);mallet(86,.67,.16)},
   level(){brass(67,0,.18);brass(67,.2,.12);brass(72,.34,.22);brass(76,.58,.22);brass(79,.82,.5);brass(76,1.3,.2);brass(79,1.5,1.2);brass(84,1.5,1.2,.06);pad([60,64,67,72],1.5,1.6,.04);sparkle(1.55,14,91)},
+  correct(){[72,76,79,84].forEach((n,i)=>mallet(n,i*.07,.16));bell(88,.3,.1,1.6);sparkle(.32,8,91)},
+  wrong(){voice(220,0,.22,{type:'triangle',vol:.22,bend:.75,rev:.2});voice(165,.18,.32,{type:'triangle',vol:.2,bend:.8,rev:.3})},
+  win(){[60,64,67,72].forEach((n,i)=>brass(n,i*.13,.14));brass(76,.55,.2);brass(79,.78,.2);brass(84,1.0,1.4);brass(88,1.0,1.4,.06);brass(91,1.0,1.4,.05);pad([60,64,67,72,76],1.0,2.2,.05);sparkle(1.05,22,93);bell(96,1.4,.1,2.4)},
+  lose(){[67,64,60].forEach((n,i)=>mallet(n,i*.2,.12));pad([57,60,64],.6,1.4,.03)},
+  boxshake(i){noise(0,.12,{f:300+i*120,q:2,vol:.25});mallet(60+i*3,.02,.1)},
+  boxopen(r){noise(0,.5,{f:400,fTo:5000,q:1,vol:.25,att:.05});[72,76,79,84,88].forEach((n,i)=>bell(n+(r>=3?2:0),.1+i*.06,.1,1.6));sparkle(.3,14+r*6,93);if(r>=2)pad([60,64,67,72],.2,1.8,.05)},
   reward(){sparkle(0,10,86);bell(79,.05,.09,2);bell(84,.25,.09,2)},
   atk(g){noise(0,.22,{f:400,fTo:4200,q:1.2,vol:.34,att:.05});({B:()=>{voice(2300,0,.07,{vol:.1,bend:1.5,rev:.3});voice(2700,.08,.07,{vol:.09,bend:1.4,rev:.3});noise(.05,.3,{f:700,fTo:3200,q:2,vol:.11})},
     I:()=>{voice(170,0,.4,{type:'sawtooth',vol:.14,lp:1100,rev:.2});voice(176,0,.4,{type:'sawtooth',vol:.12,lp:1100,rev:.2});noise(.1,.25,{f:2600,q:3,vol:.05})},
@@ -2743,7 +2978,7 @@ function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGo
 function showView(v){document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
-document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
+document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
  if(t.hasAttribute('data-close'))return close();
  if(t.dataset.v){showView(t.dataset.v);return}
  if(t.dataset.t){dT=t.dataset.t;renderDex();return}
@@ -2762,9 +2997,20 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.id==='duelX2'){duelClose();return}
  if(t.dataset.rot){goLandscape();return}
  if(t.dataset.xtog){if(DUEL){DUEL.xOpen=!DUEL.xOpen;duelActions(true)}return}
- if(t.dataset.pt){['tasks','look','ord','rew','more'].forEach(k=>$('pt-'+k).classList.toggle('hide',k!==t.dataset.pt));document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(t.dataset.pt==='tasks')fetchSchoolGoal();if(t.dataset.pt==='rew')setTimeout(scrollPath,60);sfx('tick',1);return}
+ if(t.dataset.pt){if(t.dataset.pt==='inv')renderInv();['tasks','inv','look','ord','rew','more'].forEach(k=>$('pt-'+k).classList.toggle('hide',k!==t.dataset.pt));document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(t.dataset.pt==='tasks')fetchSchoolGoal();if(t.dataset.pt==='rew')setTimeout(scrollPath,60);sfx('tick',1);return}
  if(t.dataset.dtab){['log','all','hab'].forEach(k=>$('dx-'+k).classList.toggle('hide',k!==t.dataset.dtab));document.querySelectorAll('[data-dtab]').forEach(x=>x.setAttribute('aria-selected',x===t));sfx('tick',1);return}
  if(t.id==='dropBtn'){dropOpen();return}
+ if(t.dataset.dopen){dropOpen();return}
+ if(t.dataset.dnext){dropClose();return}
+ if(t.dataset.dinv){dropClose(1);return}
+ if(t.dataset.sc){scOpen(t.dataset.sc);return}
+ if(t.dataset.scx){$('scv')&&$('scv').remove();return}
+ if(t.dataset.scnav){const v=$('scvT');v&&v.scrollBy({left:+t.dataset.scnav*v.clientWidth,behavior:'smooth'});return}
+ if(t.dataset.scdet){$('scv')&&$('scv').remove();detail(t.dataset.scdet);return}
+ if(t.dataset.dxf){DX2.f=t.dataset.dxf;renderDex2();return}
+ if(t.dataset.frame){S.frame=t.dataset.frame;save();renderInv();renderDex2&&renderDex2();sfx('tick',3);return}
+ if(t.dataset.titel!==undefined){S.title=S.title===t.dataset.titel?'':t.dataset.titel;save();renderInv();renderAll();sfx('tick',3);return}
+ if(t.dataset.drop){t.remove();dropOpen();return}
  if(t.id==='dOrb'){dropTap();return}
  if(t.id==='emoBtn'){emoMenu();return}
  if(t.dataset.emo){emoSend(t.dataset.emo);return}
@@ -2781,11 +3027,11 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.id==='duelRank'){duelClose();showView('duel');setTimeout(()=>$('dRank').scrollIntoView({behavior:'smooth'}),200);return}
  if(t.dataset.dact==='quiz'){const q=DUEL.s.q;if(!q){duelAct({t:'atk',ans:-1});return}if(q.sci)wantImg(q.sci);const m=q.sci&&IMG[q.sci]&&IMG[q.sci].src;
    $('dAct').innerHTML=`<div class="quiz" style="grid-column:1/-1"><div class="qq">${q.type==='img'?(m?`<img class="qimg" src="${esc(m)}" alt="Foto einer Art" referrerpolicy="no-referrer">`:`<div class="qhint">Das Foto lädt gerade nicht. Tipp: ${esc(q.who==='dein'?'Es ist dein eigenes Tier im Duell.':'Es ist das gegnerische Tier im Duell.')}</div>`):''}<b>${esc(q.text)}</b></div><div class="qopts">${q.opts.map((o,k)=>`<button data-qans="${k}">${esc(o)}</button>`).join('')}</div><button data-dact="back" class="a3" style="min-height:40px">Zurück</button></div>`;sfx('tick',2);return}
- if(t.dataset.qans!==undefined){if(!DUEL||DUEL.sending)return;const qo=t.closest('#qov');t.classList.add('pick');if(qo){DUEL.sending=1;qo.classList.add('done');setTimeout(()=>{qo.remove();if(DUEL){DUEL.sending=0;duelAct({t:'answer',ans:+t.dataset.qans})}},450)}else duelAct({t:'answer',ans:+t.dataset.qans});return}
+ if(t.dataset.qans!==undefined){if(!DUEL||DUEL.answered===DUEL.s.turn)return;DUEL.answered=DUEL.s.turn;const qo=t.closest('#qov');t.classList.add('pick');sfx('tick',2);duelAct({t:'answer',ans:+t.dataset.qans});if(qo){qo.classList.add('out');setTimeout(()=>qo.remove(),320)}return}
  if(t.dataset.ofsel!==undefined){if(!DUEL)return;const k=+t.dataset.ofsel;DUEL.selOffer=DUEL.selOffer===k?-1:k;sfx('tick',1);duelActions(true);return}
  if(t.dataset.play){if(!DUEL||DUEL.selOffer<0)return;t.dataset.offer=DUEL.selOffer}
- if(t.dataset.offer!==undefined){if(!DUEL||DUEL.sending)return;DUEL.sending=1;const a={t:'ask',pick:+t.dataset.offer,card:DUEL.selCard>=0?DUEL.selCard:-1,swap:DUEL.selSwap>=0?DUEL.selSwap:-1};DUEL.selCard=-1;DUEL.selSwap=-1;
-  const hd=$('hand');const cc=hd&&hd.querySelector('.mcard[data-ofsel="'+a.pick+'"]');DUEL.selOffer=-1;if(hd&&cc){hd.classList.add('fly');cc.classList.add('chosen');sfx('atk','B');const O=op_();hd.insertAdjacentHTML('beforeend',`<div class="hsent bst">Frage an ${esc(O.name)}!</div>`);setTimeout(()=>{hd.remove();DUEL&&(DUEL.sending=0);duelAct(a)},1000)}else{DUEL.sending=0;duelAct(a)}return}
+ if(t.dataset.offer!==undefined){if(!DUEL||DUEL.sending||DUEL.played===DUEL.s.turn)return;DUEL.played=DUEL.s.turn;const a={t:'ask',pick:+t.dataset.offer,card:DUEL.selCard>=0?DUEL.selCard:-1,swap:DUEL.selSwap>=0?DUEL.selSwap:-1};DUEL.selCard=-1;DUEL.selSwap=-1;
+  const hd=$('hand');const cc=hd&&hd.querySelector('.mcard[data-ofsel="'+a.pick+'"]');DUEL.selOffer=-1;sfx('atk','B');if(hd){hd.classList.add('out');setTimeout(()=>hd.remove(),260)}duelAct(a);return}
  if(t.dataset.selcard!==undefined){const i=+t.dataset.selcard;DUEL.selCard=DUEL.selCard===i?-1:i;sfx('tick',1);duelActions(true);return}
  if(t.dataset.selswap!==undefined){const i=+t.dataset.selswap;DUEL.selSwap=DUEL.selSwap===i?-1:i;sfx('tick',2);duelActions(true);return}
  if(t.dataset.dact==='cardmenu'){const M=me_();$('dAct').innerHTML=`<div class="swaplist" style="grid-column:1/-1">${(M.cards||[]).map((c,i)=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button data-dcard="${i}" ${c.used||full?'disabled':''}><span class="pi tP" style="width:40px;height:40px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#fff">${ico((BY.get(c.sci)||{g:'P'}).g)}</span><span><b>${esc(c.de)}</b><br><small>${esc((CARDINFO[c.sci]||[''])[0])}</small></span><span>${c.used?'benutzt':full?'volle LP':''}</span></button>`}).join('')}<button data-dact="back" class="a3">Zurück</button></div>`;return}
