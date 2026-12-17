@@ -907,9 +907,11 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
 
 /* ===== Scrollen auf der Karte ===== */
 .hand{overflow-y:auto;-webkit-overflow-scrolling:touch}
-.mcard.qbig{overflow:hidden}
-.mcard.qbig .mframe{min-height:0;max-height:100%}
-.qbig .mtext{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0!important}
+.qov{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.qov .qcwrap{align-self:start!important;min-height:auto!important}
+.mcard.qbig{max-height:none!important;overflow:visible}
+.mcard.qbig .mframe{max-height:none}
+@media (orientation:portrait){.qbig .mart{max-height:19vh}}
 .qbig .mtext::-webkit-scrollbar{width:4px}.qbig .mtext::-webkit-scrollbar-thumb{background:#8a7340;border-radius:4px}
 .mcard.sel .mtext{overflow-y:auto!important}
 /* ===== Schönere Karten ===== */
@@ -942,7 +944,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 5.4 · 17.12.2026</p>
+  <p class="sp-ver">Version 5.4.1 · 17.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1992,7 +1994,7 @@ function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscap
 // Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
 function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySelector('.d-field'),tb=el.querySelector('.d-top');if(!ar)return;const a=ar.getBoundingClientRect(),t=tb?tb.getBoundingClientRect():{bottom:0};
   const land=matchMedia('(orientation:landscape) and (max-height:560px)').matches;
-  ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,a.bottom-6))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
+  const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
 const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
 const CARD_EMB='<svg viewBox="0 0 24 24" class="memb"><circle cx="12" cy="12" r="10" fill="#1a1300"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#ffcf33" stroke-width="1.6"/><path d="M12 12L12 4.5A7.5 7.5 0 0 1 18.5 8.3Z" fill="#7ad7ff"/><path d="M12 7c2.6 1.4 3.2 4.6 1.2 6.6-1 1-2.6 1-3.4.2C8.5 12.4 9.4 9 12 7z" fill="#fff"/></svg>';
@@ -2162,7 +2164,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='5.4';
+const APPVER='5.4.1';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
