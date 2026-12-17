@@ -904,6 +904,29 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   .qbig .mtext{font-size:12px!important;padding:3% 4%!important}
   .mcard.qbig.noart .mframe{grid-template-columns:1fr}.mcard.qbig.noart .mtext{grid-column:1/-1;grid-row:3}
 }
+
+/* ===== Scrollen auf der Karte ===== */
+.hand{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mcard.qbig{overflow:hidden}
+.mcard.qbig .mframe{min-height:0;max-height:100%}
+.qbig .mtext{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0!important}
+.qbig .mtext::-webkit-scrollbar{width:4px}.qbig .mtext::-webkit-scrollbar-thumb{background:#8a7340;border-radius:4px}
+.mcard.sel .mtext{overflow-y:auto!important}
+/* ===== Schönere Karten ===== */
+.mcard .mframe::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 4% 3%,#ffe9a8 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 3%,#ffe9a8 0 2.2%,transparent 2.6%),radial-gradient(circle at 4% 97%,#ffe9a8 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 97%,#ffe9a8 0 2.2%,transparent 2.6%);
+  box-shadow:inset 0 0 0 2px #ffffff30,inset 0 0 0 3px #0005}
+.mcard .mframe::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:linear-gradient(115deg,transparent 30%,#ffffff40 45%,#ffffff10 52%,transparent 62%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:overlay;animation:cshine 5s ease-in-out infinite}
+.mcard.foil .mframe::after{background:linear-gradient(115deg,transparent 20%,#ff7ad966 35%,#7ad7ff66 45%,#ffe06666 55%,#7affb366 65%,transparent 80%);mix-blend-mode:color-dodge;animation-duration:3.2s}
+@keyframes cshine{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.mcard .mtitle{text-shadow:0 1px 0 #fff9}
+.mcard .mart{position:relative}
+.mcard .mart::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 18px #0008,inset 0 0 0 1px #0006;pointer-events:none;z-index:2}
+.mcard .mtext{background:radial-gradient(120% 80% at 50% 0%,#fffaf0,transparent 70%),repeating-linear-gradient(0deg,#f3e8cc 0 2px,#efe2c2 2px 3px)!important}
+.mcard .mcost i{box-shadow:0 1px 0 #0008,0 0 0 1px #0007,0 0 6px var(--fc2)}
+.mcard.foil{box-shadow:0 10px 24px #000b,0 0 0 1px #333,0 0 18px #ff7ad955!important}
+.mcard.foil .mtype::after{content:"✦";margin-left:2px;color:#b0306a}
+@media (prefers-reduced-motion:reduce){.mcard .mframe::after{animation:none}}
 </style>
 </head>
 <body>
@@ -919,7 +942,7 @@ body[data-view=me]{--glow:#a64dff;--bg:#1a1040;--card:#2c1b62;--card2:#3b2580}
   </svg>
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <p class="sp-sub">Die Natur wartet auf dich.</p>
-  <p class="sp-ver">Version 5.3 · 17.12.2026</p>
+  <p class="sp-ver">Version 5.4 · 17.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1971,16 +1994,16 @@ function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySele
   const land=matchMedia('(orientation:landscape) and (max-height:560px)').matches;
   ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,a.bottom-6))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
-const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86']};
+const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
 const CARD_EMB='<svg viewBox="0 0 24 24" class="memb"><circle cx="12" cy="12" r="10" fill="#1a1300"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#ffcf33" stroke-width="1.6"/><path d="M12 12L12 4.5A7.5 7.5 0 0 1 18.5 8.3Z" fill="#7ad7ff"/><path d="M12 7c2.6 1.4 3.2 4.6 1.2 6.6-1 1-2.6 1-3.4.2C8.5 12.4 9.4 9 12 7z" fill="#fff"/></svg>';
 function spByName(de){return (typeof BY!=='undefined'&&[...BY.values()].find(x=>x.de===de))||null}
-function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555','#999'],s=o.sci?(BY.get(o.sci)||sp(o.sci)):spByName(o.about),sci=o.sci||(s&&s.sci),r=(s&&s.r)||1;
+function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555','#999'],sid=o.sci||o.sp,s=sid?(BY.get(sid)||sp(sid)):spByName(o.about),sci=sid||(s&&s.sci),r=(s&&s.r)||1;
   const fact=s&&s.f?String(s.f):'';const no=String((sci?hash(sci):hash(o.about||'x'))%90+1).padStart(3,'0');
   const longA=opt.answers&&o.opts&&o.opts.some(a=>String(a).length>26),noArt=opt.answers&&longA&&o.type!=='img';
   const art=noArt?'':sci?`<span class="mart" data-pimg="${esc(sci)}">${ico((s&&s.g)||o.g||'B')}</span>`:`<span class="mart"><span class="mbig">${T_[0]}</span></span>`;
   const body=opt.answers?`<span class="mq">${esc(o.text||'')}</span><span class="qcopts${longA?' long':''}">${o.opts.map((a,k)=>`<button data-qans="${k}"><i>${'ABCD'[k]}</i>${esc(a)}</button>`).join('')}</span>`
     :`<span class="mq">${esc(o.text||'')}</span>${opt.sol?`<span class="msol">✔ ${esc(o.sol||'')}</span>`:''}${fact?`<span class="mflav">${esc(fact.length>110?fact.slice(0,108)+'…':fact)}</span>`:''}`;
-  return `<${opt.tag||'div'} class="mcard ${opt.cls||''}${noArt?' noart':''}" ${opt.attr||''} style="--fc:${T_[2]};--fc2:${T_[3]};${opt.style||''}">
+  return `<${opt.tag||'div'} class="mcard ${opt.cls||''}${noArt?' noart':''}${r>=3?' foil':''}" ${opt.attr||''} style="--fc:${T_[2]};--fc2:${T_[3]};${opt.style||''}">
     <span class="mframe">
       <span class="mtitle"><span class="mname">${esc(opt.title||o.about||'')}</span><span class="mcost">${'<i></i>'.repeat(Math.min(4,r))}</span></span>
       ${art}
@@ -2065,11 +2088,11 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
   if(s.phase==='answer'&&s.q){const q=s.q;if(q.sci)wantImg(q.sci);const m=q.sci&&IMG[q.sci]&&IMG[q.sci].src;
     if(msg)msg.innerHTML=`<b>${esc(O.name)}</b> fragt dich! Richtig: dein Tier trifft. Falsch: du wirst getroffen.`;
     box.innerHTML=`<div class="quiz qz2" style="grid-column:1/-1"><div class="qq${q.type==='img'?' wimg':''}">${q.type==='img'?`<div class="qimg" data-pimg="${esc(q.sci)}"><span class="qhint">Foto lädt …</span></div>`:''}<div class="qtx"><small>❓ Frage von ${esc(O.name)}</small><b>${esc(q.text)}</b></div></div><div class="qopts">${q.opts.map((o,k)=>`<button data-qans="${k}"><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div></div>`;
-    const QL2={img:['📷','Bestimmungsfrage','#3d8bff'],fact:['💡','Wissensfrage','#e0a400'],hab:['🏞️','Lebensraumfrage','#2fa85a']}[q.type]||['❓','Frage','#888'];
+    const QL2=[(CTYPE[q.type]||['❓'])[0]];
     box.innerHTML=`<p class="askwait">Beantworte die Karte oben …</p>`;
     {const el=$('duel');let ov=$('qov');const fresh=!ov;if(!ov){ov=document.createElement('div');ov.id='qov';ov.className='hand qov';el.appendChild(ov);sfx('atk','B')}setTimeout(()=>placeOv(ov),0);
      ov.innerHTML=`<div class="hhead"><b><span class="hk">📩</span> <em>${esc(O.name)}</em> spielt eine Frage-Karte!</b><small>Richtig: du greifst an · Falsch: du wirst getroffen</small></div>
-      <div class="qcwrap">${mtgCard(q,{cls:'qcard qbig'+(fresh?' incoming':''),answers:1,title:q.type==='img'?'Welche Art ist das?':(q.about||'Frage'),from:'von '+O.name,pt:'❓'})}</div>
+      <div class="qcwrap">${mtgCard(q,{cls:'qcard qbig'+(fresh?' incoming':''),answers:1,title:q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':(q.about||'Frage'),from:'von '+O.name,pt:'❓'})}</div>
       <div class="htimer"><i id="hTimer"></i></div>`;
      setTimeout(()=>refreshAllPhotos(ov),0)}
     return}
@@ -2139,7 +2162,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='5.3';
+const APPVER='5.4';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -2731,8 +2754,8 @@ const mf=m=>440*Math.pow(2,(m-69)/12);
 const SONGS={
  explore:{bpm:100,vol:1.2,chords:[[48,52,55,59],[45,48,52,55],[41,45,48,52],[43,47,50,55]],scale:[60,62,64,67,69,72,74,76,79],
    rhythm:[1,0,.25,0,.8,0,.35,.2,1,0,.3,0,.7,.2,.4,0],kick:[0,8],snare:[],hat:[2,6,10,14],bass:[0,6,8,11]},
- duel:{bpm:138,vol:1,chords:[[45,48,52,57],[41,45,48,53],[48,52,55,60],[43,47,50,55]],scale:[57,60,62,64,67,69,72,74,76],
-   rhythm:[1,0,.4,.3,.8,0,.5,.3,1,0,.4,.3,.9,.3,.6,.4],kick:[0,4,8,10,12],snare:[4,12],hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],bass:[0,2,4,6,8,10,12,14]}};
+ duel:{bpm:72,vol:1.25,focus:1,chords:[[45,48,52,55],[41,45,48,52],[48,52,55,59],[43,47,50,54]],scale:[57,60,62,64,67,69,72,74,76],
+   rhythm:[.55,0,0,0,.2,0,0,0,.4,0,0,0,.15,0,0,0],kick:[],snare:[],hat:[],bass:[]}};
 function rnd32(){MUS.seed=(MUS.seed*1664525+1013904223)>>>0;return MUS.seed/4294967296}
 function mNoise(c){if(MUS.nb&&MUS.nb.sampleRate===c.sampleRate)return MUS.nb;const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return MUS.nb=b}
 function mTone(c,out,t,f,d,v,type,cut,att){const o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.value=f;let n=o;if(cut){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);g.connect(out);
@@ -2743,6 +2766,13 @@ function mMelody(S_){const m=[];let deg=4;for(let b=0;b<4;b++){const ch=S_.chord
 // plant einen 16tel-Schritt
 function mStep(c,out,S_,step,t){const bar=Math.floor(step/16)%4,s=step%16,ch=S_.chords[bar],sp=60/S_.bpm/4,duel=S_===SONGS.duel,phrase=Math.floor(step/64);
   if(MUS.melBar!==Math.floor(phrase/2)+(duel?1000:0)){MUS.melBar=Math.floor(phrase/2)+(duel?1000:0);MUS.mel=mMelody(S_)}
+  if(S_.focus){
+    if(s===0){ch.forEach((n,i)=>mTone(c,out,t+i*.03,mf(n),sp*17,.05,'sine',0,1.2));mTone(c,out,t,mf(ch[0]-12),sp*16,.16,'sine',0,.4);mTone(c,out,t,mf(ch[0]-24),sp*8,.12,'sine',0,.2)}
+    if(s%4===0)mNz(c,out,t,.025,s%8===0?.05:.03,'highpass',s%8===0?5200:7600);
+    if(s===0||s===3)mKick(c,out,t,s===0?.16:.09);
+    if(s%2===0&&(s/2+bar)%3!==1){const n=ch[(s/2)%4]+12+(s%8===6?12:0);mTone(c,out,t,mf(n),sp*5,.032,'sine',0,.01);mTone(c,out,t+.004,mf(n+12),sp*2,.012,'triangle',0,.01)}
+    if(phrase%2===1)MUS.mel.filter(x=>x[0]===bar&&x[1]===s).forEach(x=>mTone(c,out,t,mf(x[2]),sp*7,.05,'triangle',1400,.06));
+    return}
   if(S_.kick.includes(s))mKick(c,out,t,duel?.9:.45);
   if(S_.snare.includes(s))mNz(c,out,t,.16,.35,'bandpass',1800);
   if(S_.hat.includes(s))mNz(c,out,t,.04,duel?(s%2?.06:.1):.07,'highpass',7000);
