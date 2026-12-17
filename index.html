@@ -1267,6 +1267,66 @@ h1,h2,h3{line-height:1.18;overflow-wrap:anywhere}
 .sp-feat span{display:flex;align-items:center;gap:5px;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:5px 11px;font:800 13px Nunito,system-ui}
 .sp-feat i{font-style:normal}
 @media (max-height:600px){.sp-scene{height:30vh}.sp-feat{display:none}}
+
+/* ===== v6.3 ===== */
+.sp-go{min-width:0!important;min-height:48px!important;font-size:18px!important;padding:0 28px!important;box-shadow:0 4px 0 #a57f00,0 8px 20px #000a!important}
+/* Dex */
+.dx2head h1{white-space:nowrap;font-size:clamp(26px,8vw,34px)}
+.dxgrid{grid-template-columns:repeat(2,1fr)!important}
+@media (min-width:700px){.dxgrid{grid-template-columns:repeat(2,1fr)!important}}
+.dxgrid .sc-top{padding:6px 8px}.dxgrid .sc-top b{font-size:15px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dxgrid .sc-type{font-size:12px}.dxgrid .sc-st{font-size:13px}
+.fgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+.ft-t b{font-size:14px!important}
+.book .bk-page,.book .bk-cover{position:fixed;left:var(--bx,5vw);top:var(--by,10vh);width:var(--bw,90vw);height:var(--bh,80vh);aspect-ratio:auto;grid-area:auto}
+.bk-seal{width:min(32%,150px)}.bk-boss{width:min(20%,90px)}
+/* Duell-Auswahl */
+.pktabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px}
+.pktabs button{min-height:44px;border-radius:14px;background:var(--card2);color:var(--ink);font:800 15px Nunito,system-ui;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.pktabs button[aria-pressed=true]{background:var(--gold,#ffcf33);color:#1a1300}
+.pktabs b{background:#0002;border-radius:999px;padding:1px 8px}
+.pick.pk2{grid-template-columns:repeat(2,1fr)!important;gap:10px;max-height:min(52vh,calc(100dvh - 260px))}
+.pk2 .pk{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;padding:6px!important;text-align:center}
+.pk2 .pk .pi{position:relative;width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:10px!important;font-size:28px}
+.pk2 .pk .pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk2 .pk .pi svg{width:36%;height:auto}
+.pk2 .pn{font:800 14px/1.15 Nunito,system-ui;overflow-wrap:anywhere}
+.pk2 .pst{display:flex;justify-content:space-around;font:800 12px Nunito,system-ui;color:var(--mute)}
+.pk2 .pbon{position:absolute;left:5px;top:5px;z-index:2;font:800 10px Nunito;font-style:normal;background:#ffcf33;color:#1a1300;border-radius:6px;padding:2px 5px}
+.pk2 .pfx{position:absolute;right:5px;bottom:5px;z-index:2;font-style:normal;font-size:24px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;box-shadow:0 2px 6px #0008}
+.pk2 .pfxt{font:700 12px/1.2 Nunito,system-ui;color:var(--mute)}
+.pk2 .pk[aria-pressed=true]{border-color:var(--gold,#ffcf33)!important;background:#ffcf3322}
+.pk2 .ord{position:absolute;right:6px;top:6px;z-index:3}
+.pk2 .figb,.pk2 .pklv{display:none}
+.fxi{font-weight:400}
+/* Duell: Karten ganz */
+.qfit{display:flex;justify-content:center;align-items:flex-start;overflow:hidden;min-height:0}
+#qov .qbox{flex:1 1 auto;width:100%}
+@media (orientation:landscape) and (max-height:560px){
+ #hand,#qov{position:fixed!important;top:48px!important;right:0!important;bottom:0!important;left:auto!important;width:min(50vw,470px)!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;background:linear-gradient(180deg,#1b1450,#0d0b2e 40%)!important;border-radius:20px 0 0 0;border-left:2px solid #ffffff22;overflow:hidden!important;z-index:30;max-height:none!important}
+ #hand .hhead{flex:none}#hand .hhead b{font-size:14px!important}
+ #hand .hcar{flex:1 1 0!important;min-height:0}
+ #hand .hsl{padding:2px 6px!important;height:100%}
+ #hand .playbtn{flex:none;min-height:36px!important;font-size:15px!important}
+ #hand .hdots{flex:none}
+ #hand .hx,#hand .htimer{flex:none}
+ .qs{display:flex!important;flex-direction:column!important;height:auto!important}
+ .qs-a{grid-template-columns:1fr 1fr!important}
+ .qs.isimg .qs-art{height:min(30vh,120px)!important}
+}
+/* Ergebnis-Blasen */
+.qbub{position:absolute;z-index:46;transform:translate(-50%,-70%);display:grid;justify-items:center;gap:4px;animation:qbin .4s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+.qbub b{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 36px/1 Nunito,system-ui;color:#fff;border:4px solid #fff;box-shadow:0 6px 16px #000a}
+.qbub.ok b{background:#1fae5a}.qbub.bad b{background:#d8352a}
+.qbub small{background:#0f0c33ee;color:#fff;font:800 13px/1.2 Nunito,system-ui;padding:5px 10px;border-radius:10px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+.qbub.out{opacity:0;transition:opacity .25s}
+@keyframes qbin{from{transform:translate(-50%,-30%) scale(.3);opacity:0}}
+/* Radar Laden */
+.fload{display:flex;align-items:center;gap:10px}.fload>span:last-child{flex:1;display:grid;gap:3px;min-width:0}
+.fph{position:relative;width:46px;height:46px;flex:none;border-radius:12px;overflow:hidden;background:#0004;display:grid;place-items:center}.fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lbar{display:block;height:7px;border-radius:5px;background:#ffffff22;overflow:hidden}.lbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ad7ff,#ffcf33);transition:width .4s}
+.lbar.ind>i{width:40%;animation:lind 1s ease-in-out infinite alternate}@keyframes lind{from{margin-left:0}to{margin-left:60%}}
+.rsph{position:relative;overflow:hidden}.rsph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 </style>
 </head>
 <body>
@@ -1283,7 +1343,7 @@ h1,h2,h3{line-height:1.18;overflow-wrap:anywhere}
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.2 · 17.12.2026</p>
+  <p class="sp-ver">Version 6.3 · 17.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2082,7 +2142,7 @@ function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),
   if(lock&&!big)return `<button class="sc lock" data-sc="${esc(s.sci)}" aria-label="Noch nicht entdeckt, Nummer ${s.no}"><span class="sc-back"><b>?</b><small>Nr. ${no}</small>${active(s)&&s.m1?'<em>jetzt aktiv</em>':''}</span></button>`;
   if(!lock)wantImg(s.sci);
   const gems='<i></i>'.repeat(Math.max(1,s.r)),card=CFX[s.sci]&&CARDINFO[s.sci];
-  const stat=d?`<span class="sc-st"><span>⭐ Lv ${d.lv}</span><span>❤ ${d.max}</span><span>⚔ ${d.atk}</span></span>`:card?`<span class="sc-st nk">🌿 ${esc(CARDINFO[s.sci][0])}</span>`:`<span class="sc-st nk">❓ Wissenskarte</span>`;
+  const stat=d?`<span class="sc-st"><span>⭐ Lv ${d.lv}</span><span>❤ ${d.max}</span><span>⚔ ${d.atk}</span></span>`:card?`<span class="sc-st nk">${fxIcon(s.sci)} ${esc(CARDINFO[s.sci][0].split(':')[0])}</span>`:`<span class="sc-st nk">❓ Wissenskarte</span>`;
   if(!big)return `<button class="sc fr-${fr} t${s.g} r${s.r}${s.r>=3?' foil':''}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}"><span class="sc-in"><span class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></span><span class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}${f.n>1?`<span class="sc-n">×${f.n}</span>`:''}</span><span class="sc-type">${SH[s.g]} · ${no}</span>${stat}</span></button>`;
   const dt=f&&f.d?new Date(f.d).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'';
   if(lock)return `<div class="scb lock"><div class="sc-back big"><b>?</b><small>Nr. ${no} · ${SH[s.g]}</small><p>${s.h?'Lebensraum: '+esc(s.h):''}</p>${s.m1?`<p>${active(s)?'🟢 Jetzt aktiv – geh suchen!':'Aktiv: '+MON[s.m1-1]+' bis '+MON[s.m2-1]}</p>`:''}</div></div>`;
@@ -2091,7 +2151,7 @@ function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),
    <div class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></div>
    <div class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}</div>
    <div class="sc-type">${SH[s.g]} · ${RNs[s.r]||'Häufig'} · Nr. ${no}<i>${esc(s.sci)}</i></div>
-   <div class="sc-body">${d?`<div class="sc-bst"><span><small>Level</small><b>${d.lv}</b></span><span><small>Leben</small><b>${d.max}</b></span><span><small>Angriff</small><b>${d.atk}</b></span></div><div class="sc-xp"><i style="width:${L.pc}%"></i></div><small class="sc-xpt">${L.lv>=10?'Max. Level':'noch '+L.need+' XP bis Level '+(L.lv+1)}${EATS[s.g]&&EATS[s.g].length?' · frisst '+EATS[s.g].map(x=>SH[x]).join(', '):''}</small>`:card?`<div class="sc-nk">🌿 <b>Naturkarte:</b> ${esc(CARDINFO[s.sci][0])}<small>weil: ${esc(CARDINFO[s.sci][1])}</small></div>`:''}
+   <div class="sc-body">${d?`<div class="sc-bst"><span><small>Level</small><b>${d.lv}</b></span><span><small>Leben</small><b>${d.max}</b></span><span><small>Angriff</small><b>${d.atk}</b></span></div><div class="sc-xp"><i style="width:${L.pc}%"></i></div><small class="sc-xpt">${L.lv>=10?'Max. Level':'noch '+L.need+' XP bis Level '+(L.lv+1)}${EATS[s.g]&&EATS[s.g].length?' · frisst '+EATS[s.g].map(x=>SH[x]).join(', '):''}</small>`:card?`<div class="sc-nk">${fxIcon(s.sci)} <b>Naturkarte:</b> ${esc(CARDINFO[s.sci][0])}<small>weil: ${esc(CARDINFO[s.sci][1])}</small></div>`:''}
     ${s.h?`<p class="sc-h">🏞️ ${esc(s.h)}</p>`:''}${s.f?`<p class="sc-f">„${esc(s.f)}“</p>`:''}
     <p class="sc-meta">📸 ${f.n||1}× gefunden${dt?' · zuletzt '+dt:''}</p></div>
    <button class="btn2 sc-more" data-scdet="${esc(s.sci)}">Mehr: Fundorte & Infos</button></div></div>`}
@@ -2115,11 +2175,11 @@ function scOpen(sci){const L=dx2List(),i=Math.max(0,L.findIndex(s=>s.sci===sci))
   requestAnimationFrame(()=>{t.scrollLeft=i*t.clientWidth;DX2.k=i;fill(i)});sfx('appear',L[i]&&L[i].r)}
 
 let BOOKT=0;
-function bookOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||Date.now()-BOOKT<45000||$('book'))return;BOOKT=Date.now();
+function bookOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||Date.now()-BOOKT<45000||$('book'))return;BOOKT=Date.now();scrollTo(0,0);
   const seal=`<svg viewBox="0 0 100 100"><defs><radialGradient id="bz" cx="40%" cy="35%"><stop offset="0" stop-color="#f3d58a"/><stop offset=".45" stop-color="#b8893a"/><stop offset="1" stop-color="#5a3c12"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="url(#bz)" stroke="#3a250a" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3a250a" stroke-width="1.5" opacity=".7"/><path d="M50 16c10 8 20 8 26 4-4 8-2 18 6 26-8 0-16 6-18 16-6-6-16-6-24 0 0-10-6-18-14-20 8-6 10-16 6-24 6 4 14 4 18-2z" fill="none" stroke="#3a250a" stroke-width="2" opacity=".75"/><circle cx="50" cy="50" r="13" fill="#a77a2e" stroke="#3a250a" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="#f0cf7a" stroke="#3a250a" stroke-width="1.5"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${50+29*Math.cos(a*Math.PI/180)}" cy="${50+29*Math.sin(a*Math.PI/180)}" r="2.6" fill="#f0cf7a" stroke="#3a250a"/>`).join('')}</svg>`;
   const boss=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#b8893a" stroke="#3a250a" stroke-width="5"/><circle cx="50" cy="50" r="26" fill="#d9ad5a" stroke="#3a250a" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="#6b4818"/></svg>`;
   document.body.insertAdjacentHTML('beforeend',`<div class="book" id="book" aria-hidden="true"><div class="bk-page"><span>ArtenDex</span></div><div class="bk-cover"><div class="bk-x"></div><div class="bk-x b"></div>${['tl','tr','bl','br'].map(c=>`<span class="bk-boss ${c}">${boss}</span>`).join('')}${['a','b','c','d'].map(c=>`<i class="bk-rv ${c}"></i>`).join('')}<span class="bk-title">ArtenDex</span><span class="bk-clasp"></span><span class="bk-seal l">${seal}</span><span class="bk-seal r">${seal}</span></div></div>`);
-  const b=$('book');const end=()=>{b.classList.add('gone');setTimeout(()=>b.remove(),350)};b.onclick=end;
+  const b=$('book');const fit=()=>{const v=$('v-dex');if(!v)return;const r=v.getBoundingClientRect(),vh=innerHeight,top=Math.max(0,r.top),hh=Math.min(r.bottom,vh)-top;b.style.setProperty('--bx',r.left+'px');b.style.setProperty('--by',top+'px');b.style.setProperty('--bw',r.width+'px');b.style.setProperty('--bh',Math.max(200,hh)+'px')};requestAnimationFrame(fit);fit();const end=()=>{b.classList.add('gone');setTimeout(()=>b.remove(),350)};b.onclick=end;
   setTimeout(()=>{b.classList.add('crack');sfx('unlock')},350);
   setTimeout(()=>{b.classList.add('open');sfx('appear',2)},900);
   setTimeout(end,1900)}
@@ -2240,10 +2300,10 @@ function sightings(){const mine=S.mine.filter(m=>!SCH.some(x=>x.sci===m.sci&&Mat
 let mapOn=true,mapKey='';try{mapOn=localStorage.getItem('artenquest.map')!=='0'}catch(e){}
 // ===== Spielwelt-Kartenstil: Kacheln werden im Gerät umgefärbt =====
 const SUN=[[8.6,16.7],[8,17.6],[7,18.5],[7,20.3],[6,21.1],[5.4,21.8],[5.6,21.7],[6.3,20.9],[7.2,19.8],[8,18.6],[7.9,16.9],[8.5,16.5]];
-function nightNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,s=SUN[d.getMonth()];return h<s[0]-.3||h>s[1]+.3}
+function nightNow(){return false;const d=new Date(),h=d.getHours()+d.getMinutes()/60,s=SUN[d.getMonth()];return h<s[0]-.3||h>s[1]+.3}
 let mapNight=nightNow();setInterval(()=>{const n=nightNow();if(n!==mapNight){mapNight=n;mapKey='';renderMap()}},60000);
 const TC=new Map(),TQ=[];let tBusy=0;
-const PAL={water:[58,152,232],park:[64,168,74],sand:[238,206,128],path:[240,236,198],land:[118,200,98],dark:[88,164,80]};
+const PAL={water:[40,140,240],park:[48,158,58],sand:[245,212,120],path:[255,252,232],land:[150,216,118],dark:[104,178,90]};
 function tint(px,night,W){const N=px.length/4,H=N/W,C=new Uint8Array(N),T=new Uint8Array(N),O=new Float32Array(N*3);
   for(let p=0;p<N;p++){const i=p*4,r=px[i],g=px[i+1],b=px[i+2],L=(r+g+b)/3,mx=Math.max(r,g,b),mn=Math.min(r,g,b);let o,k=1,c;
     if(L<165&&mx-mn<46){T[p]=1;c=4;o=PAL.land}
@@ -2268,7 +2328,7 @@ function tQ(f){TQ.push(f);pumpT()}
 function pumpT(){while(tBusy<6&&TQ.length){tBusy++;const f=TQ.shift();f().finally(()=>{tBusy--;pumpT()})}}
 function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
   if(!mapOn){if(mapKey!=='off'){g.innerHTML='';sh.setAttribute('opacity','0');mapKey='off'}$('mapBtn')&&$('mapBtn').setAttribute('aria-pressed','false');return}
-  $('mapBtn')&&$('mapBtn').setAttribute('aria-pressed','true');sh.setAttribute('opacity',mapNight?'.12':'.1');
+  $('mapBtn')&&$('mapBtn').setAttribute('aria-pressed','true');sh.setAttribute('opacity','0');
   const svgW=$('radar').getBoundingClientRect().width||380,dpr=Math.min(2,window.devicePixelRatio||1);
   const M=ctr(),cosLat=Math.cos(M.lat*Math.PI/180),pxPerM=(svgW/224)*(100/(rKm*1000));
   const z=Math.max(3,Math.min(19,Math.round(Math.log2(156543.03*cosLat*pxPerM*dpr))));
@@ -2286,24 +2346,24 @@ function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
 let FOC=null;
 const fmtDate=ds=>{const d=new Date(ds+'T00:00:00');return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})};
 async function doSearch(q){q=q.trim();const box=$('rsRes');if(q.length<2){box.classList.add('hide');return}
-  box.classList.remove('hide');box.innerHTML='<p class="note" style="margin:8px">Suche …</p>';
+  box.classList.remove('hide');box.innerHTML='<div class="fload" style="margin:8px"><span><small>Suche …</small><i class="lbar ind"><i></i></i></span></div>';
   const ql=q.toLowerCase();let sp=allSp().filter(s=>!EXCLUDE.has(s.sci)&&(s.de.toLowerCase().includes(ql)||s.sci.toLowerCase().includes(ql))).slice(0,6).map(s=>({sci:s.sci,de:s.de,g:s.g,r:s.r}));let pl=[];
   if(CFG.PROXY){const [a,b]=await Promise.allSettled([getJSON(`${CFG.PROXY}/geo?q=${encodeURIComponent(q)}`),getJSON(`${CFG.PROXY}/api/v1/species/search/?q=${encodeURIComponent(q)}`)]);
     if(a.status==='fulfilled'&&Array.isArray(a.value))pl=a.value;
     if(b.status==='fulfilled'){const arr=Array.isArray(b.value)?b.value:(b.value.results||[]);for(const x of arr.slice(0,8)){if(!x.scientific_name||EXCLUDE.has(x.scientific_name)||/ spec\.| indet\./.test(x.scientific_name))continue;const e=sp.find(s=>s.sci===x.scientific_name);if(e)e.id=x.id;else if(sp.length<8){const bs=BY.get(x.scientific_name);sp.push({id:x.id,sci:x.scientific_name,de:bs?bs.de:x.name,g:bs?bs.g:(OG[x.group]||'I'),r:bs?bs.r:1})}}}}
-  window._rs={sp,pl};
-  box.innerHTML=(sp.length?'<h3>Arten: wo kommen sie vor?</h3>'+sp.map((s,i)=>`<button type="button" class="t${s.g}" data-rsp="${i}"><i>${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(s.sci)}</small></span></button>`).join(''):'')+
+  window._rs={sp,pl};setTimeout(()=>refreshAllPhotos(box),0);
+  box.innerHTML=(sp.length?'<h3>Arten: wo kommen sie vor?</h3>'+sp.map((s,i)=>`<button type="button" class="t${s.g}" data-rsp="${i}"><i class="rsph" data-pimg="${esc(s.sci)}">${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(s.sci)}</small></span></button>`).join(''):'')+
     (pl.length?'<h3>Orte</h3>'+pl.map((o,i)=>`<button type="button" data-rpl="${i}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f3f8ef" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>${esc(o.name.split(',')[0])}<small>${esc(o.name.split(',').slice(1,4).join(','))}</small></span></button>`).join(''):'')+
     (!sp.length&&!pl.length?`<p class="note" style="margin:8px">${CFG.PROXY?'Nichts gefunden. Versuch es mit einem anderen Wort.':'Die Suche gibt es in der Live-Version.'}</p>`:'')}
 function goPlace(o){$('rsRes').classList.add('hide');$('rsQ').value=o.name.split(',')[0];const b=o.bbox||[];let span=1;if(b.length===4)span=Math.max((b[1]-b[0])*111,(b[3]-b[2])*111*Math.cos(o.lat*Math.PI/180));
   userZoom=true;view={lat:o.lat,lng:o.lng,name:'Ansicht'};mapKey='';setZoom(ZL.find(z=>z>=Math.max(0.25,span/2))||10,true);afterPan()}
-async function focusSpecies(s){$('rsRes').classList.add('hide');$('rsQ').value=s.de;const fb=$('focusBar');fb.className='focusbar t'+s.g;fb.innerHTML=`<b>${esc(s.de)}</b> <span class="note">Suche Fundorte …</span>`;
+async function focusSpecies(s){$('rsRes').classList.add('hide');$('rsQ').value=s.de;wantImg(s.sci);const fb=$('focusBar');fb.className='focusbar t'+s.g;fb.innerHTML=`<div class="fload"><span class="fph" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><span><b>${esc(s.de)}</b><small id="fLoadT">Suche Fundorte …</small><i class="lbar"><i id="fLoadB"></i></i></span></div>`;refreshAllPhotos(fb);const lb=(p,t)=>{const x=$('fLoadB');if(x)x.style.width=p+'%';const y=$('fLoadT');if(y&&t)y.textContent=t};lb(8);
   if(!CFG.PROXY){fb.innerHTML=`<b>${esc(s.de)}</b><p class="note">Fundorte anzeigen geht nur in der Live-Version.</p><button class="btn2" data-unfocus="1">Schließen</button>`;return}
   try{let id=s.id;if(!id){const r=await getJSON(`${CFG.PROXY}/api/v1/species/search/?q=${encodeURIComponent(s.sci)}`);const arr=Array.isArray(r)?r:(r.results||[]);const m=arr.find(x=>x.scientific_name===s.sci)||arr[0];id=m&&m.id}
     if(!id)throw new Error('Art nicht gefunden');
     const since=new Date();since.setFullYear(since.getFullYear()-1);const pts=[];let total=0;
     let url=`${CFG.PROXY}/api/v1/species/${id}/observations/?country=DE&date_after=${dstr(since)}&limit=100`;
-    for(let p=0;p<5&&url;p++){const j=await getJSON(url,15000);total=j.count||total;for(const o of j.results||[]){const pt=o.point&&o.point.coordinates;if(!pt)continue;pts.push({sci:s.sci,de:s.de,g:s.g,r:s.r,date:o.date,lat:pt[1],lng:pt[0],loc:(o.location_detail&&o.location_detail.name)||''})}
+    lb(25,'Fundorte werden geladen …');for(let p=0;p<5&&url;p++){const j=await getJSON(url,15000);lb(35+p*15,(pts.length?pts.length+' Fundorte · ':'')+'lade weiter …');total=j.count||total;for(const o of j.results||[]){const pt=o.point&&o.point.coordinates;if(!pt)continue;pts.push({sci:s.sci,de:s.de,g:s.g,r:s.r,date:o.date,lat:pt[1],lng:pt[0],loc:(o.location_detail&&o.location_detail.name)||''})}
       url=j.next?(j.next.startsWith(CFG.API)?j.next.replace(CFG.API,CFG.PROXY):j.next):null}
     pts.forEach(p=>p.km=dist(me,p).m/1000);pts.sort((a,b)=>a.km-b.km);
     FOC={...s,pts,total};rSel=null;
@@ -2329,6 +2389,8 @@ function monLv(sci){const x=MONS[sci]||0,lv=lvOf(x),a=lvXP(lv),b=lvXP(lv+1);retu
 async function loadMons(){if(demo||!CFG.PROXY||!S.pid)return;try{const j=await duelSend('mons',{});if(j&&j.mons){MONS=j.mons;try{localStorage.setItem('aq_mons',JSON.stringify(MONS))}catch(e){}}}catch(e){}}
 const dStats=s=>{const f=S.finds[s.sci],n=f?Math.min(5,Math.max(1,f.n||1)):0,b=n?Math.min(.2,.1+.02*(n-1)):0,v=hashVar(s.sci),T=DT[s.g]||DT.I,L=monLv(s.sci),lm=1+.06*(L.lv-1);return{max:Math.round((T.hp*v*(1+b)+12)*lm),atk:Math.round((T.atk*(2-v)*(1+b)+3)*lm),spd:T.spd+Math.round((v-1)*20),bonus:Math.round(b*100),lv:L.lv,pc:L.pc}};
 const CFX={'Bellis perennis':'regen','Taraxacum officinale':'nectar','Urtica dioica':'boost','Plantago lanceolata':'heal','Quercus robur':'guard','Fagus sylvatica':'heal','Acer pseudoplatanus':'fast','Hedera helix':'dodge','Ficaria verna':'heal','Anemone nemorosa':'ready','Cardamine pratensis':'dodge','Allium ursinum':'heal','Arum maculatum':'trap','Ophrys apifera':'blind','Viscum album':'drain','Trametes versicolor':'break','Amanita muscaria':'poison','Coprinus comatus':'blind','Auricularia auricula-judae':'guard','Fuligo septica':'slow','Flammulina velutipes':'guard','Coprinellus micaceus':'blind','Ganoderma adspersum':'regen','Stereum hirsutum':'guard','Xanthoria parietina':'team'};
+const FXI={heal:'❤️',nectar:'❤️',regen:'💗',boost:'⚔️',guard:'🛡️',fast:'⚡',dodge:'💨',ready:'🔁',trap:'🪤',blind:'🌫️',drain:'💔',break:'🔨',poison:'☠️',slow:'🐌',team:'🤝'};
+const fxIcon=sci=>FXI[CFX[sci]]||'🌿';
 const CARDINFO={'Bellis perennis':['Zähigkeit: 3 Runden lang je +8 % LP','blüht fast das ganze Jahr, sogar im Winter'],'Taraxacum officinale':['Nektar: heilt 15 % LP, Insekten sogar 40 %','wichtige Nahrung für Bienen und Hummeln'],'Urtica dioica':['Brennhaare: nächster Angriff +60 % Schaden','ihre Brennhaare spritzen ein brennendes Gift'],'Plantago lanceolata':['Heilsaft: heilt 30 % LP und entfernt Gift und Netz','der Saft lindert Mückenstiche'],'Quercus robur':['Eichenschild: 2 Runden nur halber Schaden','eine Eiche wird viele Hundert Jahre alt'],'Fagus sylvatica':['Bucheckern: heilt 20 % LP','ihre Nüsse sind Futter für viele Tiere'],'Acer pseudoplatanus':['Propellerflug: 3 Runden lang greifst du zuerst an','seine Früchte fliegen wie Propeller'],'Hedera helix':['Efeu-Versteck: dem nächsten Angriff ausweichen','dichtes Efeu ist Versteck für Vögel und Insekten'],'Ficaria verna':['Vitaminkraft: heilt 25 % LP','früher gegen Skorbut (Scharbock) gegessen'],'Anemone nemorosa':['Frühstart: alle Spezialfähigkeiten sofort bereit','blüht als eine der Ersten im Frühling'],'Cardamine pratensis':['Schaumversteck: ausweichen und 10 % LP heilen','im Schaum verstecken sich Zikaden-Larven'],'Allium ursinum':['Knoblauchduft: heilt 15 % LP, entfernt Gift und Netz','enthält bakterienhemmende Stoffe'],'Arum maculatum':['Kesselfalle: Gegner hängt fest (Insekten immer)','fängt Fliegen in seiner Blütenfalle'],'Ophrys apifera':['Täuschung: der nächste Gegner-Angriff geht ins Leere','ihre Blüte sieht aus wie eine Biene'],'Viscum album':['Schmarotzer: stiehlt 15 % LP vom Gegner','zapft als Halbschmarotzer Bäume an'],'Trametes versicolor':['Zersetzer: zerstört Schutz und macht 12 % Schaden','zersetzt totes Holz'],'Amanita muscaria':['Fliegengift: Gegner 3 Runden vergiftet','giftig!'],'Coprinus comatus':['Tintenwolke: der nächste Gegner-Angriff verfehlt','zerfließt zu schwarzer Tinte'],'Auricularia auricula-judae':['Gummiohr: 1 Runde nur halber Schaden','weich und biegsam wie ein Ohr'],'Fuligo septica':['Schleimspur: Gegner 2 Runden langsamer','ein Schleimpilz, der kriechen kann'],'Flammulina velutipes':['Frostfest: 2 Runden nur halber Schaden','übersteht sogar Frost'],'Coprinellus micaceus':['Glitzerblende: der nächste Gegner-Angriff verfehlt','glitzert wie Glimmer'],'Ganoderma adspersum':['Ausdauer: 4 Runden lang je +6 % LP','wächst viele Jahre am Stamm weiter'],'Stereum hirsutum':['Konsolenschild: 1 Runde halber Schaden, +10 % LP','bildet harte, schützende Konsolen'],'Xanthoria parietina':['Teamwork: heilt alle deine Tiere um 15 %','Partnerschaft aus Pilz und Alge']};
 let DUEL=null,DR=null;
 async function fetchDuelRank(){if(!CFG.PROXY){renderDuelRank();return}try{DR=await getJSON(`${CFG.PROXY}/aq/duel/rank?school=${encodeURIComponent(CFG.SCHOOL)}`)}catch(e){DR={players:[]}}renderDuelRank()}
@@ -2356,9 +2418,9 @@ function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo||
   const cards=allSp().filter(s=>CARDINFO[s.sci]).sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
   ani.forEach(s=>wantImg(s.sci));cards.forEach(s=>wantImg(s.sci));window._pick=[];window._cards=[];window._pickJoin=join;window._mine=ani;window._cardList=cards;window._ptab='team';
   open(`<h2>${opt.bot?'Training gegen '+esc(opt.name):opt.target?'Herausforderung an '+esc(opt.name):opt.code?'Herausforderung von '+esc(opt.name):join?'Duell beitreten':'Duell erstellen'}</h2>${join&&!opt.code?'<input class="codein" id="duelCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4-stelliger Duell-Code">':''}
-   <div class="seg ptabs" role="tablist"><button data-ptab="team" aria-pressed="true">1. Tier-Team <span id="ptN">0/3</span></button><button data-ptab="cards" aria-pressed="false">2. Naturkarten <span id="pcN">0/2</span></button></div>
-   <div id="ptTeam"><p class="note">Wähle 3 Tiere. Die erste Art kämpft zuerst. Selbst gefangene Arten haben einen <b>Forscher-Bonus</b> von bis zu +20 %.</p><input id="pickQ" class="pickq" type="search" placeholder="Tier suchen" aria-label="Tier suchen"><div class="pick" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span class="pklv">Lv ${st.lv}<i style="width:${st.pc}%"></i></span><span><b>${esc(s.de)}</b><small>${SH[s.g]} · LP ${st.max} · Angr. ${st.atk}</small>${own?`<small class="bon">Forscher-Bonus +${st.bonus} %</small>`:''}</span></button>`}).join('')}</div></div>
-   <div id="ptCards" class="hide"><p class="note">Wähle bis zu 2 Pflanzen oder Pilze. Jede Karte kannst du im Duell einmal statt eines Angriffs einsetzen. Ihre Wirkung passt zu einem echten Merkmal.</p><div class="pick cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>${typeof DIMG!=='undefined'&&DIMG.has(s.sci)?'<span class="figb" title="Mit Duell-Figur">✨</span>':''}<span><b>${esc(s.de)}</b><small class="fx">${esc(CARDINFO[s.sci][0])}</small><small><i>weil: ${esc(CARDINFO[s.sci][1])}</i></small></span></button>`).join('')}</div></div>
+   <div class="pktabs" role="tablist"><button data-ptab="team" aria-pressed="true">🐾 Tiere <b id="ptN">0/3</b></button><button data-ptab="cards" aria-pressed="false">🌿 Pflanzen <b id="pcN">0/2</b></button></div>
+   <div id="ptTeam"><input id="pickQ" class="pickq" type="search" placeholder="🔍 Tier suchen" aria-label="Tier suchen"><div class="pick pk2" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}${own?`<em class="pbon">+${st.bonus} %</em>`:''}</span><b class="pn">${esc(s.de)}</b><span class="pst"><span>⭐${st.lv}</span><span>❤${st.max}</span><span>⚔${st.atk}</span></span></button>`}).join('')}</div></div>
+   <div id="ptCards" class="hide"><div class="pick pk2 cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}<em class="pfx">${fxIcon(s.sci)}</em></span><b class="pn">${esc(s.de)}</b><small class="pfxt">${esc(CARDINFO[s.sci][0].split(':')[0])}</small></button>`).join('')}</div></div>
    <div class="btns"><button class="btn" id="duelGo" disabled>${opt.bot?'Los geht\'s!':opt.target?'Herausfordern!':opt.code?'Annehmen und los!':join?'Beitreten':'Duell erstellen'}</button></div><p class="note" id="duelErr"></p>`);
   dlg.classList.add('wide');refreshAllPhotos(dlg);
   $('pickQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#pick .pk').forEach(b=>b.classList.toggle('hide',!!q&&!b.dataset.q.includes(q)))});
@@ -2393,7 +2455,7 @@ addEventListener('resize',()=>setTimeout(fitRadar,120));
 function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}catch(e){}}
 // Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
 function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySelector('.d-field'),tb=el.querySelector('.d-top');if(!ar)return;const a=ar.getBoundingClientRect(),t=tb?tb.getBoundingClientRect():{bottom:0};
-  const land=matchMedia('(orientation:landscape) and (max-height:560px)').matches;if(!land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
+  const land=true;if(land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
   const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
 const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
@@ -2509,7 +2571,7 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     const QL2=[(CTYPE[q.type]||['❓'])[0]];
     box.innerHTML=`<p class="askwait">Beantworte die Karte oben …</p>`;
     {const el=$('duel');let ov=$('qov');if(DUEL.answered===s.turn){ov&&!ov.classList.contains('out')&&ov.remove();return}if(ov&&ov.dataset.k===s.turn+'|answer')return;const fresh=!ov;if(!ov){ov=document.createElement('div');ov.id='qov';ov.className='hand qov';el.appendChild(ov);sfx('atk','B')}ov.dataset.k=s.turn+'|answer';setTimeout(()=>placeOv(ov),0);
-     ov.innerHTML=qSheet(q,O.name,fresh)+'<div class="htimer"><i id="hTimer"></i></div>';
+     ov.innerHTML='<div class="qfit qbox">'+qSheet(q,O.name,fresh)+'</div><div class="htimer"><i id="hTimer"></i></div>';requestAnimationFrame(()=>fitQs(ov));setTimeout(()=>fitQs(ov),400);
      setTimeout(()=>refreshAllPhotos(ov),0)}
     return}
   if(s.phase==='ask'&&s.offers){const t=M.team[M.act],O2=O.team[O.act],mm=(EATS[t.g].includes(O2.g)?2:1)*(EATS[O2.g].includes(t.g)?.5:1);
@@ -2518,16 +2580,16 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     const QL={img:['📷','Bestimmungsfrage','muss erkennen, welche Art auf dem Foto ist.','#3d8bff'],fact:['💡','Wissensfrage','muss eine Frage zu dieser Art beantworten.','#e0a400'],hab:['🏞️','Lebensraumfrage','muss sagen, wo diese Art lebt.','#2fa85a']};
     box.innerHTML=`<div class="askp" style="grid-column:1/-1"><p class="askwait">Wähle oben eine Karte …</p></div>`;
     const el=$('duel');let hd=$('hand');const hk=s.turn+'|ask';if(DUEL.played===s.turn){hd&&hd.remove();return}
-    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>⇄ antippen zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<div class="brow nk">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}>🌿 ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}</div>`:''}</div>`;
+    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>⇄ antippen zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<div class="brow nk">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max;return `<button class="xchip${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}><b class="fxi">${fxIcon(c.sci)}</b> ${esc(c.de)}${full?' (volle LP)':''}</button>`}).join('')}</div>`:''}</div>`;
     if(hd&&hd.dataset.k===hk){const bw=hd.querySelector('.hx');if(bw){bw.innerHTML=bench();refreshAllPhotos(bw)}return}
     if(!hd){hd=document.createElement('div');hd.id='hand';hd.className='hand';el.appendChild(hd);sfx('appear')}hd.dataset.k=hk;hd.classList.remove('dealt');setTimeout(()=>{hd.classList.add('dealt')},1100);setTimeout(()=>placeOv(hd),0);
     hd.innerHTML=`<div class="hhead"><b>Frage für <em>${esc(O.name)}</em> wählen</b>${mm>1?`<small class="eff">⚔ Treffer doppelt</small>`:mm<1?`<small class="weak">⚔ Treffer halb</small>`:''}</div>
-      <div class="hcar" id="hcar">${s.offers.map((o,k)=>`<div class="hsl" data-k="${k}">${qSheet(o,'',false,{preview:1})}</div>`).join('')}</div>
+      <div class="hcar" id="hcar">${s.offers.map((o,k)=>`<div class="hsl qfit" data-k="${k}">${qSheet(o,'',false,{preview:1})}</div>`).join('')}</div>
       <div class="hdots">${s.offers.map((o,k)=>`<button data-hdot="${k}" aria-label="Karte ${k+1}" aria-pressed="${k===Math.max(0,DUEL.selOffer)}"></button>`).join('')}</div>
       <button class="btn bsbtn playbtn" data-play="1">🃏 Diese Frage stellen</button>
       <div class="hx">${bench()}</div>
       <div class="htimer"><i id="hTimer"></i></div>`;
-    if(DUEL.selOffer<0)DUEL.selOffer=0;const car=$('hcar');if(car){car.addEventListener('scroll',()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==DUEL.selOffer&&k>=0&&k<s.offers.length){DUEL.selOffer=k;hd.querySelectorAll('[data-hdot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hdot===k));sfx('tick',1)}},{passive:true})}
+    if(DUEL.selOffer<0)DUEL.selOffer=0;requestAnimationFrame(()=>fitQs(hd));setTimeout(()=>fitQs(hd),400);const car=$('hcar');if(car){car.addEventListener('scroll',()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==DUEL.selOffer&&k>=0&&k<s.offers.length){DUEL.selOffer=k;hd.querySelectorAll('[data-hdot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hdot===k));sfx('tick',1)}},{passive:true})}
     setTimeout(()=>refreshAllPhotos(hd),0);return}
 
   box.innerHTML=''}
@@ -2602,6 +2664,8 @@ function duelGain(g){if(!g||!g.length)return '';const ups=g.filter(x=>x.lv>x.lv0
   return `<div class="gainbox">${ups.length?`<div class="lvup bst">⬆ LEVEL UP!</div>`:''}${g.map(x=>{const a=lvXP(x.lv),b=lvXP(x.lv+1),pc=x.lv>=10?100:Math.round(100*(x.xp-a)/(b-a)),p0=x.lv>x.lv0?0:Math.max(0,Math.round(100*(x.xp-x.g-a)/(b-a)));return `<div class="gn${x.lv>x.lv0?' up':''}"><span class="bp" data-pimg="${esc(x.sci)}"></span><span class="gt"><b>${esc(x.de)} <em>Lv ${x.lv}</em>${x.lv>x.lv0?' <span class="nu">NEU!</span>':''}</b><i class="gb"><i style="--p0:${p0}%;--p1:${pc}%"></i></i></span><span class="gx">${x.g?'+'+x.g+' XP':'–'}</span></div>`}).join('')}${ups.length?`<p class="note" style="color:#ffe066;margin:4px 0 0">${ups.map(x=>esc(x.de)).join(', ')} ${ups.length>1?'sind':'ist'} jetzt stärker: mehr LP und Angriff!</p>`:'<p class="note" style="color:#d9dbf7;margin:4px 0 0">Tiere, die kämpfen, sammeln XP und werden stärker.</p>'}</div>`}
 let quitAsk=0;function confirmQuit(){if(Date.now()-quitAsk<4000)return true;quitAsk=Date.now();toast('Nochmal tippen zum Aufgeben. Dann gewinnt dein Gegner.');return false}
 
+function fitQs(root){(root||document).querySelectorAll('.qfit').forEach(box=>{const qs=box.querySelector('.qs');if(!qs)return;qs.style.zoom='';const H=box.clientHeight,W=box.clientWidth;if(!H||!W)return;const z=Math.min(1,H/qs.scrollHeight,W/qs.scrollWidth);if(z<.995)qs.style.zoom=Math.max(.55,z).toFixed(3)})}
+addEventListener('resize',()=>setTimeout(()=>fitQs(),120));
 function qSheet(q,from,fresh,opt){opt=opt||{};const pv=opt.preview;const T_=CTYPE[q.type]||['❓','Frage','#555','#999'],sid=q.sci||q.sp,s=sid?(BY.get(sid)||sp(sid)):null;
   const showArt=q.type==='img'?q.sci:(['fact','hab','sci','rare','tf'].includes(q.type)&&sid);
   const L=Math.max(...q.opts.map(o=>String(o).length)),one=L>34||(q.type==='hab'&&L>24),small=L>60;
@@ -2613,11 +2677,11 @@ function qSheet(q,from,fresh,opt){opt=opt||{};const pv=opt.preview;const T_=CTYP
    ${txt&&!(pv&&q.type==='img')?`<div class="qs-q">${showArt?`<span class="qs-th" data-pimg="${esc(sid)}">${ico((s&&s.g)||'B')}</span>`:''}<span>${esc(txt)}</span></div>`:''}
    <div class="qs-a${one?' one':''}${small?' sm':''}">${q.opts.map((o,k)=>pv?`<span class="qa${o===q.sol?' ok':''}" lang="de"><i>${o===q.sol?'✓':'ABCD'[k]}</i><span>${esc(o)}</span></span>`:`<button data-qans="${k}" lang="de"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
   </div>`}
-function duelResult(Q,you){return new Promise(res=>{const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),O=op_(),el=$('duel');if(!el)return res();
-  const row=(who,q,me)=>q?`<div class="rr ${q.ok?'ok':'bad'}"><span class="ri">${q.ok?'✓':'✗'}</span><span class="rt"><b>${who}</b><small>${q.ok?(me?'Richtig! Dein Tier greift an.':'Richtig – greift an.'):(me?'Falsch – richtig wäre: <em>'+esc(q.right)+'</em>':'Falsch – du greifst an!')}</small></span></div>`:'';
-  el.insertAdjacentHTML('beforeend',`<div class="rbox" id="rbox"><div class="rh bst">Auswertung</div>${row('Du',mine,1)}${row(esc(O.name),theirs,0)}</div>`);
-  sfx(mine&&mine.ok?'correct':'wrong');setTimeout(()=>{if(theirs)sfx('tick',theirs.ok?4:1)},700);
-  setTimeout(()=>{const b=$('rbox');b&&b.classList.add('out');setTimeout(()=>{b&&b.remove();res()},300)},3000)})}
+function duelResult(Q,you){return new Promise(res=>{const mine=Q.find(q=>q.w===you),theirs=Q.find(q=>q.w!==you),el=$('duel');if(!el)return res();
+  const bub=(side,q)=>{const pl=$('plate-'+side);if(!q||!pl)return;const r=pl.getBoundingClientRect(),d=el.getBoundingClientRect();
+    el.insertAdjacentHTML('beforeend',`<div class="qbub ${q.ok?'ok':'bad'} ${side}" style="left:${r.left-d.left+r.width/2}px;top:${r.top-d.top}px"><b>${q.ok?'✓':'✗'}</b>${side==='me'&&!q.ok?`<small>Richtig: ${esc(q.right)}</small>`:''}</div>`)};
+  bub('me',mine);sfx(mine&&mine.ok?'correct':'wrong');setTimeout(()=>{bub('op',theirs);if(theirs)sfx('tick',theirs.ok?4:1)},350);
+  setTimeout(()=>{el.querySelectorAll('.qbub').forEach(b=>b.classList.add('out'));setTimeout(()=>{el.querySelectorAll('.qbub').forEach(b=>b.remove());res()},250)},mine&&!mine.ok?2300:1600)})}
 function duelCardShow(e,mine){return new Promise(res=>{const el=$('duel');if(!el)return res();const info=CARDINFO[e.sci]||['',''],g=(BY.get(e.sci)||{g:'P'}).g;if(!(IMG[e.sci]&&IMG[e.sci].src))wantImg(e.sci);
   el.insertAdjacentHTML('beforeend',`<div class="rbox nk ${mine?'mine':'theirs'}" id="pcard"><div class="rh bst">🌿 ${mine?'Deine Naturkarte':esc(DUEL.s.p[e.w].name)+' spielt Naturkarte'}</div><div class="nkr"><span class="nki" data-pimg="${esc(e.sci)}">${ico(g)}</span><span><b>${esc(e.card)}</b><small>${esc(info[0])}</small></span></div></div>`);
   refreshAllPhotos($('pcard'));sfx('unlock');setTimeout(()=>{const c=$('pcard');c&&c.classList.add('out');setTimeout(()=>{c&&c.remove();res()},300)},2200)})}
@@ -2625,7 +2689,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.2';
+const APPVER='6.3';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3148,7 +3212,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.dnext){dropClose();return}
  if(t.dataset.dinv){dropClose(1);return}
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
- if(t.dataset.find){const s=sp(t.dataset.find);showView('radar');setTimeout(async()=>{const q=$('rsQ');if(q){q.value=s.de;try{await doSearch(s.de);const i=((window._rs&&window._rs.sp)||[]).findIndex(x=>x.sci===s.sci);const b=document.querySelector(`[data-rsp="${i}"]`);b&&b.click()}catch(e){}}},120);return}
+ if(t.dataset.find){const s=sp(t.dataset.find);showView('radar');setTimeout(()=>{try{focusSpecies({sci:s.sci,de:s.de,g:s.g,r:s.r})}catch(e){}},80);return}
  if(t.dataset.scx){$('scv')&&$('scv').remove();return}
  if(t.dataset.scnav){const v=$('scvT');v&&v.scrollBy({left:+t.dataset.scnav*v.clientWidth,behavior:'smooth'});return}
  if(t.dataset.scdet){$('scv')&&$('scv').remove();detail(t.dataset.scdet);return}
