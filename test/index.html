@@ -2693,7 +2693,9 @@ function fitRadar(){const r=$('radar'),v=$('v-radar');if(!r||!v||v.classList.con
   const wide=innerWidth>=900;const want=wide?Math.min(720,innerHeight-top-24):Math.max(300,Math.round(navTop-top-8));if(Math.abs(r.getBoundingClientRect().height-want)>4)r.style.height=want+'px'}
 addEventListener('resize',()=>setTimeout(fitRadar,120));
 function relOri(){try{const o=screen.orientation;o&&o.unlock&&o.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
-function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}catch(e){}}
+function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{const done=()=>{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});setTimeout(()=>{try{vpReset()}catch(e){}},350)};
+    /* Android: erst aktiv ins Hochformat drehen (geht nur im Vollbild), dann loslassen */
+    if(document.fullscreenElement&&o.lock){o.lock('portrait').then(()=>setTimeout(done,600),done)}else done()}}catch(e){}}
 // Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
 function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySelector('.d-field'),tb=el.querySelector('.d-top');if(!ar)return;const a=ar.getBoundingClientRect(),t=tb?tb.getBoundingClientRect():{bottom:0};
   const land=true;if(land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
@@ -3453,7 +3455,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.id==='duelGive'){const el=$('duel');if(!el||$('giveBox'))return;el.insertAdjacentHTML('beforeend',`<div class="rbox" id="giveBox" role="dialog" aria-label="Aufgeben?"><div class="rh bst">🏳️ Aufgeben?</div><p style="margin:0;text-align:center;color:#fff;font:700 15px/1.4 Nunito,system-ui">Dann gewinnt dein Gegner dieses Duell.</p><div class="btns" style="justify-content:center;margin:4px 0 0"><button class="btn2" id="giveNo">Weiterspielen</button><button class="btn" id="giveYes" style="background:#d8352a;color:#fff">Ja, aufgeben</button></div></div>`);return}
  if(t.id==='giveNo'){$('giveBox')&&$('giveBox').remove();return}
  if(t.id==='giveYes'){$('giveBox')&&$('giveBox').remove();if(!DUEL)return;duelSend('leave',{duel:DUEL.code}).then(j=>{if(DUEL&&j&&j.v>=DUEL.s.v)duelUpdate(j)}).catch(()=>{quitAsk=Date.now();duelClose()});sfx('lose');return}
- if(t.id==='rotFix'){relOri();try{screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}setTimeout(relOri,600);return}
+ if(t.id==='rotFix'){(async()=>{try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('portrait')}catch(e){}setTimeout(()=>{relOri();setTimeout(()=>{try{vpReset()}catch(e){}},350)},600)})();return}
  if(t.id==='rotSkip'){document.body.classList.add('rotok');return}
  if(t.dataset.xtog){if(DUEL){DUEL.xOpen=!DUEL.xOpen;duelActions(true)}return}
  if(t.dataset.pt){if(t.dataset.pt==='inv')renderInv();['tasks','inv','look','ord','rew','more'].forEach(k=>$('pt-'+k).classList.toggle('hide',k!==t.dataset.pt));document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(t.dataset.pt==='tasks')fetchSchoolGoal();if(t.dataset.pt==='rew')setTimeout(scrollPath,60);sfx('tick',1);return}
