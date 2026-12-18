@@ -1,0 +1,6 @@
+BirdNET-Modell (Version 2.4)
+Kahl, S., Wood, C. M., Eibl, M., & Klinck, H. (2021). BirdNET: A deep learning solution for avian diversity monitoring. Ecological Informatics, 61, 101236.
+K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, und Technische Universitaet Chemnitz.
+Lizenz der Modelldateien: Creative Commons BY-NC-SA 4.0 (nur nicht-kommerzielle Nutzung).
+Browser-Umsetzung (TensorFlow.js, STFT-Kernel, Index-Zuordnung): https://github.com/georg95/birdnet-web
+TensorFlow.js 4.22.0: Apache License 2.0.
