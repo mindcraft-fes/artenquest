@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.9 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.9.1 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1600,7 +1600,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <button data-v="dex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>ArtenDex</button>
   <button class="lensbtn" id="obsBtn" aria-label="Beobachten: Foto machen und Art erkennen lassen"></button>
   <button data-v="duel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L15 9M15 9l1.5-5 4-1-1 4-4.5 2M19 19L9 9M9 9L7.5 4l-4-1 1 4 4.5 2"/><path d="M5 19l-2 2M19 19l2 2"/></svg>Duell</button>
-  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>Profil</button>
+  <button data-v="news" class="nwbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>News<i class="nwdot hide" id="nwDot"></i></button>
 </div></nav>
 
 <style>
@@ -1840,7 +1840,6 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
     <p class="note" style="text-align:center;margin:8px 0 0">Goldener Puls: fehlt dir · Weißer Ring: Schulfund · Linie: zeigt zum genauen Fundort · Punkte am Rand: außerhalb</p>
   </div>
   <div>
-    <section class="news hide" id="newsCard" aria-label="ArtenQuest News"></section>
     <div class="focusbar hide" id="focusBar"></div>
     <h1>Was lebt gerade in deiner Nähe?</h1>
     <div class="status"><span id="stLoc">Standort …</span><span id="stData">Daten …</span><span id="stSchool">Schulfunde …</span><button id="refresh">Aktualisieren</button></div>
@@ -1993,6 +1992,10 @@ details.panel summary{cursor:pointer;font-family:"Baloo 2";font-size:22px;font-w
 code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:600px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer{grid-template-columns:1fr;justify-items:start}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
 </style>
+<main id="v-news" class="hide"><div class="wrap nwpage">
+  <div class="nw-hero"><span class="nw-tag">LIVE</span><h1>ArtenQuest News</h1><p id="nwSub">Was diese Woche an unserer Schule los ist</p></div>
+  <section class="news" id="newsCard" aria-label="ArtenQuest News"><p class="note">News werden geladen …</p></section>
+</div></main>
 <main id="v-me" class="hide"><div class="wrap">
   <section class="pstage" id="phero">
    <div class="pfig"><div id="heroAva" class="heroimg"></div></div>
@@ -2115,6 +2118,12 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 
 .nw-head small{white-space:nowrap}.nw-say{white-space:nowrap;flex:none}.nw-head{flex-wrap:nowrap;min-width:0}.nw-head b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){.nw-head b{font-size:15px}.nw-say{padding:4px 9px;font-size:12px}}
+
+/* 6.9.1: News als eigene Seite */
+.nwbtn{position:relative}.nwdot{position:absolute;top:4px;right:calc(50% - 18px);width:11px;height:11px;border-radius:50%;background:#ff3d6e;border:2px solid #10140f;box-shadow:0 0 8px #ff3d6e;animation:nwBlink 1.8s ease-in-out infinite}
+.nwpage{padding-block:12px 24px;max-width:640px}
+.nw-hero{text-align:center;margin:4px 0 12px}.nw-hero h1{margin:6px 0 2px;font-size:clamp(26px,7vw,34px)}.nw-hero p{margin:0;color:var(--mute);font-weight:700}
+.nwpage .news{margin:0}.nwpage .nw-it{padding:10px 0}.nwpage .nw-it p{font-size:15px}.nwpage .nw-it .gi{width:32px;height:32px}.nwpage .nw-it{grid-template-columns:36px 1fr}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2950,7 +2959,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.9';
+const APPVER='6.9.1';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3450,7 +3459,7 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='radar')setTimeout(()=>loadNews(),400);if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
+function showView(v){if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -3671,11 +3680,14 @@ async function loadNews(force){if(!CFG.PROXY)return;if(!force&&NEWS.items&&Date.
   const q=nwQuest(now.getMonth());it.push({k:'quest',t:`<b>${q.t}:</b> ${q.d}`,s:`${q.t}. ${q.d}`});
   NEWS.items=it;NEWS.kw=kw;NEWS.at=Date.now();
   NEWS.say='Hier sind die ArtenQuest News! '+it.map(x=>x.s).join(' ')+' Geht raus und schaut genau hin!';renderNews()}
-function renderNews(){const el=$('newsCard');if(!el||!NEWS.items)return;const ic={week:'gi-gift',top:'gi-ord',cls:'gi-tasks',duel:'gi-more',quest:'gi-rew'};
+function newsKey(){return 'aq.nwSeen.'+CFG.SCHOOL}
+function newsSeen(){try{if(NEWS.kw)localStorage.setItem(newsKey(),String(NEWS.kw))}catch(e){}const d=$('nwDot');d&&d.classList.add('hide')}
+function newsDot(){let s='';try{s=localStorage.getItem(newsKey())||''}catch(e){}const d=$('nwDot');if(d)d.classList.toggle('hide',!NEWS.kw||s===String(NEWS.kw)||document.body.dataset.view==='news')}
+function renderNews(){const el=$('newsCard');if(!el||!NEWS.items)return;newsDot();if(document.body.dataset.view==='news')newsSeen();NEWS.open=true;const ic={week:'gi-gift',top:'gi-ord',cls:'gi-tasks',duel:'gi-more',quest:'gi-rew'};
   const show=NEWS.open?NEWS.items:NEWS.items.slice(0,2),speaking=window.speechSynthesis&&speechSynthesis.speaking;
-  el.innerHTML=`<div class="nw-head"><span class="nw-tag">NEWS</span><b title="Kalenderwoche ${NEWS.kw}">ArtenQuest News</b><button class="nw-say${speaking?' on':''}" data-news="say" aria-label="News vorlesen">${speaking?'■ Stopp':'▶ Vorlesen'}</button></div>`+
+  el.innerHTML=`<div class="nw-head"><b>Kalenderwoche ${NEWS.kw}</b><button class="nw-say${speaking?' on':''}" data-news="say" aria-label="News vorlesen">${speaking?'■ Stopp':'▶ Vorlesen'}</button></div>`+
     show.map(x=>`<div class="nw-it nw-${x.k}"><svg class="gi" aria-hidden="true"><use href="#${x.k==='week'?'gi-gift':x.k==='top'?'gi-ord':x.k==='cls'?'gi-tasks':x.k==='duel'?'gi-duel':'gi-rew'}"/></svg><div><p>${x.t}</p>${x.bar!=null?`<div class="nw-bar"><i style="width:${Math.round(x.bar*100)}%"></i></div><small>${esc(x.bt)}</small>`:''}</div></div>`).join('')+
-    (NEWS.items.length>2?`<button class="nw-more" data-news="more">${NEWS.open?'Weniger ▴':`Alle News (${NEWS.items.length}) ▾`}</button>`:'');
+    '';
   el.classList.remove('hide')}
 function newsSay(){if(!('speechSynthesis' in window)){toast('Vorlesen klappt auf diesem Gerät leider nicht.');return}const ss=speechSynthesis;if(ss.speaking){ss.cancel();setTimeout(renderNews,50);return}
   const u=new SpeechSynthesisUtterance(NEWS.say);u.lang='de-DE';u.rate=1.03;const vs=ss.getVoices().filter(v=>/^de/i.test(v.lang));
