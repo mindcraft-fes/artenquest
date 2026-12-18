@@ -402,7 +402,7 @@ a{color:var(--gold)}
 #rotOv .ro-ph{font-size:72px;animation:rotph 2s ease-in-out infinite}#rotOv b{font:800 30px/1.1 "Baloo 2"}#rotOv small{opacity:.8}
 @keyframes rotph{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 @media (orientation:landscape) and (max-height:560px){
-  body:not(.induel) #rotOv{display:grid}
+  body:not(.induel):not(.rotok) #rotOv{display:grid}
   .duel{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);overflow:hidden!important}
   .duel>.d-top{grid-column:1/-1;padding:calc(4px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
   .duel>.wait,.duel>.endbox{grid-column:1/-1;grid-row:2/4;overflow-y:auto}
@@ -1506,6 +1506,16 @@ dialog.wide h2{font-size:clamp(20px,6vw,26px)!important;line-height:1.2;padding-
 .pfi.open .pf-band{transform:translate(-50%,-100%);transition:transform .4s}
 dialog.wide h2{font-size:clamp(18px,5.5vw,24px)!important}
 dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradient(transparent,var(--card,#2a2470) 30%);padding:12px 0 4px;margin-top:6px}
+#rotOv button{width:min(80vw,300px)}
+.dtb{display:flex;gap:6px}.rotb{font-size:14px!important;width:auto!important;padding:0 10px!important;white-space:nowrap}
+@media (orientation:landscape){.rotb{display:none!important}}
+
+/* ===== v6.8 Fotos ganz zeigen ===== */
+.sc-art.hasimg>img.ph,.qs-art.hasimg>img.ph,.qs-th.hasimg>img.ph,.pk .pi.hasimg>img.ph,.nkp.hasimg>img.ph,.ft-img.hasimg>img.ph,.plp.hasimg>img.ph,.nki.hasimg>img.ph,.dxgrid .sc-art img{object-fit:contain!important;z-index:1;background:transparent!important}
+.sc-art.hasimg::before,.qs-art.hasimg::before,.qs-th.hasimg::before,.pk .pi.hasimg::before,.nkp.hasimg::before,.ft-img.hasimg::before,.plp.hasimg::before,.nki.hasimg::before{content:"";position:absolute;inset:-14px;background:var(--ph) center/cover no-repeat;filter:blur(14px) brightness(.62) saturate(1.1);z-index:0}
+.qs-th,.pk .pi,.nkp,.ft-img,.plp,.nki,.sc-art,.qs-art{position:relative;overflow:hidden}
+.d-give{width:auto!important;padding:0 12px!important;gap:5px;display:inline-flex!important;align-items:center;font:800 13px Nunito,system-ui!important;border-radius:999px!important}
+@media (max-width:370px){.d-give span{display:none}}
 </style>
 </head>
 <body>
@@ -1522,7 +1532,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.7 · 17.12.2026</p>
+  <p class="sp-ver">Version 6.8 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2290,7 +2300,7 @@ function streak(){let n=0,skip=0;const d=new Date(),prot=hasAb('schutz');if(!S.d
 let dT='all',dF='all',dNow=false;
 function renderTop(){const L=lvlOf(S.xp),p=Math.round(100*L.cur/L.nxt);$('avatar').style.setProperty('--p',p);$('tlvl').textContent=L.l;$('tname').textContent=S.name+(demo?' (Demo)':'');{const st=stageOf(myCount()),c=lookOf(S).char;$('tsub').textContent='Stufe '+st+' '+'★'.repeat(st)+' · '+L.cur+'/'+L.nxt+' XP';const tf=$('tface');if(tf&&tf.dataset.c!==c){tf.dataset.c=c;tf.src='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp'}}const st=streak();$('streak').innerHTML=flame(st)+st;$('streak').setAttribute('aria-label',st+(st===1?' Tag':' Tage')+' Serie');$('streak').title=st+(st===1?' Tag':' Tage')+' Forscher-Serie';const db=$('dropBtn');if(db){const n=(S.drops||[]).length;db.classList.toggle('hide',!n||demo);$('dropN').textContent=n;const mx=Math.max(0,...(S.drops||[0]).map(dropR));db.style.setProperty('--rc',RAR[mx][1])}}
 // ===== Fotos von Wikipedia / Wikimedia Commons =====
-const IMG_KEY='artenquest.img3';let IMG={};const ALT={};try{localStorage.removeItem('artenquest.img');localStorage.removeItem('artenquest.img2');const o=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');for(const k in o){const v=o[k];if(v&&v.src){IMG[k]=v;if(v.alt)ALT[v.src]=v.alt}else if(v&&v.none&&Date.now()-v.t<3*864e5)IMG[k]=null}}catch(e){}
+const IMG_KEY='artenquest.img4';let IMG={};const ALT={};try{localStorage.removeItem('artenquest.img');localStorage.removeItem('artenquest.img2');const o=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');for(const k in o){const v=o[k];if(v&&v.src){IMG[k]=v;if(v.alt)ALT[v.src]=v.alt}else if(v&&v.none&&Date.now()-v.t<3*864e5)IMG[k]=null}}catch(e){}
 const imgFail={};
 const imgQ=[];let imgBusy=0;
 function wantImg(sci){if(IMG[sci]!==undefined||imgQ.includes(sci)||(imgFail[sci]&&Date.now()-imgFail[sci]<60000))return;imgQ.push(sci);pumpImg()}
@@ -2308,7 +2318,7 @@ async function fetchImgDirect(sci){let res=null,netErr=false,lang='de';
 function imgTag(sci){const m=IMG[sci];return m&&m.src?`<img src="${esc(m.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" ${m.alt?`data-alt="${esc(m.alt)}" `:''}onerror="imgErr(this)">`:''}
 document.addEventListener('error',e=>{const el=e.target;if(el&&el.tagName==='IMG'&&!el.onerror){const a=ALT[el.getAttribute('src')];if(a&&!el.dataset.tried){el.dataset.tried=1;el.src=a}}},true);
 function refreshAllPhotos(root){(root||document).querySelectorAll('[data-pimg]').forEach(el=>{const sci=el.dataset.pimg;if(IMG[sci]&&IMG[sci].src)refreshPhotos(sci);else wantImg(sci)})}
-function refreshPhotos(sci){const m=IMG[sci];if(!m||!m.src)return;document.querySelectorAll('[data-pimg]').forEach(el=>{if(el.dataset.pimg!==sci||el.querySelector('img.ph'))return;el.insertAdjacentHTML('afterbegin',`<img class="ph" src="${esc(m.src)}" alt="" referrerpolicy="no-referrer"${m.alt?` data-alt="${esc(m.alt)}"`:''} onerror="imgErr(this)">`);el.classList.add('hasimg')})}
+function refreshPhotos(sci){const m=IMG[sci];if(!m||!m.src)return;document.querySelectorAll('[data-pimg]').forEach(el=>{if(el.dataset.pimg!==sci||el.querySelector('img.ph'))return;el.insertAdjacentHTML('afterbegin',`<img class="ph" src="${esc(m.src)}" alt="" referrerpolicy="no-referrer"${m.alt?` data-alt="${esc(m.alt)}"`:''} onerror="imgErr(this)">`);el.classList.add('hasimg');el.style.setProperty('--ph',`url("${m.src.replace(/"/g,'%22')}")`)})}
 function imgErr(el){const a=el.dataset.alt;if(a){el.removeAttribute('data-alt');el.src=a}else{const p=el.parentNode;el.remove();p&&p.classList&&p.classList.remove('hasimg')}}
 function applyImg(el,sci){if(el.querySelector('img'))return;const t=imgTag(sci);if(t){el.insertAdjacentHTML('afterbegin',t);el.classList.add('hasimg')}}
 function credit(sci){const m=IMG[sci];if(!m||!m.src)return '';return `<p class="note" style="font-size:12px;margin:4px 0 0">Foto: ${esc(m.author||'unbekannt')}${m.lic?' · '+esc(m.lic):''} · <a href="${esc(m.filePage||m.page||'#')}" target="_blank" rel="noopener">Wikimedia Commons</a>${m.page?` · <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`}
@@ -2506,14 +2516,17 @@ function tint(px,night,W){const N=px.length/4,H=N/W,C=new Uint8Array(N),T=new Ui
     if(!f.length)continue;let best=f[0],bc=0;for(const q of f){let n=0;for(const q2 of f)if(C[q2]===C[q])n++;if(n>bc){bc=n;best=q}}O[p*3]=O[best*3];O[p*3+1]=O[best*3+1];O[p*3+2]=O[best*3+2]}
   for(let p=0;p<N;p++){const i=p*4;let R=O[p*3],G=O[p*3+1],B=O[p*3+2];if(night){R=R*.3+8;G=G*.4+14;B=B*.62+40}px[i]=R;px[i+1]=G;px[i+2]=B}}
 const CVPOOL=[];
+const TCV=new Map(),TCN='aq-tiles-v2';let TCS=null;try{if(window.caches)TCS=caches.open(TCN).catch(()=>null)}catch(e){}
 async function styledTile(u,night){const k=(night?'n|':'d|')+u;if(TC.has(k))return TC.get(k);
-  const pr=(async()=>{const cv=CVPOOL.pop()||document.createElement('canvas');try{const res=await fetch(u,{mode:'cors'});if(!res.ok)throw 0;const blob=await res.blob();
+  const ck='https://aq-tiles.local/'+encodeURIComponent(k);
+  const pr=(async()=>{try{const c=TCS&&await TCS;const m=c&&await c.match(ck);if(m){const b=await m.blob();if(b&&b.size)return URL.createObjectURL(b)}}catch(e){}
+    const cv=CVPOOL.pop()||document.createElement('canvas');try{const res=await fetch(u,{mode:'cors'});if(!res.ok)throw 0;const blob=await res.blob();
     const img=await new Promise((ok,no)=>{const i=new Image();const ou=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(ou);ok(i)};i.onerror=()=>{URL.revokeObjectURL(ou);no()};i.src=ou});
     cv.width=img.naturalWidth||256;cv.height=img.naturalHeight||256;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);
     const id=cx.getImageData(0,0,cv.width,cv.height);tint(id.data,night,cv.width);cx.putImageData(id,0,0);
-    const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(!bl)throw 0;return URL.createObjectURL(bl)}catch(e){return null}finally{CVPOOL.push(cv)}})();
-  TC.set(k,pr);if(TC.size>(/iP(hone|ad|od)/.test(navigator.userAgent)?160:500)){const old=TC.keys().next().value;const v=TC.get(old);TC.delete(old);Promise.resolve(v).then(x=>{if(x&&!document.querySelector(`#rMap image[href="${x}"]`))URL.revokeObjectURL(x)})}return pr}
-function setTile(im,u,fb){const night=mapNight;tQ(async()=>{let s=await styledTile(u,night);if(!s&&fb)s=await styledTile(fb,night);if(!im.isConnected)return;if(s){im.removeAttribute('filter');im.setAttribute('href',s)}else{im.setAttribute('filter','url(#mapRaw)');im.setAttribute('href',fb||u)}})}
+    const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(!bl)throw 0;try{const c=TCS&&await TCS;c&&c.put(ck,new Response(bl,{headers:{'Content-Type':'image/png'}})).catch(()=>{})}catch(e){}return URL.createObjectURL(bl)}catch(e){return null}finally{CVPOOL.push(cv)}})();
+  pr.then(v=>{if(v)TCV.set(k,v)});TC.set(k,pr);if(TC.size>(/iP(hone|ad|od)/.test(navigator.userAgent)?260:700)){const old=TC.keys().next().value;const v=TC.get(old);TC.delete(old);TCV.delete(old);Promise.resolve(v).then(x=>{if(x&&!document.querySelector(`#rMap image[href="${x}"]`))URL.revokeObjectURL(x)})}return pr}
+function setTile(im,u,fb){const night=mapNight,kk=(night?'n|':'d|')+u;if(TCV.has(kk)){im.removeAttribute('filter');im.setAttribute('href',TCV.get(kk));setTimeout(()=>im.dispatchEvent(new Event('load')),0);return}tQ(async()=>{let s=await styledTile(u,night);if(!s&&fb)s=await styledTile(fb,night);if(!im.isConnected)return;if(s){im.removeAttribute('filter');im.setAttribute('href',s)}else{im.setAttribute('filter','url(#mapRaw)');im.setAttribute('href',fb||u)}})}
 function tQ(f){TQ.push(f);pumpT()}
 function pumpT(){while(tBusy<6&&TQ.length){tBusy++;const f=TQ.shift();f().finally(()=>{tBusy--;pumpT()})}}
 function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
@@ -2525,7 +2538,7 @@ function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
   const n=2**z,mpp=156543.03*cosLat/n,U=100/(rKm*1000); // SVG-Einheiten pro Meter
   const wx=(M.lng+180)/360*256*n,wy=(1-Math.log(Math.tan(M.lat*Math.PI/180)+1/Math.cos(M.lat*Math.PI/180))/Math.PI)/2*256*n;
   const key=[z,Math.round(wx/8),Math.round(wy/8),rKm,mapNight].join(',');if(key===mapKey)return;mapKey=key;
-  const rpx=(Math.hypot(VB.w,VB.h)*1.5)/U/mpp,t0x=Math.floor((wx-rpx)/256),t1x=Math.floor((wx+rpx)/256),t0y=Math.floor((wy-rpx)/256),t1y=Math.floor((wy+rpx)/256),sz=256*mpp*U;let s='';
+  const rpx=(Math.hypot(VB.w,VB.h)*2.2)/U/mpp,t0x=Math.floor((wx-rpx)/256),t1x=Math.floor((wx+rpx)/256),t0y=Math.floor((wy-rpx)/256),t1y=Math.floor((wy+rpx)/256),sz=256*mpp*U;let s='';
   const want=new Map();
   for(let tx=t0x;tx<=t1x;tx++)for(let ty=t0y;ty<=t1y;ty++){if(ty<0||ty>=n)continue;const X=((tx%n)+n)%n;want.set(`https://tile.openstreetmap.org/${z}/${X}/${ty}.png`,[((tx*256-wx)*mpp*U).toFixed(2),((ty*256-wy)*mpp*U).toFixed(2),(sz+0.3).toFixed(2)])}
   for(const im of [...g.children]){const v=im.dataset.n==String(mapNight)&&want.get(im.dataset.src);if(v){im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);want.delete(im.dataset.src)}else if(!im.dataset.z||+im.dataset.z!==z||im.dataset.n!=String(mapNight)){im.dataset.old='1'}else im.remove()}
@@ -2602,7 +2615,7 @@ function showInvite(){if(DUEL||$('invBar')||!INV.length)return;const x=INV[0];in
   setTimeout(()=>{const b=$('invBar');b&&b.remove()},110000)}
 
 function duelHelp(){open(`<h2>Wer frisst wen?</h2><p class="note">Im Duell zählt das echte Nahrungsnetz: Greift ein Räuber seine Beute an, wirkt das doppelt. Andersherum nur halb.</p><div class="web">${Object.keys(EATS).map(g=>`<div class="t${g}"><b><span class="pill t${g}">${SH[g]}</span></b><span>${EATS[g].length?(g==='F'?'zersetzen ':'fressen ')+EATS[g].map(x=>SH[x]).join(', '):'werden gefressen, heilen sich aber jede Runde durch Photosynthese'}</span></div>`).join('')}</div><h3 class="pdh">Spezial-Fähigkeiten</h3><div class="web">${Object.keys(DT).map(g=>`<div><b>${DT[g].spec}</b><span>${SH[g]}: ${DT[g].sd}</span></div>`).join('')}</div>`)}
-function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo||!CFG.PROXY){toast('Duelle gibt es in der Live-Version, wenn du einen eigenen Spielstand hast.');return}
+function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo){welcome();setTimeout(()=>toast('Leg zuerst deinen eigenen Forscher an, dann kannst du duellieren!'),300);return}if(!CFG.PROXY){toast('Duelle gibt es in der Live-Version.');return}
   const seen=new Set(),ani=allSp().filter(s=>!'PF'.includes(s.g)).concat(Object.keys(S.finds).filter(k=>!BY.get(k)&&S.extra&&S.extra[k]&&!'PF'.includes(S.extra[k].g||'I')).map(k=>({sci:k,de:S.extra[k].de||k,g:S.extra[k].g||'I',r:S.extra[k].r||1,no:999}))).filter(s=>!EXCLUDE.has(s.sci)&&!seen.has(s.sci)&&seen.add(s.sci));
   ani.sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
   const cards=allSp().filter(s=>CARDINFO[s.sci]).sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
@@ -2642,6 +2655,7 @@ addEventListener('orientationchange',()=>setTimeout(vpReset,250));try{screen.ori
 function fitRadar(){const r=$('radar'),v=$('v-radar');if(!r||!v||v.classList.contains('hide'))return;const nav=document.querySelector('.nav .in');const top=r.getBoundingClientRect().top+scrollY;const navTop=nav?nav.getBoundingClientRect().top+scrollY:innerHeight;
   const wide=innerWidth>=900;const want=wide?Math.min(720,innerHeight-top-24):Math.max(300,Math.round(navTop-top-8));if(Math.abs(r.getBoundingClientRect().height-want)>4)r.style.height=want+'px'}
 addEventListener('resize',()=>setTimeout(fitRadar,120));
+function relOri(){try{const o=screen.orientation;o&&o.unlock&&o.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
 function lockOri(k){try{const o=screen.orientation;if(!o)return;if(k==='landscape'){if(o.lock)o.lock('landscape').catch(()=>{})}else{try{o.unlock&&o.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}catch(e){}}
 // Android: Arena per Tipp ins Querformat (Vollbild nötig, damit der Browser drehen darf)
 function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySelector('.d-field'),tb=el.querySelector('.d-top');if(!ar)return;const a=ar.getBoundingClientRect(),t=tb?tb.getBoundingClientRect():{bottom:0};
@@ -2726,10 +2740,10 @@ function plateHTML(P,side){const t=P.team[P.act],pc=t.hp/t.max,alive=P.team.filt
 function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
   if(s.status==='declined'){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Schließen">×</button><span class="d-turn">Herausforderung</span><span></span></div><div class="wait"><div class="bigcode" style="font-size:64px">🙅</div><p style="font-weight:800;font-size:18px">${esc(s.targetName||'Die Person')} hat abgelehnt.</p><p class="note" style="color:#d9dbf7">Vielleicht später. Fordere doch jemand anderen heraus!</p><div class="btns"><button class="btn" id="duelX2">Zurück</button></div></div>`;return}
   if(s.status==='wait'&&s.target){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Herausforderung zurückziehen">×</button><span class="d-turn">Herausforderung</span><span></span></div><div class="wait"><div class="bigcode" style="font-size:72px">⚔️</div><p style="font-weight:800;font-size:19px">Warte auf ${esc(s.targetName||'deinen Gegner')} …</p><p class="note" style="color:#d9dbf7">Die Anfrage ist unterwegs. Sie gilt 2 Minuten.</p></div>`;return}
-  if(s.status==='wait'){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell abbrechen">×</button><span class="d-turn">Warteraum</span><span></span></div><div class="wait"><p style="font-weight:800;font-size:18px">Zeig deinem Gegner diesen Code:</p><div class="bigcode">${s.code}</div><p class="note" style="color:#d9dbf7">Er tippt in der Liga auf „Code eingeben“.<br>Das Duell startet automatisch.</p></div><div></div><div></div>`;return}
+  if(s.status==='wait'){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell abbrechen">×</button><span class="d-turn">Warteraum</span><span></span></div><div class="wait"><p style="font-weight:800;font-size:18px">Zeig deinem Gegner diesen Code:</p><div class="bigcode">${s.code}</div><p class="note" style="color:#d9dbf7">Er tippt bei Duell auf „Mit Code spielen“ und gibt ihn ein.<br>Das Duell startet automatisch.</p></div><div></div><div></div>`;return}
   if(s.you<0)return;const M=me_(),O=op_();
   if(s.status==='end'&&!DUEL.busy){const win=s.winner===s.you,draw=s.winner===-1;const T=duelTrophies(win,draw);
-    el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Schließen">×</button><span class="d-turn">Runde ${s.turn-1}</span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div><div class="endbox bs ${win?'win':draw?'draw':'lose'}">
+    el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Schließen">×</button><span class="d-turn">Runde ${Math.max(1,s.turn-1)}</span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div><div class="endbox bs ${win?'win':draw?'draw':'lose'}">
      <h2 class="bst">${win?'SIEG!':draw?'UNENTSCHIEDEN':'NIEDERLAGE'}</h2>
      <div class="endchar"><img src="v3-char-${lookOf(S).char}${lookOf(S).stage===5?'-5':''}.webp" alt="">${gadHTML(lookOf(S))}</div>
      ${T.bot?`<div class="trorow"><span class="tro">⭐ +${T.xp} XP</span></div>`:`<div class="trorow"><span class="tro">🏆 <b data-cnt="${T.tot}" data-from="${T.tot-T.d}">${T.tot-T.d}</b></span><span class="trod ${T.d>0?'up':T.d<0?'down':''}">${T.d>0?'+':''}${T.d}</span></div>`}
@@ -2741,7 +2755,7 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
      <div class="btns"><button class="btn bsbtn" id="duelDone">Weiter</button><button class="btn2" id="duelRank">Duell-Rangliste</button></div></div>`;
     if(s.gain&&!DUEL.gained){DUEL.gained=1;s.gain.forEach(x=>{MONS[x.sci]=x.xp});try{localStorage.setItem('aq_mons',JSON.stringify(MONS))}catch(e){}if(s.gain.some(x=>x.lv>x.lv0))setTimeout(()=>sfx('level'),2600)}setTimeout(()=>refreshAllPhotos(el),0);
     const c=el.querySelector('[data-cnt]');if(c&&!DUEL.cnted){DUEL.cnted=1;const a=+c.dataset.from,b=+c.dataset.cnt,t0=performance.now();setTimeout(()=>{if(b!==a)sfx(b>a?'reward':'err');const st=()=>{const k=Math.min(1,(performance.now()-t0-600)/900);c.textContent=Math.round(a+(b-a)*Math.max(0,k));if(k<1)requestAnimationFrame(st)};st()},600)}else if(c)c.textContent=c.dataset.cnt;return}
-  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Duell aufgeben">×</button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div>
+  if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x d-give" id="duelGive" aria-label="Duell aufgeben">🏳️<span>Aufgeben</span></button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob rotb" data-rot="1" aria-label="Ins Querformat drehen">📱↻</button><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div>
     <div class="d-field arena"><div class="fighter me"><div class="who">Du</div>${monHTML(M.team[M.act],'me')}${plateHTML(M,'me')}</div><div class="vsb">VS</div><div class="fighter op"><div class="who">${esc(O.name)}</div>${monHTML(O.team[O.act],'op')}${plateHTML(O,'op')}</div></div>
     <div class="d-mid"><div class="phasebar" id="dPhase"></div><div class="timer"><i id="dTimer"></i></div><div class="d-msg" id="dMsg">Das Duell beginnt!</div></div><div class="d-act" id="dAct"></div>`}
   else{$('plate-op').outerHTML=plateHTML(O,'op');$('plate-me').outerHTML=plateHTML(M,'me');const mo=$('mon-op'),mm=$('mon-me');if(mo.dataset.sci!==O.team[O.act].sci){mo.outerHTML=monHTML(O.team[O.act],'op');$('mon-op').classList.add('enter')}if(mm.dataset.sci!==M.team[M.act].sci){mm.outerHTML=monHTML(M.team[M.act],'me');$('mon-me').classList.add('enter')}}
@@ -2878,7 +2892,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.7';
+const APPVER='6.8';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3399,6 +3413,11 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.invno){const c=t.dataset.invno;$('invBar')&&$('invBar').remove();duelSend('decline',{duel:c}).catch(()=>{});toast('Herausforderung abgelehnt.');return}
  if(t.id==='duelX2'){duelClose();return}
  if(t.dataset.rot){goLandscape();return}
+ if(t.id==='duelGive'){const el=$('duel');if(!el||$('giveBox'))return;el.insertAdjacentHTML('beforeend',`<div class="rbox" id="giveBox" role="dialog" aria-label="Aufgeben?"><div class="rh bst">🏳️ Aufgeben?</div><p style="margin:0;text-align:center;color:#fff;font:700 15px/1.4 Nunito,system-ui">Dann gewinnt dein Gegner dieses Duell.</p><div class="btns" style="justify-content:center;margin:4px 0 0"><button class="btn2" id="giveNo">Weiterspielen</button><button class="btn" id="giveYes" style="background:#d8352a;color:#fff">Ja, aufgeben</button></div></div>`);return}
+ if(t.id==='giveNo'){$('giveBox')&&$('giveBox').remove();return}
+ if(t.id==='giveYes'){$('giveBox')&&$('giveBox').remove();if(!DUEL)return;duelSend('leave',{duel:DUEL.code}).then(j=>{if(DUEL&&j&&j.v>=DUEL.s.v)duelUpdate(j)}).catch(()=>{quitAsk=Date.now();duelClose()});sfx('lose');return}
+ if(t.id==='rotFix'){relOri();try{screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}setTimeout(relOri,600);return}
+ if(t.id==='rotSkip'){document.body.classList.add('rotok');return}
  if(t.dataset.xtog){if(DUEL){DUEL.xOpen=!DUEL.xOpen;duelActions(true)}return}
  if(t.dataset.pt){if(t.dataset.pt==='inv')renderInv();['tasks','inv','look','ord','rew','more'].forEach(k=>$('pt-'+k).classList.toggle('hide',k!==t.dataset.pt));document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===t));if(t.dataset.pt==='tasks')fetchSchoolGoal();if(t.dataset.pt==='rew')setTimeout(scrollPath,60);sfx('tick',1);return}
  if(t.dataset.dtab){['log','all','hab'].forEach(k=>$('dx-'+k).classList.toggle('hide',k!==t.dataset.dtab));document.querySelectorAll('[data-dtab]').forEach(x=>x.setAttribute('aria-selected',x===t));sfx('tick',1);return}
@@ -3426,7 +3445,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.id==='duelJoin'){close();duelPick(true);return}
  if(t.id==='duelHelp'||t.id==='duelHelp2'||t.id==='duelHelp3'){duelHelp();return}
  if(t.dataset.pick!==undefined){const i=+t.dataset.pick,k=window._pick.indexOf(i);if(k>=0)window._pick.splice(k,1);else if(window._pick.length<3)window._pick.push(i);else toast('Schon 3 Tiere gewählt.');sfx('tick',window._pick.length);pickUI();if(window._pick.length===3&&k<0&&!window._cards.length)setTimeout(()=>{const b=document.querySelector('[data-ptab="cards"]');b&&b.click()},350);return}
- if(t.id==='duelGo'){{const o=window._pickOpt||{};if((o.bot||o.code||window._pickJoin)&&isAndroid())goLandscape()}duelGo();return}
+ if(t.id==='duelGo'){if(isAndroid())goLandscape();duelGo();return}
  if(t.id==='duelX'){if(DUEL&&DUEL.s.status==='fight'&&!confirmQuit())return;duelClose();return}
  if(t.id==='duelAgain'){duelClose();duelPick(false);return}
  if(t.id==='duelDone'){duelClose();showView('duel');return}
@@ -3557,11 +3576,12 @@ const copy=(txt,msg)=>{navigator.clipboard.writeText(txt).then(()=>$(msg).textCo
 $('copySave').onclick=()=>copy(S.code,'saveMsg');
 $('copyRep').onclick=()=>copy($('report').value,'repMsg');
 $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand verschwindet von diesem Handy. Mit deinem Forscher-Code <b>${esc(demo?'':S.code)}</b> kannst du ihn jederzeit zurückholen.</p><div class="btns"><button class="btn" id="resetYes">Ja, neu starten</button><button class="btn2" data-close>Abbrechen</button></div>`);$('resetYes').onclick=()=>{clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}S=demoState();demo=true;close();renderAll();welcome()}};
+relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 }
 
 try{const c=lookOf(S).char;const im=$('spChar');if(im&&CHAR[c])im.src='v3-char-'+c+'.webp'}catch(e){}
 </script>
-<div id="rotOv" role="alert"><div class="ro-ph">📱</div><b>Bitte hochkant halten</b><small>Nur das Duell wird quer gespielt.</small></div>
+<div id="rotOv" role="alert"><div class="ro-ph">📱</div><b>Bitte hochkant halten</b><small>Nur das Duell wird quer gespielt.</small><button class="btn bsbtn" id="rotFix" style="margin-top:14px">↻ Zurück ins Hochformat</button><button class="btn2" id="rotSkip" style="margin-top:6px;min-height:40px">Trotzdem quer weiter</button></div>
 </body>
 </html>
