@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.12.1 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.12.2 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2173,6 +2173,10 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .lsbox .sugg{text-align:left}
 
 .pct .unsure{display:block;font-size:10px;font-weight:800;color:#ffb020;text-transform:uppercase;letter-spacing:.04em}
+
+.lslvl{height:8px;border-radius:6px;background:#0006;overflow:hidden;margin:8px 0 4px}.lslvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dff9a,#ffcf33,#ff3d6e);transition:width .08s}
+.lslive{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:34px;margin:6px 0}.lsch{background:#7dff9a22;border:1px solid #7dff9a66;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;animation:ibIn .3s}.lsch.u{background:#ffb02022;border-color:#ffb02066}.lsch.none{opacity:.6;font-weight:600;border-style:dashed}
+.lsfoot{display:flex;align-items:center;justify-content:center;gap:16px}.lsfoot .lsring{margin:4px 0}.lsfoot .btn{min-width:120px}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3008,7 +3012,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.12.1';
+const APPVER='6.12.2';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3547,7 +3551,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
  if(t.dataset.vid){vidOpen(t.dataset.vid);return}
  if(t.dataset.obs){if(t.dataset.obs==='photo'){close();photoFile=null;$('file').click()}else listenStart();return}
- if(t.dataset.ls){const a=t.dataset.ls;if(a==='x')lsClose();else if(a==='go')lsGo();else if(a==='again')lsRecord();return}
+ if(t.dataset.ls){const a=t.dataset.ls;if(a==='x')lsClose();else if(a==='go')lsGo();else if(a==='again')lsRecord();else if(a==='done')lsFinish();return}
  if(t.dataset.lssugg){const p=window._lsSugg[+t.dataset.lssugg];lsClose();focusGame(p);return}
  if(t.dataset.inst){if(t.dataset.inst==='go')instGo();else{$('instBar')&&$('instBar').remove();try{localStorage.setItem('aq.inst',String(Date.now()))}catch(e){}}return}
  if(t.dataset.vplay){vidPlay(t);return}
@@ -3717,34 +3721,49 @@ function lsLoad(prog){if(LS.ready)return LS.ready;LS.ready=new Promise((ok,no)=>
   w.onerror=e=>no(new Error(e.message||'worker'))});LS.ready.catch(()=>{LS.ready=null;try{LS.w&&LS.w.terminate()}catch(e){}LS.w=null});return LS.ready}
 function lsArea(){if(LS.area)return Promise.resolve();return new Promise(ok=>{LS.cb.set('area',{ok});LS.w.postMessage({message:'area',lat:me.lat,lng:me.lng});setTimeout(ok,8000)})}
 function lsUI(html){let o=$('lsn');if(!o){document.body.insertAdjacentHTML('beforeend','<div class="lsn" id="lsn" role="dialog" aria-label="Vogelstimme lauschen"><div class="lsbox"><button class="scx" data-ls="x" aria-label="Schließen">✕</button><div id="lsIn"></div></div></div>');o=$('lsn')}$('lsIn').innerHTML=html}
-function lsClose(){lsStop();$('lsn')&&$('lsn').remove();try{musDuck(false)}catch(e){}}
+function lsClose(){lsStop();$('lsn')&&$('lsn').remove();try{musDuck(false);musStart()}catch(e){}}
 async function listenStart(){close();let ok=false;try{ok=localStorage.getItem('aq.bnok')==='1'}catch(e){}
-  if(!ok&&!LS.ready){lsUI(`<div class="ls-ico">🎧</div><h2>Vogelstimmen erkennen</h2><p>Halte dein Handy in Richtung des Vogels. ArtenQuest hört 15 Sekunden zu und sagt dir, wer da singt.</p><p class="note">Beim ersten Mal lädt die App das Erkennungs-Modell herunter (etwa <b>48 MB</b>, am besten im WLAN). Danach geht es sofort. Die Aufnahme bleibt auf deinem Handy.</p><div class="btns"><button class="btn" data-ls="go">Los geht’s</button></div>`);return}
+  if(!ok&&!LS.ready){lsUI(`<div class="ls-ico">🎧</div><h2>Vogelstimmen erkennen</h2><p>Halte dein Handy in Richtung des Vogels. ArtenQuest hört bis zu 20 Sekunden zu und sagt dir, wer da singt.</p><p class="note">Beim ersten Mal lädt die App das Erkennungs-Modell herunter (etwa <b>48 MB</b>, am besten im WLAN). Danach geht es sofort. Die Aufnahme bleibt auf deinem Handy.</p><div class="btns"><button class="btn" data-ls="go">Los geht’s</button></div>`);return}
   lsGo()}
 async function lsGo(){try{localStorage.setItem('aq.bnok','1')}catch(e){}try{musDuck(true)}catch(e){}
   if(!LS.ready||!LS.area){lsUI(`<div class="ls-ico">🎧</div><h2>Ohren werden gespitzt …</h2><div class="lsbar"><i id="lsP" style="width:3%"></i></div><p class="note" id="lsT">Erkennungs-Modell wird geladen</p>`);
     try{await lsLoad((p,st)=>{const b=$('lsP');b&&(b.style.width=Math.max(3,p)+'%');const t=$('lsT');t&&(t.textContent=st==='warmup'?'Fast fertig …':st==='area'?'Welche Vögel gibt es hier?':'Erkennungs-Modell wird geladen ('+p+' %)')});await lsArea()}
     catch(e){lsUI(`<h2>Das klappt auf diesem Handy leider nicht</h2><p class="note">${/webgl/i.test(e.message)?'Dein Browser unterstützt die nötige Grafikbeschleunigung nicht. Probier es in Chrome oder Safari.':'Das Modell konnte nicht geladen werden. Prüfe dein Internet und versuche es noch einmal.'}</p><div class="btns"><button class="btn" data-ls="x">Schließen</button></div>`);return}}
   lsRecord()}
-async function lsRecord(){lsUI(`<h2>Ich höre zu …</h2><canvas id="lsC" width="600" height="160" aria-hidden="true"></canvas><div class="lsring"><span id="lsS">15</span></div><p class="note">Halte still. Das Mikrofon ist meist unten am Handy: zeig damit zum Vogel und schirm es mit der Hand gegen Wind ab.</p><div class="btns"><button class="btn2" data-ls="x">Abbrechen</button></div>`);
+async function lsRecord(){try{musStop()}catch(e){}LS.best=new Map();LS.names=new Map();LS.busy=false;LS.peak=0;
+  lsUI(`<h2>Ich höre zu …</h2><canvas id="lsC" width="600" height="160" aria-hidden="true"></canvas><div class="lslvl"><i id="lsL"></i></div><p class="note" id="lsHint">Halte still. Das Mikrofon ist meist unten am Handy: zeig damit zum Vogel und schirm es mit der Hand gegen Wind ab.</p><div id="lsLive" class="lslive"></div><div class="lsfoot"><div class="lsring"><span id="lsS">20</span></div><button class="btn" data-ls="done">Fertig</button></div>`);
   try{LS.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
   catch(e){lsUI(`<h2>Kein Mikrofon</h2><p class="note">Erlaube ArtenQuest den Zugriff aufs Mikrofon (in den Einstellungen deines Browsers), dann klappt es.</p><div class="btns"><button class="btn" data-ls="x">Schließen</button></div>`);return}
-  const ctx=LS.ctx=new (window.AudioContext||window.webkitAudioContext)();LS.sr=ctx.sampleRate;LS.buf=[];const src=ctx.createMediaStreamSource(LS.stream),pr=ctx.createScriptProcessor(4096,1,1),an=ctx.createAnalyser();an.fftSize=1024;
-  src.connect(an);src.connect(pr);const mute=ctx.createGain();mute.gain.value=0;pr.connect(mute);mute.connect(ctx.destination);pr.onaudioprocess=e=>LS.buf.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-  const cv=$('lsC'),g=cv.getContext('2d'),fd=new Uint8Array(an.frequencyBinCount);let x=0;g.fillStyle='#0b0820';g.fillRect(0,0,cv.width,cv.height);LS.t0=performance.now();
-  const loop=()=>{if(!$('lsC'))return;an.getByteFrequencyData(fd);g.drawImage(cv,-2,0);for(let y=0;y<cv.height;y++){const v=fd[Math.floor((1-y/cv.height)*fd.length*.6)];g.fillStyle=`hsl(${260-v*.8},90%,${Math.min(70,v/3.2)}%)`;g.fillRect(cv.width-2,y,2,1)}
-    const left=Math.max(0,15-(performance.now()-LS.t0)/1000);const s=$('lsS');s&&(s.textContent=Math.ceil(left));if(left<=0){lsAnalyse();return}LS.raf=requestAnimationFrame(loop)};LS.raf=requestAnimationFrame(loop)}
-function lsStop(){cancelAnimationFrame(LS.raf);try{LS.stream&&LS.stream.getTracks().forEach(t=>t.stop())}catch(e){}LS.stream=null;try{LS.ctx&&LS.ctx.close()}catch(e){}LS.ctx=null}
-async function lsAnalyse(){const parts=LS.buf;lsStop();lsUI(`<div class="ls-ico spin">🎧</div><h2>Wer singt da?</h2><p class="note">Die Stimme wird erkannt …</p>`);
-  const n=parts.reduce((a,b)=>a+b.length,0),all=new Float32Array(n);let o=0;parts.forEach(b=>{all.set(b,o);o+=b.length});
-  const SR=22050,CH=512+128*511;let pcm;try{const oc=new OfflineAudioContext(1,Math.ceil(n*SR/LS.sr),SR),bf=oc.createBuffer(1,n,LS.sr);bf.copyToChannel(all,0);const s=oc.createBufferSource();s.buffer=bf;const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=200;hp.Q.value=.7;s.connect(hp);hp.connect(oc.destination);s.start();pcm=(await oc.startRendering()).getChannelData(0)}catch(e){pcm=all}
-  const best=new Map();for(let k=0;k+CH/3<pcm.length;k+=Math.floor(CH/3)){const c=new Float32Array(CH);c.set(pcm.subarray(k,k+CH));{let pk=0;for(let q=0;q<CH;q++){const a=c[q]<0?-c[q]:c[q];if(a>pk)pk=a}if(pk>1e-4){const gn=Math.min(.9/pk,40);for(let q=0;q<CH;q++)c[q]*=gn}}try{const r=await lsMsg({message:'predict',pcm:c});r.out.forEach(([i,v])=>{if(!(best.get(i)>=v))best.set(i,v)})}catch(e){}}
-  let L=[...best].sort((a,b)=>b[1]-a[1]).slice(0,12);let info=[];if(L.length){try{info=(await lsMsg({message:'info',idx:L.map(x=>x[0])})).birds}catch(e){}}
-  let res=L.map(([i,v],k)=>({...info[k],prob:v})).filter(b=>b&&b.sci&&b.geoscore>=0.015&&b.prob>=0.12).slice(0,5);
-  if(!res.length){lsUI(`<div class="ls-ico">🤫</div><h2>Keinen Vogel sicher erkannt</h2><p class="note">Geh etwas näher ran, warte auf den nächsten Gesang und probier es noch einmal. Wind und Verkehr stören leider.</p><div class="btns"><button class="btn" data-ls="again">Nochmal lauschen</button><button class="btn2" data-ls="x">Schließen</button></div>`);return}
+  const ctx=LS.ctx=new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(e){}LS.sr=ctx.sampleRate;LS.buf=[];LS.n=0;
+  const src=ctx.createMediaStreamSource(LS.stream),pr=ctx.createScriptProcessor(4096,1,1),an=ctx.createAnalyser();an.fftSize=1024;
+  src.connect(an);src.connect(pr);const mute=ctx.createGain();mute.gain.value=0;pr.connect(mute);mute.connect(ctx.destination);
+  pr.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));LS.buf.push(d);LS.n+=d.length;let m=0;for(let i=0;i<d.length;i+=8){const a=d[i]<0?-d[i]:d[i];if(a>m)m=a}LS.lvl=m;if(m>LS.peak)LS.peak=m};
+  const cv=$('lsC'),g=cv.getContext('2d'),fd=new Uint8Array(an.frequencyBinCount);g.fillStyle='#0b0820';g.fillRect(0,0,cv.width,cv.height);LS.t0=performance.now();LS.next=performance.now()+3200;
+  const loop=()=>{if(!$('lsC'))return;an.getByteFrequencyData(fd);g.drawImage(cv,-2,0);for(let y=0;y<cv.height;y++){const v=fd[Math.floor((1-y/cv.height)*fd.length*.6)];g.fillStyle=`hsl(${260-v*.8},90%,${Math.min(70,v/2.6)}%)`;g.fillRect(cv.width-2,y,2,1)}
+    const L=$('lsL');L&&(L.style.width=Math.min(100,Math.sqrt(LS.lvl||0)*160)+'%');const el=(performance.now()-LS.t0)/1000,left=Math.max(0,20-el);const s=$('lsS');s&&(s.textContent=Math.ceil(left));
+    if(el>4&&LS.peak<.002){const hn=$('lsHint');hn&&(hn.innerHTML='<b style="color:#ffb020">Ich höre fast nichts.</b> Ist das Mikrofon frei? Probier es lauter oder näher am Vogel.')}
+    if(!LS.busy&&performance.now()>=LS.next){LS.next=performance.now()+1500;lsWindow()}
+    if(left<=0){lsFinish();return}LS.raf=requestAnimationFrame(loop)};LS.raf=requestAnimationFrame(loop)}
+// Letzte 3 Sekunden: Brumm-Filter, auf 22,05 kHz umrechnen, Lautstaerke angleichen, erkennen
+async function lsWindow(){if(LS.busy||!LS.buf.length)return;LS.busy=true;try{
+  const need=Math.ceil(3.05*LS.sr),parts=[];let got=0;for(let i=LS.buf.length-1;i>=0&&got<need;i--){parts.unshift(LS.buf[i]);got+=LS.buf[i].length}
+  const all=new Float32Array(got);let o=0;parts.forEach(b=>{all.set(b,o);o+=b.length});const seg=all.subarray(Math.max(0,got-need));
+  const SR=22050,CH=512+128*511;const oc=new OfflineAudioContext(1,Math.ceil(seg.length*SR/LS.sr)+1,SR),bf=oc.createBuffer(1,seg.length,LS.sr);bf.copyToChannel(seg,0);
+  const s=oc.createBufferSource();s.buffer=bf;const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;hp.Q.value=.7;s.connect(hp);hp.connect(oc.destination);s.start();
+  const r=(await oc.startRendering()).getChannelData(0),c=new Float32Array(CH);c.set(r.subarray(Math.max(0,r.length-CH)));let pk=0;for(let q=0;q<CH;q++){const a=c[q]<0?-c[q]:c[q];if(a>pk)pk=a}if(pk>1e-4){const gn=Math.min(.9/pk,40);for(let q=0;q<CH;q++)c[q]*=gn}
+  const res=await lsMsg({message:'predict',pcm:c});res.out.forEach(([i,v])=>{const b=LS.best.get(i);LS.best.set(i,{max:Math.max(b?b.max:0,v),hits:(b?b.hits:0)+(v>=.25?1:0)})});
+  const top=[...LS.best].sort((a,b)=>b[1].max-a[1].max).slice(0,10),miss=top.map(x=>x[0]).filter(i=>!LS.names.has(i));
+  if(miss.length){const inf=(await lsMsg({message:'info',idx:miss})).birds;miss.forEach((i,k)=>LS.names.set(i,inf[k]))}
+  lsLive()}catch(e){}finally{LS.busy=false;LS.buf=LS.buf.slice(-Math.ceil(4*LS.sr/4096))}}
+function lsList(){return [...LS.best].map(([i,b])=>({...(LS.names.get(i)||{}),prob:b.max,hits:b.hits})).filter(b=>b.sci&&b.geoscore>=0.015&&(b.prob>=.3||(b.prob>=.15&&b.hits>=1)||b.prob>=.2)).sort((a,b)=>b.prob-a.prob).slice(0,5)}
+function lsLive(){const el=$('lsLive');if(!el)return;const L=lsList();el.innerHTML=L.length?L.map(b=>`<span class="lsch${b.prob<.3?' u':''}">🐦 ${esc(b.de)} <b>${Math.round(b.prob*100)} %</b></span>`).join(''):'<span class="lsch none">Noch kein Vogel erkannt …</span>'}
+async function lsFinish(){const n=0;let w=0;while(LS.busy&&w++<40)await new Promise(r=>setTimeout(r,100));lsStop();
+  const res=lsList();if(!res.length){lsUI(`<div class="ls-ico">🤫</div><h2>Keinen Vogel sicher erkannt</h2><p class="note">${LS.peak<.002?'Das Mikrofon hat fast nichts aufgenommen. Prüfe, ob es frei ist, und geh näher ran.':'Im Winter singen nur wenige Vögel, oft nur kurz. Warte auf den nächsten Ruf, geh näher ran und probier es noch einmal. Wind und Verkehr stören leider.'}</p><div class="btns"><button class="btn" data-ls="again">Nochmal lauschen</button><button class="btn2" data-ls="x">Schließen</button></div>`);return}
   window._lsSugg=res.map(b=>{const sci=b.sci,p={sci,de:b.de,prob:b.prob,src:'birdnet',group:'Aves'};if(!BY.get(sci)&&!S.extra[sci])p.tmp={de:b.de||sci,g:'B',r:1};return p});sfx('found');
   lsUI(`<div class="ls-ico">🐦</div><h2>Wer singt da?</h2><p class="note">Tippe auf den Vogel, den du gehört hast.</p><div class="sugg">${window._lsSugg.map((p,i)=>{const s=sp(p.sci)||{...p.tmp,sci:p.sci};return `<button class="tB" data-lssugg="${i}"><i>${ico('B')}</i><span>${esc(s.de)}<small>${esc(p.sci)}</small>${stars(s.r)}</span><span class="pct">${Math.round(p.prob*100)} %${p.prob<.3?'<small class="unsure">unsicher</small>':''}</span></button>`}).join('')}</div>
     <p class="note" style="margin-top:10px">Gehörte Vögel zählen für deinen ArtenDex (halbe XP). Aufs Schul-Radar kommen nur Foto-Funde. Erkannt mit BirdNET.</p><div class="btns"><button class="btn2" data-ls="again">Nochmal lauschen</button></div>`)}
+function lsStop(){cancelAnimationFrame(LS.raf);try{LS.stream&&LS.stream.getTracks().forEach(t=>t.stop())}catch(e){}LS.stream=null;try{LS.ctx&&LS.ctx.close()}catch(e){}LS.ctx=null}
+
 
 // ===== App installieren (6.11): Aufforderung fuer Android (Installieren-Knopf) und iPhone (Anleitung) =====
 let INST=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
