@@ -11,4 +11,5 @@
 2. `python3 tools/make_test.py` erzeugt `test/index.html` (gelbes Band "VORSCHAU").
 3. Nur `test/index.html` pushen. Florin prueft https://mindcraft-fes.github.io/artenquest/test/
 4. Erst nach seinem OK `index.html` (und ggf. `worker/`) pushen.
+Bei jeder Veroeffentlichung fuer Schueler sichtbarer Neuerungen: oben in `APPNEWS` (index.html) einen kindgerechten Satz ergaenzen, er erscheint dann in den News.
 Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertskompatibel halten.
