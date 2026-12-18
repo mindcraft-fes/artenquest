@@ -2,7 +2,8 @@
 
 - Antworten an Florin immer auf Deutsch.
 - App: `index.html` (eine Datei), online unter https://mindcraft-fes.github.io/artenquest/
-- Worker: `worker/worker.js` (Einstellungen: `wrangler.toml` im Hauptordner), wird von Cloudflare Workers Builds bei jedem Push auf `main` automatisch veroeffentlicht.
+- Worker: `worker/worker.js`. NICHT automatisch veroeffentlicht (Git-Verbindung in Cloudflare getrennt, weil ein Auto-Deploy das Secret `SECRET` geloescht hat).
+  Aenderungen gibt Claude Florin als Datei fuer den Cloudflare-Editor. Niemals `SECRET` neu setzen.
   `worker.js` muss reines ASCII bleiben (Umlaute als `\uXXXX`).
 
 ## Vorschau vor jeder Veroeffentlichung
