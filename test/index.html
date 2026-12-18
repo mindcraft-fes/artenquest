@@ -1519,6 +1519,19 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
 .splash{overflow-x:hidden!important;scrollbar-width:none}.splash::-webkit-scrollbar{display:none}
 .sp-scene{overflow:visible;contain:layout}
 .nkc.full{opacity:.8}
+
+/* 6.8.2: Stufen sichtbar im grossen Profilbild */
+.pstage .heroimg .aura{position:absolute;left:50%;bottom:0;width:92%;height:82%;transform:translateX(-50%);z-index:-1;pointer-events:none;border-radius:50% 50% 46% 46%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 55%,transparent),transparent);animation:auraP 3.2s ease-in-out infinite}
+.pstage .heroimg .aura::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:12%;border-radius:50%;border:2px solid var(--ac);box-shadow:0 0 14px var(--ac);opacity:.0}
+.pstage .heroimg:has(img.g4) .aura::after,.pstage .heroimg:has(img.g5) .aura::after{opacity:.75}
+.pstage .heroimg .aura b{position:absolute;bottom:8%;width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);opacity:0;animation:auraS 3.6s linear infinite}
+.pstage .heroimg img.g2{filter:drop-shadow(0 0 10px #7dff9a) drop-shadow(0 10px 14px #0009)}
+.pstage .heroimg img.g3{filter:drop-shadow(0 0 14px #4aa8ff) drop-shadow(0 10px 14px #0009)}
+.pstage .heroimg img.g4{filter:drop-shadow(0 0 18px #c070ff) drop-shadow(0 10px 14px #0009)}
+.pstage .heroimg img.g5{filter:drop-shadow(0 0 20px #ffcf33) drop-shadow(0 10px 14px #0009)}
+@keyframes auraP{0%,100%{opacity:.55;transform:translateX(-50%) scale(.96)}50%{opacity:1;transform:translateX(-50%) scale(1.04)}}
+@keyframes auraS{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-260%) scale(1);opacity:0;bottom:70%}}
+@media (prefers-reduced-motion:reduce){.pstage .heroimg .aura,.pstage .heroimg .aura b{animation:none}}
 </style>
 </head>
 <body><div id="aqPreview" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483647;background:#ffd23f;color:#222;font:700 11px/1 system-ui,sans-serif;padding:3px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:.08em">VORSCHAU</div>
@@ -2401,7 +2414,7 @@ function rewThumb(r){if(r.k==='item'&&r.slot==='char')return `<img src="v3-evo-$
 const rewName=r=>r.k==='item'?r.n:r.n;
 function scrollPath(){const r=$('rpath'),c=r&&(r.querySelector('.cur')||r.querySelector('.lock')||r.lastElementChild);if(c&&r.offsetParent)r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
 function renderMe(){const A=allSp(),L=lvlOf(S.xp),O=ordenList(),st=streak();
-  {const L=lookOf(S);$('heroAva').innerHTML=`<img src="v3-char-${L.char}${L.stage===5?'-5':''}.webp" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=(S.title||title(L.l))+(S.cls?' · Klasse '+S.cls:'');{const ib=$('invBadge');if(ib){const n=(S.drops||[]).length;ib.textContent=n||'';ib.classList.toggle('on',!!n)}}
+  {const L=lookOf(S);$('heroAva').innerHTML=`${L.stage>1?`<i class="aura" style="--ac:${STGLOW[L.stage]}">${L.stage>2?[...Array(L.stage*2)].map((_,i)=>`<b style="left:${12+((i*37)%76)}%;animation-delay:${(i*0.45).toFixed(2)}s"></b>`).join(''):''}</i>`:''}<img class="g${L.stage}" src="v3-char-${L.char}${L.stage===5?'-5':''}.webp" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=(S.title||title(L.l))+(S.cls?' · Klasse '+S.cls:'');{const ib=$('invBadge');if(ib){const n=(S.drops||[]).length;ib.textContent=n||'';ib.classList.toggle('on',!!n)}}
   $('pXpFill').style.width=Math.max(3,Math.round(100*L.cur/L.nxt))+'%';$('pXpTxt').innerHTML=L.l>=30&&false?'':`<b>${L.cur} / ${L.nxt} XP</b> · noch <b>${L.nxt-L.cur} XP</b> bis Level ${L.l+1}`;
   let nl=L.l+1,nr=[];while(nl<=30&&!(nr=rewardsAt(nl)).length)nl++;
   $('pNext').innerHTML=nr.length?`<button class="pnext" data-gopath="1"><span class="mini">${rewThumb(nr[0])}</span><span><small>Nächste Belohnung · Level ${nl}</small><b>${esc(nr.map(rewName).join(' + '))}</b></span></button>`:'';
