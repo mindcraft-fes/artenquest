@@ -1247,7 +1247,7 @@ h1,h2,h3{line-height:1.18;overflow-wrap:anywhere}
 .sp-title{order:-1;margin:0 0 4px!important}
 .sp-scene{position:relative;width:min(340px,86vw);height:min(300px,36vh);margin:4px 0 6px}
 .sp-radar{position:absolute;left:50%;bottom:2%;width:70%;aspect-ratio:3/1;transform:translateX(-50%);border-radius:50%;border:2px solid #7ad7ff66;box-shadow:0 0 30px #7ad7ff44,inset 0 0 30px #7ad7ff33}
-.sp-radar i{position:absolute;inset:18%;border-radius:50%;border:2px dashed #7ad7ff44;animation:spr 3s linear infinite}.sp-radar i+i{inset:-22%;border-style:solid;border-color:#7ad7ff22;animation-duration:5s;animation-direction:reverse}
+.sp-radar i{position:absolute;inset:18%;border-radius:50%;border:2px dashed #7ad7ff44;animation:spr 3s linear infinite}.sp-radar i+i{inset:-22%;border-style:solid;border-color:#7ad7ff22;animation:none}
 @keyframes spr{to{transform:rotate(360deg)}}
 .sp-char{position:absolute;left:50%;bottom:6%;height:70%;transform:translateX(-50%);filter:drop-shadow(0 10px 14px #000c);animation:spchar .9s .5s cubic-bezier(.2,1.4,.4,1) both;z-index:3}
 @keyframes spchar{from{transform:translate(-50%,40px) scale(.7);opacity:0}}
@@ -1516,6 +1516,9 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
 .qs-th,.pk .pi,.nkp,.ft-img,.plp,.nki,.sc-art,.qs-art{position:relative;overflow:hidden}
 .d-give{width:auto!important;padding:0 12px!important;gap:5px;display:inline-flex!important;align-items:center;font:800 13px Nunito,system-ui!important;border-radius:999px!important}
 @media (max-width:370px){.d-give span{display:none}}
+.splash{overflow-x:hidden!important;scrollbar-width:none}.splash::-webkit-scrollbar{display:none}
+.sp-scene{overflow:visible;contain:layout}
+.nkc.full{opacity:.8}
 </style>
 </head>
 <body>
@@ -1532,7 +1535,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.8 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.8.1 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2785,7 +2788,7 @@ function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.
     const QL={img:['📷','Bestimmungsfrage','muss erkennen, welche Art auf dem Foto ist.','#3d8bff'],fact:['💡','Wissensfrage','muss eine Frage zu dieser Art beantworten.','#e0a400'],hab:['🏞️','Lebensraumfrage','muss sagen, wo diese Art lebt.','#2fa85a']};
     box.innerHTML=`<div class="askp" style="grid-column:1/-1"><p class="askwait"></p></div>`;
     const el=$('duel');let hd=$('hand');const hk=s.turn+'|ask';if(DUEL.played===s.turn){hd&&hd.remove();return}
-    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>⇄ antippen zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<span class="bl nkl">Deine Pflanzen <small>antippen = einsetzen</small></span><div class="brow nk2">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max,inf=CARDINFO[c.sci]||['',''];return `<button class="nkc${DUEL.selCard===i?' on':''}" data-selcard="${i}" ${full?'disabled':''}><span class="nkp" data-pimg="${esc(c.sci)}">${ico('P')}<em>${fxIcon(c.sci)}</em></span><b>${esc(c.de)}</b><small>${full?'volle LP':esc(inf[0].split(':')[0])}</small>${DUEL.selCard===i?'<i class="nkon">✓ wird gespielt</i>':''}</button>`}).join('')}</div>`:''}</div>`;
+    const bench=()=>`<div class="bench"><span class="bl">Dein Team <small>⇄ antippen zum Wechseln</small></span><div class="brow">${M.team.map((x,i)=>{const pc=Math.round(100*x.hp/x.max),act=i===M.act,out=x.hp<=0;return `<button class="bm t${x.g}${act?' act':''}${out?' out':''}${DUEL.selSwap===i?' on':''}" ${act||out?'disabled':''} data-selswap="${i}"><span class="bp" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span class="bt"><b>${esc(x.de)}</b><small>Lv ${x.lv||1} · ${out?'erschöpft':x.hp+' LP'}</small><i class="bh"><i style="width:${pc}%" class="${pc<25?'low':pc<50?'mid':''}"></i></i></span>${act?'<em>im Kampf</em>':DUEL.selSwap===i?'<em class="sw">⇄ kommt rein</em>':''}</button>`}).join('')}</div>${free.length?`<span class="bl nkl">Deine Pflanzen <small>antippen = einsetzen</small></span><div class="brow nk2">${free.map(({c,i})=>{const a=M.team[M.act],full=['heal','nectar','regen'].includes(CFX[c.sci])&&a.hp>=a.max,inf=CARDINFO[c.sci]||['',''];return `<button class="nkc${DUEL.selCard===i?' on':''}${full?' full':''}" data-selcard="${i}"><span class="nkp" data-pimg="${esc(c.sci)}">${ico('P')}<em>${fxIcon(c.sci)}</em></span><b>${esc(c.de)}</b><small>${esc(inf[0].split(':')[0])}${full?' · LP voll':''}</small>${DUEL.selCard===i?'<i class="nkon">✓ wird gespielt</i>':''}</button>`}).join('')}</div>`:''}</div>`;
     if(hd&&hd.dataset.k===hk){const bw=hd.querySelector('.hx');if(bw){bw.innerHTML=bench();refreshAllPhotos(bw)}return}
     if(!hd){hd=document.createElement('div');hd.id='hand';hd.className='hand';el.appendChild(hd);sfx('appear')}hd.dataset.k=hk;hd.classList.remove('dealt');setTimeout(()=>{hd.classList.add('dealt')},1100);setTimeout(()=>placeOv(hd),0);
     hd.innerHTML=`<div class="hhead"><b>Runde ${s.turn}</b>${mm>1?`<small class="eff">⚔ Deine Treffer zählen doppelt</small>`:mm<1?`<small class="weak">⚔ Deine Treffer zählen halb</small>`:''}</div>
@@ -2892,7 +2895,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.8';
+const APPVER='6.8.1';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
