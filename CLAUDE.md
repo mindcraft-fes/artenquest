@@ -2,7 +2,7 @@
 
 - Antworten an Florin immer auf Deutsch.
 - App: `index.html` (eine Datei), online unter https://mindcraft-fes.github.io/artenquest/
-- Worker: `worker/worker.js`, wird von Cloudflare Workers Builds bei jedem Push auf `main` automatisch veroeffentlicht.
+- Worker: `worker/worker.js` (Einstellungen: `wrangler.toml` im Hauptordner), wird von Cloudflare Workers Builds bei jedem Push auf `main` automatisch veroeffentlicht.
   `worker.js` muss reines ASCII bleiben (Umlaute als `\uXXXX`).
 
 ## Vorschau vor jeder Veroeffentlichung

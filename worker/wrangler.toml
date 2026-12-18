@@ -10,6 +10,9 @@ keep_vars = true
 # Adresse artenquest.florin-28a.workers.dev eingeschaltet lassen
 workers_dev = true
 
+[vars]
+SCHOOLS = "FES-Ratingen"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "artenquest"

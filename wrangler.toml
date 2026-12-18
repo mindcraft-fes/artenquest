@@ -1,0 +1,17 @@
+# Cloudflare-Einstellungen fuer den ArtenQuest-Server (Worker).
+# Cloudflare Workers Builds liest diese Datei bei jedem Push auf main.
+name = "artenquest"
+main = "worker/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Werte aus dem Dashboard (GOAL, RAID, WOTW ...) behalten
+keep_vars = true
+
+[vars]
+SCHOOLS = "FES-Ratingen"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "artenquest"
+database_id = "fdd851c2-091b-4add-addb-5327ab2b0951"
