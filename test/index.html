@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.9.1 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.10 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2132,6 +2132,22 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .nw-it{position:relative}.nw-new{display:none;position:absolute;top:8px;right:0;background:#ff2a4a;color:#fff;font:900 10px/1 system-ui,sans-serif;font-style:normal;padding:3px 6px;border-radius:6px;letter-spacing:.06em}
 .nw-it.unread .nw-new{display:block}.nw-it.unread p{padding-right:40px}
 @media (prefers-reduced-motion:reduce){.nwcnt{animation:none}}
+
+/* 6.10: Videos */
+.sc-acts{display:grid;gap:6px;margin-top:6px}.sc-vb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;background:#ff3d6e;color:#fff;font-weight:900}
+.vidov{position:fixed;inset:0;z-index:400;background:#0b0820ee;display:grid;place-items:start center;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 12px 24px}
+.vidbox{position:relative;width:min(560px,100%);background:linear-gradient(160deg,#2c1b62,#160f3c);border:2px solid #ffffff1f;border-radius:22px;padding:16px 14px 12px;box-shadow:0 12px 40px #000a}
+.vidbox h2{margin:0 40px 2px 4px;font-size:24px}.vidbox h3{margin:14px 4px 6px;font-size:15px;color:var(--mute)}.vid-sub{margin:0 4px 10px;color:var(--mute);font-weight:700}
+.vidbox .scx{position:absolute;top:10px;right:10px}
+.vid-player{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-bottom:10px}.vid-player iframe{width:100%;height:100%;border:0;display:block}
+.vi{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;margin:0 0 6px;border-radius:14px;background:#0005;color:var(--ink);text-decoration:none;border:1px solid #ffffff12}
+.vi-th{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ff3d6e;color:#fff;font-size:18px}.vl .vi-th{background:#3d8bff}
+.vi-tx{min-width:0}.vi-tx b{display:block;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vi-tx small{color:var(--mute);font-size:12px}
+.vi.lock{opacity:.55}.vi.lock .vi-th{background:#555;filter:grayscale(1)}.vi-lk{font-size:18px}
+.vid-note{margin:10px 4px 0;color:var(--mute);font-size:11.5px;text-align:center}
+.ytask{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));background:#1d1450;border:2px solid var(--gold);border-radius:18px;padding:14px;z-index:401;box-shadow:0 10px 30px #000c}
+.ytask p{margin:6px 0 10px;font-size:13px;color:var(--ink)}.ytask div{display:flex;gap:8px}.ytask .btn,.ytask .btn2{flex:1;min-height:42px}
+.vidov .scx{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,calc(50% - 270px));z-index:402}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2401,7 +2417,7 @@ function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),
   const stat=d?`<span class="sc-st"><span>⭐ Lv ${d.lv}</span><span>❤ ${d.max}</span><span>⚔ ${d.atk}</span></span>`:card?`<span class="sc-st nk">${fxIcon(s.sci)} ${esc(CARDINFO[s.sci][0].split(':')[0])}</span>`:`<span class="sc-st nk">❓ Wissenskarte</span>`;
   if(!big)return `<button class="sc fr-${fr} t${s.g} r${s.r}${s.r>=3?' foil':''}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}"><span class="sc-in"><span class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></span><span class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}${f.n>1?`<span class="sc-n">×${f.n}</span>`:''}</span><span class="sc-type">${SH[s.g]} · ${no}</span>${stat}</span></button>`;
   const dt=f&&f.d?new Date(f.d).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'';
-  if(lock)return `<div class="scb lock"><div class="sc-back big"><b>?</b><small>Nr. ${no} · ${SH[s.g]}</small><p>${s.h?'Lebensraum: '+esc(s.h):''}</p>${s.m1?`<p>${active(s)?'🟢 Jetzt aktiv – geh suchen!':'Aktiv: '+MON[s.m1-1]+' bis '+MON[s.m2-1]}</p>`:''}</div></div>`;
+  if(lock)return `<div class="scb lock"><div class="sc-back big"><b>?</b><small>Nr. ${no} · ${SH[s.g]}</small><p>${s.h?'Lebensraum: '+esc(s.h):''}</p>${VIDS&&vidList(s).length?`<p class="sc-vlock">🔒 ${vidList(s).length} ${vidList(s).length===1?'Video wartet':'Videos warten'} auf dich</p>`:''}${s.m1?`<p>${active(s)?'🟢 Jetzt aktiv – geh suchen!':'Aktiv: '+MON[s.m1-1]+' bis '+MON[s.m2-1]}</p>`:''}</div></div>`;
   const L=an?monLv(s.sci):null;
   return `<div class="scb fr-${fr} t${s.g} r${s.r}${s.r>=3?' foil':''}"><div class="sc-in">
    <div class="sc-top"><b>${esc(s.de)}</b><span class="sc-gem">${gems}</span></div>
@@ -2410,7 +2426,7 @@ function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),
    <div class="sc-body">${d?`<div class="sc-bst"><span><small>Level</small><b>${d.lv}</b></span><span><small>Leben</small><b>${d.max}</b></span><span><small>Angriff</small><b>${d.atk}</b></span></div><div class="sc-xp"><i style="width:${L.pc}%"></i></div><small class="sc-xpt">${L.lv>=10?'Max. Level':'noch '+L.need+' XP bis Level '+(L.lv+1)}${EATS[s.g]&&EATS[s.g].length?' · frisst '+EATS[s.g].map(x=>SH[x]).join(', '):''}</small>`:card?`<div class="sc-nk">${fxIcon(s.sci)} <b>Naturkarte:</b> ${esc(CARDINFO[s.sci][0])}<small>weil: ${esc(CARDINFO[s.sci][1])}</small></div>`:''}
     ${s.h?`<p class="sc-h">🏞️ ${esc(s.h)}</p>`:''}${s.f?`<p class="sc-f">„${esc(s.f)}“</p>`:''}
     <p class="sc-meta">📸 ${f.n||1}× gefunden${dt?' · zuletzt '+dt:''}</p></div>
-   <button class="btn2 sc-more" data-scdet="${esc(s.sci)}">Mehr: Fundorte & Infos</button></div></div>`}
+   <div class="sc-acts">${vidBtn(s)}<button class="btn2 sc-more" data-scdet="${esc(s.sci)}">Mehr: Fundorte & Infos</button></div></div></div>`}
 function dx2List(){const A=allSp().slice().sort((a,b)=>a.no-b.no);const f=DX2.f;return A.filter(s=>S.finds[s.sci]&&(f==='got'||s.g===f))}
 function renderDex2(){const g=$('dxGrid'),c=$('dxChips');if(!g||!c)return;const A=allSp(),mine=A.filter(s=>S.finds[s.sci]);
   const grp=[...new Set(mine.map(s=>s.g))].filter(k=>T[k]);if(DX2.f.length===1&&!grp.includes(DX2.f))DX2.f='got';
@@ -2967,7 +2983,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.9.1';
+const APPVER='6.10';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3502,6 +3518,11 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.dnext){dropClose();return}
  if(t.dataset.dinv){dropClose(1);return}
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
+ if(t.dataset.vid){vidOpen(t.dataset.vid);return}
+ if(t.dataset.vplay){vidPlay(t);return}
+ if(t.dataset.vx){$('vidOv')&&$('vidOv').remove();try{musDuck(false)}catch(e){}return}
+ if(t.dataset.vok){try{localStorage.setItem('aq.ytok','1')}catch(e){}const b=document.querySelector('[data-vplay][data-pending]');$('ytAsk')&&$('ytAsk').remove();if(b){b.removeAttribute('data-pending');vidPlay(b)}return}
+ if(t.dataset.vno){$('ytAsk')&&$('ytAsk').remove();return}
  if(t.dataset.find){const s=sp(t.dataset.find);showView('radar');setTimeout(()=>{try{focusSpecies({sci:s.sci,de:s.de,g:s.g,r:s.r})}catch(e){}},80);return}
  if(t.dataset.scx){$('scv')&&$('scv').remove();return}
  if(t.dataset.scnav){const v=$('scvT');v&&v.scrollBy({left:+t.dataset.scnav*v.clientWidth,behavior:'smooth'});return}
@@ -3654,6 +3675,27 @@ $('copyRep').onclick=()=>copy($('report').value,'repMsg');
 $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand verschwindet von diesem Handy. Mit deinem Forscher-Code <b>${esc(demo?'':S.code)}</b> kannst du ihn jederzeit zurückholen.</p><div class="btns"><button class="btn" id="resetYes">Ja, neu starten</button><button class="btn2" data-close>Abbrechen</button></div>`);$('resetYes').onclick=()=>{clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}S=demoState();demo=true;close();renderAll();welcome()}};
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
+
+// ===== Videos zu Arten (6.10): freigeschaltet durch den eigenen Fund, Zwei-Klick-Loesung fuer YouTube =====
+let VIDS=null;function vidLoad(){if(VIDS)return Promise.resolve(VIDS);return fetch('videos.json').then(r=>r.json()).then(j=>{VIDS=j;try{document.querySelectorAll('.sc-vb[data-vid]').forEach(b=>{const s=allSp().find(x=>x.sci===b.dataset.vid);s&&(b.outerHTML=vidBtn(s))})}catch(e){}return j}).catch(()=>VIDS={sp:{},grp:{},links:{}})}
+setTimeout(vidLoad,4000);
+function vidList(s){if(!VIDS)return [];return VIDS.sp[s.sci]||[]}
+function vidBtn(s){if(!VIDS){vidLoad();return `<button class="btn2 sc-vb hide" data-vid="${esc(s.sci)}"></button>`}const n=vidList(s).length+((VIDS.links[s.sci]||[]).length);if(!n)return '';
+  return `<button class="btn sc-vb" data-vid="${esc(s.sci)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> ${n===1?'1 Video':n+' Videos'}</button>`}
+function vidOpen(sci){const s=allSp().find(x=>x.sci===sci);if(!s||!VIDS)return;const L=vidList(s),K=VIDS.links[s.sci]||[],G=(VIDS.grp[s.g]||[]).slice(0,3),found=!!S.finds[s.sci];
+  const it=(v,i,pre)=>{const [id,t,ti,src,fl]=v;const snd=/s/.test(fl||'')||/gesang|ruf|stimme/i.test(ti||'');return `<button class="vi${found||pre==='g'?'':' lock'}" data-vplay="${id}" data-vt="${t||0}"${found||pre==='g'?'':' disabled'}><span class="vi-th">${snd?'🔊':'▶'}</span><span class="vi-tx"><b>${esc(ti||'Video')}</b><small>${esc(src||'YouTube')}${/k/.test(fl||'')?' · kindgerecht':''}${/d/.test(fl||'')?' · Doku':''}</small></span>${found||pre==='g'?'':'<span class="vi-lk">🔒</span>'}</button>`};
+  document.body.insertAdjacentHTML('beforeend',`<div class="vidov" id="vidOv" role="dialog" aria-label="Videos zu ${esc(s.de)}"><div class="vidbox"><button class="scx" data-vx="1" aria-label="Schließen">✕</button>
+    <h2>${esc(s.de)}</h2><p class="vid-sub">${found?'Videos freigeschaltet. Tippe auf ein Video.':'🔒 Finde diese Art draußen, dann schaltest du ihre Videos frei!'}</p>
+    <div class="vid-player hide" id="vidPl"></div>
+    ${L.map((v,i)=>it(v,i,'s')).join('')}
+    ${K.length?`<h3>Mehr entdecken</h3>`+K.map(([u,ti,k])=>`<a class="vi vl" href="${esc(u)}" target="_blank" rel="noopener"><span class="vi-th">${k==='3d'?'🧊':k==='cam'?'📹':'🔗'}</span><span class="vi-tx"><b>${esc(ti)}</b><small>${k==='3d'?'3D-Modell (Sketchfab)':k==='cam'?'Live-Webcam':'Webseite'} · öffnet neue Seite</small></span></a>`).join(''):''}
+    ${G.length?`<h3>Mehr über ${esc(SH[s.g]||'diese Gruppe')}</h3>`+G.map((v,i)=>it(v,i,'g')).join(''):''}
+    <p class="vid-note">Videos von YouTube. Sie laden erst, wenn du eins antippst.</p></div></div>`)}
+function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try{ok=localStorage.getItem('aq.ytok')==='1'}catch(e){}
+  if(!ok){document.querySelectorAll('[data-pending]').forEach(x=>x.removeAttribute('data-pending'));b.setAttribute('data-pending','1');$('ytAsk')&&$('ytAsk').remove();
+    $('vidOv').insertAdjacentHTML('beforeend',`<div class="ytask" id="ytAsk" role="alertdialog"><b>Video von YouTube abspielen?</b><p>Dabei werden Daten an YouTube (Google) übertragen, zum Beispiel deine IP-Adresse. Ohne Antippen wird nichts geladen.</p><div><button class="btn" data-vok="1">Ja, abspielen</button><button class="btn2" data-vno="1">Lieber nicht</button></div></div>`);return}
+  const pl=$('vidPl');if(!pl)return;pl.classList.remove('hide');pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1${t?'&start='+t:''}" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  pl.scrollIntoView({behavior:'smooth',block:'start'});try{musDuck(true)}catch(e){}}
 
 // ===== ArtenQuest News (6.9): Wochenrueckblick aus den Schulzahlen, vorlesbar mit der Geraete-Stimme =====
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
