@@ -1,183 +1,79 @@
 // ArtenQuest: Vogelstimmen-Erkennung mit BirdNET (V2.4) im Browser.
 // Modell: BirdNET, Kahl et al., K. Lisa Yang Center for Conservation Bioacoustics (Cornell Lab of Ornithology) & TU Chemnitz,
-// Lizenz CC BY-NC-SA 4.0. Browser-Umsetzung nach georg95/birdnet-web (auch Grundlage der offiziellen BirdNET-Browser-Demo).
-// Alles laeuft auf dem Geraet, keine Aufnahme verlaesst das Handy.
-importScripts('tf.min.js')
+// Lizenz CC BY-NC-SA 4.0. Modell-Aufbereitung nach georg95/birdnet-web.
+// 6.12.4: Das Klangbild (Spektrogramm) wird auf dem Prozessor mit voller Genauigkeit berechnet,
+// weil viele Handy-Grafikchips dafuer zu ungenau rechnen. Das Modell laeuft auf dem Grafikchip,
+// wenn er volle Genauigkeit kann, sonst auf dem Prozessor (WebAssembly).
+importScripts('tf.min.js','tf-backend-wasm.min.js')
 const CACHE='aq-birdnet-v1'
 async function cfetch(url, init){
   const u=new URL(url, self.location.href).href
   try{const c=await caches.open(CACHE);const hit=await c.match(u);if(hit)return hit;const r=await fetch(u,init);if(r.ok)c.put(u,r.clone()).catch(()=>{});return r}catch(e){return fetch(u,init)}
 }
-let birds=[], BirdNetJS=null, areaModel=null
+let birds=[], model=null, areaModel=null, MEL=null, BACKEND=''
+const N=512, HOP=128, FR=512, BINS=257, MELS=128, LEN=N+HOP*(FR-1)
+// Hann-Fenster und FFT-Tabellen
+const WIN=new Float64Array(N); for(let i=0;i<N;i++) WIN[i]=0.5-0.5*Math.cos(2*Math.PI*i/N)
+const COS=new Float64Array(N/2), SIN=new Float64Array(N/2); for(let i=0;i<N/2;i++){COS[i]=Math.cos(2*Math.PI*i/N);SIN[i]=Math.sin(2*Math.PI*i/N)}
+const REV=new Uint16Array(N); for(let i=0;i<N;i++){let r=0,x=i;for(let b=0;b<9;b++){r=(r<<1)|(x&1);x>>=1}REV[i]=r}
+function fftMag(re, im, out){ // in-place radix-2, Betrag der Bins 0..256
+  for(let i=0;i<N;i++){const j=REV[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let size=2;size<=N;size<<=1){const half=size>>1,step=N/size
+    for(let i=0;i<N;i+=size)for(let k=0;k<half;k++){const c=COS[k*step],s=-SIN[k*step],a=i+k,b=a+half
+      const tr=re[b]*c-im[b]*s, ti=re[b]*s+im[b]*c; re[b]=re[a]-tr; im[b]=im[a]-ti; re[a]+=tr; im[a]+=ti}}
+  for(let k=0;k<BINS;k++) out[k]=Math.sqrt(re[k]*re[k]+im[k]*im[k])
+}
+function spectrogram(sig){ // -> Float32Array [1,128,512,3]
+  const out=new Float32Array(MELS*FR*3), re=new Float64Array(N), im=new Float64Array(N), mag=new Float64Array(BINS)
+  for(let f=0;f<FR;f++){const o=f*HOP
+    for(let i=0;i<N;i++){re[i]=sig[o+i]*WIN[i];im[i]=0}
+    fftMag(re,im,mag)
+    for(let m=0;m<MELS;m++){let s=0;const row=m*BINS;for(let k=0;k<BINS;k++) s+=mag[k]*MEL[row+k]
+      const db=Math.log(Math.max(s,1.000000013351432e-10))*0.4342944622039795*20.0-3.6737916469573975
+      const v=Math.floor((Math.max(Math.min(db,0),-100)+100)*0.009999999776482582*255.0)
+      out[((MELS-1-m)*FR+f)*3]=v}
+  }
+  return out
+}
 main().catch(e=>postMessage({message:'error', error:String(e&&e.message||e)}))
 async function main(){
-  try{await tf.setBackend('webgl')}catch(e){}
-  if(tf.getBackend()!=='webgl') throw new Error('webgl')
-  BirdNetJS = await predictModel()
-  postMessage({ message: 'progress', progress: 72, step: 'warmup' })
-  await BirdNetJS.warmup()
-  postMessage({ message: 'progress', progress: 88, step: 'area' })
-  areaModel = await tf.loadGraphModel('area/model.json', {fetchFunc: cfetch})
+  // Prozessor (WebAssembly) zuerst: genau, schnell und ohne Grafikbeschleunigung im Hintergrund (iPhone)
+  let ok=false
+  try{tf.wasm.setWasmPaths(new URL('./',self.location.href).href);ok=await tf.setBackend('wasm')}catch(e){}
+  if(!ok){try{ok=await tf.setBackend('webgl')&&tf.env().getBool('WEBGL_RENDER_FLOAT32_CAPABLE')}catch(e){ok=false}}
+  if(!ok) await tf.setBackend('cpu')
+  BACKEND=tf.getBackend()
+  model = await tf.loadGraphModel('m/model.json',{fetchFunc:cfetch,onProgress:p=>postMessage({message:'progress',progress:p*70|0,step:'model'})})
+  MEL = new Float32Array(await (await cfetch('m/MatMul.bin')).arrayBuffer())
+  postMessage({ message:'progress', progress:72, step:'warmup' })
+  await predict(new Float32Array(LEN))
+  postMessage({ message:'progress', progress:88, step:'area' })
+  areaModel = await tf.loadGraphModel('area/model.json',{fetchFunc:cfetch})
   const en=(await (await cfetch('labels_en.txt')).text()).split('\n'), de=(await (await cfetch('labels_de.txt')).text()).split('\n')
-  birds = new Array(remap.length)
-  for (let i=0;i<remap.length;i++){ const j=remap[i]; birds[i]={geoscore:1, sci: j===-1?'':en[j].split('_')[0], de: j===-1?'':(de[j]||en[j]).split('_')[1]} }
-  postMessage({ message: 'loaded' })
+  birds=new Array(remap.length)
+  for(let i=0;i<remap.length;i++){const j=remap[i];birds[i]={geoscore:1,sci:j===-1?'':en[j].split('_')[0],de:j===-1?'':(de[j]||en[j]).split('_')[1]}}
+  postMessage({ message:'loaded', backend:BACKEND })
+}
+async function predict(sig){
+  const spec=spectrogram(sig)
+  const t=tf.tensor(spec,[1,MELS,FR,3]); const r=model.predict(t); t.dispose()
+  const a=await r.data(); r.dispose(); return a
 }
 onmessage = async ({data}) => {
   try{
-  if (data.message === 'predict') {
-    const list = await BirdNetJS.predict(tf.tensor(data.pcm, BirdNetJS.shape))
-    const out=[]; for (let i=0;i<list.length;i++){ if(list[i]>0.08 && birds[i] && birds[i].sci) out.push([i, list[i]]) }
-    postMessage({ message: 'predict', id:data.id, out })
-  }
-  if (data.message === 'area') {
+  if(data.message==='predict'){const list=await predict(data.pcm);const out=[];for(let i=0;i<list.length;i++){if(list[i]>0.08&&birds[i]&&birds[i].sci)out.push([i,list[i]])}postMessage({message:'predict',id:data.id,out})}
+  if(data.message==='area'){
     tf.engine().startScope()
     const s=new Date(new Date().getFullYear(),0,1); s.setDate(s.getDate()+(1-(s.getDay()%7)))
     const week=Math.max(1,Math.min(48,Math.round(((new Date()-s)/604800000+1)*48/52)))
-    const sc = await areaModel.predict(tf.tensor([[data.lat, data.lng, week]])).data()
+    const sc=await areaModel.predict(tf.tensor([[data.lat,data.lng,week]])).data()
     tf.engine().endScope()
-    for (let i=0;i<birds.length;i++) birds[i].geoscore = remap[i]===-1?0:sc[remap[i]]
-    postMessage({ message: 'area' })
-  }
-  if (data.message === 'info') postMessage({message:'info', id:data.id, birds: data.idx.map(i=>({...birds[i]}))})
-  }catch(e){postMessage({message:'error', id:data.id, error:String(e&&e.message||e)})}
+    for(let i=0;i<birds.length;i++) birds[i].geoscore=remap[i]===-1?0:sc[remap[i]]
+    postMessage({message:'area'})}
+  if(data.message==='info') postMessage({message:'info',id:data.id,birds:data.idx.map(i=>({...birds[i]}))})
+  if(data.message==='raw'){const a=await predict(data.pcm);postMessage({message:'raw',id:data.id,a:Array.from(a)})}
+  }catch(e){postMessage({message:'error',id:data.id,error:String(e&&e.message||e)})}
 }
-async function predictModel() {
-    const BirdNetJS = await tf.loadGraphModel('m/model.json', {fetchFunc: cfetch,
-        onProgress: (progress) => postMessage({ message: 'progress', progress: progress * 70 | 0, step: 'model' })
-    })
-    const MatMulBuf = new Float32Array(await cfetch('m/MatMul.bin').then(r => r.arrayBuffer()))
-    const matMulWeights = tf.tensor(MatMulBuf, [128, MatMulBuf.length / 128])
-
-    async function predict(signal) {
-        const stft = tf.engine().runKernel('STFT', { signal, frameLength: 512, frameStep: 128 })
-        signal.dispose()
-        const spec = tf.matMul(stft, matMulWeights, false, true)
-        stft.dispose()
-        const spectrogram = tf.engine().runKernel('STFT_normalize', { spec })
-        spec.dispose()
-        const spectrogram4d = tf.expandDims(spectrogram, 0)
-        spectrogram.dispose()
-        const spectrogramR = tf.transpose(spectrogram4d, [0, 2, 1, 3])
-        spectrogram4d.dispose()
-        const resTensor = BirdNetJS.predict(spectrogramR)
-        spectrogramR.dispose()
-        const result = await resTensor.array()
-        resTensor.dispose()
-        return result[0]
-    }
-    const shape = [1, 512 + 128 * 511]
-    return {
-        shape,
-        async warmup() {
-            await predict(tf.zeros(shape))
-        },
-        predict
-    }
-}
-
-
-tf.registerKernel({
-    kernelName: 'STFT',
-    backendName: 'webgl',
-    kernelFunc: ({ backend, inputs: { signal, frameLength, frameStep } }) => {
-        const innerDim = frameLength / 2
-        const batch = (signal.size - frameLength + frameStep) / frameStep | 0
-        let currentTensor = backend.runWebGLProgram({
-            variableNames: ['x'],
-            outputShape: [batch, frameLength],
-            userCode: `
-            void main() {
-                ivec2 coords = getOutputCoords();
-                int p = coords[1] % ${innerDim};
-                int k = 0;
-                for (int i = 0; i < ${Math.log2(innerDim)}; ++i) {
-                    if ((p & (1 << i)) != 0) { k |= (1 << (${Math.log2(innerDim) - 1} - i)); }
-                }
-                int i = 2 * k;
-                if (coords[1] >= ${innerDim}) {
-                    i = 2 * (k % ${innerDim}) + 1;
-                }
-                int q = coords[0] * ${frameLength} + i;
-                float val = getX((q / ${frameLength}) * ${frameStep} + q % ${frameLength});
-                float cosArg = ${2.0 * Math.PI / frameLength} * float(q);
-                float mul = 0.5 - 0.5 * cos(cosArg);
-                setOutput(val * mul);
-            }`
-        }, [signal], 'float32')
-        for (let len = 1; len < innerDim; len *= 2) {
-            let prevTensor = currentTensor
-            currentTensor = backend.runWebGLProgram({
-                variableNames: ['x'],
-                outputShape: [batch, innerDim * 2],
-                userCode: `void main() {
-                    ivec2 coords = getOutputCoords();
-                    int batch = coords[0];
-                    int i = coords[1];
-                    int k = i % ${innerDim};
-                    int isHigh = (k % ${len * 2}) / ${len};
-                    int highSign = (1 - isHigh * 2);
-                    int baseIndex = k - isHigh * ${len};
-                    float t = ${Math.PI / len} * float(k % ${len});
-                    float a = cos(t);
-                    float b = sin(-t);
-                    float oddK_re = getX(batch, baseIndex + ${len});
-                    float oddK_im = getX(batch, baseIndex + ${len + innerDim});
-                    if (i < ${innerDim}) { // real
-                        float evenK_re = getX(batch, baseIndex);
-                        setOutput(evenK_re + (oddK_re * a - oddK_im * b) * float(highSign));
-                    } else { // imaginary
-                        float evenK_im = getX(batch, baseIndex + ${innerDim});
-                        setOutput(evenK_im + (oddK_re * b + oddK_im * a) * float(highSign));
-                    }
-                }`
-            }, [currentTensor], 'float32')
-            backend.disposeIntermediateTensorInfo(prevTensor)
-        }
-        const real = backend.runWebGLProgram({
-            variableNames: ['x'],
-            outputShape: [batch, innerDim + 1],
-            userCode: `void main() {
-                ivec2 coords = getOutputCoords();
-                int batch = coords[0];
-                int i = coords[1];
-                int zI = i % ${innerDim};
-                int conjI = (${innerDim} - i) % ${innerDim};
-                float Zk0 = getX(batch, zI);
-                float Zk1 = getX(batch, zI+${innerDim});
-                float Zk_conj0 = getX(batch, conjI);
-                float Zk_conj1 = -getX(batch, conjI+${innerDim});
-                float t = ${-2 * Math.PI} * float(i) / float(${innerDim * 2});
-                float diff0 = Zk0 - Zk_conj0;
-                float diff1 = Zk1 - Zk_conj1;
-                float real = (Zk0 + Zk_conj0 + cos(t) * diff1 + sin(t) * diff0) * 0.5;
-                float imag = (Zk1 + Zk_conj1 - cos(t) * diff0 + sin(t) * diff1) * 0.5;
-                setOutput(sqrt(real * real + imag * imag));
-            }`
-        }, [currentTensor], 'float32')
-        backend.disposeIntermediateTensorInfo(currentTensor)
-        return real
-    }
-})
-tf.registerKernel({
-    kernelName: 'STFT_normalize',
-    backendName: 'webgl',
-    kernelFunc: ({ backend, inputs: { spec } }) => {
-        return backend.runWebGLProgram({
-            variableNames: ['x'],
-            outputShape: [...spec.shape, 3],
-            userCode: `void main() {
-                ivec3 coords = getOutputCoords();
-                if (coords[2] == 0) {
-                    setOutput(floor((max(min(log(max(getX(coords[0], ${spec.shape[1] - 1} - coords[1]), 1.000000013351432e-10)) * 0.4342944622039795 * 20.0 - 3.6737916469573975, 0.0), -100.0) + 100.0) * 0.009999999776482582 * 255.0));
-                } else {
-                    setOutput(0.0);
-                }
-            }`
-        }, [spec], 'float32')
-    }
-})
-
 const remap = [-1,6063,1702,1709,1707,1713,1701,1703,1708,1711,5314,292,1190,1887,1883,1884,309,307,306,308,726,729,728,727,1803,1799,1800,1801,183,5885,140,5593,5591,3392,3390,3388,267,258,261,629,5588,
 3471,1418,757,3272,3526,4162,4119,4117,4116,4108,4114,4113,4307,4305,4310,4308,3942,4071,1894,1473,1471,1471,886,883,885,1833,1843,4010,4011,3491,700,1058,1854,6298,6296,3016,3015,3017,4321,4422,4283,
 643,2428,2430,4136,2355,2356,5856,1631,166,164,1489,1490,1491,4268,4278,4276,4271,4270,4277,4280,4275,5755,5750,5747,5746,5753,1147,1497,1499,1502,1501,1495,1419,2491,3189,3188,6470,6466,6467,6469,2608,
