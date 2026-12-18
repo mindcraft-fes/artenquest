@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.10.1 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.10.2 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2602,15 +2602,15 @@ function tint(px,night,W){const N=px.length/4,H=N/W,C=new Uint8Array(N),T=new Ui
 const CVPOOL=[];
 // Kacheln im Hintergrund umfaerben (Web Worker), damit die Karte beim Zoomen nicht ruckelt
 const TWS=[],TWP=new Map();let TWid=0,TWn=0;
-try{if(window.Worker&&window.OffscreenCanvas&&window.createImageBitmap){const src=`const PAL=${JSON.stringify(PAL)};${tint.toString()};onmessage=async e=>{const {id,u,night}=e.data;try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const bm=await createImageBitmap(await r.blob());const w=bm.width||256,h=bm.height||256;const cv=new OffscreenCanvas(w,h);const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(bm,0,0);bm.close&&bm.close();const d=cx.getImageData(0,0,w,h);tint(d.data,night,w);cx.putImageData(d,0,0);postMessage({id,bl:await cv.convertToBlob({type:'image/png'})})}catch(x){postMessage({id,bl:null})}}`;
+try{if(window.Worker&&window.OffscreenCanvas&&window.createImageBitmap){const src=`const PAL=${JSON.stringify(PAL)};${tint.toString()};onmessage=async e=>{const {id,u,night,ref}=e.data;try{const r=await fetch(u,{mode:'cors',referrer:ref||'',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok)throw 0;const bm=await createImageBitmap(await r.blob());const w=bm.width||256,h=bm.height||256;const cv=new OffscreenCanvas(w,h);const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(bm,0,0);bm.close&&bm.close();const d=cx.getImageData(0,0,w,h);tint(d.data,night,w);cx.putImageData(d,0,0);postMessage({id,bl:await cv.convertToBlob({type:'image/png'})})}catch(x){postMessage({id,bl:null})}}`;
   const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));const nw=Math.max(1,Math.min(3,(navigator.hardwareConcurrency||2)-1));
   for(let i=0;i<nw;i++){const w=new Worker(url);w.onmessage=e=>{const f=TWP.get(e.data.id);if(f){TWP.delete(e.data.id);f(e.data.bl)}};w.onerror=()=>{const j=TWS.indexOf(w);if(j>=0)TWS.splice(j,1)};TWS.push(w)}}}catch(e){TWS.length=0}
-function twTile(u,night){if(!TWS.length)return Promise.resolve(undefined);return new Promise(ok=>{const id=++TWid;const t=setTimeout(()=>{if(TWP.has(id)){TWP.delete(id);ok(undefined)}},20000);TWP.set(id,b=>{clearTimeout(t);ok(b)});TWS[(TWn++)%TWS.length].postMessage({id,u,night})})}
+function twTile(u,night){if(!TWS.length)return Promise.resolve(undefined);return new Promise(ok=>{const id=++TWid;const t=setTimeout(()=>{if(TWP.has(id)){TWP.delete(id);ok(undefined)}},20000);TWP.set(id,b=>{clearTimeout(t);ok(b)});TWS[(TWn++)%TWS.length].postMessage({id,u,night,ref:location.href})})}
 const TCV=new Map(),TCN='aq-tiles-v2';let TCS=null;try{if(window.caches)TCS=caches.open(TCN).catch(()=>null)}catch(e){}
 async function styledTile(u,night){const k=(night?'n|':'d|')+u;if(TC.has(k))return TC.get(k);
   const ck='https://aq-tiles.local/'+encodeURIComponent(k);
   const pr=(async()=>{try{const c=TCS&&await TCS;const m=c&&await c.match(ck);if(m){const b=await m.blob();if(b&&b.size)return URL.createObjectURL(b)}}catch(e){}
-    const wb=await twTile(u,night);if(wb!==undefined){if(!wb)return null;try{const c=TCS&&await TCS;c&&c.put(ck,new Response(wb,{headers:{'Content-Type':'image/png'}})).catch(()=>{})}catch(e){}return URL.createObjectURL(wb)}
+    const wb=await twTile(u,night);if(wb){try{const c=TCS&&await TCS;c&&c.put(ck,new Response(wb,{headers:{'Content-Type':'image/png'}})).catch(()=>{})}catch(e){}return URL.createObjectURL(wb)}
     const cv=CVPOOL.pop()||document.createElement('canvas');try{const res=await fetch(u,{mode:'cors'});if(!res.ok)throw 0;const blob=await res.blob();
     const img=await new Promise((ok,no)=>{const i=new Image();const ou=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(ou);ok(i)};i.onerror=()=>{URL.revokeObjectURL(ou);no()};i.src=ou});
     cv.width=img.naturalWidth||256;cv.height=img.naturalHeight||256;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);
@@ -2633,9 +2633,9 @@ function renderMap(){const g=$('rMap'),sh=$('rShade');if(!g)return;
   const want=new Map();
   for(let tx=t0x;tx<=t1x;tx++)for(let ty=t0y;ty<=t1y;ty++){if(ty<0||ty>=n)continue;const X=((tx%n)+n)%n;want.set(`https://tile.openstreetmap.org/${z}/${X}/${ty}.png`,[((tx*256-wx)*mpp*U).toFixed(2),((ty*256-wy)*mpp*U).toFixed(2),(sz+0.3).toFixed(2),tx,ty,Math.hypot(tx*256+128-wx,ty*256+128-wy)])}
   for(const im of [...g.children]){const v=im.dataset.n==String(mapNight)&&want.get(im.dataset.src);if(v){im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);want.delete(im.dataset.src)}else if(!im.dataset.z||+im.dataset.z!==z||im.dataset.n!=String(mapNight)){im.dataset.old='1';if(im.dataset.tx!=null&&im.dataset.z){const f=2**(z-+im.dataset.z),s2=256*f*mpp*U;im.setAttribute('x',((+im.dataset.tx*256*f-wx)*mpp*U).toFixed(2));im.setAttribute('y',((+im.dataset.ty*256*f-wy)*mpp*U).toFixed(2));im.setAttribute('width',(s2+0.3).toFixed(2));im.setAttribute('height',(s2+0.3).toFixed(2))}}else im.remove()}
-  const NS='http://www.w3.org/2000/svg';let pending=0;const dropOld=()=>{[...g.querySelectorAll('image[data-old]')].forEach(i=>i.remove())};
-  for(const [hf,v] of [...want].sort((a,b)=>a[1][5]-b[1][5])){const im=document.createElementNS(NS,'image');im.dataset.src=hf;im.dataset.tx=v[3];im.dataset.ty=v[4];im.dataset.n=String(mapNight);setTile(im,hf,null);im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;pending++;im.addEventListener('load',()=>{if(--pending<=0)dropOld()});im.addEventListener('error',()=>{if(--pending<=0)dropOld()});g.appendChild(im)}
-  [...g.querySelectorAll('image[data-old]')].forEach(i=>{if(+i.dataset.z===z&&i.dataset.n===String(mapNight))i.remove()});if(!pending)dropOld();setTimeout(dropOld,4000)}
+  const NS='http://www.w3.org/2000/svg';let pending=0;const rv=(Math.hypot(VB.w,VB.h)/2)/U/mpp+256;const dropOld=()=>{[...g.querySelectorAll('image[data-old]')].forEach(i=>i.remove())};
+  for(const [hf,v] of [...want].sort((a,b)=>a[1][5]-b[1][5])){const im=document.createElementNS(NS,'image');im.dataset.src=hf;im.dataset.tx=v[3];im.dataset.ty=v[4];im.dataset.n=String(mapNight);setTile(im,hf,null);im.setAttribute('x',v[0]);im.setAttribute('y',v[1]);im.setAttribute('width',v[2]);im.setAttribute('height',v[2]);im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;if(v[5]<=rv){pending++;let dn=false;const fin=()=>{if(dn)return;dn=true;if(--pending<=0)dropOld()};im.addEventListener('load',fin);im.addEventListener('error',fin)}g.appendChild(im)}
+  [...g.querySelectorAll('image[data-old]')].forEach(i=>{if(+i.dataset.z===z&&i.dataset.n===String(mapNight))i.remove()});if(!pending)dropOld();setTimeout(()=>{if(g.isConnected&&mapKey===key)dropOld()},30000)}
 // ===== Suche: Orte und Arten =====
 let FOC=null;
 const fmtDate=ds=>{const d=new Date(ds+'T00:00:00');return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})};
@@ -2985,7 +2985,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.10.1';
+const APPVER='6.10.2';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
