@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.10 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.10.1 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2148,6 +2148,8 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .ytask{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));background:#1d1450;border:2px solid var(--gold);border-radius:18px;padding:14px;z-index:401;box-shadow:0 10px 30px #000c}
 .ytask p{margin:6px 0 10px;font-size:13px;color:var(--ink)}.ytask div{display:flex;gap:8px}.ytask .btn,.ytask .btn2{flex:1;min-height:42px}
 .vidov .scx{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,calc(50% - 270px));z-index:402}
+
+.nw-app p b{color:#7fd4ff}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2983,7 +2985,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.10';
+const APPVER='6.10.1';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3699,6 +3701,11 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 
 // ===== ArtenQuest News (6.9): Wochenrueckblick aus den Schulzahlen, vorlesbar mit der Geraete-Stimme =====
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
+// Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
+const APPNEWS=[
+  {v:'6.10',d:'2026-12-18',t:'Videos! Über 1.000 Naturfilme zu 426 Arten. Finde eine Art, dann schaltest du ihre Videos im ArtenDex frei.'},
+  {v:'6.9.1',d:'2026-12-18',t:'Die News haben jetzt einen eigenen Knopf unten. Die rote Zahl zeigt, was du noch nicht gelesen hast.'},
+  {v:'6.8.2',d:'2026-12-18',t:'Dein Profilbild zeigt jetzt deine echte Stufen-Figur, und die Karte im Radar zoomt ruhiger.'}];
 function isoKW(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
 const nwKid=c=>/^\d{1,2}\s*[a-z]?$/i.test(String(c||'').trim()); // nur Schulklassen wie 7a (Lehrer-Accounts ausgenommen)
 const nwPick=(a,s)=>a[((s%a.length)+a.length)%a.length];
@@ -3727,6 +3734,8 @@ async function loadNews(force){if(!CFG.PROXY)return;if(!force&&NEWS.items&&Date.
   const DU=du.filter(p=>nwKid(p.cls)&&p.wins>0),ub=DU.filter(p=>!p.losses).sort((x,y)=>y.wins-x.wins)[0],dk=DU.sort((x,y)=>y.wins-x.wins)[0];
   if(ub)it.push({k:'duel',t:`Duell-Arena: <b>${esc(ub.name)}</b> (${esc(ub.cls)}) ist ungeschlagen, ${ub.wins} ${ub.wins===1?'Sieg':'Siege'}! Wer stoppt die Serie?`,s:`In der Duell-Arena ist ${ub.name} aus der ${ub.cls} ungeschlagen. Wer stoppt die Serie?`});
   else if(dk)it.push({k:'duel',t:`Duell-Arena: <b>${esc(dk.name)}</b> (${esc(dk.cls)}) hat die meisten Siege: ${dk.wins}.`,s:`In der Duell-Arena hat ${dk.name} die meisten Siege.`});
+  const an=APPNEWS.filter(a=>now-new Date(a.d+'T00:00:00')<21*864e5).slice(0,2);
+  an.forEach(a=>it.unshift({k:'app',t:`<b>Neu in der App (Version ${esc(a.v)}):</b> ${esc(a.t)}`,s:`Neu in der App: ${a.t}`}));
   const q=nwQuest(now.getMonth());it.push({k:'quest',t:`<b>${q.t}:</b> ${q.d}`,s:`${q.t}. ${q.d}`});
   NEWS.items=it;NEWS.kw=kw;NEWS.at=Date.now();
   NEWS.say='Hier sind die ArtenQuest News! '+it.map(x=>x.s).join(' ')+' Geht raus und schaut genau hin!';renderNews()}
@@ -3744,7 +3753,7 @@ let NWOBS=null;function nwObserve(){try{NWOBS&&NWOBS.disconnect();if(!('Intersec
 function renderNews(){const el=$('newsCard');if(!el||!NEWS.items)return;newsDot();if(document.body.dataset.view==='news')newsSeen();NEWS.open=true;const ic={week:'gi-gift',top:'gi-ord',cls:'gi-tasks',duel:'gi-more',quest:'gi-rew'};
   const show=NEWS.open?NEWS.items:NEWS.items.slice(0,2),speaking=window.speechSynthesis&&speechSynthesis.speaking;
   el.innerHTML=`<div class="nw-head"><b>Kalenderwoche ${NEWS.kw}</b><button class="nw-say${speaking?' on':''}" data-news="say" aria-label="News vorlesen">${speaking?'■ Stopp':'▶ Vorlesen'}</button></div>`+
-    show.map(x=>`<div class="nw-it nw-${x.k}" data-nid="${nwId(x)}"><i class="nw-new">NEU</i><svg class="gi" aria-hidden="true"><use href="#${x.k==='week'?'gi-gift':x.k==='top'?'gi-ord':x.k==='cls'?'gi-tasks':x.k==='duel'?'gi-duel':'gi-rew'}"/></svg><div><p>${x.t}</p>${x.bar!=null?`<div class="nw-bar"><i style="width:${Math.round(x.bar*100)}%"></i></div><small>${esc(x.bt)}</small>`:''}</div></div>`).join('')+
+    show.map(x=>`<div class="nw-it nw-${x.k}" data-nid="${nwId(x)}"><i class="nw-new">NEU</i><svg class="gi" aria-hidden="true"><use href="#${x.k==='week'?'gi-gift':x.k==='top'?'gi-ord':x.k==='cls'?'gi-tasks':x.k==='duel'?'gi-duel':x.k==='app'?'gi-gift':'gi-rew'}"/></svg><div><p>${x.t}</p>${x.bar!=null?`<div class="nw-bar"><i style="width:${Math.round(x.bar*100)}%"></i></div><small>${esc(x.bt)}</small>`:''}</div></div>`).join('')+
     '';
   el.classList.remove('hide');newsDot();nwObserve()}
 function newsSay(){if(!('speechSynthesis' in window)){toast('Vorlesen klappt auf diesem Gerät leider nicht.');return}const ss=speechSynthesis;if(ss.speaking){ss.cancel();setTimeout(renderNews,50);return}
