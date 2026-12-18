@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.10.3 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.11 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2152,6 +2152,14 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .nw-app p b{color:#7fd4ff}
 
 .dlg.locked .x,#dlg.locked .x{display:none}
+
+/* 6.11: App installieren */
+.instbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));z-index:300;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:12px;border-radius:20px;background:linear-gradient(160deg,#2c1b62,#1a1240);border:2px solid var(--gold);box-shadow:0 10px 30px #000b;animation:ibIn .45s cubic-bezier(.2,1.4,.4,1)}
+.instbar img{width:48px;height:48px;border-radius:12px}.ib-tx b{display:block;font-size:16px;color:#fff}.ib-tx small{color:var(--mute);font-size:12.5px;line-height:1.3;display:block}
+.ib-bt{grid-column:1/-1;display:flex;gap:8px}.ib-bt .btn,.ib-bt .btn2{flex:1;min-height:42px}
+@keyframes ibIn{from{transform:translate(-50%,40px);opacity:0}}
+.instl{margin:8px 0 12px;padding-left:22px;line-height:1.5}.instl li{margin:6px 0}.ishare{display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid currentColor;border-radius:6px;font-size:13px}
+.instcode{background:#0004;border-radius:14px;padding:10px 12px;margin-bottom:10px}.instcode p{margin:0 0 8px;font-size:14px}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2987,7 +2995,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.10.3';
+const APPVER='6.11';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3523,6 +3531,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.dinv){dropClose(1);return}
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
  if(t.dataset.vid){vidOpen(t.dataset.vid);return}
+ if(t.dataset.inst){if(t.dataset.inst==='go')instGo();else{$('instBar')&&$('instBar').remove();try{localStorage.setItem('aq.inst',String(Date.now()))}catch(e){}}return}
  if(t.dataset.vplay){vidPlay(t);return}
  if(t.dataset.vx){$('vidOv')&&$('vidOv').remove();try{musDuck(false)}catch(e){}return}
  if(t.dataset.vok){try{localStorage.setItem('aq.ytok','1')}catch(e){}const b=document.querySelector('[data-vplay][data-pending]');$('ytAsk')&&$('ytAsk').remove();if(b){b.removeAttribute('data-pending');vidPlay(b)}return}
@@ -3680,6 +3689,25 @@ $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand v
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 
+// ===== App installieren (6.11): Aufforderung fuer Android (Installieren-Knopf) und iPhone (Anleitung) =====
+let INST=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOSi=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndi=/android/i.test(navigator.userAgent);
+try{'serviceWorker' in navigator&&navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instMaybe()});
+addEventListener('appinstalled',()=>{INST=null;$('instBar')&&$('instBar').remove();try{localStorage.setItem('aq.inst','done')}catch(e){}toast('ArtenQuest ist installiert! Du findest es jetzt auf deinem Startbildschirm.')});
+function instMaybe(force){if(isStandalone()||DEMO_OK||demo||$('instBar'))return;if(!force){let s='';try{s=localStorage.getItem('aq.inst')||''}catch(e){}if(s==='done'||(+s&&Date.now()-+s<2*864e5))return;if(!ov.classList.contains('hide'))return setTimeout(instMaybe,8000)}
+  if(!INST&&!isIOSi&&!isAndi&&!force)return;
+  document.body.insertAdjacentHTML('beforeend',`<div class="instbar" id="instBar" role="dialog" aria-label="App installieren"><img src="icon-192.png" alt=""><div class="ib-tx"><b>ArtenQuest als App</b><small>Mit eigenem Symbol auf deinem Startbildschirm, im Vollbild und schneller zur Hand.</small></div><div class="ib-bt"><button class="btn" data-inst="go">Installieren</button><button class="btn2" data-inst="later">Später</button></div></div>`)}
+function instGo(){if(INST){INST.prompt();INST.userChoice.then(c=>{if(c.outcome==='accepted'){$('instBar')&&$('instBar').remove()}INST=null}).catch(()=>{});return}
+  const code=!demo&&S&&S.code?esc(S.code):'';
+  if(isIOSi)open(`<h2>So installierst du ArtenQuest</h2><ol class="instl"><li>Tippe unten (iPhone) oder oben (iPad) auf <b>Teilen</b> <span class="ishare" aria-label="Teilen-Symbol">⬆︎</span></li><li>Scrolle runter und tippe auf <b>„Zum Home-Bildschirm“</b></li><li>Tippe oben rechts auf <b>„Hinzufügen“</b></li></ol>
+    ${code?`<div class="instcode"><p><b>Wichtig:</b> Die App vom Home-Bildschirm kennt deinen Forscher noch nicht. Tippe dort auf <b>„Ich habe einen Code“</b> und gib diesen Code ein:</p><div class="codebox">${code}</div></div>`:''}
+    <div class="btns"><button class="btn" data-close>Verstanden</button></div>`);
+  else open(`<h2>So installierst du ArtenQuest</h2><ol class="instl"><li>Tippe oben rechts im Browser auf das Menü <b>⋮</b></li><li>Wähle <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b></li><li>Bestätige mit <b>„Installieren“</b></li></ol><div class="btns"><button class="btn" data-close>Verstanden</button></div>`);
+  $('instBar')&&$('instBar').remove();try{localStorage.setItem('aq.inst',String(Date.now()))}catch(e){}}
+setTimeout(instMaybe,9000);
+
 // ===== Videos zu Arten (6.10): freigeschaltet durch den eigenen Fund, Zwei-Klick-Loesung fuer YouTube =====
 let VIDS=null;function vidLoad(){if(VIDS)return Promise.resolve(VIDS);return fetch('videos.json').then(r=>r.json()).then(j=>{VIDS=j;try{document.querySelectorAll('.sc-vb[data-vid]').forEach(b=>{const s=allSp().find(x=>x.sci===b.dataset.vid);s&&(b.outerHTML=vidBtn(s))})}catch(e){}return j}).catch(()=>VIDS={sp:{},grp:{},links:{}})}
 setTimeout(vidLoad,4000);
@@ -3705,6 +3733,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.11',d:'2026-12-18',t:'Hol dir ArtenQuest als App auf deinen Startbildschirm! Achte auf den Hinweis unten.'},
   {v:'6.10',d:'2026-12-18',t:'Videos! Über 1.000 Naturfilme zu 426 Arten. Finde eine Art, dann schaltest du ihre Videos im ArtenDex frei.'},
   {v:'6.9.1',d:'2026-12-18',t:'Die News haben jetzt einen eigenen Knopf unten. Die rote Zahl zeigt, was du noch nicht gelesen hast.'},
   {v:'6.8.2',d:'2026-12-18',t:'Dein Profilbild zeigt jetzt deine echte Stufen-Figur, und die Karte im Radar zoomt ruhiger.'}];
