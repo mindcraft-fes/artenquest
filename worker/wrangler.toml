@@ -1,0 +1,13 @@
+# Cloudflare-Einstellungen fuer den ArtenQuest-Worker.
+# Cloudflare veroeffentlicht den Worker automatisch, sobald sich etwas in diesem Ordner aendert.
+name = "artenquest"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Werte wie SCHOOLS, GOAL, RAID aus dem Dashboard behalten (nicht ueberschreiben).
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "artenquest"
+database_id = "fdd851c2-091b-4add-addb-5327ab2b0951"
