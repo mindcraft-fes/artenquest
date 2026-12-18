@@ -11,6 +11,8 @@ badge = ('<div id="aqPreview" style="position:fixed;top:0;left:50%;transform:tra
          'padding:3px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:.08em">VORSCHAU</div>')
 h = re.sub(r"<head>", '<head><base href="../"><meta name="robots" content="noindex">', h, count=1)
 h = re.sub(r"<body([^>]*)>", lambda m: m.group(0) + badge, h, count=1)
+# Versionspruefung der Vorschau gegen die Vorschau selbst (sonst meldet sie die Live-Version als "neu")
+h = h.replace("fetch('index.html?v=", "fetch('test/index.html?v=")
 (root / "test").mkdir(exist_ok=True)
 (root / "test" / "index.html").write_text(h, encoding="utf-8")
 print("test/index.html erstellt aus", src)
