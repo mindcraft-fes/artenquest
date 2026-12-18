@@ -7,6 +7,9 @@ compatibility_date = "2025-01-01"
 # Werte wie SCHOOLS, GOAL, RAID aus dem Dashboard behalten (nicht ueberschreiben).
 keep_vars = true
 
+# Adresse artenquest.florin-28a.workers.dev eingeschaltet lassen
+workers_dev = true
+
 [[d1_databases]]
 binding = "DB"
 database_name = "artenquest"
