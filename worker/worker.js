@@ -391,8 +391,8 @@ function mDesc(m) {
   if (m.recoil) o.push('kostet eigene LP'); if (m.clean) o.push('entfernt Gift');
   return o.join(' \u00b7 ');
 }
-const starterLv = xp => Math.min(40, 1 + Math.floor(Math.sqrt(Math.max(0, +xp || 0) / 20)));
-const starterStage = lv => lv >= 30 ? 4 : lv >= 15 ? 3 : lv >= 5 ? 2 : 1;
+const starterLv = xp => Math.min(40, 1 + Math.floor(Math.sqrt(Math.max(0, +xp || 0) / 5)));
+const starterStage = lv => lv >= 20 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : 1;
 const CROWNG = { P: 'PF', I: 'ISW', B: 'B', MA: 'MA' };
 function mkMon(sci, de, g, r, n, lv, xp0, crown, k) {
   const v = hashVar(sci), T = DT[g], bonus = n ? Math.min(0.2, 0.1 + 0.02 * (n - 1)) : 0, lm = (1 + 0.06 * (lv - 1)) * (crown ? 1.1 : 1) * (k || 1);
@@ -948,7 +948,7 @@ export default {
         const own = d.finds || {}, crowns = (d.learn && d.learn.crown) || {};
         const cg = g => Object.keys(CROWNG).some(k => crowns[k] && CROWNG[k].includes(g));
         const sid = String(b.starter || ''); if (!STARTERS[sid] || d.starter !== sid) return null;
-        const st = mkStarter(sid, d.xp, cg(STARTERS[sid].g)), team = [st], seen = new Set([st.sci]);
+        const st = mkStarter(sid, d.starterXp0 == null ? 0 : (+d.xp || 0) - (+d.starterXp0 || 0), cg(STARTERS[sid].g)), team = [st], seen = new Set([st.sci]);
         const L = Array.isArray(b.team) ? b.team.slice(0, 2) : [];
         for (const t of L) {
           const sci = String(t && t.sci || '').slice(0, 80), q = QBY.get(sci), g = q ? q[2] : String(t && t.g || '');
