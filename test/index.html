@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.17.2 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.18 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2369,6 +2369,40 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .evx-end{position:relative;display:grid;gap:6px;justify-items:center;animation:lpPop .4s ease-out}.evx-end h2{margin:0;font-size:30px;color:#ffe66a}.evx-end p{margin:0;font-size:17px}.evx-end small{color:#c9cbf0;font-weight:800}.evx-end .btn{margin-top:8px;min-width:180px;min-height:50px}
 @keyframes evoIn{from{opacity:0}}@keyframes evoSpin{to{transform:rotate(360deg)}}@keyframes evoFlash{from{opacity:1}to{opacity:0}}@keyframes evoPop{from{transform:scale(.4)}}
 @keyframes evoSpark{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)))}}
+/* 6.18: Entwicklung der Arten */
+.sc-art.evart{background:radial-gradient(circle,#fff8 0,transparent 70%)}.sc-art.evart img{width:100%;height:100%;object-fit:contain;position:relative}
+.evst{position:absolute;left:6px;bottom:4px;font-style:normal;font-size:10px;color:#ffcf33;text-shadow:0 1px 0 #000;letter-spacing:1px}
+.evline{margin:12px 0}.evsteps{display:flex;align-items:center;gap:4px;justify-content:center;flex-wrap:wrap}.evsteps i{font-style:normal;color:#ffcf33;font-weight:900}
+.evsteps span{display:grid;justify-items:center;gap:2px;width:88px;text-align:center}.evsteps img{width:76px;height:76px;object-fit:contain;filter:grayscale(1) brightness(.5);opacity:.6}
+.evsteps span.on img{filter:none;opacity:1}.evsteps span.cur img{filter:drop-shadow(0 0 10px #ffe66a)}.evsteps small{font-size:10.5px;font-weight:800;line-height:1.1}
+.evp{display:grid;gap:4px;margin:8px 0 0;font-size:13px}.evp small{opacity:.7;font-size:11.5px}.evbar{display:block;height:8px;border-radius:4px;background:#0002;overflow:hidden}.evbar i{display:block;height:100%;background:linear-gradient(90deg,#2fb36b,#ffcf33)}
+.evneed{display:grid;gap:2px;margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#ff9d2e22;border:2px dashed #ff9d2e;font-size:13.5px}.evneed.ok{background:#2fb36b22;border-color:#2fb36b}.evneed small{font-size:12px;opacity:.85}
+/* 6.18: neues ArtenDex-Buch mit Siegel */
+.book2{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#2c4a2a,#0d1410 75%);perspective:1400px;animation:evoIn .3s ease-out;transition:opacity .4s}
+.book2.gone{opacity:0}
+.b2-glow{position:absolute;width:120vmin;height:120vmin;background:radial-gradient(circle,#ffe9a066,transparent 60%);opacity:.4;transition:opacity .4s}
+.book2.crack .b2-glow{opacity:1}
+.b2-wrap{position:relative;width:min(78vw,420px);aspect-ratio:720/718;animation:b2In .55s cubic-bezier(.2,1.4,.4,1)}
+.b2-book{position:absolute;inset:0;width:100%;height:100%;transform-origin:14% 50%;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s;filter:drop-shadow(0 18px 18px #0009)}
+.b2-pages{position:absolute;left:12%;right:9%;top:5%;bottom:9%;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#d9c79a,#f6ecd0 12%,#f6ecd0);display:grid;place-content:center;justify-items:center;color:#5a3a12;box-shadow:inset 8px 0 14px #0003}
+.b2-pages b{font:900 32px 'Baloo 2',Nunito,system-ui}.b2-pages small{font-weight:800;opacity:.7}
+.b2-seal{position:absolute;left:34.03%;top:25.77%;width:30.42%;height:27.58%;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s;filter:drop-shadow(0 4px 4px #0006)}
+.b2-crack{position:absolute;left:34%;top:25.8%;width:30.4%;height:27.6%;border-radius:50%;pointer-events:none;opacity:0}
+.book2.wobble .b2-wrap{animation:b2Wob .45s ease-in-out 2}
+.book2.wobble .b2-seal{filter:drop-shadow(0 0 14px #ffd36a) drop-shadow(0 0 30px #ffb300)}
+.book2.crack .b2-seal{transform:translateY(-40%) scale(1.5) rotate(-25deg);opacity:0}
+.book2.crack .b2-crack{animation:b2Burst .6s ease-out forwards;background:radial-gradient(circle,#fff 0,#ffe066aa 35%,transparent 70%)}
+.book2.open .b2-book{transform:rotateY(-105deg);opacity:.15}
+@keyframes b2In{from{transform:translateY(40px) scale(.6);opacity:0}}
+@keyframes b2Wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes b2Burst{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(3)}}
+/* Rotkehlchen bei Hoer-Aufgaben */
+.qs-snd{position:relative}.qs-snd .sndbird{position:absolute;left:4%;bottom:6%;width:34%;max-width:150px;pointer-events:none;filter:drop-shadow(0 6px 6px #0006);transform-origin:70% 80%}
+.qs-snd.play .sndbird{animation:sbSing .5s ease-in-out infinite alternate}
+@keyframes sbSing{to{transform:rotate(-4deg) scale(1.04)}}
+.b2-pages{opacity:0;transition:opacity .3s}.book2.open .b2-pages{opacity:1}
+.sc-art.evart img{object-fit:contain!important;padding:6px}
+.scb .evline{margin:6px 0}.scb .evsteps span{width:70px}.scb .evsteps img{width:56px;height:56px}.scb .evline .pdh{color:#5a3a12;margin:0 0 4px}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2631,7 +2665,8 @@ function card(s,show){const f=S.finds[s.sci],lock=!f&&!show;if(!lock)wantImg(s.s
  return `<button class="card dx t${s.g} q${s.r}${lock?' lock':''}${!lock&&s.r===4?' leg':''}" data-sci="${esc(s.sci)}" aria-label="${lock?'Noch nicht entdeckt, Nummer '+s.no:esc(s.de)}"><div class="art${img?' hasimg':''}"${lock?'':` data-img="${esc(s.sci)}"`}>${lock?'':imgTag(s.sci)}${ico(s.g)}${f&&f.n>1?`<span class="cnt">×${f.n}</span>`:''}${!show&&s.m1&&active(s)&&lock?'<span class="now">jetzt aktiv</span>':''}</div><div class="tx"><span class="no">Nr. ${String(s.no).padStart(3,'0')}</span><b>${lock?'???':esc(s.de)}</b><div class="pills">${pill(s.g)}${s.r>=2?`<span class="pill qp${s.r}">${RNs[s.r]}</span>`:''}</div></div></button>`}
 
 let DX2={f:'got',q:''};
-function spCard(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),d=an&&!lock?dStats(s):null,fr=S.frame||'std',no=String(s.no).padStart(3,'0');
+function spCard(s,big){let o=spCard0(s,big);if(big&&typeof EVO!=='undefined'){const J=evoInfo(s.sci);if(J){o=o.replace(`<div class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}</div>`,`<div class="sc-art evart"><img src="${evoPic(s.sci,J.g)}" alt="${esc(J.name)}"></div>`).replace('<p class="sc-meta">',evoLine(s.sci)+'<p class="sc-meta">')}}const I=!big&&typeof EVO!=='undefined'&&evoInfo(s.sci);if(I)o=o.replace(`<span class="sc-art" data-pimg="${esc(s.sci)}">${ico(s.g)}`,`<span class="sc-art evart"><img src="${evoPic(s.sci,I.g)}" alt="${esc(I.name)}"><em class="evst">${'●'.repeat(I.g)}${'○'.repeat(I.max-I.g)}</em>`);return o}
+function spCard0(s,big){const f=S.finds[s.sci],lock=!f,an='BISMAW'.includes(s.g),d=an&&!lock?dStats(s):null,fr=S.frame||'std',no=String(s.no).padStart(3,'0');
   if(lock&&!big)return `<button class="sc lock" data-sc="${esc(s.sci)}" aria-label="Noch nicht entdeckt, Nummer ${s.no}"><span class="sc-back"><b>?</b><small>Nr. ${no}</small>${active(s)&&s.m1?'<em>jetzt aktiv</em>':''}</span></button>`;
   if(!lock)wantImg(s.sci);
   const gems='<i></i>'.repeat(Math.max(1,s.r)),card=CFX[s.sci]&&CARDINFO[s.sci];
@@ -2678,7 +2713,15 @@ function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||
   document.body.insertAdjacentHTML('beforeend',`<div class="swi" id="swi" aria-hidden="true"><div class="sw-glow"></div><div class="sw l">${sword}</div><div class="sw r">${sword}</div><div class="sw-seal"><span>⚔️</span></div><div class="sw-t bst">DUELL</div></div>`);
   const o=$('swi');const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;
   sfx('swords');setTimeout(()=>{o.classList.add('open');sfx('clang')},550);setTimeout(end,1500)}
-function bookOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('book'))return;sfx('book');BOOKT=Date.now();scrollTo(0,0);
+function bookOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('book2'))return;BOOKT=Date.now();scrollTo(0,0);try{musDuck(true)}catch(e){}
+  document.body.insertAdjacentHTML('beforeend',`<div class="book2" id="book2" aria-hidden="true"><div class="b2-glow"></div><div class="b2-wrap"><div class="b2-pages"><b>ArtenDex</b><small>Deine Sammlung</small></div><img class="b2-book" src="img/artendex-buch.webp" alt=""><img class="b2-seal" src="img/artendex-siegel.webp" alt=""><span class="b2-crack"></span></div></div>`);
+  const b=$('book2'),first=true;const end=()=>{b.classList.add('gone');try{musDuck(false)}catch(e){}setTimeout(()=>b.remove(),420)};b.onclick=end;
+  const T=first?[500,1150,1700,2700]:[150,450,800,1500];sfx('book');
+  setTimeout(()=>{b.classList.add('wobble');sfx('boxshake')},T[0]);
+  setTimeout(()=>{b.classList.add('crack');sfx('boxopen')},T[1]);
+  setTimeout(()=>{b.classList.add('open');sfx('pageturn')},T[2]);
+  setTimeout(end,T[3])}
+function bookOpenOld(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('book'))return;sfx('book');BOOKT=Date.now();scrollTo(0,0);
   const seal=`<svg viewBox="0 0 100 100"><defs><radialGradient id="bz" cx="40%" cy="35%"><stop offset="0" stop-color="#f3d58a"/><stop offset=".45" stop-color="#b8893a"/><stop offset="1" stop-color="#5a3c12"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="url(#bz)" stroke="#3a250a" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3a250a" stroke-width="1.5" opacity=".7"/><path d="M50 16c10 8 20 8 26 4-4 8-2 18 6 26-8 0-16 6-18 16-6-6-16-6-24 0 0-10-6-18-14-20 8-6 10-16 6-24 6 4 14 4 18-2z" fill="none" stroke="#3a250a" stroke-width="2" opacity=".75"/><circle cx="50" cy="50" r="13" fill="#a77a2e" stroke="#3a250a" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="#f0cf7a" stroke="#3a250a" stroke-width="1.5"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${50+29*Math.cos(a*Math.PI/180)}" cy="${50+29*Math.sin(a*Math.PI/180)}" r="2.6" fill="#f0cf7a" stroke="#3a250a"/>`).join('')}</svg>`;
   const boss=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#b8893a" stroke="#3a250a" stroke-width="5"/><circle cx="50" cy="50" r="26" fill="#d9ad5a" stroke="#3a250a" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="#6b4818"/></svg>`;
   document.body.insertAdjacentHTML('beforeend',`<div class="book" id="book" aria-hidden="true"><div class="bk-page"><span>ArtenDex</span></div><div class="bk-cover"><div class="bk-x"></div><div class="bk-x b"></div>${['tl','tr','bl','br'].map(c=>`<span class="bk-boss ${c}">${boss}</span>`).join('')}${['a','b','c','d'].map(c=>`<i class="bk-rv ${c}"></i>`).join('')}<span class="bk-title">ArtenDex</span><span class="bk-clasp"></span><span class="bk-seal l">${seal}</span><span class="bk-seal r">${seal}</span></div></div>`);
@@ -3044,7 +3087,7 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if((j.logBase||0)+j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
 const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata", "Buteo buteo", "Falco tinnunculus", "Strix aluco", "Prunella modularis"]);
-function monHTML(t,side){if(t.starter)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${stImg(t.starter,t.stg||1)}" alt="${esc(t.de)}"></div>`;if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
+function monHTML(t,side){if(side==='me'&&!t.starter&&typeof EVO!=='undefined'){const I=evoInfo(t.sci);if(I)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${evoPic(t.sci,I.g)}" alt="${esc(t.de)}"></div>`}if(t.starter)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${stImg(t.starter,t.stg||1)}" alt="${esc(t.de)}"></div>`;if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
 const faceOf=c=>`<img src="v3-char-${CHAR[c]?c:'wanderer'}-face.webp" alt="">`;
@@ -3189,7 +3232,7 @@ function qSheet(q,from,fresh,opt){opt=opt||{};const pv=opt.preview;const T_=CTYP
   let txt=String(q.text||'');if((q.type==='img'||q.type==='snd')&&!pv)txt='';if(q.type==='img'&&pv)txt='Welche Art ist auf dem Foto?';
   return `<div class="qs${fresh?' incoming':''}${q.type==='img'||q.type==='snd'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
    <div class="qs-h"><span class="qs-ic">${T_[0]}</span><b>${esc(title)}</b>${pv?`<small class="qs-tp">${esc(T_[1])}</small>`:`<small>von ${esc(from)}</small>`}</div>
-   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}${q.type==='snd'&&!pv?`<div class="qs-art qs-snd" data-snd="${esc(q.sci)}"><button class="sndplay" data-sndplay="1" aria-label="Vogelstimme abspielen"><span class="sp-i">▶</span></button><div class="sndwave" aria-hidden="true">${'<i></i>'.repeat(18)}</div><small class="sndst">Ton wird geladen …</small></div>`:''}
+   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}${q.type==='snd'&&!pv?`<div class="qs-art qs-snd" data-snd="${esc(q.sci)}"><img class="sndbird" src="img/rotkehlchen-singt.webp" alt=""><button class="sndplay" data-sndplay="1" aria-label="Vogelstimme abspielen"><span class="sp-i">▶</span></button><div class="sndwave" aria-hidden="true">${'<i></i>'.repeat(18)}</div><small class="sndst">Ton wird geladen …</small></div>`:''}
    ${txt&&!(pv&&q.type==='img')?`<div class="qs-q">${showArt?`<span class="qs-th" data-pimg="${esc(sid)}">${ico((s&&s.g)||'B')}</span>`:''}<span>${esc(txt)}</span></div>`:''}
    <div class="qs-a${one?' one':''}${small?' sm':''}">${q.opts.map((o,k)=>pv?`<span class="qa${o===q.sol?' ok':''}" lang="de"><i>${o===q.sol?'✓':'ABCD'[k]}</i><span>${esc(o)}</span></span>`:`<button data-qans="${k}" lang="de"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
   </div>`}
@@ -3205,7 +3248,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.17.2';
+const APPVER='6.18';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3493,7 +3536,8 @@ $('wo').onsubmit=async e=>{e.preventDefault();const m=$('wmsg'),btn=$('wload');i
   catch(x){m.textContent='Server nicht erreichbar. Versuch es gleich noch einmal.';btn.disabled=false}};
 $('wf').onsubmit=e=>{e.preventDefault();S=migrate({name:$('wn').value.trim()||rndName(),cls:$('wc').value.trim(),xp:0,finds:{},log:[]});demo=false;save();close();renderAll();showCode(true)}}
 function showCode(first){open(`<h2>${first?'Dein Forscher-Code':'Forscher-Code'}</h2><p>Hallo <b>${esc(S.name)}</b>! Mit diesem Code holst du deinen Spielstand auf jedes Handy zurück.</p><div class="codebox">${esc(S.code)}</div><p class="note">Schreib ihn jetzt in dein Heft und verrate ihn niemandem. Du findest ihn auch später im Profil.</p><div class="btns"><button class="btn" data-close>Hab ich aufgeschrieben</button><button class="btn2" id="cpCode">Kopieren</button></div><p class="note" id="cpMsg"></p>`);$('cpCode').onclick=()=>copy(S.code,'cpMsg')}
-function detail(sci){const A=allSp().slice().sort((a,b)=>a.no-b.no),i=A.findIndex(x=>x.sci===sci),s=A[i],f=S.finds[sci],lock=!f;if(!s)return;
+function detail(sci){detail0(sci);try{const I=evoInfo(sci),b=dlg.querySelector('.pdx');if(I&&b){const pb=b.querySelector('.pdbox');(pb||b).insertAdjacentHTML('afterend',evoLine(sci))}}catch(e){}}
+function detail0(sci){const A=allSp().slice().sort((a,b)=>a.no-b.no),i=A.findIndex(x=>x.sci===sci),s=A[i],f=S.finds[sci],lock=!f;if(!s)return;
  const prev=A[(i-1+A.length)%A.length],next=A[(i+1)%A.length],nm=x=>S.finds[x.sci]?x.de:'???';if(!lock)wantImg(sci);
  const months=s.m1?((s.m2-s.m1+12)%12)+1:12,near=(()=>{try{return sightings().filter(g=>g.sci===sci).length}catch(e){return 0}})();
  const stats=[['Seltenheit',s.r/4,RNs[s.r]],['Saison',months/12,months+' Mon.'],['In der Nähe',Math.min(1,near/5),near?near+'×':'–'],['Deine Fänge',Math.min(1,(f?f.n:0)/10),f?f.n+'×':'0']];
@@ -3951,6 +3995,34 @@ function evoShow(o){const reduce=matchMedia('(prefers-reduced-motion:reduce)').m
   setTimeout(()=>{el.classList.add('go');beat()},900)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-evox]')){const el=$('evo');el&&el.remove();try{musDuck(false)}catch(x){}starterBox();if(document.body.dataset.view==='learn')learnRender()}});
 setInterval(()=>{if(S&&S.starter)evoCheck()},4000);
+// ===== Entwicklung heimischer Arten (6.18): 2-3 Stufen, manche brauchen eine Partner-Art =====
+var EVO={'Quercus robur':{n:['Eichel','Eichen-Bäumchen','Stieleiche'],need:{2:[['Sciurus vulgaris'],'Eichhörnchen vergraben Eicheln. Vergessene Eicheln keimen zu neuen Eichen.']}},
+ 'Parus major':{n:['Kohlmeisen-Eier','Kohlmeisen-Nestlinge','Kohlmeise'],need:{3:[['Operophtera brumata','Erannis defoliaria'],'Kohlmeisen füttern ihre Jungen vor allem mit Frostspanner-Raupen.']}},
+ 'Coccinella septempunctata':{n:['Marienkäfer-Larve','Marienkäfer-Puppe','Siebenpunkt-Marienkäfer'],need:{2:[['Urtica dioica'],'Die Larven fressen Blattläuse, die oft an Brennnesseln sitzen.']}},
+ 'Bufo bufo':{n:['Krötenlaich','Kröten-Kaulquappe','Erdkröte']},
+ 'Taraxacum officinale':{n:['Löwenzahn-Keimling','Löwenzahn','Pusteblume']},
+ 'Aeshna cyanea':{n:['Libellenlarve','Blaugrüne Mosaikjungfer'],need:{2:[['Rana temporaria','Bufo bufo'],'Libellenlarven jagen unter Wasser auch Kaulquappen.']}},
+ 'Apis mellifera':{n:['Bienen-Made','Honigbiene'],need:{2:[['Taraxacum officinale'],'Die Maden werden mit Pollen und Nektar gefüttert, zum Beispiel vom Löwenzahn.']}},
+ 'Erinaceus europaeus':{n:['Igelbaby','Igel'],need:{2:[['Cepaea nemoralis','Helix pomatia','Cornu aspersum'],'Igel fressen gern Schnecken, Käfer und Regenwürmer.']}},
+ 'Amanita muscaria':{n:['Fliegenpilz-Knolle','Fliegenpilz']},'Bellis perennis':{n:['Gänseblümchen-Rosette','Gänseblümchen']},
+ 'Acer pseudoplatanus':{n:['Ahorn-Keimling','Bergahorn']},'Urtica dioica':{n:['Brennnessel-Jungpflanze','Große Brennnessel']}};
+const evoPic=(sci,g)=>`evo/${sci.toLowerCase().replace(/ /g,'-')}-${g}.webp`;
+const evoXP=sci=>(MONS[sci]||0)+25*((S.finds[sci]&&S.finds[sci].n)||0);
+const evoLv=sci=>Math.min(10,1+Math.floor(Math.sqrt(evoXP(sci)/25)));
+const evoAt=sci=>EVO[sci].n.length===3?[3,6]:[4];
+function evoInfo(sci){const E=EVO[sci];if(!E||!S.finds[sci])return null;const lv=evoLv(sci),at=evoAt(sci);let g=1,blocked=null;
+  for(let k=0;k<at.length;k++){if(lv<at[k])break;const nd=E.need&&E.need[k+2];if(nd&&!nd[0].some(x=>S.finds[x])){blocked={st:k+2,sp:nd[0],why:nd[1]};break}g=k+2}
+  const nx=at[g-1]||0;return{sci,g,max:E.n.length,lv,nx,name:E.n[g-1],blocked,need:E.need&&E.need[g+1]}}
+function evoSpCheck(){if(!S.finds)return false;S.evoSeen=S.evoSeen||{};for(const sci in EVO){const I=evoInfo(sci);if(!I)continue;if(S.evoSeen[sci]==null){S.evoSeen[sci]=I.g;save();continue}
+  if(I.g>S.evoSeen[sci]){if(evoBusy())return true;const from=S.evoSeen[sci];S.evoSeen[sci]=I.g;save();
+    evoShow({a:evoPic(sci,from),b:evoPic(sci,I.g),an:EVO[sci].n[from-1],bn:I.name,lv:I.lv,next:I.g<I.max?`Nächste Entwicklung bei Level ${I.nx}`:'Voll entwickelt!'});return true}}return false}
+function evoLine(sci){const I=evoInfo(sci);if(!I)return '';const E=EVO[sci],x=evoXP(sci),nxXP=I.nx?25*(I.nx-1)**2:0,pv=25*(I.lv-1)**2,pc=I.nx?Math.min(100,Math.round(100*(x-pv)/(25*I.lv**2-pv))):100;
+  const nd=I.blocked||(I.need?{sp:I.need[0],why:I.need[1]}:null);
+  return `<div class="evline"><h3 class="pdh">Entwicklung</h3><div class="evsteps">${E.n.map((n,k)=>`<span class="${k+1<=I.g?'on':''}${k+1===I.g?' cur':''}"><img src="${evoPic(sci,k+1)}" alt=""><small>${esc(n)}</small></span>`).join('<i>→</i>')}</div>
+   ${I.g<I.max?`<p class="evp">Entwicklungs-Level <b>${I.lv}</b> · nächste Stufe bei Level ${I.nx} <span class="evbar"><i style="width:${pc}%"></i></span><small>Mehr Funde dieser Art und Duelle bringen Punkte.</small></p>`:'<p class="evp">✨ Voll entwickelt!</p>'}
+   ${nd?`<p class="evneed ${nd.sp.some(z=>S.finds[z])?'ok':''}">${nd.sp.some(z=>S.finds[z])?'✓':'🔍'} Braucht: <b>${nd.sp.map(z=>esc((sp(z)||{de:z}).de)).join(' oder ')}</b><small>${esc(nd.why)}</small></p>`:''}</div>`}
+{const _ec=evoCheck;evoCheck=function(){if(S&&S.finds&&!evoBusy()&&evoSpCheck())return;_ec()}}
+setInterval(()=>{if(S&&S.finds&&!(S.starter))evoSpCheck()},4500);
 // ===== Forscherpfad (6.14): Lernen wie bei Duolingo, Lernkarten zum Draussen-Finden =====
 const LPATHS=[
  {id:'P',n:'Pflanzen & Pilze',e:'🌿',g:'PF',c:'#2fb36b'},
@@ -4213,6 +4285,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.18',d:'2026-12-19',t:'Arten entwickeln sich! Eichel wird Eiche, Larve wird Marienkäfer, Laich wird Kröte. Finde eine Art öfter oder kämpfe mit ihr, dann wächst sie. Manche brauchen einen Partner: Die Eiche wächst erst, wenn du ein Eichhörnchen gefunden hast!'},
   {v:'6.17',d:'2026-12-19',t:'Der Forscherpfad ist jetzt eine große Abenteuerkarte mit 10 Welten: vom Vogelwald bis zur Sternennacht! Schaffe eine Welt, hol dir die Krone in der Burg und deine Figur läuft weiter in die nächste.'},
   {v:'6.16',d:'2026-12-19',t:'Neues Duell! Wähle deinen Starter: Tagpfauenauge, Grasfrosch oder Amsel. Er wächst mit deinen XP vom Ei bis zum fertigen Tier. Im Duell kämpfst du jetzt mit echten Attacken und deinen eigenen Funden, auch mit Pflanzen!'},
   {v:'6.14',d:'2026-12-19',t:'Neu: der Forscherpfad! Tippe unten auf „Leveln“, lerne Pflanzen, Insekten und Vögel kennen und sammle Lernkarten. Findest du die Art dann draußen, erwacht deine Karte!'},
