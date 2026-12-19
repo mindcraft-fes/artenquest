@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.21 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.22 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2529,7 +2529,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .book2.gone{opacity:0;transition:opacity .6s}
 .bookv{position:fixed;inset:0;z-index:9000;background:#0e1d40;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
 .bookv video{width:100%;height:100%;object-fit:cover;max-width:min(100vw,calc(100vh*720/1280*1.35));}
-.bookv .bv-white{position:absolute;inset:0;background:#e2dccf;opacity:0;transition:opacity .25s;pointer-events:none}
+.bookv .bv-white{position:absolute;inset:0;background:#fefdf9;opacity:0;transition:opacity .25s;pointer-events:none}
 .bookv.white .bv-white{opacity:1}.bookv.gone{opacity:0}
 .bookv .bv-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#ffffff88;pointer-events:none}
 </style>
@@ -2848,14 +2848,14 @@ function swordsOpenOld(){if(matchMedia('(prefers-reduced-motion:reduce)').matche
   sfx('swords');setTimeout(()=>{o.classList.add('open');sfx('clang')},550);setTimeout(end,1500)}
 function bookOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('book2')||$('bookv'))return;
   BOOKT=Date.now();scrollTo(0,0);try{musDuck(true)}catch(e){}
-  document.body.insertAdjacentHTML('beforeend','<div class="bookv" id="bookv" aria-hidden="true"><video src="vid/artendex-buch.mp4" muted playsinline preload="auto"></video><div class="bv-white"></div><div class="bv-skip">Tippen zum Überspringen</div></div>');
+  document.body.insertAdjacentHTML('beforeend','<div class="bookv" id="bookv" aria-hidden="true"><video src="vid/artendex-buch2.mp4" muted playsinline preload="auto"></video><div class="bv-white"></div><div class="bv-skip">Tippen zum Überspringen</div></div>');
   const b=$('bookv'),v=b.querySelector('video');let done=0,ts=[];
   const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);b.classList.add('gone');try{musDuck(false)}catch(e){}setTimeout(()=>b.remove(),600)};
   b.onclick=end;v.onended=()=>{b.classList.add('white');setTimeout(end,250)};v.onerror=()=>{if(!done){done=1;b.remove();bookOpenCss()}};
   const p=v.play();if(p&&p.catch)p.catch(()=>{if(!done){done=1;b.remove();bookOpenCss()}});
-  sfx('book');[[750,'boxshake'],[1250,'boxopen'],[1300,'clang'],[1750,'pageturn'],[3500,'appear']].forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));
-  ts.push(setTimeout(end,6500))}
-setTimeout(()=>{try{fetch('vid/artendex-buch.mp4')}catch(e){}},5000);
+  sfx('book');[[750,'boxshake'],[1250,'boxopen'],[1300,'clang'],[1750,'pageturn'],[3550,'pageturn'],[3950,'pageturn'],[4700,'appear']].forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));
+  ts.push(setTimeout(end,7500))}
+setTimeout(()=>{try{fetch('vid/artendex-buch2.mp4')}catch(e){}},5000);
 function bookOpenCss(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('book2'))return;BOOKT=Date.now();scrollTo(0,0);try{musDuck(true)}catch(e){}
   const sh=[[50,50,0,0,100,0,100,38],[50,50,100,38,100,100,62,100],[50,50,62,100,0,100,0,62],[50,50,0,62,0,0,50,0]].map((q,i)=>`<img class="b2-shard b2-s${i}" src="img/artendex-siegel.webp" alt="" style="clip-path:polygon(${q[0]}% ${q[1]}%,${q[2]}% ${q[3]}%,${q[4]}% ${q[5]}%,${q[6]}% ${q[7]}%)">`).join('');
   document.body.insertAdjacentHTML('beforeend',`<div class="book2" id="book2" aria-hidden="true"><div class="b2-glow"></div><div class="b2-cam"><div class="b2-wrap"><div class="b2-pages"><span class="b2-pl"></span><span class="b2-pr"><b>ArtenDex</b><small>Deine Sammlung</small><i>✦</i></span></div><img class="b2-book" src="img/artendex-buch.webp" alt=""><img class="b2-seal" src="img/artendex-siegel.webp" alt="">${sh}<span class="b2-crack"></span></div></div></div>`);
@@ -3393,7 +3393,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.21';
+const APPVER='6.22';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -4456,7 +4456,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
-  {v:'6.21',d:'2026-12-19',t:'Der ArtenDex ist jetzt ein magisches Buch! Wenn du ihn öffnest, zerspringt das Siegel mit Funken und Blitz, und du fliegst hinein in deine Sammlung.'},
+  {v:'6.22',d:'2026-12-19',t:'Der ArtenDex ist jetzt ein magisches Lederbuch! Das Siegel zerspringt mit Funken und Blitz, die Seiten voller Artenkarten blättern auf und du fliegst hinein in deine Sammlung.'},
   {v:'6.19',d:'2026-12-19',t:'Neue Musik! Jeder Bereich hat jetzt sein eigenes Stück: Gitarre und Flöte beim Erkunden, Harfe im ArtenDex, Marimba beim Leveln und Trommeln im Duell.'},
   {v:'6.18',d:'2026-12-19',t:'Arten entwickeln sich! Eichel wird Eiche, Larve wird Marienkäfer, Laich wird Kröte. Finde eine Art öfter oder kämpfe mit ihr, dann wächst sie. Manche brauchen einen Partner: Die Eiche wächst erst, wenn du ein Eichhörnchen gefunden hast!'},
   {v:'6.17',d:'2026-12-19',t:'Der Forscherpfad ist jetzt eine große Abenteuerkarte mit 10 Welten: vom Vogelwald bis zur Sternennacht! Schaffe eine Welt, hol dir die Krone in der Burg und deine Figur läuft weiter in die nächste.'},
