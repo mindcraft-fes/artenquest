@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.19 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.19.1 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2482,6 +2482,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 @keyframes spCornerBL{from{opacity:0;transform:translate(-40px,30px) scale(.4) rotate(-30deg)}}@keyframes spCornerBR{from{opacity:0;transform:translate(40px,30px) scale(.4) rotate(30deg)}}
 @media (max-height:760px){.sp-c-burg,.sp-c-dachs{display:none}}
 .sp-ver{z-index:4!important;width:max-content;margin:0 auto;background:#0b0d26cc;border-radius:8px;padding:1px 8px}
+.evx.flash::after,.evx-rays,.evx-sp,.evx-stage{pointer-events:none!important}.evx-end{z-index:6}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3331,7 +3332,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.19';
+const APPVER='6.19.1';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -4083,7 +4084,7 @@ function evoShow(o){const reduce=matchMedia('(prefers-reduced-motion:reduce)').m
   if(reduce){el.classList.add('done');$('evoEnd').classList.remove('hide');sfx('level');return}
   let k=0;const beat=()=>{if(!$('evo'))return;k++;el.classList.toggle('flip',k%2===1);sfx('tick',2+k%4);if(k<11)setTimeout(beat,Math.max(110,520-k*42));else setTimeout(()=>{el.classList.add('flash');sfx('boxopen');setTimeout(()=>{el.classList.remove('flip');el.classList.add('done');sfx('level');setTimeout(()=>sfx('reward'),500);$('evoT').innerHTML=`<b>${esc(o.bn)}</b>!`;setTimeout(()=>$('evoEnd')&&$('evoEnd').classList.remove('hide'),900)},350)},300)};
   setTimeout(()=>{el.classList.add('go');beat()},900)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-evox]')){const el=$('evo');el&&el.remove();try{musDuck(false)}catch(x){}starterBox();if(document.body.dataset.view==='learn')learnRender()}});
+document.addEventListener('click',e=>{const ev=$('evo');if(ev&&ev.classList.contains('done')&&!e.target.closest('[data-evox]')&&$('evoEnd')&&!$('evoEnd').classList.contains('hide')){ev.querySelector('[data-evox]').click();return}if(e.target.closest('[data-evox]')){const el=$('evo');el&&el.remove();try{musDuck(false)}catch(x){}starterBox();if(document.body.dataset.view==='learn')learnRender()}});
 setInterval(()=>{if(S&&S.starter)evoCheck()},4000);
 // ===== Entwicklung heimischer Arten (6.18): 2-3 Stufen, manche brauchen eine Partner-Art =====
 var EVO={'Quercus robur':{n:['Eichel','Eichen-Bäumchen','Stieleiche'],need:{2:[['Sciurus vulgaris'],'Eichhörnchen vergraben Eicheln. Vergessene Eicheln keimen zu neuen Eichen.']}},
