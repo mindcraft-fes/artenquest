@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.16.3 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.17 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2308,6 +2308,32 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .mvi{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tc,#555);color:#fff;flex:none;position:relative}.mvi svg{width:24px;height:24px}.mvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mvback{min-height:42px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font:800 14px Nunito,system-ui}
 .sndcr{display:block;font-size:10px;opacity:.6;margin-top:4px;text-align:center}
+/* 6.17: grosse Abenteuerkarte */
+.lpage{max-width:600px}
+.lp-hero.sm{margin:0 0 8px}.lp-hero.sm h1{font-size:24px}.lp-hero.sm p{display:none}
+.amap{position:relative;border-radius:22px;overflow:hidden;border:3px solid #ffffff2a;box-shadow:0 6px 0 #0005;background:#2f6b2a}
+.mw{position:relative;overflow:hidden}
+.mw+.mw{border-bottom:5px solid #00000040}
+.mw-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.mw.locked .mw-bg,.mw.locked .mw-road{filter:grayscale(.7) brightness(.55)}
+.mw-road{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.mr1{fill:none;stroke:#7a5a2ecc;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mr2{fill:none;stroke:#f0d79a;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.95}
+.mw-sign{position:absolute;left:10px;bottom:12px;z-index:3;display:grid;padding:6px 12px 7px;border-radius:12px;background:#8a5a2bee;border:3px solid #5a3712;box-shadow:0 4px 0 #3a230b;color:#fff8e6;max-width:62%}
+.mw-sign b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.85}.mw-sign span{font-size:15px;font-weight:900;line-height:1.15}.mw-sign small{font-size:11px;font-weight:800;opacity:.9}
+.mw-castle{position:absolute;z-index:2;transform:translate(-50%,-50%)}.mw-castle img{width:120px;height:auto;filter:drop-shadow(0 6px 4px #0006)}
+.mw-castle.done img{animation:lmBob 2.4s ease-in-out infinite}
+.mw-lock{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:4;background:#000a;color:#fff;font-weight:900;padding:10px 16px;border-radius:14px;white-space:nowrap}
+.mn{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;background:none;border:0;padding:0;color:#fff}
+.mn-st{width:60px;height:52px;border-radius:15px;display:grid;place-items:center;font:900 18px Nunito,system-ui;background:linear-gradient(180deg,#fff3b0,#ffcf33);color:#5a3a00;border:3px solid #a06a00;box-shadow:0 6px 0 #6b4700,inset 0 -5px 0 #e0a800}
+.mn:disabled .mn-st{background:linear-gradient(180deg,#d9d9e3,#9a9bb0);border-color:#5d5e75;box-shadow:0 6px 0 #3d3e52;color:#3d3e52;font-size:16px}
+.mn.done .mn-st{background:linear-gradient(180deg,#8cf0a0,#2fb36b);border-color:#16703f;box-shadow:0 6px 0 #0d4a29,inset 0 -5px 0 #24924f;color:#fff}
+.mn.cur .mn-st{animation:lmBob 1.2s ease-in-out infinite;box-shadow:0 6px 0 #6b4700,0 0 0 6px #ffffff66,0 0 26px #fff}
+.mn-stars{margin-top:7px;font-size:15px;color:#ffe14d;text-shadow:0 2px 0 #000a;letter-spacing:-1px;min-height:15px}.mn-stars i{font-style:normal;color:#ffffff66}
+.am-me{position:absolute;z-index:5;width:48px;height:48px;margin-left:-24px;border-radius:50%;border:3px solid #fff;background:#fff;box-shadow:0 4px 0 #0006;pointer-events:none;animation:lmHop .9s ease-in-out infinite}
+.wchips{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;margin:0 0 6px;scrollbar-width:none;background:linear-gradient(180deg,var(--bg,#13153a) 70%,transparent)}
+.wchips button{flex:none;min-width:44px;height:40px;padding:0 10px;border-radius:20px;border:2px solid #ffffff2a;background:#ffffff14;color:#fff;font:900 14px Nunito,system-ui}
+.wchips button.done{background:#2fb36b;border-color:transparent}.wchips button.cur{background:var(--gold,#ffcf33);color:#3a2600;border-color:#fff}.wchips button:disabled{opacity:.4}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3144,7 +3170,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.16.3';
+const APPVER='6.17';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3916,20 +3942,17 @@ function lBuild(p,si,list,review){const Q=[],pool=lPool(p);
   const L=L_();(review||L.rev.filter(r=>r.p===p.id).slice(0,2)).forEach(r=>{const s=BY.get(r.sci);if(s)Q.push({...lQ(r.t,s,Math.min(r.si||0,3),pool),rev:1})});
   const first=Q.slice(0,list.length),rest=shuf(Q.slice(list.length));return first.concat(rest).slice(0,9)}
 // ----- Seite -----
-function learnRender(){const el=$('lrnPage');if(!el)return;const L=L_(),p=LPATHS.find(x=>x.id===LP.path)||LPATHS[0],d=today(),done=L.day[d]||0,lv=lvlOf(S.xp).l;
-  const allC=LPATHS.filter(x=>!x.snd).reduce((a,x)=>a+lPool(x).length,0),got=Object.keys(L.lc).length;
+function learnRender(){const el=$('lrnPage');if(!el)return;const L=L_(),d=today(),done=L.day[d]||0;
+  const allC=SP.filter(s=>!EXCLUDE.has(s.sci)).length,got=Object.keys(L.lc).length,cur=lCurNode();
   const strk=L.st.last===d||L.st.last===dstr(new Date(Date.now()-864e5))?L.st.n:0;
-  let h=`<div class="lp-hero"><div><h1>Forscherpfad</h1><p>Lerne Arten kennen, sammle Lernkarten und finde sie dann draußen!</p></div>
+  let h=`<div class="lp-hero sm"><div><h1>Forscherpfad</h1></div>
    <div class="lp-stats"><span class="lp-goal" style="--p:${Math.min(100,100*done/LGOAL)}"><b>${Math.min(done,LGOAL)}/${LGOAL}</b><small>Tagesziel</small></span><span class="lp-fl">${flame(strk)}<b>${strk}</b><small>Tage</small></span></div></div>
    ${L.rev.length?`<button class="lp-rev" data-lrev="1">🔁 Fehler wiederholen <b>${Math.min(L.rev.length,7)}</b></button>`:''}
-   <div class="lp-tabs">${LPATHS.map(x=>`<button data-lpath="${x.id}" aria-pressed="${x.id===p.id}" style="--pc:${x.c}"><span>${x.e}</span>${esc(x.n)}${L.crown[x.id]?' 👑':''}</button>`).join('')}</div>`;
-  if(p.snd&&LP.sndOK===false)h+=`<div class="lp-lock">🔊 Die Vogelstimmen brauchen noch ein Server-Update. Bald geht's los!</div>`;
-  else h+=lMap(p);
+   <div class="wchips">${LWORLDS.map((W,wi)=>`<button data-wgo="${wi}" class="${lWorldDone(wi)?'done':cur&&cur.startsWith(wi+'.')?'cur':''}" ${lWorldOpen(wi)?'':'disabled'} aria-label="Welt ${wi+1}: ${esc(W.n)}">${lWorldOpen(wi)?(LPATHS.find(x=>x.id===W.p).e+' '+(wi+1)):'🔒'}</button>`).join('')}</div>`+lMap2();
   h+=`<div class="lp-cards"><h2>Meine Lernkarten <small>${got} / ${allC}</small></h2><p class="note">Lernkarten bekommst du in den Lektionen. Findest du die Art draußen, wird sie zur echten Fundkarte und erwacht!</p><div class="lp-cgrid">`;
   const C=SP.filter(s=>L.lc[s.sci]).sort((a,b)=>(!!S.finds[a.sci]-!!S.finds[b.sci])||a.no-b.no);
   h+=C.length?C.map(s=>{const f=!!S.finds[s.sci];return `<div class="lp-card${f?' found':''}"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${f?'✓ gefunden':'Finde mich draußen!'}</small></div>`}).join(''):`<p class="note">Noch keine Lernkarten. Starte deine erste Lektion!</p>`;
-  h+=`</div></div>`;el.innerHTML=h;refreshAllPhotos(el);
-  if(p.snd&&LP.sndOK==null)getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent('Turdus merula')}`).then(j=>{LP.sndOK=!!(j&&j.sounds);SND.cache['Turdus merula']=j;learnRender()}).catch(()=>{LP.sndOK=false;learnRender()})}
+  h+=`</div></div>`;el.innerHTML=h;refreshAllPhotos(el);requestAnimationFrame(()=>{lPlaceMe(LP.walkFrom);LP.walkFrom=null})}
 // Level-Karte im Mario-Stil: jede Stufe ist eine Welt mit Weg, Level-Steinen und Burg am Ende
 const LWORLD=[{n:'Blumenwiese',bg:['#4fbf5a','#2f8f45'],d:['🌼','🌷','🌳','🦋','🌾','🍀']},{n:'Zauberwald',bg:['#2d7a4a','#1a4f33'],d:['🌲','🍄','🌳','🪵','🦔','🌿']},{n:'Teichland',bg:['#2f8fa8','#1d5f7a'],d:['🪷','🐸','🌾','🪨','💧','🦆']},{n:'Gipfelberg',bg:['#6a5fb8','#3d347a'],d:['🏔️','🪨','🌲','❄️','🦅','⛰️']}];
 function lMap(p){const L=L_(),LS_=lLessons(p),c=lookOf(S).char,face='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp';let h='',cur=null;
@@ -3944,8 +3967,39 @@ function lMap(p){const L=L_(),LS_=lLessons(p),c=lookOf(S).char,face='v3-char-'+(
       h+=`<button class="lm-node${r?' done':''}${me?' cur':''}" style="left:${x}%;top:${y}px" ${o?`data-lles="${si}.${li}"`:'disabled'} aria-label="Level ${si+1}-${li+1}: ${esc(sps.map(s=>s.de).join(', '))}">${me?`<img class="lm-me" src="${face}" alt="">`:''}<span class="lm-stone">${o?(si+1)+'-'+(li+1):'🔒'}</span><span class="lm-st">${r?'★'.repeat(r)+'<i>'+'★'.repeat(3-r)+'</i>':''}</span></button>`});
     const[x,y]=pts[N-1];h+=`<div class="lm-goal${dn?' done':''}" style="left:${x}%;top:${y}px"><span>${dn?'🏰':'🏯'}</span><small>${dn?'Krone geholt!':'Burg: Krone + 50 XP'}</small>${dn?'<i class="lm-flag">👑</i>':''}</div></section>`});
   return `<div class="lmap" style="--pc:${p.c}">${h}</div>`}
+// Grosse Abenteuerkarte (6.17): alle Welten hintereinander, von unten nach oben, Figur laeuft mit
+const LWORLDS=[{p:'B',st:[0,1],n:'Vogelwald'},{p:'snd',st:[0,1],n:'Singende Morgendämmerung'},{p:'I',st:[0,1],n:'Insektenwiese'},{p:'P',st:[0,1],n:'Pflanzengarten'},{p:'MA',st:[0,1],n:'Teich und Hecke'},
+ {p:'B',st:[2,3],n:'Herbstwald'},{p:'snd',st:[2,3],n:'Wintermorgen'},{p:'I',st:[2,3],n:'Spätsommer'},{p:'P',st:[2,3],n:'Pilzherbst'},{p:'MA',st:[2,3],n:'Sternennacht'}];
+function lWorldNodes(wi){const W=LWORLDS[wi],p=LPATHS.find(x=>x.id===W.p),LS_=lLessons(p),out=[];W.st.forEach(si=>LS_[si].forEach((sps,li)=>out.push({p,si,li,sps,key:lKey(p,si,li)})));return out}
+function lWorldDone(wi){const L=L_();return lWorldNodes(wi).every(n=>L.les[n.key])}
+function lWorldOpen(wi){return wi===0||lWorldDone(wi-1)}
+function lWorldOf(pid,si){return LWORLDS.findIndex(W=>W.p===pid&&W.st.includes(si))}
+function lCurNode(){for(let wi=0;wi<LWORLDS.length;wi++){if(!lWorldOpen(wi))return null;const N=lWorldNodes(wi),L=L_();const i=N.findIndex(n=>!L.les[n.key]);if(i>=0)return wi+'.'+i}return null}
+function lMap2(){const L=L_(),c=lookOf(S).char,face='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp',cur=lCurNode();let h='';
+  for(let wi=LWORLDS.length-1;wi>=0;wi--){const W=LWORLDS[wi],p=LPATHS.find(x=>x.id===W.p),N=lWorldNodes(wi),open=lWorldOpen(wi),done=lWorldDone(wi),step=104,H=Math.max(620,250+N.length*step);
+    // Punkte von unten nach oben; ganz oben die Burg
+    const pts=N.map((_,i)=>[50+24*Math.sin(i*1.15+wi*.7),H-120-i*step]);const castle=[50,70];
+    const all=[[pts[0][0],H+10],...pts,castle],d=all.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+    h+=`<section class="mw${open?'':' locked'}" id="mw${wi}" style="height:${H}px"><img class="mw-bg" src="map/w${wi+1}.webp" alt="" loading="lazy">
+     <svg class="mw-road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="mr1"/><path d="${d}" class="mr2"/></svg>
+     <div class="mw-sign"><b>Welt ${wi+1}</b><span>${p.e} ${esc(W.n)}</span><small>${esc(p.n)} · ${W.st.map(s=>LSTG[s].n).join(' + ')}${done?' · 👑':''}</small></div>
+     <div class="mw-castle${done?' done':''}" style="left:${castle[0]}%;top:${castle[1]}px" data-wcastle="${wi}"><img src="map/burg-${done?'offen':'zu'}.webp" alt="${done?'Burg mit Krone':'Burg, noch verschlossen'}"></div>`;
+    N.forEach((n,i)=>{const[x,y]=pts[i],r=L.les[n.key],o=open&&(i===0||L.les[N[i-1].key]),me=cur===wi+'.'+i;
+      h+=`<button class="mn${r?' done':''}${me?' cur':''}" id="mn-${wi}-${i}" style="left:${x}%;top:${y}px" ${o?`data-lles="${n.p.id}.${n.si}.${n.li}"`:'disabled'} aria-label="Level ${wi+1}-${i+1}: ${esc(n.sps.map(s=>s.de).join(', '))}"><span class="mn-st">${o||r?(wi+1)+'-'+(i+1):'🔒'}</span><span class="mn-stars">${r?'★'.repeat(r)+'<i>'+'★'.repeat(3-r)+'</i>':''}</span></button>`});
+    if(!open)h+=`<div class="mw-lock">🔒 Schaffe erst Welt ${wi}</div>`;
+    h+=`</section>`}
+  return `<div class="amap" id="amap">${h}<img class="am-me" id="amMe" src="${face}" alt="Du"></div>`}
+function lMapPos(id){const m=$('amap'),e=$(id);if(!m||!e)return null;const a=m.getBoundingClientRect(),b=e.getBoundingClientRect();return[b.left-a.left+b.width/2,b.top-a.top]}
+function lPlaceMe(walkFrom){const me=$('amMe'),cur=lCurNode();if(!me)return;const tid=cur?'mn-'+cur.replace('.','-'):null,to=tid?lMapPos(tid):null;if(!to){me.style.display='none';return}me.style.display='';
+  const set=p=>{me.style.left=p[0]+'px';me.style.top=(p[1]-54)+'px'};
+  const from=walkFrom&&lMapPos(walkFrom);
+  if(!from||walkFrom===tid||matchMedia('(prefers-reduced-motion:reduce)').matches){set(to);$(tid).scrollIntoView({block:'center'});return}
+  set(from);$(walkFrom).scrollIntoView({block:'center'});
+  const K=[],n=14;for(let k=0;k<=n;k++){const t=k/n;K.push({left:(from[0]+(to[0]-from[0])*t)+'px',top:(from[1]+(to[1]-from[1])*t-54-(k%2?10:0))+'px'})}
+  setTimeout(()=>{sfx('tick',3);const an=me.animate(K,{duration:1400,easing:'ease-in-out'});const sc=setInterval(()=>me.scrollIntoView({block:'center',behavior:'smooth'}),350);an.onfinish=()=>{clearInterval(sc);set(to);sfx('unlock')}},500)}
+
 // ----- Lektion -----
-function lStart(si,li,review){const p=LPATHS.find(x=>x.id===LP.path);let list,Q;
+function lStart(si,li,review,pid){const p=LPATHS.find(x=>x.id===(pid||LP.path))||LPATHS[0];let list,Q;
   if(review){const L=L_(),R=L.rev.slice(0,7);list=[];Q=R.map(r=>{const s=BY.get(r.sci),pp=LPATHS.find(x=>x.id===r.p)||p;return s?{...lQ(r.t,s,Math.min(r.si||0,3),lPool(pp)),rev:1}:null}).filter(Boolean)}
   else{list=lLessons(p)[si][li];Q=lBuild(p,si,list)}
   if(!Q.length)return;Q.forEach(q=>wantImg(q.sci));
@@ -3972,19 +4026,20 @@ function lFinish(){const R=LP.run,L=L_(),d=today();$('lrnFill').style.width='100
   const stars=R.bad===0?3:R.bad<=2?2:1;let xp=R.review?10:15+(stars===3?5:0),crown=false;
   if(!R.review){const k=lKey(R.p,R.si,R.li);L.les[k]=Math.max(L.les[k]||0,stars);
     R.list.forEach(s=>{if(!L.lc[s.sci]){L.lc[s.sci]=1;R.newC.push(s)}});
-    if(lStageDone(R.p,R.si)&&!L.crown[R.p.id+R.si]){L.crown[R.p.id+R.si]=1;xp+=50;crown=true}
+    {const wi=lWorldOf(R.p.id,R.si);if(wi>=0&&lWorldDone(wi)&&!L.crown['W'+wi]){L.crown['W'+wi]=1;xp+=50;crown=true}}
     if(lLessons(R.p).every((_,si)=>lStageDone(R.p,si)))L.crown[R.p.id]=1}
   const y=dstr(new Date(Date.now()-864e5));if(L.st.last!==d){L.st.n=L.st.last===y?L.st.n+1:1;L.st.last=d}
   L.day={[d]:(L.day[d]||0)+1};S.xp+=xp;save();renderTop();sfx(crown?'level':'medal');
-  $('lrnBody').innerHTML=`<div class="lrn-end"><div class="lrn-stars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}">★</span>`).join('')}</div><h2>${R.review?'Wiederholung geschafft!':crown?'Stufe geschafft! 👑':'Lektion geschafft!'}</h2>
+  $('lrnBody').innerHTML=`<div class="lrn-end"><div class="lrn-stars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}">★</span>`).join('')}</div><h2>${R.review?'Wiederholung geschafft!':crown?'Welt geschafft! 👑 Die nächste Welt ist offen!':'Lektion geschafft!'}</h2>
    <p class="lrn-xp">+${xp} XP · ${flame(L.st.n)} ${L.st.n} ${L.st.n===1?'Tag':'Tage'} in Folge</p>
    ${R.newC.length?`<h3>Neue Lernkarten</h3><div class="lrn-ig">${R.newC.map(s=>`<div class="lp-card new"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${S.finds[s.sci]?'✓ schon gefunden':'Finde mich draußen!'}</small></div>`).join('')}</div>`:''}
    ${crown?`<p class="note">Mit dem neuen Duell bekommst du dafür bald eine Aktionskarte!</p>`:''}</div>`;
   $('lrnFoot').innerHTML=`<button class="btn lrn-go" data-lx="1">Weiter</button>`;refreshAllPhotos($('lrnBody'))}
-function lClose(){sndStop();const o=$('lrn');o&&o.remove();document.body.classList.remove('enc-open');LP.run=null;learnRender()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-lpath],[data-lles],[data-lrev],[data-lx],[data-lgo],[data-lans],[data-lnext],[data-lplay]');if(!t)return;
+function lClose(){sndStop();if(LP.run&&LP.run.i<LP.run.Q.length)LP.walkFrom=null;const o=$('lrn');o&&o.remove();document.body.classList.remove('enc-open');LP.run=null;learnRender()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-wgo],[data-lpath],[data-lles],[data-lrev],[data-lx],[data-lgo],[data-lans],[data-lnext],[data-lplay]');if(!t)return;
+  if(t.dataset.wgo){const w=$('mw'+t.dataset.wgo);w&&w.scrollIntoView({block:'end',behavior:'smooth'});return}
   if(t.dataset.lpath){LP.path=t.dataset.lpath;learnRender();return}
-  if(t.dataset.lles){const[a,b]=t.dataset.lles.split('.').map(Number);lStart(a,b);return}
+  if(t.dataset.lles){const[pid,a,b]=t.dataset.lles.split('.');LP.walkFrom=lCurNode()?'mn-'+lCurNode().replace('.','-'):null;lStart(+a,+b,false,pid);return}
   if(t.dataset.lrev){lStart(0,0,true);return}
   if(t.dataset.lx){if(LP.run&&LP.run.i>0&&LP.run.i<LP.run.Q.length&&!confirm('Lektion wirklich abbrechen?'))return;lClose();return}
   if(t.dataset.lgo){lShow();return}
@@ -4106,6 +4161,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.17',d:'2026-12-19',t:'Der Forscherpfad ist jetzt eine große Abenteuerkarte mit 10 Welten: vom Vogelwald bis zur Sternennacht! Schaffe eine Welt, hol dir die Krone in der Burg und deine Figur läuft weiter in die nächste.'},
   {v:'6.16',d:'2026-12-19',t:'Neues Duell! Wähle deinen Starter: Tagpfauenauge, Grasfrosch oder Amsel. Er wächst mit deinen XP vom Ei bis zum fertigen Tier. Im Duell kämpfst du jetzt mit echten Attacken und deinen eigenen Funden, auch mit Pflanzen!'},
   {v:'6.14',d:'2026-12-19',t:'Neu: der Forscherpfad! Tippe unten auf „Leveln“, lerne Pflanzen, Insekten und Vögel kennen und sammle Lernkarten. Findest du die Art dann draußen, erwacht deine Karte!'},
   {v:'6.13',d:'2026-12-19',t:'Neue Duellfrage: Vogelstimmen! Hör genau hin und tippe auf den Vogel, der da singt oder ruft.'},
