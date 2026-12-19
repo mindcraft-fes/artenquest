@@ -257,7 +257,7 @@ const alive = p => p.team.some(t => t.hp > 0);
 const MONMAX = 10, lvOf = xp => Math.min(MONMAX, 1 + Math.floor(Math.sqrt(Math.max(0, xp) / 30)));
 const lvXP = lv => 30 * (lv - 1) * (lv - 1);
 function awardXP(s) {
-  s.gain = s.p.map((P, k) => P.bot ? [] : P.team.map(t => {
+  s.gain = s.p.map((P, k) => P.bot ? [] : P.team.filter(t => !t.starter).map(t => {
     const base = (t.ex || 0) + (t.on ? 8 : 0) + (s.winner === k && t.on ? 12 : 0);
     const g = Math.round(base * (s.bot ? 0.7 : 1)), x0 = t.xp0 || 0, x1 = x0 + g;
     return { sci: t.sci, de: t.de, g, xp: x1, lv0: lvOf(x0), lv: lvOf(x1), nxt: lvXP(lvOf(x1) + 1), cur: lvXP(lvOf(x1)) };
@@ -374,6 +374,122 @@ function resolveTurn(s) {
   const a0 = alive(s.p[0]), a1 = alive(s.p[1]);
   if (!a0 || !a1) finish(s, a0 ? 0 : a1 ? 1 : -1, 'besiegt');
   else if (s.turn > 40) { const hp = k => s.p[k].team.reduce((x, t) => x + t.hp / t.max, 0); finish(s, hp(0) > hp(1) ? 0 : hp(1) > hp(0) ? 1 : -1, 'Zeitlimit'); }
+}
+// ===== Duell 2 (ab App 6.16): keine Fragen, echte Attacken je Art, Starter, nur eigene Funde =====
+const MV = {"Turdus merula":[["Schnabelhieb",{"p":1}],["Laubwender",{"p":0.7,"heal":0.25}]],"Parus major":[["Meisenhieb",{"p":1}],["Raupenjagd",{"p":1.3,"vs":{"I":1.6}}]],"Cyanistes caeruleus":[["Kopf\u00fcber-Pick",{"p":1}],["Turnkunst",{"p":0.8,"jump":1}]],"Erithacus rubecula":[["Revierhieb",{"p":1}],["Revier-Gesang",{"fast":2,"slow":2}]],"Passer domesticus":[["Spatzenpick",{"p":1}],["Spatzenbande",{"k":3,"p":0.45}]],"Columba palumbus":[["Fl\u00fcgelklatscher",{"p":1}],["Klatschflug",{"p":0.6,"jump":1}]],"Corvus corone":[["Kr\u00e4henhieb",{"p":1}],["Schlaue Nuss",{"p":1.9,"miss":0.25}]],"Pica pica":[["Elsterhieb",{"p":1}],["Glitzerklau",{"p":0.9,"drain":0.6}]],"Fringilla coelebs":[["Finkenschlag",{"p":1}],["Pink-pink-Ruf",{"shell":1,"fast":2}]],"Troglodytes troglodytes":[["Winzlingshieb",{"p":1}],["Lauter Schmetterer",{"p":0.5,"blind":1}]],"Psittacula krameri":[["Krummschnabel",{"p":1}],["Kreischflug",{"p":1.2,"slow":2}]],"Dendrocopos major":[["Spechthieb",{"p":1}],["Trommelwirbel",{"k":4,"p":0.38}]],"Picus viridis":[["Schnabelhieb",{"p":1}],["Klebezunge",{"p":1.4,"sure":1,"vs":{"I":1.5}}]],"Buteo buteo":[["Krallengriff",{"p":1}],["Kreisender Sturzflug",{"p":1.9,"miss":0.2,"vs":{"M":1.5}}]],"Ardea cinerea":[["Speerschnabel",{"p":1.1}],["Lauerstellung",{"boost":2.2,"shell":1}]],"Apus apus":[["Luftschnapp",{"p":1,"vs":{"I":1.3}}],["Turboflug",{"p":1.1,"fast":3}]],"Falco tinnunculus":[["Krallengriff",{"p":1}],["R\u00fcttelflug-Sturz",{"p":1.8,"sure":1}]],"Strix aluco":[["Lautloser Angriff",{"p":1,"sure":1}],["Nachtjagd",{"p":1.3,"blind":1}]],"Alcedo atthis":[["Fischsto\u00df",{"p":1}],["Blauer Blitz",{"p":1.6,"sure":1,"fast":2}]],"Dryocopus martius":[["Mei\u00dfelschnabel",{"p":1.1}],["Baumh\u00f6hle",{"shell":2,"heal":0.15}]],"Falco peregrinus":[["Krallenschlag",{"p":1}],["Rekord-Sturzflug",{"p":2.2,"miss":0.2}]],"Ardea alba":[["Speerschnabel",{"p":1.1}],["Federpracht",{"p":0.6,"blind":1}]],"Alopochen aegyptiaca":[["Fl\u00fcgelbug-Schlag",{"p":1}],["Revierwut",{"p":1.5,"recoil":0.08}]],"Cygnus atratus":[["Fl\u00fcgelschlag",{"p":1}],["Schwanenwut",{"p":1.7,"recoil":0.1}]],"Prunella modularis":[["Pick",{"p":1}],["Heckenversteck",{"jump":2,"heal":0.15}]],"Coccinella septempunctata":[["Kieferbiss",{"p":1}],["Bitteres Blut",{"p":0.5,"poison":3}]],"Harmonia axyridis":[["L\u00e4usefresser",{"p":1}],["Schwarm-Invasion",{"k":3,"p":0.45}]],"Apis mellifera":[["Stachelstich",{"p":1}],["Schw\u00e4nzeltanz",{"heal":0.3}]],"Bombus terrestris":[["Brummsto\u00df",{"p":1}],["Pelzheizung",{"fast":3,"boost":1.5}]],"Pyrrhocoris apterus":[["Saugr\u00fcssel",{"p":0.9,"drain":0.4}],["Warnfarbe",{"slow":2,"shell":1}]],"Episyrphus balteatus":[["Schwirrflug",{"p":1}],["Wespen-Verkleidung",{"blind":1,"jump":1}]],"Aglais io":[["Fl\u00fcgelschlag",{"p":1}],["Augenflecken-Schreck",{"p":0.6,"blind":1}]],"Aglais urticae":[["Fl\u00fcgelschlag",{"p":1}],["Sonne tanken",{"heal":0.25,"fast":2}]],"Gonepteryx rhamni":[["Flattersto\u00df",{"p":1}],["Frostschutz",{"shell":2,"regen":[3,0.06]}]],"Chrysoperla carnea":[["Blattlausl\u00f6we",{"p":1,"vs":{"I":1.4}}],["Stinkdr\u00fcse",{"p":0.4,"blind":1}]],"Aeshna cyanea":[["Fangkorb",{"p":1.1,"vs":{"I":1.4}}],["Jagdflug",{"k":2,"p":0.8,"sure":1}]],"Macroglossum stellatarum":[["Schwirrflug",{"p":1}],["Kolibri-Turbo",{"fast":3,"jump":1}]],"Lucanus cervus":[["Geweihzange",{"p":1.2}],["Kraftwurf",{"p":2,"miss":0.25}]],"Typhaeus typhoeus":[["Hornsto\u00df",{"p":1.1}],["Mistkugel-Rammsto\u00df",{"p":1.6}]],"Erannis defoliaria":[["Flattersto\u00df",{"p":1}],["K\u00e4lteflug",{"p":0.6,"slow":2}]],"Operophtera brumata":[["Raupenbiss",{"p":1}],["Raupenheer",{"k":3,"p":0.4}]],"Phlogophora meticulosa":[["Flattersto\u00df",{"p":1}],["Welkes-Blatt-Tarnung",{"jump":2}]],"Corythucha ciliata":[["Saugstich",{"p":0.9,"drain":0.4}],["Massenbefall",{"k":3,"p":0.35}]],"Zoropsis spinimana":[["Klauenbiss",{"p":1}],["Lauerjagd",{"p":1.6,"sure":1}]],"Araneus diadematus":[["Giftbiss",{"p":1}],["Radnetz",{"p":0.5,"trap":0.8}]],"Porcellio scaber":[["Panzersto\u00df",{"p":1}],["Feuchtversteck",{"shell":2,"heal":0.1}]],"Argiope bruennichi":[["Giftbiss",{"p":1}],["Zickzack-Netz",{"p":0.4,"trap":0.9}]],"Pholcus phalangioides":[["Langbeinhieb",{"p":1}],["Zitter-Wirbel",{"jump":2}]],"Larinioides sclopetarius":[["Giftbiss",{"p":1}],["Laternen-Netz",{"p":0.6,"trap":0.7}]],"Philoscia muscorum":[["Panzersto\u00df",{"p":1}],["Flinker R\u00fcckzug",{"jump":1,"fast":2}]],"Bellis perennis":[["Bl\u00fctenwirbel",{"p":0.9}],["Z\u00e4higkeit",{"regen":[3,0.08],"shell":1}]],"Taraxacum officinale":[["Pustewind",{"p":1}],["Schirmchenflug",{"k":3,"p":0.4}]],"Urtica dioica":[["Brennhaar-Stich",{"p":1,"poison":1}],["Brennhaare",{"p":0.6,"poison":3}]],"Plantago lanceolata":[["Blattpeitsche",{"p":1}],["Heilsaft",{"heal":0.3,"clean":1}]],"Quercus robur":[["Eichelwurf",{"p":1.1}],["Eichenschild",{"shell":2,"heal":0.1}]],"Fagus sylvatica":[["Astschlag",{"p":1}],["Bucheckernhagel",{"k":3,"p":0.45}]],"Acer pseudoplatanus":[["Astschlag",{"p":1}],["Propellerflug",{"k":2,"p":0.6,"sure":1}]],"Hedera helix":[["Rankengriff",{"p":0.8,"slow":1}],["Umklammern",{"p":0.5,"trap":0.8}]],"Ficaria verna":[["Blattsto\u00df",{"p":1}],["Fr\u00fchlingsspross",{"regen":[3,0.1]}]],"Anemone nemorosa":[["Bl\u00fctensto\u00df",{"p":1}],["Giftsaft",{"p":0.4,"poison":3}]],"Cardamine pratensis":[["Bl\u00fctensto\u00df",{"p":1}],["Schaumversteck",{"jump":2,"heal":0.1}]],"Allium ursinum":[["Knoblauchduft",{"p":1}],["Duftwolke",{"p":0.5,"blind":1}]],"Arum maculatum":[["Blattsto\u00df",{"p":1}],["Fliegenfalle",{"p":0.5,"trap":1,"vs":{"I":1.5}}]],"Ophrys apifera":[["Bl\u00fctensto\u00df",{"p":1}],["Bienen-T\u00e4uschung",{"blind":1,"jump":1}]],"Viscum album":[["Klebbeere",{"p":1}],["Schmarotzer",{"p":0.9,"drain":0.7}]],"Trametes versicolor":[["Sporensto\u00df",{"p":1}],["Z\u00e4he Rinde",{"shell":2}]],"Amanita muscaria":[["Sporensto\u00df",{"p":1}],["Giftpilz",{"p":0.3,"poison":4}]],"Coprinus comatus":[["Sporensto\u00df",{"p":1}],["Tintenspritzer",{"p":0.6,"blind":1}]],"Auricularia auricula-judae":[["Glibberhieb",{"p":1}],["Wackelohr",{"jump":1,"heal":0.15}]],"Fuligo septica":[["Schleimfaden",{"p":0.7,"slow":2}],["Wandernder Schleim",{"p":0.5,"trap":0.7}]],"Flammulina velutipes":[["Sporensto\u00df",{"p":1}],["Frostfest",{"shell":2,"regen":[2,0.08]}]],"Coprinellus micaceus":[["Sporensto\u00df",{"p":1}],["Glitzerstaub",{"p":0.5,"blind":1}]],"Ganoderma adspersum":[["Holzf\u00e4ule-Sto\u00df",{"p":1.1}],["Sporenwolke",{"p":0.4,"poison":3}]],"Stereum hirsutum":[["Sporensto\u00df",{"p":1}],["Haarige Kruste",{"shell":2}]],"Xanthoria parietina":[["Sporensto\u00df",{"p":1}],["Doppelleben",{"heal":0.3}]],"Sciurus vulgaris":[["Nagezahn",{"p":1}],["Nussvorrat",{"heal":0.35}]],"Oryctolagus cuniculus":[["Hinterlauf-Tritt",{"p":1}],["Hakenschlag",{"jump":1,"fast":2}]],"Erinaceus europaeus":[["Stachelsto\u00df",{"p":1}],["Stachelkugel",{"p":0.4,"shell":2}]],"Talpa europaea":[["Grabkralle",{"p":1}],["Abtauchen",{"jump":2}]],"Vulpes vulpes":[["Fuchsbiss",{"p":1.2}],["M\u00e4usesprung",{"p":1.8,"miss":0.2}]],"Pipistrellus pipistrellus":[["Insektenschnapp",{"p":1,"vs":{"I":1.5}}],["Echoortung",{"p":1.4,"sure":1}]],"Myocastor coypus":[["Nagezahn",{"p":1}],["Abtauchen",{"jump":1,"heal":0.15}]],"Bufo bufo":[["Zungenschuss",{"p":1}],["Kr\u00f6tengift",{"p":0.4,"poison":3}]],"Rana temporaria":[["Zungenschuss",{"p":1}],["Froschsprung",{"p":0.9,"jump":1}]],"Ichthyosaura alpestris":[["Schnappbiss",{"p":1}],["Nachwachsen",{"regen":[3,0.1],"heal":0.1}]],"Lacerta agilis":[["Schnappbiss",{"p":1}],["Schwanz abwerfen",{"jump":2,"heal":0.1}]],"Lissotriton vulgaris":[["Schnappbiss",{"p":1}],["Nachwachsen",{"regen":[3,0.1]}]],"Cepaea nemoralis":[["Raspelzunge",{"p":1}],["Schneckenhaus",{"shell":2,"heal":0.1}]],"Helix pomatia":[["Raspelzunge",{"p":1}],["Kalkdeckel",{"shell":3}]],"Cornu aspersum":[["Raspelzunge",{"p":1}],["Schleimspur",{"p":0.5,"slow":2}]]}, MVG = {"B":[["Schnabelhieb",{"p":1}],["Sturzflug",{"p":1.8,"miss":0.25}]],"I":[["Kieferbiss",{"p":1}],["Schwarmangriff",{"k":3,"p":0.45}]],"S":[["Giftbiss",{"p":1}],["Netzfalle",{"p":0.6,"trap":0.6}]],"P":[["Rankenschlag",{"p":1}],["Photosynthese",{"heal":0.35}]],"F":[["Sporensto\u00df",{"p":1}],["Giftsporen",{"p":0.4,"poison":3}]],"M":[["Krallenhieb",{"p":1}],["Kraftakt",{"p":1.6,"recoil":0.1}]],"A":[["Zungenschuss",{"p":1}],["Froschsprung",{"p":0.9,"jump":1}]],"W":[["Raspelzunge",{"p":1}],["Schneckenhaus",{"shell":2,"heal":0.1}]]}, STARTERS = {"tagpfauenauge":{"sci":"Aglais io","g":"I","n":["Tagpfauenauge-Eier","Tagpfauenauge-Raupe","Tagpfauenauge-Puppe","Tagpfauenauge"],"m":[[["Kullern",{"p":0.8}],["Brennnessel-Schutz",{"shell":2,"heal":0.1}]],[["Blattfresser",{"p":1,"heal":0.08}],["Dornenkleid",{"p":0.7,"shell":1}]],[["Zucken",{"p":0.9}],["Verwandlung",{"heal":0.25,"boost":1.8}]],[["Fl\u00fcgelschlag",{"p":1.1}],["Augenflecken-Schreck",{"p":0.8,"blind":1}]]]},"grasfrosch":{"sci":"Rana temporaria","g":"A","n":["Froschlaich","Kaulquappe","Jungfrosch","Grasfrosch"],"m":[[["Glibbersto\u00df",{"p":0.8}],["Tausend Eier",{"regen":[3,0.09]}]],[["Raspelmund",{"p":1}],["Schwarmwirbel",{"k":3,"p":0.42}]],[["H\u00fcpfer",{"p":1}],["Abtauchen",{"jump":1,"heal":0.12}]],[["Zungenschuss",{"p":1.1,"vs":{"I":1.3}}],["Weiter Sprung",{"p":1.2,"jump":1}]]]},"amsel":{"sci":"Turdus merula","g":"B","n":["Amsel-Ei","Amsel-Nestling","Amsel-\u00c4stling","Amsel"],"m":[[["Wackeln",{"p":0.8}],["Nestw\u00e4rme",{"regen":[3,0.09]}]],[["Sperrschnabel",{"p":1}],["Bettelruf",{"heal":0.3}]],[["Picken",{"p":1}],["Ducken und Tarnen",{"jump":1,"heal":0.12}]],[["Schnabelhieb",{"p":1.1}],["Alarmruf",{"p":0.6,"slow":2,"fast":2}]]]}};
+const TURN_MOVE = 25000;
+const GROUPS2 = 'BISMAWPF';
+const moveSet = (sci, g) => (MV[sci] || MVG[g] || MVG.I).map((m, i) => ({ n: m[0], ...m[1], cd: i ? (m[1].cd || 3) : 0 }));
+function mDesc(m) {
+  const o = [];
+  if (m.p) o.push((m.k > 1 ? m.k + '\u00d7 ' : '') + (m.p * (m.k || 1) >= 1.6 ? 'starker Treffer' : m.p * (m.k || 1) < 0.75 ? 'leichter Treffer' : 'Treffer'));
+  if (m.vs) o.push('extra stark gegen ' + Object.keys(m.vs).map(g => ({ B: 'V\u00f6gel', I: 'Insekten', M: 'S\u00e4uger', S: 'Spinnen', P: 'Pflanzen', A: 'Amphibien', W: 'Schnecken', F: 'Pilze' })[g]).join(', '));
+  if (m.sure) o.push('trifft sicher'); if (m.miss) o.push('kann danebengehen');
+  if (m.poison) o.push('vergiftet'); if (m.trap) o.push('h\u00e4lt fest'); if (m.blind) o.push('Gegner verfehlt'); if (m.slow) o.push('bremst Gegner');
+  if (m.drain) o.push('saugt Kraft ab'); if (m.heal) o.push('heilt ' + Math.round(m.heal * 100) + ' %'); if (m.regen) o.push('heilt jede Runde');
+  if (m.shell) o.push('Schutz'); if (m.jump) o.push('weicht aus'); if (m.fast) o.push('wird schneller'); if (m.boost) o.push('n\u00e4chster Angriff st\u00e4rker');
+  if (m.recoil) o.push('kostet eigene LP'); if (m.clean) o.push('entfernt Gift');
+  return o.join(' \u00b7 ');
+}
+const starterLv = xp => Math.min(40, 1 + Math.floor(Math.sqrt(Math.max(0, +xp || 0) / 20)));
+const starterStage = lv => lv >= 30 ? 4 : lv >= 15 ? 3 : lv >= 5 ? 2 : 1;
+const CROWNG = { P: 'PF', I: 'ISW', B: 'B', MA: 'MA' };
+function mkMon(sci, de, g, r, n, lv, xp0, crown, k) {
+  const v = hashVar(sci), T = DT[g], bonus = n ? Math.min(0.2, 0.1 + 0.02 * (n - 1)) : 0, lm = (1 + 0.06 * (lv - 1)) * (crown ? 1.1 : 1) * (k || 1);
+  const max = Math.round((T.hp * v * (1 + bonus) + 12) * lm), atk = Math.round((T.atk * (2 - v) * (1 + bonus) + 3) * lm);
+  return { sci, de, g, r, n, bonus: Math.round(bonus * 100), lv, xp0, hp: max, max, atk, spd: T.spd + Math.round((v - 1) * 20) + Math.floor((lv - 1) / 3), cd: 0, st: {}, mv: moveSet(sci, g) };
+}
+function mkStarter(id, xp, crown) {
+  const S0 = STARTERS[id]; if (!S0) return null;
+  const lv = starterLv(xp), st = starterStage(lv), T = DT[S0.g], k = [0.85, 1, 1.12, 1.25][st - 1] * (1 + 0.01 * (lv - 1)) * (crown ? 1.1 : 1);
+  const max = Math.round((T.hp + 12) * k), atk = Math.round((T.atk + 3) * k);
+  return { sci: S0.sci, de: S0.n[st - 1], g: S0.g, r: 1, n: 0, bonus: 0, lv, xp0: 0, hp: max, max, atk, spd: T.spd + st, cd: 0, st: {}, starter: id, stg: st,
+    mv: S0.m[st - 1].map((m, i) => ({ n: m[0], ...m[1], cd: i ? 3 : 0 })) };
+}
+function effMult2(a, d) { return effMult(a, d) * (a === 'P' && (d === 'B' || d === 'M') ? 1.5 : 1); }
+function hit2(s, ai, power, opt = {}) {
+  const A = s.p[ai], D = s.p[1 - ai], a = A.team[A.act], d = D.team[D.act];
+  if (!a || !d || a.hp <= 0 || d.hp <= 0) return 0;
+  if (d.st.jump && !opt.sure) { const why = d.st.jump === 2 ? 'versteckt sich' : 'weicht geschickt aus'; delete d.st.jump; s.log.push({ t: 'dodge', w: ai, a: a.de, d: d.de, why }); return 0; }
+  const m = effMult2(a.g, d.g), crit = Math.random() < 0.08 ? 1.5 : 1, shell = d.st.shell ? 0.5 : 1, boost = a.st.boost || 1, vs = (opt.vs && opt.vs[d.g]) || 1;
+  if (a.st.boost) delete a.st.boost;
+  const dmg = Math.max(1, Math.round(a.atk * power * m * vs * crit * shell * boost * (0.85 + Math.random() * 0.15)));
+  d.hp = Math.max(0, d.hp - dmg); a.ex = (a.ex || 0) + 5 + (d.hp <= 0 ? 10 : 0); a.on = 1; d.on = 1;
+  s.log.push({ t: 'hit', w: ai, a: a.de, d: d.de, ag: a.g, dg: d.g, dmg, m: m * vs, crit: crit > 1, shell: shell < 1, hp: d.hp, max: d.max });
+  return dmg;
+}
+function doMove(s, ai, mi) {
+  const A = s.p[ai], a = A.team[A.act], D = s.p[1 - ai];
+  if (!a || a.hp <= 0) return;
+  if (a.st.trap) { delete a.st.trap; s.log.push({ t: 'trap', w: ai, a: a.de }); return; }
+  if (mi === 1 && a.cd > 0) mi = 0;
+  const m = (a.mv || moveSet(a.sci, a.g))[mi] || a.mv[0];
+  if (mi === 1) a.cd = m.cd || 3;
+  s.log.push({ t: mi ? 'spec' : 'move', w: ai, a: a.de, g: a.g, name: m.n });
+  if (a.st.blind && m.p) { delete a.st.blind; s.log.push({ t: 'blinded', w: ai, a: a.de }); }
+  else {
+    let dmg = 0, landed = !m.p;
+    if (m.p) {
+      if (m.miss && Math.random() < m.miss) s.log.push({ t: 'miss', w: ai, a: a.de });
+      else for (let k = 0; k < (m.k || 1); k++) { const x = hit2(s, ai, m.p, { sure: m.sure || k > 0, vs: m.vs }); dmg += x; if (x) landed = true; }
+    }
+    const d = D.team[D.act], heal = pct => { const h = Math.max(1, Math.round(a.max * pct)), o = a.hp; a.hp = Math.min(a.max, a.hp + h); return a.hp - o; };
+    if (landed && d && d.hp > 0) {
+      if (m.poison) { d.st.poison = Math.max(d.st.poison || 0, m.poison); s.log.push({ t: 'poisoned', w: ai, d: d.de }); }
+      if (m.trap && Math.random() < m.trap) { d.st.trap = 1; s.log.push({ t: 'trapped', w: ai, d: d.de }); }
+      if (m.slow) d.st.slow = m.slow;
+      if (m.blind) d.st.blind = 1;
+    }
+    if (m.drain && dmg) { const h = heal(Math.min(1, dmg * m.drain / a.max)); if (h) s.log.push({ t: 'heal', w: ai, a: a.de, h, hp: a.hp, max: a.max }); }
+    if (m.heal && a.hp > 0) { const h = heal(m.heal); if (h) s.log.push({ t: 'heal', w: ai, a: a.de, h, hp: a.hp, max: a.max }); }
+    if (m.clean) { delete a.st.poison; delete a.st.trap; }
+    if (m.shell) { a.st.shell = m.shell; s.log.push({ t: 'shell', w: ai, a: a.de, h: 0, hp: a.hp, max: a.max }); }
+    if (m.jump) a.st.jump = m.jump;
+    if (m.fast) a.st.fast = m.fast;
+    if (m.boost) a.st.boost = m.boost;
+    if (m.regen) { a.st.regen = m.regen[0]; a.st.regenV = m.regen[1]; }
+    if (m.recoil && dmg) { const r = Math.max(1, Math.round(a.max * m.recoil)); a.hp = Math.max(0, a.hp - r); s.log.push({ t: 'recoil', w: ai, a: a.de, dmg: r, hp: a.hp, max: a.max }); }
+  }
+}
+function startMove(s, now) { s.phase = 'move'; s.acts = [null, null]; s.deadline = now + TURN_MOVE; }
+function resolveMove(s, now) {
+  const acts = s.acts; s.log.push({ t: 'turn', n: s.turn });
+  for (const k of [0, 1]) { const a = acts[k]; if (a.t === 'swap') { const P = s.p[k], i = a.i; if (P.team[i] && P.team[i].hp > 0 && i !== P.act) { P.act = i; s.log.push({ t: 'swap', w: k, a: P.team[i].de }); } } }
+  for (const k of speedOrder(s)) { if (acts[k].t === 'card') { playCard(s, k, acts[k].i); for (const j of [0, 1]) autoSwap(s, j); } }
+  for (const k of speedOrder(s)) {
+    if (acts[k].t === 'atk') doMove(s, k, acts[k].m ? 1 : 0);
+    for (const j of [0, 1]) autoSwap(s, j);
+    if (!alive(s.p[0]) || !alive(s.p[1])) break;
+  }
+  for (const k of [0, 1]) {
+    const P = s.p[k];
+    for (const t of P.team) { if (t.cd > 0) t.cd--; }
+    const a = P.team[P.act];
+    if (a && a.hp > 0) {
+      if (a.st.poison) { const d = Math.max(1, Math.round(a.max * 0.08)); a.hp = Math.max(0, a.hp - d); a.st.poison--; if (!a.st.poison) delete a.st.poison; s.log.push({ t: 'poison', w: k, a: a.de, dmg: d, hp: a.hp, max: a.max }); }
+      if (a.g === 'P' && a.hp > 0 && a.hp < a.max) { const h = Math.max(1, Math.round(a.max * 0.04)); a.hp = Math.min(a.max, a.hp + h); s.log.push({ t: 'sun', w: k, a: a.de, h, hp: a.hp, max: a.max }); }
+      if (a.st.regen && a.hp > 0) { const h = Math.max(1, Math.round(a.max * a.st.regenV)); const o = a.hp; a.hp = Math.min(a.max, a.hp + h); if (a.hp > o) s.log.push({ t: 'regen', w: k, a: a.de, h: a.hp - o, hp: a.hp, max: a.max }); a.st.regen--; if (!a.st.regen) { delete a.st.regen; delete a.st.regenV; } }
+      if (a.st.shell) { a.st.shell--; if (!a.st.shell) delete a.st.shell; }
+      for (const x of ['fast', 'slow']) if (a.st[x]) { a.st[x]--; if (!a.st[x]) delete a.st[x]; }
+    }
+    autoSwap(s, k);
+  }
+  s.turn++; s.ev = (s.ev || 0) + 1;
+  const a0 = alive(s.p[0]), a1 = alive(s.p[1]);
+  if (!a0 || !a1) finish(s, a0 ? 0 : a1 ? 1 : -1, 'besiegt');
+  else if (s.turn > 40) { const hp = k => s.p[k].team.reduce((x, t) => x + t.hp / t.max, 0); finish(s, hp(0) > hp(1) ? 0 : hp(1) > hp(0) ? 1 : -1, 'Zeitlimit'); }
+  else startMove(s, now);
+}
+function botMove(s) {
+  const lv = s.bot, B = s.p[1], a = B.team[B.act], O = s.p[0], o = O.team[O.act];
+  if (lv >= 2 && a.hp < a.max * 0.3 && Math.random() < 0.5) {
+    const i = B.team.findIndex((t, k) => k !== B.act && t.hp > t.max * 0.5 && effMult2(o.g, t.g) <= 1);
+    if (i >= 0) return { t: 'swap', i };
+  }
+  const free = (B.cards || []).map((c, k) => ({ c, k })).filter(x => !x.c.used);
+  if (free.length && Math.random() < 0.15 * lv) { const x = free[0]; const heal = ['heal', 'nectar', 'regen'].includes(CARDS[x.c.sci].fx); if (!heal || a.hp < a.max * 0.6) return { t: 'card', i: x.k }; }
+  const sp = a.mv && a.mv[1], useSp = a.cd === 0 && sp && (!sp.p ? (sp.heal ? a.hp < a.max * 0.7 : Math.random() < 0.5) : Math.random() < [0.4, 0.55, 0.7][lv - 1]);
+  return { t: 'atk', m: useSp ? 1 : 0 };
 }
 let duelReady = false;
 async function ensureDuel(db) {
@@ -781,7 +897,24 @@ export default {
       let XPM = {};
       if (['/aq/duel/new', '/aq/duel/challenge', '/aq/duel/bot', '/aq/duel/join', '/aq/duel/mons'].includes(url.pathname)) { for (const r of ((await env.DB.prepare('SELECT sci, xp FROM mon_xp WHERE pid = ?').bind(b.pid).all()).results || [])) XPM[r.sci] = r.xp; }
       if (url.pathname === '/aq/duel/mons') return json({ mons: XPM });
+      const buildTeam2 = () => {
+        let d = {}; try { d = JSON.parse(prow.data || '{}'); } catch (e) {}
+        const own = d.finds || {}, crowns = (d.learn && d.learn.crown) || {};
+        const cg = g => Object.keys(CROWNG).some(k => crowns[k] && CROWNG[k].includes(g));
+        const sid = String(b.starter || ''); if (!STARTERS[sid] || d.starter !== sid) return null;
+        const st = mkStarter(sid, d.xp, cg(STARTERS[sid].g)), team = [st], seen = new Set([st.sci]);
+        const L = Array.isArray(b.team) ? b.team.slice(0, 2) : [];
+        for (const t of L) {
+          const sci = String(t && t.sci || '').slice(0, 80), q = QBY.get(sci), g = q ? q[2] : String(t && t.g || '');
+          if (!sci || seen.has(sci) || EXCLUDE.has(sci) || !own[sci] || g.length !== 1 || !GROUPS2.includes(g)) return null;
+          seen.add(sci);
+          const r = RARITY[sci] || Math.min(4, Math.max(1, +t.r || 1)), n = Math.min(5, Math.max(1, +(own[sci].n) || 1)), xp0 = XPM[sci] || 0;
+          team.push(mkMon(sci, String((q && q[0]) || t.de || sci).slice(0, 60), g, r, n, lvOf(xp0), xp0, cg(g)));
+        }
+        return team;
+      };
       const buildTeam = () => {
+        if (b.v2) return buildTeam2();
         let d = {}; try { d = JSON.parse(prow.data || '{}'); } catch (e) {}
         const own = d.finds || {}, extra = d.extra || {};
         if (!Array.isArray(b.team) || b.team.length !== 3) return null;
@@ -803,7 +936,9 @@ export default {
       const buildCards = () => {
         const L = Array.isArray(b.cards) ? b.cards.slice(0, 3) : [];
         const out = [];
-        for (const c of L) { const sci = String(c || ''); if (CARDS[sci] && !out.some(x => x.sci === sci)) out.push({ sci, de: CARDS[sci].de, used: 0 }); }
+        let d = {}; if (b.v2) { try { d = JSON.parse(prow.data || '{}'); } catch (e) {} }
+        const ok = sci => !b.v2 || (d.finds && d.finds[sci]) || (d.learn && d.learn.lc && d.learn.lc[sci]);
+        for (const c of L) { const sci = String(c || ''); if (CARDS[sci] && ok(sci) && !out.some(x => x.sci === sci)) out.push({ sci, de: CARDS[sci].de, used: 0 }); }
         return out;
       };
       const gad = (() => { const g = b.gad || {}, o = {}; for (const k of ['boden', 'schulter', 'flug']) o[k] = /^[a-z]{1,12}$/.test(String(g[k] || '')) ? String(g[k]) : 'none'; return o; })();
@@ -839,16 +974,16 @@ export default {
       const view = (s, v) => { const me = s.p.findIndex(p => p.pid === b.pid), strip = q => q ? { type: q.type, text: q.text, opts: q.opts, sci: q.sci, about: q.type === 'img' ? '' : q.about, sp: ['img', 'rfact', 'rhab'].includes(q.type) ? null : q.sp } : null;
         return { v, now: Date.now(), target: s.target ? 1 : 0, targetName: s.targetName || '', phase: s.phase || 'ask', q: s.q && me >= 0 ? strip(s.q[me]) : null,
           offers: s.offers && me >= 0 && s.offers[me] ? s.offers[me].map(q => ({ ...strip(q), about: q.about, sci: q.sci, sp: q.sp, from: q.from, sol: q.opts[q.ans] })) : null, code: s.code, status: s.status, turn: s.turn, deadline: s.deadline, you: s.p.findIndex(p => p.pid === b.pid), winner: s.winner, log: s.log.slice(-60), logBase: Math.max(0, s.log.length - 60), ev: s.ev || 0,
-        em: s.em || null, bot: s.bot || 0, gain: s.gain && me >= 0 ? s.gain[me] : null, p: s.p.map(p => ({ name: p.name, cls: p.cls, bot: p.bot || 0, char: p.char || 'wanderer', stage: p.stage || 1, tro: p.tro || 0, gad: p.gad || null, act: p.act, ready: s.phase === 'answer' ? s.ans && s.ans[s.p.indexOf(p)] !== null : !!(s.acts && s.acts[s.p.indexOf(p)]), cards: (p.cards || []).map(c => ({ sci: c.sci, de: c.de, used: c.used })), team: p.team.map(t => ({ sci: t.sci, de: t.de, g: t.g, r: t.r, n: t.n, bonus: t.bonus || 0, lv: t.lv || 1, hp: t.hp, max: t.max, atk: t.atk, spd: t.spd, cd: t.cd, st: t.st })) })) }; };
+        em: s.em || null, bot: s.bot || 0, gain: s.gain && me >= 0 ? s.gain[me] : null, p: s.p.map(p => ({ name: p.name, cls: p.cls, bot: p.bot || 0, char: p.char || 'wanderer', stage: p.stage || 1, tro: p.tro || 0, gad: p.gad || null, act: p.act, ready: s.phase === 'answer' ? s.ans && s.ans[s.p.indexOf(p)] !== null : !!(s.acts && s.acts[s.p.indexOf(p)]), cards: (p.cards || []).map(c => ({ sci: c.sci, de: c.de, used: c.used })), team: p.team.map(t => ({ sci: t.sci, de: t.de, g: t.g, r: t.r, n: t.n, bonus: t.bonus || 0, lv: t.lv || 1, hp: t.hp, max: t.max, atk: t.atk, spd: t.spd, cd: t.cd, st: t.st, mv: t.mv ? t.mv.map(m => ({ n: m.n, d: mDesc(m), cd: m.cd })) : null, starter: t.starter || null, stg: t.stg || 0 })) })), v2: s.v2 ? 1 : 0 }; };
 
       if ((url.pathname === '/aq/duel/new' || url.pathname === '/aq/duel/challenge') && req.method === 'POST') {
         const target = url.pathname === '/aq/duel/challenge' && /^[a-z0-9]{8,32}$/.test(String(b.target || '')) ? String(b.target) : null;
         if (url.pathname === '/aq/duel/challenge' && (!target || target === b.pid)) return json({ error: 'Ziel ung\u00fcltig' }, 400);
-        const team = buildTeam(); if (!team) return json({ error: 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
+        const team = buildTeam(); if (!team) return json({ error: b.v2 ? 'Team ung\u00fcltig: w\u00e4hle deinen Starter und bis zu 2 eigene Funde.' : 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
         await env.DB.prepare('DELETE FROM duel_live WHERE updated < ?').bind(now - 2 * 3600e3).run();
         for (let i = 0; i < 20; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
-          const s = { code, school: b.school, target, targetName: target ? String(b.targetName || '').slice(0, 40) : '', status: 'wait', turn: 0, acts: [null, null], deadline: 0, log: [], ev: 0, winner: null, seen: [now, 0],
+          const s = { code, v2: b.v2 ? 1 : 0, school: b.school, target, targetName: target ? String(b.targetName || '').slice(0, 40) : '', status: 'wait', turn: 0, acts: [null, null], deadline: 0, log: [], ev: 0, winner: null, seen: [now, 0],
             p: [{ ...me, team, cards: buildCards(), char: charId, gad, stage, tro: Math.max(0, Math.min(99999, +b.tro || 0)), act: 0 }] };
           try { await env.DB.prepare('INSERT INTO duel_live (code, school, data, v, updated, target) VALUES (?,?,?,0,?,?)').bind(code, b.school, JSON.stringify(s), now, target).run(); return json(view(s, 0)); } catch (e) { /* Code belegt */ }
         }
@@ -857,12 +992,13 @@ export default {
 
       // Training gegen einen Bot
       if (url.pathname === '/aq/duel/bot' && req.method === 'POST') {
-        const team = buildTeam(); if (!team) return json({ error: 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
+        const team = buildTeam(); if (!team) return json({ error: b.v2 ? 'Team ung\u00fcltig: w\u00e4hle deinen Starter und bis zu 2 eigene Funde.' : 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
         const lv = Math.min(3, Math.max(1, Math.round(+b.level || 1)));
         const pref = new Set(Array.isArray(b.pref) ? b.pref.slice(0, 80).map(String) : []);
-        let pool = QDATA.filter(q => ANIMALS.includes(q[2]) && !EXCLUDE.has(q[1])); const pp = pool.filter(q => pref.has(q[1]) && !team.some(t => t.sci === q[1])); if (pp.length >= 3 && Math.random() < 0.85) pool = pp;
+        let pool = QDATA.filter(q => (b.v2 ? GROUPS2 : ANIMALS).includes(q[2]) && !EXCLUDE.has(q[1])); const pp = pool.filter(q => pref.has(q[1]) && !team.some(t => t.sci === q[1])); if (pp.length >= 3 && Math.random() < 0.85) pool = pp;
         const bt = [], used = new Set(team.map(t => t.sci));
-        while (bt.length < 3 && pool.length) { const q = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; if (used.has(q[1])) continue;
+        while (bt.length < (b.v2 ? team.length : 3) && pool.length) { const q = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; if (used.has(q[1])) continue;
+          if (b.v2) { bt.push(mkMon(q[1], q[0], q[2], RARITY[q[1]] || 1, 0, [1, 3, 5][lv - 1], 0, false, [0.85, 1, 1.12][lv - 1])); continue; }
           const r = RARITY[q[1]] || 1, v = hashVar(q[1]), T = DT[q[2]], k = [0.85, 1, 1.12][lv - 1];
           const max = Math.round((T.hp * v + 12) * k), atk = Math.round((T.atk * (2 - v) + 3) * k);
           bt.push({ sci: q[1], de: q[0], g: q[2], r, n: 0, bonus: 0, lv: [1, 3, 5][lv - 1], hp: max, max, atk, spd: T.spd + Math.round((v - 1) * 20), cd: 0, st: {} }); }
@@ -871,10 +1007,10 @@ export default {
         const BN = ['Spatz-Bot', 'Fuchs-Bot', 'Uhu-Bot'], bch = ['wanderer', 'vogel', 'botanik', 'insekt', 'foto'];
         for (let i = 0; i < 20; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
-          const s = { code, school: b.school, bot: lv, status: 'fight', turn: 1, acts: [null, null], deadline: 0, log: [], ev: 0, winner: null, seen: [now, now],
+          const s = { code, v2: b.v2 ? 1 : 0, school: b.school, bot: lv, status: 'fight', turn: 1, acts: [null, null], deadline: 0, log: [], ev: 0, winner: null, seen: [now, now],
             p: [{ ...me, team, cards: buildCards(), char: charId, gad, stage, tro: Math.max(0, Math.min(99999, +b.tro || 0)), act: 0 },
                 { pid: 'bot', name: BN[lv - 1], cls: '', key: 'bot', bot: lv, team: bt, cards: bc, char: bch[Math.floor(Math.random() * bch.length)], stage: lv + 1, tro: [20, 120, 300][lv - 1], act: 0 }] };
-          s.log.push({ t: 'start', a: team[0].de, b: bt[0].de }); startAsk(s, now);
+          s.log.push({ t: 'start', a: team[0].de, b: bt[0].de }); (s.v2 ? startMove : startAsk)(s, now);
           try { await env.DB.prepare('INSERT INTO duel_live (code, school, data, v, updated, target) VALUES (?,?,?,0,?,?)').bind(code, b.school, JSON.stringify(s), now, null).run(); return json(view(s, 0)); } catch (e) { /* Code belegt */ }
         }
         return json({ error: 'Gerade sind zu viele Duelle offen.' }, 503);
@@ -889,9 +1025,10 @@ export default {
         if (url.pathname === '/aq/duel/join' && req.method === 'POST' && i < 0) {
           if (s.status !== 'wait' || s.p.length >= 2) return json({ error: s.status === 'declined' ? 'Diese Herausforderung wurde abgelehnt.' : 'Dieses Duell l\u00e4uft schon.' }, 409);
           if (s.target && s.target !== b.pid) return json({ error: 'Diese Herausforderung ist f\u00fcr jemand anderen.' }, 403);
-          const team = buildTeam(); if (!team) return json({ error: 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
+          if (!!s.v2 !== !!b.v2) return json({ error: 'Eine von euch beiden hat eine alte App-Version. Bitte beide die App neu laden.' }, 409);
+          const team = buildTeam(); if (!team) return json({ error: b.v2 ? 'Team ung\u00fcltig: w\u00e4hle deinen Starter und bis zu 2 eigene Funde.' : 'Team ung\u00fcltig: w\u00e4hle 3 verschiedene Tierarten.' }, 400);
           s.p.push({ ...me, team, cards: buildCards(), char: charId, gad, stage, tro: Math.max(0, Math.min(99999, +b.tro || 0)), act: 0 }); s.status = 'fight'; s.turn = 1; s.deadline = now + TURN_MS; s.seen[1] = now;
-          s.log.push({ t: 'start', a: s.p[0].team[0].de, b: team[0].de }); startAsk(s, now); changed = true; i = 1;
+          s.log.push({ t: 'start', a: s.p[0].team[0].de, b: team[0].de }); (s.v2 ? startMove : startAsk)(s, now); changed = true; i = 1;
         }
         if (url.pathname === '/aq/duel/decline' && req.method === 'POST' && i < 0) {
           if (s.status !== 'wait' || s.target !== b.pid) return json({ ok: true });
@@ -906,7 +1043,12 @@ export default {
         }
         if (url.pathname === '/aq/duel/act' && req.method === 'POST' && s.status === 'fight' && +b.turn === s.turn) {
           const a = b.act || {}, num = (x, d) => Number.isInteger(+x) ? +x : d;
-          if (s.phase === 'ask' && a.t === 'ask' && !s.acts[i]) {
+          if (s.phase === 'move' && !s.acts[i]) {
+            const P = s.p[i];
+            if (a.t === 'atk') { s.acts[i] = { t: 'atk', m: num(a.m, 0) === 1 ? 1 : 0 }; changed = true; }
+            else if (a.t === 'swap' && P.team[num(a.i, -1)] && P.team[num(a.i, -1)].hp > 0 && num(a.i, -1) !== P.act) { s.acts[i] = { t: 'swap', i: num(a.i, -1) }; changed = true; }
+            else if (a.t === 'card' && (P.cards || [])[num(a.i, -1)] && !P.cards[num(a.i, -1)].used) { s.acts[i] = { t: 'card', i: num(a.i, -1) }; changed = true; }
+          } else if (s.phase === 'ask' && a.t === 'ask' && !s.acts[i]) {
             const card = num(a.card, -1), C = s.p[i].cards || [];
             s.acts[i] = { pick: Math.min(2, Math.max(0, num(a.pick, 0))), card: C[card] && !C[card].used ? card : -1, swap: num(a.swap, -1) }; changed = true;
           } else if (s.phase === 'answer' && a.t === 'answer' && s.ans[i] === null) { s.ans[i] = Math.min(3, Math.max(-1, num(a.ans, -1))); changed = true; }
@@ -918,8 +1060,9 @@ export default {
         // Der Bot denkt kurz nach und handelt dann
         if (s.bot && s.status === 'fight') {
           s.seen[1] = now; const lv = s.bot, B = s.p[1];
-          const el = now - (s.deadline - (s.phase === 'answer' ? TURN_ANSWER : TURN_ASK));
-          if (s.phase === 'ask' && !s.acts[1] && el > 1800) {
+          const el = now - (s.deadline - (s.phase === 'answer' ? TURN_ANSWER : s.phase === 'move' ? TURN_MOVE : TURN_ASK));
+          if (s.phase === 'move' && !s.acts[1] && el > 1500) { s.acts[1] = botMove(s); changed = true; }
+          else if (s.phase === 'ask' && !s.acts[1] && el > 1800) {
             const a = B.team[B.act]; let card = -1;
             const free = (B.cards || []).map((c, k) => ({ c, k })).filter(x => !x.c.used);
             if (free.length && Math.random() < 0.25 * lv) { const x = free[0]; const heal = ['heal', 'nectar', 'regen'].includes(CARDS[x.c.sci].fx); if (!heal || a.hp < a.max * 0.6) card = x.k; }
@@ -934,11 +1077,13 @@ export default {
           const other = 1 - i;
           if (s.seen[other] && now - s.seen[other] > GONE_MS) { finish(s, i, 'Verbindung verloren'); changed = true; }
           else if (now > s.deadline) {
-            if (s.phase === 'ask') { for (const k of [0, 1]) if (!s.acts[k]) s.acts[k] = { pick: Math.floor(Math.random() * 3), card: -1, swap: -1, auto: 1 }; }
+            if (s.phase === 'move') { for (const k of [0, 1]) if (!s.acts[k]) s.acts[k] = { t: 'atk', m: 0, auto: 1 }; }
+            else if (s.phase === 'ask') { for (const k of [0, 1]) if (!s.acts[k]) s.acts[k] = { pick: Math.floor(Math.random() * 3), card: -1, swap: -1, auto: 1 }; }
             else for (const k of [0, 1]) if (s.ans[k] === null) s.ans[k] = -1;
             changed = true;
           }
         }
+        if (s.status === 'fight' && s.phase === 'move' && s.acts[0] && s.acts[1]) { resolveMove(s, now); changed = true; }
         if (s.status === 'fight' && s.phase === 'ask' && s.acts[0] && s.acts[1]) { resolveAsk(s, now); changed = true; }
         if (s.status === 'fight' && s.phase === 'answer' && s.ans[0] !== null && s.ans[1] !== null) { resolveAnswer(s, now); changed = true; }
         if (!changed) return json(view(s, L.v));
