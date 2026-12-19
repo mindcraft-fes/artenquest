@@ -2432,6 +2432,10 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .dui.hit .du-col .du-l{animation:duT2 .62s cubic-bezier(.3,1.4,.5,1) both,duShk .3s ease-in-out .62s 2}.dui.hit .du-col .du-r{animation:duB2 .62s cubic-bezier(.3,1.4,.5,1) both,duShk .3s ease-in-out .62s 2}
 .dui .du-bang{bottom:auto;top:50%}.dui .du-t{top:44%;z-index:3}
 @keyframes duT2{from{transform:translate(-60%,-90%) rotate(-10deg)}}@keyframes duB2{from{transform:translate(60%,90%) rotate(10deg)}}
+.du-col{width:min(90vw,440px,46vh);transform:translateY(-5vh)}
+.du-col .du-r{margin-top:0}
+.du-mid{position:relative;height:clamp(70px,11vh,110px);display:grid;place-items:center}
+.du-mid .du-t{position:relative;top:auto;margin:0}.du-mid .du-bang{top:50%;bottom:auto;margin-top:-15px}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2738,7 +2742,7 @@ function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').ma
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
 function profOpen(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
 function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui'))return;
-  document.body.insertAdjacentHTML('beforeend',`<div class="dui" id="dui" aria-hidden="true"><div class="du-rays"></div><div class="du-col"><img class="du-l" src="img/duell-oben.webp" alt=""><img class="du-r" src="img/duell-unten.webp" alt=""></div><div class="du-bang"></div><div class="du-t bst">DUELL!</div></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div class="dui" id="dui" aria-hidden="true"><div class="du-rays"></div><div class="du-col"><img class="du-l" src="img/duell-oben.webp" alt=""><div class="du-mid"><div class="du-bang"></div><div class="du-t bst">DUELL!</div></div><img class="du-r" src="img/duell-unten.webp" alt=""></div></div>`);
   const o=$('dui');const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),380)};o.onclick=end;
   sfx('swords');setTimeout(()=>{o.classList.add('hit');sfx('clang')},620);setTimeout(()=>sfx('atk','M'),760);setTimeout(end,2100)}
 function swordsOpenOld(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('swi'))return;
