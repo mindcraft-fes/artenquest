@@ -15,3 +15,9 @@
 4. Erst nach seinem OK `index.html` (und ggf. `worker/`) pushen.
 Bei jeder Veroeffentlichung fuer Schueler sichtbarer Neuerungen: oben in `APPNEWS` (index.html) einen kindgerechten Satz ergaenzen, er erscheint dann in den News.
 Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertskompatibel halten.
+
+## Blender-Videos (seit 6.21)
+- `vid/artendex-buch2.mp4` (ArtenDex-Buch, bookOpen), `vid/duell-intro.mp4` (swordsOpen), `vid/fx/*.mp4` (Effekte auf Schwarz, in der App per `mix-blend-mode:screen` ueber `fxVid()`): `evo`, `fund`, `level`, `atk-<Gruppe>` (M,B,I,S,A,W,P,F wie FXC).
+- Blender-Datei liegt bei Florin: ~/Movies/ArtenQuest/artendex_buch.blend (Szenen Scene=Buch, Duell, FX; Text-Datenbloecke fxlib/fxatk = Effekt-Baukasten).
+- Texturen fuer Blender in `tools/blender/` (Blender laedt sie per raw.githubusercontent).
+- Bei Video-Fehlern fallen bookOpenCss / swordsOpenCss als alte CSS-Animation ein.
