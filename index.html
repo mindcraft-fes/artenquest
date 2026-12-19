@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.16 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.12.2 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1598,7 +1598,6 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
 <nav class="nav" aria-label="Hauptmenü"><div class="in">
   <button data-v="radar" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12L19 6"/></svg>Radar</button>
   <button data-v="dex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>ArtenDex</button>
-  <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/><path d="M22 8v6"/></svg>Leveln</button>
   <button class="lensbtn" id="obsBtn" aria-label="Beobachten: Foto machen und Art erkennen lassen"></button>
   <button data-v="duel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L15 9M15 9l1.5-5 4-1-1 4-4.5 2M19 19L9 9M9 9L7.5 4l-4-1 1 4 4.5 2"/><path d="M5 19l-2 2M19 19l2 2"/></svg>Duell</button>
   <button data-v="news" class="nwbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>News<i class="nwdot hide" id="nwDot"></i><i class="nwcnt hide" id="nwCnt" aria-label="ungelesene News"></i></button>
@@ -1943,7 +1942,7 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 .rankbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 </style>
 <main id="v-duel" class="hide"><div class="wrap">
-  <div class="qhead"><h1>Duell</h1></div><section id="stBox"></section>
+  <div class="qhead"><h1>Duell</h1></div>
   <h2 class="dh" style="margin-top:8px">Gegen Bots</h2>
   <div class="bots"><button class="botb" data-bot="1" style="--bc:#3fc35a"><span>🐦</span><b>Spatz-Bot</b><small>Leicht</small></button><button class="botb" data-bot="2" style="--bc:#ff9d2e"><span>🦊</span><b>Fuchs-Bot</b><small>Mittel</small></button><button class="botb" data-bot="3" style="--bc:#b14ef0"><span>🦉</span><b>Uhu-Bot</b><small>Schwer</small></button></div>
   <h2 class="dh">Gegen Spieler:innen</h2><div class="online" id="onlineList"></div><p class="note" id="onlineNote">Lade …</p>
@@ -1993,7 +1992,6 @@ details.panel summary{cursor:pointer;font-family:"Baloo 2";font-size:22px;font-w
 code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:600px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer{grid-template-columns:1fr;justify-items:start}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
 </style>
-<main id="v-learn" class="hide"><div class="wrap lpage" id="lrnPage"></div></main>
 <main id="v-news" class="hide"><div class="wrap nwpage">
   <div class="nw-hero"><span class="nw-tag">LIVE</span><h1>ArtenQuest News</h1><p id="nwSub">Was diese Woche an unserer Schule los ist</p></div>
   <section class="news" id="newsCard" aria-label="ArtenQuest News"><p class="note">News werden geladen …</p></section>
@@ -2179,134 +2177,6 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .lslvl{height:8px;border-radius:6px;background:#0006;overflow:hidden;margin:8px 0 4px}.lslvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dff9a,#ffcf33,#ff3d6e);transition:width .08s}
 .lslive{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:34px;margin:6px 0}.lsch{background:#7dff9a22;border:1px solid #7dff9a66;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;animation:ibIn .3s}.lsch.u{background:#ffb02022;border-color:#ffb02066}.lsch.none{opacity:.6;font-weight:600;border-style:dashed}
 .lsfoot{display:flex;align-items:center;justify-content:center;gap:16px}.lsfoot .lsring{margin:4px 0}.lsfoot .btn{min-width:120px}
-
-.lsdiag{font:12px/1.4 ui-monospace,monospace;color:var(--mute);background:#0004;border-radius:10px;padding:6px 8px;margin:8px 0;text-align:left;word-break:break-word}
-
-/* 6.13: Vogelstimmen-Frage */
-.qs-snd{display:grid!important;place-items:center;align-content:center;gap:8px;background:radial-gradient(circle at 50% 40%,#1f6f8b,#0b2633)!important}
-.sndplay{width:76px;height:76px;border-radius:50%;background:var(--gold);color:#2a1a00;font-size:32px;box-shadow:0 5px 0 #0007,0 0 0 0 #ffcf3366;display:grid;place-items:center}
-.qs-snd.play .sndplay{animation:lsR 1s ease-out infinite}.sp-i{transform:translateX(3px)}.qs-snd.play .sp-i{transform:none}
-.qs-snd.play .sp-i::after{content:""}.sndwave{display:flex;gap:3px;align-items:center;height:26px}.sndwave i{width:4px;height:6px;border-radius:2px;background:#4fd1ff;opacity:.6}
-.qs-snd.play .sndwave i{animation:sndW .9s ease-in-out infinite}.sndwave i:nth-child(3n){animation-delay:.15s}.sndwave i:nth-child(3n+1){animation-delay:.3s}.sndwave i:nth-child(4n){animation-delay:.45s}
-@keyframes sndW{50%{height:24px;opacity:1}}.sndst{color:#cfeaf5;font-weight:700;font-size:12px}.sndst.fb{position:absolute;bottom:6px;left:0;right:0;text-align:center;z-index:2;text-shadow:0 1px 3px #000}
-
-/* 6.14: Forscherpfad */
-.nav .in{grid-template-columns:1fr 1fr 1fr 64px 1fr 1fr!important}
-.nav button[data-v]{font-size:11px!important}
-.nav button[data-v=learn]{--tc:#2fb36b}
-.lpage{padding-block:12px 120px;max-width:640px}
-.lp-hero{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:4px 0 10px}
-.lp-hero h1{margin:0;font-size:clamp(26px,7vw,34px)}.lp-hero p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:14px}
-.lp-stats{display:flex;gap:10px;flex:none}
-.lp-goal,.lp-fl{display:grid;justify-items:center;gap:0;min-width:58px}
-.lp-goal{width:58px;height:58px;border-radius:50%;place-content:center;background:radial-gradient(circle,var(--card,#1c1f55) 0 60%,transparent 61%),conic-gradient(#2fb36b calc(var(--p)*1%),#ffffff22 0)}
-.lp-goal b,.lp-fl b{font-size:16px;line-height:1}.lp-goal small,.lp-fl small{font-size:10px;color:var(--mute);font-weight:800}
-.lp-fl .flame{width:26px;height:26px}
-.lp-rev{width:100%;min-height:46px;margin:0 0 10px;border-radius:14px;border:2px solid #ffcf3355;background:#ffcf3318;color:#fff;font:800 15px Nunito,system-ui;display:flex;align-items:center;justify-content:center;gap:8px}
-.lp-rev b{background:#ff3d6e;border-radius:10px;padding:1px 8px;font-size:13px}
-.lp-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
-.lp-tabs button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:21px;border:2px solid #ffffff22;background:#ffffff10;color:#fff;font:800 13.5px Nunito,system-ui;white-space:nowrap}
-.lp-tabs button span{font-size:18px}
-.lp-tabs button[aria-pressed=true]{background:var(--pc);border-color:transparent;color:#10140f;box-shadow:0 3px 0 #0006}
-.lp-lock{margin:12px 0;padding:16px;border-radius:16px;background:#ffffff10;text-align:center;font-weight:800}
-.lp-path{display:grid;gap:14px;margin-top:6px}
-.lp-st{border-radius:20px;padding:12px 12px 16px;background:linear-gradient(180deg,#ffffff12,#ffffff06);border:2px solid #ffffff14}
-.lp-st.locked{opacity:.55}
-.lp-sth{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lp-sth b{font-size:18px}.lp-sth small{margin-left:auto;color:var(--mute);font-weight:800;font-size:12.5px}
-.lp-med{font-size:24px}
-.lp-nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px}
-.lp-node{display:grid;justify-items:center;gap:5px;background:none;border:0;color:#fff;padding:0;cursor:pointer;transform:translateY(calc(sin(var(--i)*1.3rad)*6px))}
-.lp-ni{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#ffffff1c;border:3px solid #ffffff30;box-shadow:0 5px 0 #0006}
-.lp-node.done .lp-ni{background:var(--pc);border-color:#ffffff66;color:#ffef9a;font-size:15px;letter-spacing:-1px;text-shadow:0 1px 0 #0008}
-.lp-node.next .lp-ni{background:var(--gold,#ffcf33);border-color:#fff;animation:lpPulse 1.6s ease-in-out infinite}
-.lp-node:disabled{cursor:default}.lp-node:disabled .lp-ni{font-size:18px}
-.lp-node small{font-size:11px;font-weight:800;color:#d6d8ff;text-align:center;line-height:1.15;max-width:96px}
-@keyframes lpPulse{50%{transform:scale(1.08);box-shadow:0 5px 0 #0006,0 0 0 8px #ffcf3333}}
-.lp-cards{margin-top:20px}.lp-cards h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}.lp-cards h2 small{color:var(--mute);font-size:14px}
-.lp-cgrid,.lrn-ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
-.lp-card{display:grid;justify-items:center;gap:4px;padding:8px 6px;border-radius:14px;background:#f3ead2;color:#3a2e12;border:2px dashed #8a7342;text-align:center}
-.lp-card b{font-size:12.5px;line-height:1.1}.lp-card small{font-size:10.5px;font-weight:800;color:#7a6532}
-.lp-cimg,.lrn-ii{width:72px;height:72px;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative;color:#8a7342}
-.lp-cimg svg,.lrn-ii svg{width:44px;height:44px}
-.lp-cimg img,.lrn-ii img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lp-card:not(.found) .lp-cimg img{filter:grayscale(1) sepia(.55) contrast(1.15) brightness(1.05)}
-.lp-card.found{background:linear-gradient(160deg,#2fb36b,#1f7d4a);color:#fff;border:2px solid #ffffff55}.lp-card.found small{color:#d9ffe6}
-.lp-card.new{animation:lpPop .5s ease-out both}
-@keyframes lpPop{from{transform:scale(.6);opacity:0}}
-.lrn{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#1b1f5a,#10123a);display:grid;grid-template-rows:auto 1fr auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
-.lrn-top{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
-.lrn-x{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:18px}
-.lrn-bar{flex:1;height:14px;border-radius:7px;background:#ffffff1c;overflow:hidden}.lrn-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fb36b,#7fe08a);border-radius:7px;transition:width .35s}
-.lrn-body{overflow:auto;display:grid;align-content:center;max-width:560px;width:100%;margin:0 auto;padding:10px 0}
-.lrn-q .qs{max-width:520px;margin:0 auto}
-.lrn-q .qs-a button.lok{background:#2fb36b!important;color:#fff!important}.lrn-q .qs-a button.lbad{background:#ff5470!important;color:#fff!important}
-.lrn-q .qs-a button:disabled{cursor:default;opacity:1}
-.lrn-q .qs-a button:disabled:not(.lok):not(.lbad){opacity:.55}
-.lp-cgrid>.note{grid-column:1/-1}
-.lrn-rv{display:block;text-align:center;font-weight:800;color:#ffcf33;margin-bottom:6px}
-.lrn-intro,.lrn-end{text-align:center}.lrn-intro h2,.lrn-end h2{margin:4px 0}
-.lrn-ic{display:grid;justify-items:center;gap:4px;padding:8px;border-radius:14px;background:#ffffff12}
-.lrn-ic b{font-size:14px}.lrn-ic small{font-size:11.5px;color:#d6d8ff;line-height:1.2}
-.lrn-ii{width:96px;height:96px;color:#c9cbf0}
-.lrn-ip{min-height:36px;padding:0 12px;border-radius:18px;border:0;background:#4fd1ff;color:#10123a;font:800 13px Nunito,system-ui}
-.lrn-foot{max-width:560px;width:100%;margin:0 auto;min-height:20px}
-.lrn-go{width:100%;min-height:52px;font-size:17px}
-.lrn-fb{display:grid;gap:6px;padding:12px 14px;border-radius:16px;animation:lpPop .25s ease-out both}
-.lrn-fb.ok{background:#2fb36b33;border:2px solid #2fb36b}.lrn-fb.bad{background:#ff547033;border:2px solid #ff5470}
-.lrn-fb b{font-size:17px}.lrn-fb small{font-size:13px;color:#e6e7ff;line-height:1.3}
-.lrn-fb .btn{min-height:48px}
-.lrn-stars{font-size:52px;letter-spacing:4px;color:#ffffff30}.lrn-stars .on{color:#ffcf33;text-shadow:0 3px 0 #a06a00}
-.lrn-xp{font-weight:800;display:flex;justify-content:center;align-items:center;gap:6px}.lrn-xp .flame{width:22px;height:22px}
-.lrn-end h3{margin:16px 0 0}
-/* 6.15: Lernpfad als Level-Karte */
-.lmap{display:grid;gap:0;margin-top:8px;border-radius:22px;overflow:hidden;border:3px solid #ffffff22;box-shadow:0 6px 0 #0005}
-.lm-world{position:relative;background:radial-gradient(120% 60% at 50% 0,#ffffff22,transparent 60%),linear-gradient(180deg,var(--b1),var(--b2));overflow:hidden}
-.lm-world+.lm-world{border-top:4px dashed #ffffff55}
-.lm-world.locked{filter:grayscale(.75) brightness(.65)}
-.lm-sign{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;display:grid;justify-items:center;padding:6px 16px 7px;border-radius:12px;background:#8a5a2b;border:3px solid #5a3712;box-shadow:0 4px 0 #3a230b;color:#fff8e6;white-space:nowrap;text-align:center}
-.lm-sign::after{content:'';position:absolute;left:50%;bottom:-14px;width:8px;height:12px;margin-left:-4px;background:#5a3712}
-.lm-sign span{position:absolute;left:-14px;top:-10px;font-size:24px}.lm-sign b{font-size:15px}.lm-sign small{font-size:11px;font-weight:800;opacity:.9}
-.lm-dec{position:absolute;z-index:1;filter:drop-shadow(0 3px 0 #0003);pointer-events:none}
-.lm-road{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.lm-r1{fill:none;stroke:#7a5a2e;stroke-width:26;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.lm-r2{fill:none;stroke:#e9cf8f;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 14;vector-effect:non-scaling-stroke}
-.lm-node,.lm-goal{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;background:none;border:0;padding:0;color:#fff}
-.lm-stone{width:58px;height:50px;border-radius:14px;display:grid;place-items:center;font:900 18px Nunito,system-ui;background:linear-gradient(180deg,#fff3b0,#ffcf33);color:#5a3a00;border:3px solid #a06a00;box-shadow:0 6px 0 #6b4700,inset 0 -5px 0 #e0a800}
-.lm-node:disabled .lm-stone{background:linear-gradient(180deg,#c9c9d6,#8f90a6);border-color:#5d5e75;box-shadow:0 6px 0 #3d3e52;color:#3d3e52;font-size:16px}
-.lm-node.done .lm-stone{background:linear-gradient(180deg,#8cf0a0,#2fb36b);border-color:#16703f;box-shadow:0 6px 0 #0d4a29,inset 0 -5px 0 #24924f;color:#fff}
-.lm-node.cur .lm-stone{animation:lmBob 1.2s ease-in-out infinite;box-shadow:0 6px 0 #6b4700,0 0 0 6px #ffffff55,0 0 24px #fff8}
-.lm-st{margin-top:8px;font-size:14px;color:#ffe14d;text-shadow:0 2px 0 #0007;letter-spacing:-1px;min-height:14px}.lm-st i{font-style:normal;color:#ffffff55}
-.lm-me{position:absolute;top:-52px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#fff;box-shadow:0 4px 0 #0005;animation:lmHop .9s ease-in-out infinite;z-index:3}
-.lm-goal span{font-size:46px;filter:drop-shadow(0 4px 0 #0005)}.lm-goal small{font-size:11px;font-weight:900;background:#0006;border-radius:8px;padding:1px 7px;margin-top:-4px}
-.lm-goal.done span{animation:lmBob 2s ease-in-out infinite}.lm-flag{position:absolute;top:-16px;font-style:normal;font-size:22px}
-@keyframes lmBob{50%{transform:translateY(-5px)}}
-@keyframes lmHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-10px)}}
-/* 6.16: Starter und Attacken */
-.stch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.stc{display:grid;justify-items:center;gap:4px;padding:12px 8px;border-radius:18px;border:2px solid #ffffff2a;background:linear-gradient(180deg,#2d3180,#1c1f55);color:#fff;text-align:center}
-.stc:hover,.stc:focus-visible{border-color:var(--gold,#ffcf33)}
-.stimgs{display:flex;align-items:center;gap:2px}.stimgs img{width:64px;height:64px;object-fit:contain}.stimgs img+i+img{width:92px;height:92px}.stimgs i{font-style:normal;color:#ffcf33;font-weight:900}
-.stc b{font-size:16px}.stc small{font-size:12px;color:#c9cbf0;line-height:1.25}
-#stBox{margin:6px 0 12px}
-.stnone{width:100%;display:grid;justify-items:center;gap:2px;padding:14px;border-radius:18px;border:2px dashed #ffcf33aa;background:#ffcf3314;color:#fff}.stnone span{font-size:34px}.stnone small{color:#c9cbf0}
-.stin{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,#2d3180,#1c1f55);border:2px solid #ffffff1a}
-.stin>img{width:96px;height:96px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 0 #0006)}
-.stin>div{display:grid;gap:3px;min-width:0;flex:1}.stin small{color:#c9cbf0;font-size:12px;font-weight:700}.stin b{font-size:17px}
-.stbar{height:9px;border-radius:5px;background:#ffffff1c;overflow:hidden}.stbar i{display:block;height:100%;background:linear-gradient(90deg,#2fb36b,#ffcf33)}
-.ststeps{display:flex;gap:4px}.ststeps img{width:30px;height:30px;object-fit:contain;opacity:.3;filter:grayscale(1)}.ststeps img.on{opacity:1;filter:none}
-.mon.stfig img.dfig{object-fit:contain}.mon.op.stfig img.dfig{transform:scaleX(-1)}
-.mvgrid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mvb{display:grid;align-content:start;gap:3px;text-align:left;min-height:74px;padding:9px 11px;border-radius:14px;border:2px solid #1a1300;background:#fffdf4;color:#1a1300;box-shadow:0 4px 0 #1a1300;font:800 15px/1.15 Nunito,system-ui;cursor:pointer}
-.mvb small{font-size:11.5px;font-weight:700;color:#5a4d2a;line-height:1.2}
-.mvb.sp{background:linear-gradient(160deg,#fff3b0,#ffcf33)}.mvb em{font-style:normal;font-size:11px;font-weight:900;color:#a05a00}
-.mvb:disabled{opacity:.5;cursor:default}.mvb:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #1a1300}
-.mvrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.mvs{min-height:42px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff14;color:#fff;font:800 14px Nunito,system-ui}.mvs:disabled{opacity:.4}
-.mvlist{grid-column:1/-1;display:grid;gap:6px}
-.mvlist button[data-dswap],.mvlist button[data-dcard]{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:6px 10px;border-radius:12px;border:2px solid #ffffff2a;background:#ffffff12;color:#fff;font:800 14px Nunito,system-ui}
-.mvlist button:disabled{opacity:.45}.mvlist small{display:block;font-size:11.5px;color:#c9cbf0}
-.mvi{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tc,#555);color:#fff;flex:none;position:relative}.mvi svg{width:24px;height:24px}.mvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mvback{min-height:42px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font:800 14px Nunito,system-ui}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2863,22 +2733,22 @@ function showInvite(){if(DUEL||$('invBar')||!INV.length)return;const x=INV[0];in
   setTimeout(()=>{const b=$('invBar');b&&b.remove()},110000)}
 
 function duelHelp(){open(`<h2>Wer frisst wen?</h2><p class="note">Im Duell zählt das echte Nahrungsnetz: Greift ein Räuber seine Beute an, wirkt das doppelt. Andersherum nur halb.</p><div class="web">${Object.keys(EATS).map(g=>`<div class="t${g}"><b><span class="pill t${g}">${SH[g]}</span></b><span>${EATS[g].length?(g==='F'?'zersetzen ':'fressen ')+EATS[g].map(x=>SH[x]).join(', '):'werden gefressen, heilen sich aber jede Runde durch Photosynthese'}</span></div>`).join('')}</div><h3 class="pdh">Spezial-Fähigkeiten</h3><div class="web">${Object.keys(DT).map(g=>`<div><b>${DT[g].spec}</b><span>${SH[g]}: ${DT[g].sd}</span></div>`).join('')}</div>`)}
-function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo){welcome();setTimeout(()=>toast('Leg zuerst deinen eigenen Forscher an, dann kannst du duellieren!'),300);return}if(!CFG.PROXY){toast('Duelle gibt es in der Live-Version.');return}if(!STARTER[S.starter]){starterChoose(()=>duelPick(join,opt));return}
-  const SI=starterInfo(),seen=new Set([SI.sci]),ani=allSp().filter(s=>S.finds[s.sci]).filter(s=>!EXCLUDE.has(s.sci)&&!seen.has(s.sci)&&seen.add(s.sci));
+function duelPick(join,opt){opt=opt||{};loadMons();window._pickOpt=opt;if(demo){welcome();setTimeout(()=>toast('Leg zuerst deinen eigenen Forscher an, dann kannst du duellieren!'),300);return}if(!CFG.PROXY){toast('Duelle gibt es in der Live-Version.');return}
+  const seen=new Set(),ani=allSp().filter(s=>!'PF'.includes(s.g)).concat(Object.keys(S.finds).filter(k=>!BY.get(k)&&S.extra&&S.extra[k]&&!'PF'.includes(S.extra[k].g||'I')).map(k=>({sci:k,de:S.extra[k].de||k,g:S.extra[k].g||'I',r:S.extra[k].r||1,no:999}))).filter(s=>!EXCLUDE.has(s.sci)&&!seen.has(s.sci)&&seen.add(s.sci));
   ani.sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
-  const cards=allSp().filter(s=>CARDINFO[s.sci]&&(S.finds[s.sci]||(S.learn&&S.learn.lc&&S.learn.lc[s.sci]))).sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
+  const cards=allSp().filter(s=>CARDINFO[s.sci]).sort((a,b)=>(!!S.finds[b.sci]-!!S.finds[a.sci])||(a.no-b.no));
   ani.forEach(s=>wantImg(s.sci));cards.forEach(s=>wantImg(s.sci));window._pick=[];window._cards=[];window._pickJoin=join;window._mine=ani;window._cardList=cards;window._ptab='team';
   open(`<h2>${opt.bot?'Training gegen '+esc(opt.name):opt.target?'Herausforderung an '+esc(opt.name):opt.code?'Herausforderung von '+esc(opt.name):join?'Duell beitreten':'Duell erstellen'}</h2>${join&&!opt.code?'<input class="codein" id="duelCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4-stelliger Duell-Code">':''}
-   <div class="stin pkst"><img src="${stImg(SI.id,SI.g)}" alt=""><div><small>Immer dabei: dein Starter</small><b>${esc(SI.name)} <span class="mlv">Lv ${SI.lv}</span></b><small>Wähle dazu bis zu 2 Arten, die du selbst gefunden hast.</small></div></div><div class="pktabs" role="tablist"><button data-ptab="team" aria-pressed="true">🐾 Deine Funde <b id="ptN">0/2</b></button><button data-ptab="cards" aria-pressed="false">🌿 Naturkarten <b id="pcN">0/3</b></button></div>
-   <div id="ptTeam">${ani.length?'':'<p class="note">Du hast noch keine Arten gefunden. Fotografiere Tiere oder Pflanzen, dann kannst du sie ins Team holen. Kämpfen kannst du schon jetzt mit deinem Starter!</p>'}<input id="pickQ" class="pickq" type="search" placeholder="🔍 Fund suchen" aria-label="Fund suchen"><div class="pick pk2" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}${own?`<em class="pbon">+${st.bonus} %</em>`:''}</span><b class="pn">${esc(s.de)}</b><span class="pst"><span>⭐${st.lv}</span><span>❤${st.max}</span><span>⚔${st.atk}</span></span></button>`}).join('')}</div></div>
-   <div id="ptCards" class="hide">${cards.length?'':'<p class="note">Naturkarten bekommst du, wenn du Pflanzen und Pilze findest oder im Forscherpfad lernst.</p>'}<div class="pick pk2 cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}<em class="pfx">${fxIcon(s.sci)}</em></span><b class="pn">${esc(s.de)}</b><small class="pfxt">${esc(CARDINFO[s.sci][0].split(':')[0])}</small></button>`).join('')}</div></div>
+   <div class="pktabs" role="tablist"><button data-ptab="team" aria-pressed="true">🐾 Tiere <b id="ptN">0/3</b></button><button data-ptab="cards" aria-pressed="false">🌿 Pflanzen <b id="pcN">0/3</b></button></div>
+   <div id="ptTeam"><input id="pickQ" class="pickq" type="search" placeholder="🔍 Tier suchen" aria-label="Tier suchen"><div class="pick pk2" id="pick">${ani.map((s,i)=>{const st=dStats(s),own=!!S.finds[s.sci];return `<button class="pk t${s.g}${own?' own':''}" data-pick="${i}" data-q="${esc((s.de+' '+SH[s.g]).toLowerCase())}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}${own?`<em class="pbon">+${st.bonus} %</em>`:''}</span><b class="pn">${esc(s.de)}</b><span class="pst"><span>⭐${st.lv}</span><span>❤${st.max}</span><span>⚔${st.atk}</span></span></button>`}).join('')}</div></div>
+   <div id="ptCards" class="hide"><div class="pick pk2 cardpick">${cards.map((s,i)=>`<button class="pk t${s.g}" data-card="${i}" aria-pressed="false"><span class="pi" data-pimg="${esc(s.sci)}">${ico(s.g)}<em class="pfx">${fxIcon(s.sci)}</em></span><b class="pn">${esc(s.de)}</b><small class="pfxt">${esc(CARDINFO[s.sci][0].split(':')[0])}</small></button>`).join('')}</div></div>
    <div class="btns"><button class="btn" id="duelGo" disabled>${opt.bot?'Los geht\'s!':opt.target?'Herausfordern!':opt.code?'Annehmen und los!':join?'Beitreten':'Duell erstellen'}</button></div><p class="note" id="duelErr"></p>`);
   dlg.classList.add('wide');refreshAllPhotos(dlg);
   $('pickQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#pick .pk').forEach(b=>b.classList.toggle('hide',!!q&&!b.dataset.q.includes(q)))});
   const ci=$('duelCode');if(ci){ci.focus();ci.addEventListener('input',()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,4);pickUI()})}}
-function pickUI(){document.querySelectorAll('[data-card]').forEach(b=>{const k=window._cards.indexOf(+b.dataset.card);b.setAttribute('aria-pressed',k>=0)});if($('ptN'))$('ptN').textContent=window._pick.length+'/2';if($('pcN'))$('pcN').textContent=window._cards.length+'/3';document.querySelectorAll('#pick .pk').forEach(b=>{const k=window._pick.indexOf(+b.dataset.pick);b.setAttribute('aria-pressed',k>=0);b.querySelector('.ord')&&b.querySelector('.ord').remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<span class="ord">${k+1}</span>`)});
-  const ci=$('duelCode');$('duelGo').disabled=window._pick.length>2||!!(ci&&ci.value.length!==4)}
-async function duelSend(path,body){const r=await fetch(`${CFG.PROXY}/aq/duel/${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,v2:1,starter:S.starter||'',...body})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('Fehler '+r.status));return j}
+function pickUI(){document.querySelectorAll('[data-card]').forEach(b=>{const k=window._cards.indexOf(+b.dataset.card);b.setAttribute('aria-pressed',k>=0)});if($('ptN'))$('ptN').textContent=window._pick.length+'/3';if($('pcN'))$('pcN').textContent=window._cards.length+'/3';document.querySelectorAll('#pick .pk').forEach(b=>{const k=window._pick.indexOf(+b.dataset.pick);b.setAttribute('aria-pressed',k>=0);b.querySelector('.ord')&&b.querySelector('.ord').remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<span class="ord">${k+1}</span>`)});
+  const ci=$('duelCode');$('duelGo').disabled=window._pick.length!==3||!!(ci&&ci.value.length!==4)}
+async function duelSend(path,body){const r=await fetch(`${CFG.PROXY}/aq/duel/${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:CFG.SCHOOL,pid:S.pid,code:S.code,...body})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('Fehler '+r.status));return j}
 async function duelGo(){const team=window._pick.map(i=>window._mine[i]).map(s=>({sci:s.sci,de:s.de,g:s.g,r:s.r})),cards=window._cards.map(i=>window._cardList[i].sci),char=lookOf(S).char;const join=window._pickJoin;$('duelGo').disabled=true;$('duelErr').textContent='Verbinde …';document.body.classList.add('induel');
   try{await cloudSave();const stage=stageOf(myCount()),o=window._pickOpt||{},j=o.bot?await duelSend('bot',{level:o.bot,pref:[...DIMG],team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):o.target?await duelSend('challenge',{target:o.target,targetName:o.name,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):join?await duelSend('join',{duel:o.code||$('duelCode').value,team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))}):await duelSend('new',{team,cards,char,stage,tro:S.tro||0,gad:(L=>({boden:L.boden,schulter:L.schulter,flug:L.flug}))(lookOf(S))});close();duelOpen(j)}catch(e){$('duelErr').textContent=(/fetch|network/i.test(e.message)?'Keine Verbindung zum Server. Prüfe das Internet und versuche es gleich noch einmal.':e.message);$('duelGo').disabled=false;if(!$('duel')||!DUEL){document.body.classList.remove('induel');lockOri('portrait')}}}
 function duelOpen(st){let el=$('duel');if(!el){el=document.createElement('div');el.id='duel';el.className='duel';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Nahrungsnetz-Duell');document.body.appendChild(el)}
@@ -2912,7 +2782,7 @@ function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySele
   const land=true;if(land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
   const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
-const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8'],snd:['🔊','Vogelstimme','#1f6f8b','#4fd1ff'],mon:['📅','Jahreszeit','#7a4a12','#f0a94a'],sci:['🔬','Fachname','#3b4a8a','#8fa8ff']};
+const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
 const CARD_EMB='<svg viewBox="0 0 24 24" class="memb"><circle cx="12" cy="12" r="10" fill="#1a1300"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#ffcf33" stroke-width="1.6"/><path d="M12 12L12 4.5A7.5 7.5 0 0 1 18.5 8.3Z" fill="#7ad7ff"/><path d="M12 7c2.6 1.4 3.2 4.6 1.2 6.6-1 1-2.6 1-3.4.2C8.5 12.4 9.4 9 12 7z" fill="#fff"/></svg>';
 function spByName(de){return (typeof BY!=='undefined'&&[...BY.values()].find(x=>x.de===de))||null}
 function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555','#999'],sid=o.sci||o.sp,s=sid?(BY.get(sid)||sp(sid)):spByName(o.about),sci=sid||(s&&s.sci),r=(s&&s.r)||1;
@@ -2982,7 +2852,7 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if((j.logBase||0)+j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
 const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata", "Buteo buteo", "Falco tinnunculus", "Strix aluco", "Prunella modularis"]);
-function monHTML(t,side){if(t.starter)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${stImg(t.starter,t.stg||1)}" alt="${esc(t.de)}"></div>`;if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
+function monHTML(t,side){if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
 const faceOf=c=>`<img src="v3-char-${CHAR[c]?c:'wanderer'}-face.webp" alt="">`;
@@ -3012,15 +2882,14 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
   $('mon-op').dataset.sci=O.team[O.act].sci;$('mon-me').dataset.sci=M.team[M.act].sci;
   $('dTurn').textContent='Runde '+s.turn+(s.phase==='answer'?' · Antworten':' · Bereit machen');duelActions();refreshAllPhotos($('duel'))}
 const QT={img:['📷','Foto erkennen'],hab:['🏞️','Lebensraum'],fact:['💡','Was stimmt?'],grp:['🧩','Gruppe']};
-function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;if(!b)return;const ME=DUEL&&me_(),OP=DUEL&&op_(),st=(p==='ask'||p==='answer'||p==='move')&&ME&&OP?`<span class="pst"><i class="${ME.ready?'ok':''}">Du ${ME.ready?'✓':'…'}</i><i class="${OP.ready?'ok':''}">${esc(OP.name.split(' ')[0])} ${OP.ready?'✓':'…'}</i></span>`:'';const T={move:['⚔️','DEIN ZUG','Wähle eine Attacke'],ask:['❓','FRAGE-RUNDE','Such eine Frage für deinen Gegner aus'],answer:['🧠','ANTWORT-RUNDE','Beantworte die Frage deines Gegners'],fight:['⚔️','ANGRIFF','Jetzt wird gekämpft!']}[p];if(T)b.innerHTML=`<span class="pi">${T[0]}</span><b>${T[1]}</b><small>${T[2]}</small>${st}`}
-function phaseFlash(p){const el=$('duel');if(!el)return;const T={fight:['⚔️ ANGRIFF!','#ff4a3a'],move:['⚔️ NEUE RUNDE','#3d8bff'],ask:['⚔️ NEUE RUNDE','#3d8bff'],answer:['🧠 ANTWORTEN!','#a64dff']}[p];if(!T)return;const d=document.createElement('div');d.className='pflash';d.style.setProperty('--pc',T[1]);d.innerHTML=`<b class="bst">${T[0]}</b>`;el.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function setPhase(p){const el=$('duel'),b=$('dPhase');if(el)el.dataset.phase=p;if(!b)return;const ME=DUEL&&me_(),OP=DUEL&&op_(),st=(p==='ask'||p==='answer')&&ME&&OP?`<span class="pst"><i class="${ME.ready?'ok':''}">Du ${ME.ready?'✓':'…'}</i><i class="${OP.ready?'ok':''}">${esc(OP.name.split(' ')[0])} ${OP.ready?'✓':'…'}</i></span>`:'';const T={ask:['❓','FRAGE-RUNDE','Such eine Frage für deinen Gegner aus'],answer:['🧠','ANTWORT-RUNDE','Beantworte die Frage deines Gegners'],fight:['⚔️','ANGRIFF','Jetzt wird gekämpft!']}[p];if(T)b.innerHTML=`<span class="pi">${T[0]}</span><b>${T[1]}</b><small>${T[2]}</small>${st}`}
+function phaseFlash(p){const el=$('duel');if(!el)return;const T={fight:['⚔️ ANGRIFF!','#ff4a3a'],ask:['⚔️ NEUE RUNDE','#3d8bff'],answer:['🧠 ANTWORTEN!','#a64dff']}[p];if(!T)return;const d=document.createElement('div');d.className='pflash';d.style.setProperty('--pc',T[1]);d.innerHTML=`<b class="bst">${T[0]}</b>`;el.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function duelActions(force){const s=DUEL.s,box=$('dAct');if(!box)return;if(DUEL.selTurn!==s.turn+s.phase){DUEL.selTurn=s.turn+s.phase;DUEL.selOffer=-1}{const hd=$('hand');if(hd&&!(s.phase==='ask'&&s.offers&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!hd.classList.contains('fly'))hd.remove();const qo=$('qov');if(qo&&!(s.phase==='answer'&&s.q&&!me_().ready&&!DUEL.busy&&s.status==='fight')&&!qo.classList.contains('out'))qo.remove()}if(DUEL.busy){box.innerHTML='';DUEL.uiKey='';setPhase('fight');return}
   {const el=$('duel');if(el&&el.dataset.phase!==s.phase&&s.status==='fight'){phaseFlash(s.phase);DUEL.sheetHold=Date.now()+1150;setTimeout(()=>{if(DUEL){DUEL.uiKey='';duelActions(true)}},1200)}setPhase(s.phase)}
   if(DUEL.sheetHold&&Date.now()<DUEL.sheetHold&&!$('hand')&&!$('qov')){DUEL.uiKey='';return}
-  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap,DUEL.xOpen,DUEL.selOffer,DUEL.mvView,M.act].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
+  const M=me_(),O=op_(),key=[s.turn,s.phase,M.ready,O.ready,DUEL.selCard,DUEL.selSwap,DUEL.xOpen,DUEL.selOffer].join('|');if(!force&&DUEL.uiKey===key)return;DUEL.uiKey=key;
   const msg=$('dMsg');
-  if(M.ready){box.innerHTML=`<button class="a3" disabled>Warte auf ${esc(O.name)} …</button>`;if(msg)msg.innerHTML=s.phase==='move'?`Dein Zug steht fest. ${esc(O.name)} überlegt noch …`:s.phase==='ask'?`Deine Frage ist gewählt. ${esc(O.name)} sucht noch eine Frage für dich aus …`:`Antwort abgegeben. ${esc(O.name)} überlegt noch …`;return}
-  if(s.phase==='move'){duelMoveUI(box,msg);return}
+  if(M.ready){box.innerHTML=`<button class="a3" disabled>Warte auf ${esc(O.name)} …</button>`;if(msg)msg.innerHTML=s.phase==='ask'?`Deine Frage ist gewählt. ${esc(O.name)} sucht noch eine Frage für dich aus …`:`Antwort abgegeben. ${esc(O.name)} überlegt noch …`;return}
   if(s.phase==='answer'&&s.q){const q=s.q;if(q.sci)wantImg(q.sci);const m=q.sci&&IMG[q.sci]&&IMG[q.sci].src;
     if(msg)msg.innerHTML=`<b>${esc(O.name)}</b> fragt dich! Richtig: dein Tier trifft. Falsch: du wirst getroffen.`;
     box.innerHTML=`<div class="quiz qz2" style="grid-column:1/-1"><div class="qq${q.type==='img'?' wimg':''}">${q.type==='img'?`<div class="qimg" data-pimg="${esc(q.sci)}"><span class="qhint">Foto lädt …</span></div>`:''}<div class="qtx"><small>❓ Frage von ${esc(O.name)}</small><b>${esc(q.text)}</b></div></div><div class="qopts">${q.opts.map((o,k)=>`<button data-qans="${k}"><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div></div>`;
@@ -3051,13 +2920,13 @@ setInterval(()=>{if(!DUEL||DUEL.s.status!=='fight')return;const s=DUEL.s,left=Ma
 async function duelAct(a){const s=DUEL.s;me_().ready=true;duelActions(true);sfx('quest');try{const j=await duelSend('act',{duel:DUEL.code,turn:s.turn,act:a});if(DUEL&&j.v>=DUEL.s.v)duelUpdate(j)}catch(e){me_().ready=false;duelActions(true);toast(e.message)}}
 function evText(e,you){const mine=e.w===you,who=x=>esc(x);
   switch(e.t){case'start':return `Das Duell beginnt! ${who(e.a)} gegen ${who(e.b)}.`;
-   case'move':return `${who(e.a)} setzt <b>${e.name}</b> ein!`;case'spec':return `✨ ${who(e.a)} setzt <b>${e.name}</b> ein!`;
+   case'move':return `${who(e.a)} setzt <b>${e.name}</b> ein!`;case'spec':return `${who(e.a)} setzt die Spezialfähigkeit <b>${e.name}</b> ein!`;
    case'hit':return `${e.crit?'Volltreffer! ':''}${who(e.d)} verliert ${e.dmg} LP.${e.m>1?` <span class="eff">Sehr effektiv! ${eats(e.ag,e.dg)}.</span>`:e.m<1?` <span class="weak">Wenig Wirkung, denn ${eats(e.dg,e.ag)}.</span>`:''}${e.shell?' Das Schneckenhaus fängt viel ab.':''}`;
    case'dodge':return `${who(e.d)} ${e.why}! Ausgewichen.`;case'miss':return `${who(e.a)} verfehlt das Ziel!`;
-   case'trap':return `${who(e.a)} wird festgehalten und kann nicht angreifen!`;case'trapped':return `${who(e.d)} sitzt fest!`;
-   case'heal':return `${who(e.a)} heilt ${e.h} LP.`;case'sun':return `${who(e.a)} heilt durch Photosynthese ${e.h} LP.`;
+   case'trap':return `${who(e.a)} hängt im Netz fest und kann nicht angreifen!`;case'trapped':return `${who(e.d)} ist im Netz gefangen!`;
+   case'heal':return `${who(e.a)} tankt Sonnenlicht und heilt ${e.h} LP.`;case'sun':return `${who(e.a)} heilt durch Photosynthese ${e.h} LP.`;
    case'poisoned':return `${who(e.d)} ist vergiftet!`;case'poison':return `${who(e.a)} leidet unter dem Gift: −${e.dmg} LP.`;
-   case'recoil':return `${who(e.a)} hat sich verausgabt: −${e.dmg} LP.`;case'shell':return `${who(e.a)} ist geschützt und nimmt nur halben Schaden.`;
+   case'recoil':return `${who(e.a)} hat sich verausgabt: −${e.dmg} LP.`;case'shell':return `${who(e.a)} zieht sich ins Schneckenhaus zurück.`;
    case'faint':return `${who(e.a)} ist erschöpft und zieht sich zurück!`;case'swap':return `${mine?'Du schickst':DUEL.s.p[e.w].name+' schickt'} ${who(e.a)} ins Duell!`;
    case'card':{const C=Object.values(CARDINFO).length&&Object.entries(CARDINFO).find(([k])=>BY.get(k)&&BY.get(k).de===e.card);const fx={heal:`heilt ${e.h} LP${e.clean?' und entfernt Gift':''}`,nectar:`heilt ${e.h} LP${e.insect?' (Insekten lieben Nektar!)':''}`,regen:'heilt jetzt jede Runde ein wenig',boost:'der nächste Angriff wird viel stärker',guard:`nimmt ${e.h?'(+'+e.h+' LP) ':''}nur noch halben Schaden`,fast:'ist jetzt schneller und greift zuerst an',slow:`→ ${who(e.d)} wird langsamer`,dodge:`versteckt sich${e.h?' (+'+e.h+' LP)':''}`,ready:'alle Spezialfähigkeiten sind wieder bereit',trap:e.ok?`→ ${who(e.d)} hängt in der Falle fest!`:`→ ${who(e.d)} entkommt der Falle`,blind:`→ ${who(e.d)} wird getäuscht und verfehlt gleich`,poison:`→ ${who(e.d)} ist vergiftet!`,drain:`stiehlt ${e.dmg} LP von ${who(e.d)}`,break:`→ ${who(e.d)} verliert ${e.dmg} LP und jeden Schutz`,team:`alle Tiere heilen zusammen ${e.h} LP`}[e.fx]||'';return `🌿 ${esc(DUEL.s.p[e.w].name)} spielt <b>${esc(e.card)}</b>: ${fx.startsWith('→')?fx.slice(2):who(e.a)+' '+fx}.`}
    case'ask':return e.w===you?`❓ Du fragst ${esc(DUEL.s.p[1-you].name)}: „${esc(e.text)}“${e.about?' ('+esc(e.about)+')':''}`:`❓ ${esc(DUEL.s.p[e.w].name)} stellt dir eine Frage!`;
@@ -3081,7 +2950,7 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if(e.t==='quiz'){const Q=[e];for(const x of QUEUE){if(x.t==='turn')break;if(x.t==='quiz'){Q.push(x);skip.add(x)}}await duelResult(Q,you);continue}
     if(e.t==='card'){await duelCardShow(e,e.w===you);const tgtSide=['poison','trap','blind','slow','drain','break'].includes(e.fx)?side(1-e.w):side(e.w);duelFx(tgtSide,e.fx);}
     if(e.t==='card'){sfx('reward');const m=$('mon-'+side(e.w));if(e.h&&m){m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`)}duelBar(side(e.w),e.hp,e.max);if(e.dmg){const d=$('mon-'+side(1-e.w));d&&(d.classList.remove('hit'),void d.offsetWidth,d.classList.add('hit'),d.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(1-e.w),e.dhp,e.dmax)}}
-    if(['heal','sun','shell','regen'].includes(e.t)){const m=$('mon-'+side(e.w));e.h&&m&&m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);sfx('quest');duelBar(side(e.w),e.hp,e.max)}
+    if(['heal','sun','shell','regen'].includes(e.t)){const m=$('mon-'+side(e.w));m&&m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);sfx('quest');duelBar(side(e.w),e.hp,e.max)}
     if(['poison','recoil'].includes(e.t)){const m=$('mon-'+side(e.w));m&&(m.classList.remove('hit'),void m.offsetWidth,m.classList.add('hit'),m.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));sfx('err');duelBar(side(e.w),e.hp,e.max)}
     if(e.t==='faint'){const m=$('mon-'+side(e.w));m&&m.classList.add('faint');sfx('faint');await wait(1300)}
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
@@ -3123,11 +2992,11 @@ addEventListener('resize',()=>setTimeout(()=>fitQs(),120));
 function qSheet(q,from,fresh,opt){opt=opt||{};const pv=opt.preview;const T_=CTYPE[q.type]||['❓','Frage','#555','#999'],sid=q.sci||q.sp,s=sid?(BY.get(sid)||sp(sid)):null;
   const showArt=q.type==='img'?q.sci:(['fact','hab','sci','rare','tf'].includes(q.type)&&sid);
   const L=Math.max(...q.opts.map(o=>String(o).length)),one=L>34||(q.type==='hab'&&L>24),small=L>60;
-  const title=q.type==='snd'?'Wer ist hier zu hören?':q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':q.type==='tf'?'Stimmt das?':T_[1];
-  let txt=String(q.text||'');if((q.type==='img'||q.type==='snd')&&!pv)txt='';if(q.type==='img'&&pv)txt='Welche Art ist auf dem Foto?';
-  return `<div class="qs${fresh?' incoming':''}${q.type==='img'||q.type==='snd'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
+  const title=q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':q.type==='tf'?'Stimmt das?':T_[1];
+  let txt=String(q.text||'');if(q.type==='img'&&!pv)txt='';if(q.type==='img'&&pv)txt='Welche Art ist auf dem Foto?';
+  return `<div class="qs${fresh?' incoming':''}${q.type==='img'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
    <div class="qs-h"><span class="qs-ic">${T_[0]}</span><b>${esc(title)}</b>${pv?`<small class="qs-tp">${esc(T_[1])}</small>`:`<small>von ${esc(from)}</small>`}</div>
-   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}${q.type==='snd'&&!pv?`<div class="qs-art qs-snd" data-snd="${esc(q.sci)}"><button class="sndplay" data-sndplay="1" aria-label="Vogelstimme abspielen"><span class="sp-i">▶</span></button><div class="sndwave" aria-hidden="true">${'<i></i>'.repeat(18)}</div><small class="sndst">Ton wird geladen …</small></div>`:''}
+   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}
    ${txt&&!(pv&&q.type==='img')?`<div class="qs-q">${showArt?`<span class="qs-th" data-pimg="${esc(sid)}">${ico((s&&s.g)||'B')}</span>`:''}<span>${esc(txt)}</span></div>`:''}
    <div class="qs-a${one?' one':''}${small?' sm':''}">${q.opts.map((o,k)=>pv?`<span class="qa${o===q.sol?' ok':''}" lang="de"><i>${o===q.sol?'✓':'ABCD'[k]}</i><span>${esc(o)}</span></span>`:`<button data-qans="${k}" lang="de"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
   </div>`}
@@ -3143,7 +3012,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.16';
+const APPVER='6.12.2';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3558,7 +3427,6 @@ function reward(p,q){
  if(hasAb('glueck')&&Math.random()<.1){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Glückstreffer! Doppelte XP',t0])}
  if(p.src==='birdnet'){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Gehört statt fotografiert · halbe XP',-Math.round(t0/2)])}
  else if(had&&S.finds[sci].h&&!S.finds[sci].ph)lines.push(['Jetzt auch fotografiert!',75]);
- if(!had&&S.learn&&S.learn.lc&&S.learn.lc[sci])lines.push(['Lernkarte erwacht!',20]);
  const tot=lines.reduce((a,l)=>a+l[1],0);
  S.xp+=tot;S.groups[s.g]=1;S.finds[sci]=had?{...S.finds[sci],n:S.finds[sci].n+1}:{n:1,d};if(p.src==='birdnet')S.finds[sci].h=1;else S.finds[sci].ph=1;S.log.unshift({sci,d,xp:tot});S.log=S.log.slice(0,50);
  S.mine.unshift({sci,de:s.de,g:s.g,r:s.r,lat:round200(me.lat),lng:round200(me.lng),ts:Date.now(),prob:p.prob});S.mine=S.mine.slice(0,30);save();
@@ -3646,7 +3514,7 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox()}scrollTo(0,0)}
+function showView(v){if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -3681,10 +3549,9 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.dnext){dropClose();return}
  if(t.dataset.dinv){dropClose(1);return}
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
- if(t.dataset.sndplay){sndPlay(t.closest('.qs-snd'));return}
  if(t.dataset.vid){vidOpen(t.dataset.vid);return}
- if(t.dataset.obs){if(t.dataset.obs==='photo'){close();photoFile=null;$('file').click()}else{lsPrime();listenStart()}return}
- if(t.dataset.ls){const a=t.dataset.ls;if(a==='go'||a==='again')lsPrime();if(a==='x')lsClose();else if(a==='go')lsGo();else if(a==='again')lsRecord();else if(a==='done')lsFinish();return}
+ if(t.dataset.obs){if(t.dataset.obs==='photo'){close();photoFile=null;$('file').click()}else listenStart();return}
+ if(t.dataset.ls){const a=t.dataset.ls;if(a==='x')lsClose();else if(a==='go')lsGo();else if(a==='again')lsRecord();else if(a==='done')lsFinish();return}
  if(t.dataset.lssugg){const p=window._lsSugg[+t.dataset.lssugg];lsClose();focusGame(p);return}
  if(t.dataset.inst){if(t.dataset.inst==='go')instGo();else{$('instBar')&&$('instBar').remove();try{localStorage.setItem('aq.inst',String(Date.now()))}catch(e){}}return}
  if(t.dataset.vplay){vidPlay(t);return}
@@ -3709,7 +3576,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.id==='duelCodeMenu'){open(`<h2>Mit Code spielen</h2><p class="note">Falls die Herausforderung über die Liste nicht klappt: Eine Person erstellt ein Duell und bekommt einen 4-stelligen Code, die andere gibt ihn ein.</p><div class="btns"><button class="btn" id="duelNew">Duell erstellen</button><button class="btn2" id="duelJoin">Code eingeben</button></div>`);return}
  if(t.id==='duelJoin'){close();duelPick(true);return}
  if(t.id==='duelHelp'||t.id==='duelHelp2'||t.id==='duelHelp3'){duelHelp();return}
- if(t.dataset.pick!==undefined){const i=+t.dataset.pick,k=window._pick.indexOf(i);if(k>=0)window._pick.splice(k,1);else if(window._pick.length<2)window._pick.push(i);else toast('Schon 2 Funde gewählt.');sfx('tick',window._pick.length);pickUI();if(window._pick.length===2&&k<0&&!window._cards.length)setTimeout(()=>{const b=document.querySelector('[data-ptab="cards"]');b&&b.click()},350);return}
+ if(t.dataset.pick!==undefined){const i=+t.dataset.pick,k=window._pick.indexOf(i);if(k>=0)window._pick.splice(k,1);else if(window._pick.length<3)window._pick.push(i);else toast('Schon 3 Tiere gewählt.');sfx('tick',window._pick.length);pickUI();if(window._pick.length===3&&k<0&&!window._cards.length)setTimeout(()=>{const b=document.querySelector('[data-ptab="cards"]');b&&b.click()},350);return}
  if(t.id==='duelGo'){if(isAndroid())goLandscape();duelGo();return}
  if(t.id==='duelX'){if(DUEL&&DUEL.s.status==='fight'&&!confirmQuit())return;duelClose();return}
  if(t.id==='duelAgain'){duelClose();duelPick(false);return}
@@ -3844,173 +3711,12 @@ $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand v
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 
-// ===== Starter und Duell 2 (6.16): Attacken statt Fragen =====
-const STARTER={tagpfauenauge:{sci:'Aglais io',g:'I',e:'🦋',n:['Tagpfauenauge-Eier','Tagpfauenauge-Raupe','Tagpfauenauge-Puppe','Tagpfauenauge'],d:'Vom Ei über Raupe und Puppe zum Schmetterling'},
- grasfrosch:{sci:'Rana temporaria',g:'A',e:'🐸',n:['Froschlaich','Kaulquappe','Jungfrosch','Grasfrosch'],d:'Vom Laich über die Kaulquappe zum Frosch'},
- amsel:{sci:'Turdus merula',g:'B',e:'🐦',n:['Amsel-Ei','Amsel-Nestling','Amsel-Ästling','Amsel'],d:'Vom Ei im Nest bis zur fertigen Amsel'}};
-const stLv=xp=>Math.min(40,1+Math.floor(Math.sqrt(Math.max(0,xp||0)/20))),stStg=l=>l>=30?4:l>=15?3:l>=5?2:1,ST_AT=[5,15,30];
-const stImg=(id,g)=>`st/starter-${id}-${g}.webp`;
-function starterInfo(){const id=S.starter;if(!STARTER[id])return null;const lv=stLv(S.xp),g=stStg(lv),nx=ST_AT.find(x=>x>lv)||0,prev=[1,5,15,30][g-1];return{...STARTER[id],grp:STARTER[id].g,id,lv,g,nx,name:STARTER[id].n[g-1],pc:nx?Math.round(100*(S.xp-20*(prev-1)**2)/(20*(nx-1)**2-20*(prev-1)**2)):100}}
-function starterChoose(then){window._stThen=then;open(`<h2>Wähle deinen Starter!</h2><p class="note">Er begleitet dich in jedes Duell und entwickelt sich mit deinen XP weiter: bei Level 5, 15 und 30. Du kannst ihn später nicht mehr tauschen.</p>
-  <div class="stch">${Object.entries(STARTER).map(([id,s])=>`<button class="stc" data-stpick="${id}"><span class="stimgs"><img src="${stImg(id,1)}" alt=""><i>→</i><img src="${stImg(id,4)}" alt=""></span><b>${s.e} ${esc(s.n[3])}</b><small>${esc(s.d)}</small></button>`).join('')}</div>`);dlg.classList.add('wide')}
-function starterBox(){const b=$('stBox');if(!b)return;const I=starterInfo();
-  if(!I){b.innerHTML=`<button class="stnone" data-stchoose="1"><span>🥚</span><b>Wähle deinen Starter</b><small>Tagpfauenauge, Grasfrosch oder Amsel</small></button>`;return}
-  b.innerHTML=`<div class="stin"><img src="${stImg(I.id,I.g)}" alt=""><div><small>Dein Starter</small><b>${esc(I.name)} <span class="mlv">Lv ${I.lv}</span></b>
-   <div class="stbar"><i style="width:${I.pc}%"></i></div><small>${I.nx?`Nächste Entwicklung bei Level ${I.nx}: ${esc(I.n[I.g])}`:'Voll entwickelt!'}</small>
-   <span class="ststeps">${[1,2,3,4].map(k=>`<img class="${k<=I.g?'on':''}" src="${stImg(I.id,k)}" alt="${esc(I.n[k-1])}" title="${esc(I.n[k-1])}">`).join('')}</span></div></div>`}
-function duelMoveUI(box,msg){const s=DUEL.s,M=me_(),O=op_(),t=M.team[M.act],o=O.team[O.act];if(!t.mv){box.innerHTML='';return}
-  const mm=(EATS[t.g].includes(o.g)?2:1)*(EATS[o.g].includes(t.g)?.5:1)*(t.g==='P'&&'BM'.includes(o.g)?1.5:1);
-  if(msg)msg.innerHTML=mm>1?`<span class="eff">Vorteil: ${esc(t.de)} ist stark gegen ${esc(o.de)}!</span>`:mm<1?`<span class="weak">Vorsicht: ${esc(o.de)} ist im Vorteil. Vielleicht wechseln?</span>`:`Was soll <b>${esc(t.de)}</b> tun?`;
-  const v=DUEL.mvView||'';
-  if(v==='swap'){box.innerHTML=`<div class="mvlist">${M.team.map((x,i)=>`<button data-dswap="${i}" ${x.hp<=0||i===M.act?'disabled':''}><span class="mvi t${x.g}" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span><b>${esc(x.de)}</b><small>${x.hp}/${x.max} LP</small></span></button>`).join('')}<button class="mvback" data-mvback="1">← Zurück</button></div>`;refreshAllPhotos(box);return}
-  if(v==='cards'){box.innerHTML=`<div class="mvlist">${(M.cards||[]).map((c,i)=>`<button data-dcard="${i}" ${c.used?'disabled':''}><span class="mvi tP" data-pimg="${esc(c.sci)}">${ico('P')}</span><span><b>${esc(c.de)}</b><small>${c.used?'schon benutzt':esc((CARDINFO[c.sci]||[''])[0])}</small></span></button>`).join('')}<button class="mvback" data-mvback="1">← Zurück</button></div>`;refreshAllPhotos(box);return}
-  box.innerHTML=`<div class="mvgrid">${t.mv.map((m,i)=>`<button class="mvb${i?' sp':''}" data-dmv="${i}" ${i&&t.cd>0?'disabled':''}><b>${i?'✨ ':''}${esc(m.n)}</b><small>${esc(m.d)}</small>${i?`<em>${t.cd>0?'bereit in '+t.cd+' Runde'+(t.cd>1?'n':''):'Spezial'}</em>`:''}</button>`).join('')}</div>
-   <div class="mvrow"><button class="mvs" data-mvview="swap" ${M.team.filter(x=>x.hp>0).length<2?'disabled':''}>🔄 Wechseln</button><button class="mvs" data-mvview="cards" ${!(M.cards||[]).some(c=>!c.used)?'disabled':''}>🌿 Naturkarte</button></div>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-stpick],[data-stchoose],[data-dmv],[data-mvview],[data-mvback]');if(!t)return;
-  if(t.dataset.stpick){S.starter=t.dataset.stpick;save();cloudSave();sfx('level');close();starterBox();toast(`${STARTER[S.starter].e} Willkommen, ${STARTER[S.starter].n[stStg(stLv(S.xp))-1]}!`);const f=window._stThen;window._stThen=null;if(f)setTimeout(f,400);return}
-  if(t.dataset.stchoose){starterChoose();return}
-  if(t.dataset.dmv!=null){DUEL.mvView='';duelAct({t:'atk',m:+t.dataset.dmv});return}
-  if(t.dataset.mvview){DUEL.mvView=t.dataset.mvview;DUEL.uiKey='';duelActions(true);return}
-  if(t.dataset.mvback){DUEL.mvView='';DUEL.uiKey='';duelActions(true);return}});
-// ===== Forscherpfad (6.14): Lernen wie bei Duolingo, Lernkarten zum Draussen-Finden =====
-const LPATHS=[
- {id:'P',n:'Pflanzen & Pilze',e:'🌿',g:'PF',c:'#2fb36b'},
- {id:'I',n:'Insekten & Krabbler',e:'🐞',g:'ISW',c:'#ff9d2e'},
- {id:'B',n:'Vögel',e:'🐦',g:'B',c:'#2ec5e8'},
- {id:'snd',n:'Vogelstimmen',e:'🔊',g:'B',c:'#4fd1ff',snd:1},
- {id:'MA',n:'Säugetiere & Amphibien',e:'🦔',g:'MA',c:'#b58cff'}];
-const LSTG=[{n:'Entdecker',m:'🥉',lv:1,o:2},{n:'Kenner',m:'🥈',lv:2,o:3},{n:'Profi',m:'🥇',lv:4,o:4},{n:'Experte',m:'💎',lv:6,o:4}];
-const LMON=['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const LGOAL=2;
-const LP={path:'P',run:null,sndOK:null};window._LP=LP;
-function L_(){S.learn=S.learn||{};const L=S.learn;L.les=L.les||{};L.lc=L.lc||{};L.rev=L.rev||[];L.day=L.day||{};L.st=L.st||{n:0,last:''};L.crown=L.crown||{};return L}
-const lPool=p=>SP.filter(s=>p.g.includes(s.g)&&!EXCLUDE.has(s.sci));
-// Arten nach Seltenheit sortiert und auf die Stufen verteilt (Experte = alle Arten, schwerere Fragen)
-function lTiers(p){const A=lPool(p).slice().sort((a,b)=>(a.r-b.r)||(a.no-b.no)),n=A.length,c1=Math.round(n*.36),c2=Math.round(n*.68);
-  return [A.slice(0,c1),A.slice(c1,c2),A.slice(c2),A.slice()]}
-function lChunks(arr,stage){const k=stage===3?5:4,out=[];for(let i=0;i<arr.length;i+=k)out.push(arr.slice(i,i+k));if(out.length>1&&out[out.length-1].length<2)out[out.length-2].push(...out.pop());return out}
-function lLessons(p){return lTiers(p).map((t,si)=>lChunks(si===3?t.slice().sort((a,b)=>a.g.localeCompare(b.g)||a.no-b.no):t,si))}
-const lKey=(p,si,li)=>p.id+'.'+si+'.'+li;
-function lStageDone(p,si){const L=L_();return lLessons(p)[si].every((_,li)=>L.les[lKey(p,si,li)])}
-function lStageOpen(p,si){if(si===0)return{ok:1};const lv=lvlOf(S.xp).l;if(!lStageDone(p,si-1))return{ok:0,why:'Schaffe erst alle Lektionen davor'};if(lv<LSTG[si].lv)return{ok:0,why:'ab Level '+LSTG[si].lv};return{ok:1}}
-function lLessonOpen(p,si,li){if(!lStageOpen(p,si).ok)return false;if(li===0)return true;return !!L_().les[lKey(p,si,li-1)]}
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const lWords=t=>new Set(String(t).toLowerCase().split(/[^a-zäöüß]+/).filter(w=>w.length>3));
-function lMonTxt(s){return s.m1===1&&s.m2===12?'das ganze Jahr':`${LMON[s.m1]} bis ${LMON[s.m2]}`}
-// Falsche Antworten: leicht = irgendeine Art, schwer = ähnliche Arten derselben Gruppe
-function lWrong(s,n,hard,pool){let C=(hard?SP.filter(x=>x.g===s.g):pool.length>=n+1?pool:SP).filter(x=>x.sci!==s.sci&&!EXCLUDE.has(x.sci));
-  if(hard)C=C.sort((a,b)=>Math.abs(a.no-s.no)-Math.abs(b.no-s.no)).slice(0,Math.max(n+2,5));if(C.length<n)C=C.concat(SP.filter(x=>x.sci!==s.sci&&!C.includes(x)));return shuf(C).slice(0,n)}
-function lQ(type,s,si,pool){const o=LSTG[si].o,hard=si>=2;let opts,sol,text='';
-  if(type==='img'||type==='snd'){sol=s.de;opts=[s.de,...lWrong(s,o-1,hard||type==='snd'&&si>0,type==='snd'?SP.filter(x=>x.g==='B'):pool).map(x=>x.de)]}
-  else if(type==='rfact'){let f=String(s.f||'');s.de.split(/[\s-]+/).filter(w=>w.length>3).forEach(w=>f=f.replace(new RegExp(w,'gi'),'…'));text=f;sol=s.de;opts=[s.de,...lWrong(s,o-1,hard,pool).map(x=>x.de)]}
-  else if(type==='hab'){const W=lWords(s.h);const H=[...new Set(SP.filter(x=>x.sci!==s.sci&&x.h!==s.h&&![...lWords(x.h)].some(w=>W.has(w))).map(x=>x.h))];text=`Wo suchst du am besten nach: ${s.de}?`;sol=s.h;opts=[s.h,...shuf(H).slice(0,o-1)]}
-  else if(type==='grp'){const G=Object.keys(T).filter(k=>k!==s.g);text=`Zu welcher Gruppe gehört: ${s.de}?`;sol=T[s.g][0];opts=[sol,...shuf(G).slice(0,o-1).map(k=>T[k][0])]}
-  else if(type==='mon'){sol=lMonTxt(s);const M=[...new Set(SP.map(lMonTxt))].filter(x=>x!==sol);text=`Wann kannst du ${s.de} draußen entdecken?`;opts=[sol,...shuf(M).slice(0,o-1)]}
-  else if(type==='sci'){sol=s.sci;text=`Wie heißt ${s.de} wissenschaftlich?`;opts=[s.sci,...lWrong(s,o-1,true,pool).map(x=>x.sci)]}
-  return {type,sci:s.sci,text,sol,opts:shuf(opts)}}
-const LTYPES=[['img','img','grp','hab'],['img','img','hab','rfact'],['img','rfact','hab','mon'],['img','rfact','mon','sci']];
-function lBuild(p,si,list,review){const Q=[],pool=lPool(p);
-  if(p.snd){list.forEach(s=>Q.push(lQ('snd',s,si,pool)));shuf(list).forEach(s=>Q.push(lQ(si>=2?'snd':'img',s,si,pool)))}
-  else{list.forEach(s=>Q.push(lQ('img',s,si,pool)));const ty=LTYPES[si];let k=0;while(Q.length<7){const s=list[k%list.length];Q.push(lQ(ty[(k+1)%ty.length],s,si,pool));k++}}
-  const L=L_();(review||L.rev.filter(r=>r.p===p.id).slice(0,2)).forEach(r=>{const s=BY.get(r.sci);if(s)Q.push({...lQ(r.t,s,Math.min(r.si||0,3),pool),rev:1})});
-  const first=Q.slice(0,list.length),rest=shuf(Q.slice(list.length));return first.concat(rest).slice(0,9)}
-// ----- Seite -----
-function learnRender(){const el=$('lrnPage');if(!el)return;const L=L_(),p=LPATHS.find(x=>x.id===LP.path)||LPATHS[0],d=today(),done=L.day[d]||0,lv=lvlOf(S.xp).l;
-  const allC=LPATHS.filter(x=>!x.snd).reduce((a,x)=>a+lPool(x).length,0),got=Object.keys(L.lc).length;
-  const strk=L.st.last===d||L.st.last===dstr(new Date(Date.now()-864e5))?L.st.n:0;
-  let h=`<div class="lp-hero"><div><h1>Forscherpfad</h1><p>Lerne Arten kennen, sammle Lernkarten und finde sie dann draußen!</p></div>
-   <div class="lp-stats"><span class="lp-goal" style="--p:${Math.min(100,100*done/LGOAL)}"><b>${Math.min(done,LGOAL)}/${LGOAL}</b><small>Tagesziel</small></span><span class="lp-fl">${flame(strk)}<b>${strk}</b><small>Tage</small></span></div></div>
-   ${L.rev.length?`<button class="lp-rev" data-lrev="1">🔁 Fehler wiederholen <b>${Math.min(L.rev.length,7)}</b></button>`:''}
-   <div class="lp-tabs">${LPATHS.map(x=>`<button data-lpath="${x.id}" aria-pressed="${x.id===p.id}" style="--pc:${x.c}"><span>${x.e}</span>${esc(x.n)}${L.crown[x.id]?' 👑':''}</button>`).join('')}</div>`;
-  if(p.snd&&LP.sndOK===false)h+=`<div class="lp-lock">🔊 Die Vogelstimmen brauchen noch ein Server-Update. Bald geht's los!</div>`;
-  else h+=lMap(p);
-  h+=`<div class="lp-cards"><h2>Meine Lernkarten <small>${got} / ${allC}</small></h2><p class="note">Lernkarten bekommst du in den Lektionen. Findest du die Art draußen, wird sie zur echten Fundkarte und erwacht!</p><div class="lp-cgrid">`;
-  const C=SP.filter(s=>L.lc[s.sci]).sort((a,b)=>(!!S.finds[a.sci]-!!S.finds[b.sci])||a.no-b.no);
-  h+=C.length?C.map(s=>{const f=!!S.finds[s.sci];return `<div class="lp-card${f?' found':''}"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${f?'✓ gefunden':'Finde mich draußen!'}</small></div>`}).join(''):`<p class="note">Noch keine Lernkarten. Starte deine erste Lektion!</p>`;
-  h+=`</div></div>`;el.innerHTML=h;refreshAllPhotos(el);
-  if(p.snd&&LP.sndOK==null)getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent('Turdus merula')}`).then(j=>{LP.sndOK=!!(j&&j.sounds);SND.cache['Turdus merula']=j;learnRender()}).catch(()=>{LP.sndOK=false;learnRender()})}
-// Level-Karte im Mario-Stil: jede Stufe ist eine Welt mit Weg, Level-Steinen und Burg am Ende
-const LWORLD=[{n:'Blumenwiese',bg:['#4fbf5a','#2f8f45'],d:['🌼','🌷','🌳','🦋','🌾','🍀']},{n:'Zauberwald',bg:['#2d7a4a','#1a4f33'],d:['🌲','🍄','🌳','🪵','🦔','🌿']},{n:'Teichland',bg:['#2f8fa8','#1d5f7a'],d:['🪷','🐸','🌾','🪨','💧','🦆']},{n:'Gipfelberg',bg:['#6a5fb8','#3d347a'],d:['🏔️','🪨','🌲','❄️','🦅','⛰️']}];
-function lMap(p){const L=L_(),LS_=lLessons(p),c=lookOf(S).char,face='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp';let h='',cur=null;
-  LS_.forEach((les,si)=>{if(cur)return;les.forEach((_,li)=>{if(!cur&&lLessonOpen(p,si,li)&&!L.les[lKey(p,si,li)])cur=si+'.'+li})});
-  LS_.forEach((les,si)=>{const W=LWORLD[si],st=LSTG[si],op=lStageOpen(p,si),dn=lStageDone(p,si),N=les.length+1,step=92,H=150+N*step;
-    const pts=[];for(let i=0;i<N;i++)pts.push([50+28*Math.sin(i*1.25+si),135+i*step]);
-    const d=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
-    let dec='';for(let k=0;k<7;k++){const y=40+((k*137+si*53)%(H-60)),left=k%2===0,x=left?4+((k*29)%12):84+((k*17)%10);dec+=`<span class="lm-dec" style="left:${x}%;top:${y}px;font-size:${22+((k*7)%14)}px">${W.d[k%W.d.length]}</span>`}
-    h+=`<section class="lm-world${op.ok?'':' locked'}" style="--b1:${W.bg[0]};--b2:${W.bg[1]};height:${H}px"><div class="lm-sign"><span>${st.m}</span><b>Welt ${si+1}: ${W.n}</b><small>${st.n}${dn?' · 👑':op.ok?'':' · 🔒 '+op.why}</small></div>${dec}
-     <svg class="lm-road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="lm-r1"/><path d="${d}" class="lm-r2"/></svg>`;
-    les.forEach((sps,li)=>{const[x,y]=pts[li],k=lKey(p,si,li),r=L.les[k],o=lLessonOpen(p,si,li),me=cur===si+'.'+li;
-      h+=`<button class="lm-node${r?' done':''}${me?' cur':''}" style="left:${x}%;top:${y}px" ${o?`data-lles="${si}.${li}"`:'disabled'} aria-label="Level ${si+1}-${li+1}: ${esc(sps.map(s=>s.de).join(', '))}">${me?`<img class="lm-me" src="${face}" alt="">`:''}<span class="lm-stone">${o?(si+1)+'-'+(li+1):'🔒'}</span><span class="lm-st">${r?'★'.repeat(r)+'<i>'+'★'.repeat(3-r)+'</i>':''}</span></button>`});
-    const[x,y]=pts[N-1];h+=`<div class="lm-goal${dn?' done':''}" style="left:${x}%;top:${y}px"><span>${dn?'🏰':'🏯'}</span><small>${dn?'Krone geholt!':'Burg: Krone + 50 XP'}</small>${dn?'<i class="lm-flag">👑</i>':''}</div></section>`});
-  return `<div class="lmap" style="--pc:${p.c}">${h}</div>`}
-// ----- Lektion -----
-function lStart(si,li,review){const p=LPATHS.find(x=>x.id===LP.path);let list,Q;
-  if(review){const L=L_(),R=L.rev.slice(0,7);list=[];Q=R.map(r=>{const s=BY.get(r.sci),pp=LPATHS.find(x=>x.id===r.p)||p;return s?{...lQ(r.t,s,Math.min(r.si||0,3),lPool(pp)),rev:1}:null}).filter(Boolean)}
-  else{list=lLessons(p)[si][li];Q=lBuild(p,si,list)}
-  if(!Q.length)return;Q.forEach(q=>wantImg(q.sci));
-  LP.run={p,si,li,review,list,Q,i:0,bad:0,wrongSeen:new Set(),newC:[]};
-  document.body.insertAdjacentHTML('beforeend',`<div class="lrn" id="lrn" role="dialog" aria-modal="true" aria-label="Lektion"><div class="lrn-top"><button class="lrn-x" data-lx="1" aria-label="Lektion beenden">✕</button><div class="lrn-bar"><i id="lrnFill"></i></div></div><div class="lrn-body" id="lrnBody"></div><div class="lrn-foot" id="lrnFoot"></div></div>`);
-  document.body.classList.add('enc-open');
-  if(list.length&&!review)lIntro();else lShow()}
-function lIntro(){const R=LP.run;$('lrnBody').innerHTML=`<div class="lrn-intro"><h2>${R.p.snd?'Neue Vogelstimmen':'Neue Arten'}</h2><p class="note">Schau sie dir gut an${R.p.snd?' und hör rein':''}!</p><div class="lrn-ig">${R.list.map(s=>`<div class="lrn-ic"><span class="lrn-ii" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b>${R.p.snd?`<button class="lrn-ip" data-lplay="${esc(s.sci)}">▶ Anhören</button>`:`<small>${esc(s.f||s.h||'')}</small>`}</div>`).join('')}</div></div>`;
-  $('lrnFoot').innerHTML=`<button class="btn lrn-go" data-lgo="1">Los geht's!</button>`;refreshAllPhotos($('lrnBody'))}
-function lShow(){const R=LP.run,q=R.Q[R.i];$('lrnFill').style.width=(100*R.i/R.Q.length)+'%';
-  $('lrnBody').innerHTML=`<div class="lrn-q">${q.rev?'<span class="lrn-rv">🔁 Wiederholung</span>':''}${qSheet(q,'Forscherpfad',true).replace(/data-qans=/g,'data-lans=').replace('von Forscherpfad',R.review?'Wiederholung':LSTG[R.si].m+' '+LSTG[R.si].n)}</div>`;
-  $('lrnFoot').innerHTML='';refreshAllPhotos($('lrnBody'))}
-function lPlayIntro(sci,btn){const go=j=>{const L=(j&&j.sounds)||[];if(!L.length){btn.textContent='Kein Ton';return}if(!SND.a){SND.a=new Audio();SND.a.addEventListener('ended',sndStop)}sndStop();SND.a.src=L[0].src;SND.a.currentTime=0;SND.a.play().then(()=>{try{musDuck(true)}catch(e){}}).catch(()=>{})};
-  if(SND.cache[sci])return go(SND.cache[sci]);btn.textContent='lädt …';getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent(sci)}`).then(j=>{SND.cache[sci]=j;btn.textContent='▶ Nochmal';go(j)}).catch(()=>btn.textContent='Kein Ton')}
-function lAnswer(k){const R=LP.run;if(!R||R.locked)return;const q=R.Q[R.i],pick=q.opts[k],ok=pick===q.sol;R.locked=1;sndStop();
-  document.querySelectorAll('#lrnBody [data-lans]').forEach(b=>{const o=q.opts[+b.dataset.lans];b.disabled=true;if(o===q.sol)b.classList.add('lok');else if(+b.dataset.lans===k)b.classList.add('lbad')});
-  const L=L_(),s=BY.get(q.sci);sfx(ok?'correct':'wrong');
-  if(!ok){R.bad++;const key=q.type+'|'+q.sci;if(!R.wrongSeen.has(key)){R.wrongSeen.add(key);R.Q.push({...q,opts:shuf(q.opts),rev:1})}
-    if(!L.rev.some(r=>r.sci===q.sci&&r.t===q.type))L.rev.push({p:R.p.id,sci:q.sci,t:q.type,si:R.si||0});L.rev=L.rev.slice(-30)}
-  else if(q.rev)L.rev=L.rev.filter(r=>!(r.sci===q.sci&&r.t===q.type));
-  $('lrnFoot').innerHTML=`<div class="lrn-fb ${ok?'ok':'bad'}"><b>${ok?['Super!','Richtig!','Klasse!','Stark!'][Math.floor(Math.random()*4)]:'Richtig wäre: '+esc(q.sol)}</b>${s&&s.f&&q.type!=='rfact'?`<small>💡 ${esc(s.f)}</small>`:''}<button class="btn" data-lnext="1">Weiter</button></div>`}
-function lNext(){const R=LP.run;R.locked=0;R.i++;if(R.i<R.Q.length)return lShow();lFinish()}
-function lFinish(){const R=LP.run,L=L_(),d=today();$('lrnFill').style.width='100%';
-  const stars=R.bad===0?3:R.bad<=2?2:1;let xp=R.review?10:15+(stars===3?5:0),crown=false;
-  if(!R.review){const k=lKey(R.p,R.si,R.li);L.les[k]=Math.max(L.les[k]||0,stars);
-    R.list.forEach(s=>{if(!L.lc[s.sci]){L.lc[s.sci]=1;R.newC.push(s)}});
-    if(lStageDone(R.p,R.si)&&!L.crown[R.p.id+R.si]){L.crown[R.p.id+R.si]=1;xp+=50;crown=true}
-    if(lLessons(R.p).every((_,si)=>lStageDone(R.p,si)))L.crown[R.p.id]=1}
-  const y=dstr(new Date(Date.now()-864e5));if(L.st.last!==d){L.st.n=L.st.last===y?L.st.n+1:1;L.st.last=d}
-  L.day={[d]:(L.day[d]||0)+1};S.xp+=xp;save();renderTop();sfx(crown?'level':'medal');
-  $('lrnBody').innerHTML=`<div class="lrn-end"><div class="lrn-stars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}">★</span>`).join('')}</div><h2>${R.review?'Wiederholung geschafft!':crown?'Stufe geschafft! 👑':'Lektion geschafft!'}</h2>
-   <p class="lrn-xp">+${xp} XP · ${flame(L.st.n)} ${L.st.n} ${L.st.n===1?'Tag':'Tage'} in Folge</p>
-   ${R.newC.length?`<h3>Neue Lernkarten</h3><div class="lrn-ig">${R.newC.map(s=>`<div class="lp-card new"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${S.finds[s.sci]?'✓ schon gefunden':'Finde mich draußen!'}</small></div>`).join('')}</div>`:''}
-   ${crown?`<p class="note">Mit dem neuen Duell bekommst du dafür bald eine Aktionskarte!</p>`:''}</div>`;
-  $('lrnFoot').innerHTML=`<button class="btn lrn-go" data-lx="1">Weiter</button>`;refreshAllPhotos($('lrnBody'))}
-function lClose(){sndStop();const o=$('lrn');o&&o.remove();document.body.classList.remove('enc-open');LP.run=null;learnRender()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-lpath],[data-lles],[data-lrev],[data-lx],[data-lgo],[data-lans],[data-lnext],[data-lplay]');if(!t)return;
-  if(t.dataset.lpath){LP.path=t.dataset.lpath;learnRender();return}
-  if(t.dataset.lles){const[a,b]=t.dataset.lles.split('.').map(Number);lStart(a,b);return}
-  if(t.dataset.lrev){lStart(0,0,true);return}
-  if(t.dataset.lx){if(LP.run&&LP.run.i>0&&LP.run.i<LP.run.Q.length&&!confirm('Lektion wirklich abbrechen?'))return;lClose();return}
-  if(t.dataset.lgo){lShow();return}
-  if(t.dataset.lans!=null){lAnswer(+t.dataset.lans);return}
-  if(t.dataset.lnext){lNext();return}
-  if(t.dataset.lplay){lPlayIntro(t.dataset.lplay,t);return}});
-
-// ===== Vogelstimmen-Fragen im Duell (6.13): Ton von observation.org ueber den Server =====
-const SND={a:null,cur:null,cache:{}};
-function sndInit(el){if(el.dataset.sndinit)return;el.dataset.sndinit='1';const sci=el.dataset.snd;const st=el.querySelector('.sndst');
-  const fail=()=>{el.classList.remove('qs-snd');el.removeAttribute('data-snd');el.innerHTML=ico('B');el.dataset.pimg=sci;st&&0;try{wantImg(sci)}catch(e){}try{refreshPhotos(sci)}catch(e){}el.insertAdjacentHTML('beforeend','<small class="sndst fb">Kein Ton gefunden, hier das Foto</small>')};
-  const go=j=>{const L=(j&&j.sounds)||[];if(!L.length)return fail();const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];el.dataset.src=pick.src;st&&(st.textContent='Tippe auf ▶ zum Anhören');sndPlay(el,true)};
-  if(SND.cache[sci])return go(SND.cache[sci]);
-  getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent(sci)}`).then(j=>{SND.cache[sci]=j;go(j)}).catch(fail)}
-function sndStop(){try{SND.a&&SND.a.pause()}catch(e){}document.querySelectorAll('.qs-snd.play').forEach(x=>{x.classList.remove('play');const st=x.querySelector('.sndst');st&&(st.textContent='Tippe auf ▶ zum nochmal Anhören')});try{musDuck(false)}catch(e){}}
-function sndPlay(el,auto){if(!el||!el.dataset.src)return;if(!SND.a){SND.a=new Audio();SND.a.preload='auto';SND.a.addEventListener('ended',sndStop)}
-  if(SND.cur===el&&!SND.a.paused){sndStop();return}sndStop();SND.cur=el;if(SND.a.src!==el.dataset.src)SND.a.src=el.dataset.src;SND.a.currentTime=0;
-  SND.a.play().then(()=>{el.classList.add('play');try{musDuck(true)}catch(e){}const st=el.querySelector('.sndst');st&&(st.textContent='Hör genau hin …')}).catch(()=>{const st=el.querySelector('.sndst');st&&(st.textContent=auto?'Tippe auf ▶ zum Anhören':'Ton lässt sich nicht abspielen')})}
-new MutationObserver(()=>{document.querySelectorAll('[data-snd]:not([data-sndinit])').forEach(sndInit);if(SND.cur&&!SND.cur.isConnected){sndStop();SND.cur=null}}).observe(document.body,{childList:true,subtree:true});
-
 // ===== Vogelstimmen lauschen (6.12): BirdNET laeuft auf dem Geraet, keine Aufnahme verlaesst das Handy =====
 function obsChoose(){open(`<h2>Was hast du entdeckt?</h2><div class="obsch"><button class="obc" data-obs="photo"><span class="obi">📷</span><b>Foto machen</b><small>Tiere, Pflanzen, Pilze</small></button><button class="obc" data-obs="listen"><span class="obi">🎧</span><b>Vogelstimme</b><small>Lauschen und erkennen</small></button></div>`)}
-function lsPrime(){try{if(!LS.ctx||LS.ctx.state==='closed')LS.ctx=new (window.AudioContext||window.webkitAudioContext)();LS.ctx.resume&&LS.ctx.resume();const o=LS.ctx.createOscillator(),g=LS.ctx.createGain();g.gain.value=0;o.connect(g);g.connect(LS.ctx.destination);o.start();o.stop(LS.ctx.currentTime+.05)}catch(e){}}
 const LS={w:null,ready:null,area:false,stream:null,ctx:null,rec:null,buf:[],sr:48000,t0:0,raf:0,busy:false,id:0,cb:new Map()};
 function lsMsg(m){return new Promise((ok,no)=>{const id=++LS.id;LS.cb.set(id,{ok,no});LS.w.postMessage({...m,id})})}
 function lsLoad(prog){if(LS.ready)return LS.ready;LS.ready=new Promise((ok,no)=>{let w;try{w=new Worker('bn/worker.js')}catch(e){no(e);return}LS.w=w;
-  w.onmessage=({data:d})=>{if(d.message==='progress')prog&&prog(d.progress,d.step);else if(d.message==='loaded'){LS.backend=d.backend||'';ok()}else if(d.message==='area'){LS.area=true;const c=LS.cb.get('area');c&&c.ok()}
+  w.onmessage=({data:d})=>{if(d.message==='progress')prog&&prog(d.progress,d.step);else if(d.message==='loaded')ok();else if(d.message==='area'){LS.area=true;const c=LS.cb.get('area');c&&c.ok()}
     else if(d.message==='error'&&!d.id){no(new Error(d.error))}else{const c=LS.cb.get(d.id);if(c){LS.cb.delete(d.id);d.message==='error'?c.no(new Error(d.error)):c.ok(d)}}};
   w.onerror=e=>no(new Error(e.message||'worker'))});LS.ready.catch(()=>{LS.ready=null;try{LS.w&&LS.w.terminate()}catch(e){}LS.w=null});return LS.ready}
 function lsArea(){if(LS.area)return Promise.resolve();return new Promise(ok=>{LS.cb.set('area',{ok});LS.w.postMessage({message:'area',lat:me.lat,lng:me.lng});setTimeout(ok,8000)})}
@@ -4022,21 +3728,20 @@ async function listenStart(){close();let ok=false;try{ok=localStorage.getItem('a
 async function lsGo(){try{localStorage.setItem('aq.bnok','1')}catch(e){}try{musDuck(true)}catch(e){}
   if(!LS.ready||!LS.area){lsUI(`<div class="ls-ico">🎧</div><h2>Ohren werden gespitzt …</h2><div class="lsbar"><i id="lsP" style="width:3%"></i></div><p class="note" id="lsT">Erkennungs-Modell wird geladen</p>`);
     try{await lsLoad((p,st)=>{const b=$('lsP');b&&(b.style.width=Math.max(3,p)+'%');const t=$('lsT');t&&(t.textContent=st==='warmup'?'Fast fertig …':st==='area'?'Welche Vögel gibt es hier?':'Erkennungs-Modell wird geladen ('+p+' %)')});await lsArea()}
-    catch(e){lsUI(`<h2>Das klappt auf diesem Handy leider nicht</h2><p class="note">${/webgl|wasm/i.test(e.message)?'Dein Browser kann die Erkennung leider nicht ausführen. Probier es in Chrome oder Safari.':'Das Modell konnte nicht geladen werden. Prüfe dein Internet und versuche es noch einmal.'}</p><div class="btns"><button class="btn" data-ls="x">Schließen</button></div>`);return}}
+    catch(e){lsUI(`<h2>Das klappt auf diesem Handy leider nicht</h2><p class="note">${/webgl/i.test(e.message)?'Dein Browser unterstützt die nötige Grafikbeschleunigung nicht. Probier es in Chrome oder Safari.':'Das Modell konnte nicht geladen werden. Prüfe dein Internet und versuche es noch einmal.'}</p><div class="btns"><button class="btn" data-ls="x">Schließen</button></div>`);return}}
   lsRecord()}
 async function lsRecord(){try{musStop()}catch(e){}LS.best=new Map();LS.names=new Map();LS.busy=false;LS.peak=0;
   lsUI(`<h2>Ich höre zu …</h2><canvas id="lsC" width="600" height="160" aria-hidden="true"></canvas><div class="lslvl"><i id="lsL"></i></div><p class="note" id="lsHint">Halte still. Das Mikrofon ist meist unten am Handy: zeig damit zum Vogel und schirm es mit der Hand gegen Wind ab.</p><div id="lsLive" class="lslive"></div><div class="lsfoot"><div class="lsring"><span id="lsS">20</span></div><button class="btn" data-ls="done">Fertig</button></div>`);
   try{LS.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
   catch(e){lsUI(`<h2>Kein Mikrofon</h2><p class="note">Erlaube ArtenQuest den Zugriff aufs Mikrofon (in den Einstellungen deines Browsers), dann klappt es.</p><div class="btns"><button class="btn" data-ls="x">Schließen</button></div>`);return}
-  if(!LS.ctx||LS.ctx.state==='closed')LS.ctx=new (window.AudioContext||window.webkitAudioContext)();const ctx=LS.ctx;try{await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,1500))])}catch(e){}LS.sr=ctx.sampleRate;LS.win=0;LS.err='';LS.buf=[];LS.n=0;
+  const ctx=LS.ctx=new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(e){}LS.sr=ctx.sampleRate;LS.buf=[];LS.n=0;
   const src=ctx.createMediaStreamSource(LS.stream),pr=ctx.createScriptProcessor(4096,1,1),an=ctx.createAnalyser();an.fftSize=1024;
   src.connect(an);src.connect(pr);const mute=ctx.createGain();mute.gain.value=0;pr.connect(mute);mute.connect(ctx.destination);
   pr.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));LS.buf.push(d);LS.n+=d.length;let m=0;for(let i=0;i<d.length;i+=8){const a=d[i]<0?-d[i]:d[i];if(a>m)m=a}LS.lvl=m;if(m>LS.peak)LS.peak=m};
   const cv=$('lsC'),g=cv.getContext('2d'),fd=new Uint8Array(an.frequencyBinCount);g.fillStyle='#0b0820';g.fillRect(0,0,cv.width,cv.height);LS.t0=performance.now();LS.next=performance.now()+3200;
   const loop=()=>{if(!$('lsC'))return;an.getByteFrequencyData(fd);g.drawImage(cv,-2,0);for(let y=0;y<cv.height;y++){const v=fd[Math.floor((1-y/cv.height)*fd.length*.6)];g.fillStyle=`hsl(${260-v*.8},90%,${Math.min(70,v/2.6)}%)`;g.fillRect(cv.width-2,y,2,1)}
     const L=$('lsL');L&&(L.style.width=Math.min(100,Math.sqrt(LS.lvl||0)*160)+'%');const el=(performance.now()-LS.t0)/1000,left=Math.max(0,20-el);const s=$('lsS');s&&(s.textContent=Math.ceil(left));
-    if(el>3&&LS.ctx&&LS.ctx.state!=='running'){const hn=$('lsHint');hn&&(hn.innerHTML='<b style="color:#ffb020">Tippe einmal auf den Bildschirm,</b> damit das Mikrofon startet.');LS.ctx.resume&&LS.ctx.resume()}
-    else if(el>4&&LS.peak<.002){const hn=$('lsHint');hn&&(hn.innerHTML='<b style="color:#ffb020">Ich höre fast nichts.</b> Ist das Mikrofon frei? Probier es lauter oder näher am Vogel.')}
+    if(el>4&&LS.peak<.002){const hn=$('lsHint');hn&&(hn.innerHTML='<b style="color:#ffb020">Ich höre fast nichts.</b> Ist das Mikrofon frei? Probier es lauter oder näher am Vogel.')}
     if(!LS.busy&&performance.now()>=LS.next){LS.next=performance.now()+1500;lsWindow()}
     if(left<=0){lsFinish();return}LS.raf=requestAnimationFrame(loop)};LS.raf=requestAnimationFrame(loop)}
 // Letzte 3 Sekunden: Brumm-Filter, auf 22,05 kHz umrechnen, Lautstaerke angleichen, erkennen
@@ -4046,19 +3751,18 @@ async function lsWindow(){if(LS.busy||!LS.buf.length)return;LS.busy=true;try{
   const SR=22050,CH=512+128*511;const oc=new OfflineAudioContext(1,Math.ceil(seg.length*SR/LS.sr)+1,SR),bf=oc.createBuffer(1,seg.length,LS.sr);bf.copyToChannel(seg,0);
   const s=oc.createBufferSource();s.buffer=bf;const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;hp.Q.value=.7;s.connect(hp);hp.connect(oc.destination);s.start();
   const r=(await oc.startRendering()).getChannelData(0),c=new Float32Array(CH);c.set(r.subarray(Math.max(0,r.length-CH)));let pk=0;for(let q=0;q<CH;q++){const a=c[q]<0?-c[q]:c[q];if(a>pk)pk=a}if(pk>1e-4){const gn=Math.min(.9/pk,40);for(let q=0;q<CH;q++)c[q]*=gn}
-  LS.win++;const res=await lsMsg({message:'predict',pcm:c});res.out.forEach(([i,v])=>{const b=LS.best.get(i);LS.best.set(i,{max:Math.max(b?b.max:0,v),hits:(b?b.hits:0)+(v>=.25?1:0)})});
+  const res=await lsMsg({message:'predict',pcm:c});res.out.forEach(([i,v])=>{const b=LS.best.get(i);LS.best.set(i,{max:Math.max(b?b.max:0,v),hits:(b?b.hits:0)+(v>=.25?1:0)})});
   const top=[...LS.best].sort((a,b)=>b[1].max-a[1].max).slice(0,10),miss=top.map(x=>x[0]).filter(i=>!LS.names.has(i));
   if(miss.length){const inf=(await lsMsg({message:'info',idx:miss})).birds;miss.forEach((i,k)=>LS.names.set(i,inf[k]))}
-  lsLive()}catch(e){LS.err=String(e&&e.message||e).slice(0,80)}finally{LS.busy=false;LS.buf=LS.buf.slice(-Math.ceil(4*LS.sr/4096))}}
-function lsTopRaw(){const L=[...LS.best].sort((a,b)=>b[1].max-a[1].max).slice(0,3).map(([i,b])=>{const n=LS.names.get(i)||{};return esc(n.de||'?')+' '+Math.round(b.max*100)+'%'+(n.geoscore!=null?' (Ort '+Math.round(n.geoscore*100)+'%)':'')});return L.length?'Roh: '+L.join(', '):'keine Rohtreffer'}
+  lsLive()}catch(e){}finally{LS.busy=false;LS.buf=LS.buf.slice(-Math.ceil(4*LS.sr/4096))}}
 function lsList(){return [...LS.best].map(([i,b])=>({...(LS.names.get(i)||{}),prob:b.max,hits:b.hits})).filter(b=>b.sci&&b.geoscore>=0.015&&(b.prob>=.3||(b.prob>=.15&&b.hits>=1)||b.prob>=.2)).sort((a,b)=>b.prob-a.prob).slice(0,5)}
 function lsLive(){const el=$('lsLive');if(!el)return;const L=lsList();el.innerHTML=L.length?L.map(b=>`<span class="lsch${b.prob<.3?' u':''}">🐦 ${esc(b.de)} <b>${Math.round(b.prob*100)} %</b></span>`).join(''):'<span class="lsch none">Noch kein Vogel erkannt …</span>'}
 async function lsFinish(){const n=0;let w=0;while(LS.busy&&w++<40)await new Promise(r=>setTimeout(r,100));lsStop();
-  const res=lsList();if(!res.length){lsUI(`<div class="ls-ico">🤫</div><h2>Keinen Vogel sicher erkannt</h2><p class="note">${LS.peak<.002?'Das Mikrofon hat fast nichts aufgenommen. Prüfe, ob es frei ist, und geh näher ran.':'Im Winter singen nur wenige Vögel, oft nur kurz. Warte auf den nächsten Ruf, geh näher ran und probier es noch einmal. Wind und Verkehr stören leider.'}</p><p class="lsdiag">Diagnose: Audio ${LS.ctx?LS.ctx.state:'–'} · ${LS.backend||'?'} · ${Math.round(LS.sr/100)/10} kHz · Pegel ${(LS.peak*100).toFixed(1)} % · ${LS.win} Abschnitte · ${lsTopRaw()}${LS.err?' · Fehler: '+esc(LS.err):''}</p><div class="btns"><button class="btn" data-ls="again">Nochmal lauschen</button><button class="btn2" data-ls="x">Schließen</button></div>`);return}
+  const res=lsList();if(!res.length){lsUI(`<div class="ls-ico">🤫</div><h2>Keinen Vogel sicher erkannt</h2><p class="note">${LS.peak<.002?'Das Mikrofon hat fast nichts aufgenommen. Prüfe, ob es frei ist, und geh näher ran.':'Im Winter singen nur wenige Vögel, oft nur kurz. Warte auf den nächsten Ruf, geh näher ran und probier es noch einmal. Wind und Verkehr stören leider.'}</p><div class="btns"><button class="btn" data-ls="again">Nochmal lauschen</button><button class="btn2" data-ls="x">Schließen</button></div>`);return}
   window._lsSugg=res.map(b=>{const sci=b.sci,p={sci,de:b.de,prob:b.prob,src:'birdnet',group:'Aves'};if(!BY.get(sci)&&!S.extra[sci])p.tmp={de:b.de||sci,g:'B',r:1};return p});sfx('found');
   lsUI(`<div class="ls-ico">🐦</div><h2>Wer singt da?</h2><p class="note">Tippe auf den Vogel, den du gehört hast.</p><div class="sugg">${window._lsSugg.map((p,i)=>{const s=sp(p.sci)||{...p.tmp,sci:p.sci};return `<button class="tB" data-lssugg="${i}"><i>${ico('B')}</i><span>${esc(s.de)}<small>${esc(p.sci)}</small>${stars(s.r)}</span><span class="pct">${Math.round(p.prob*100)} %${p.prob<.3?'<small class="unsure">unsicher</small>':''}</span></button>`}).join('')}</div>
     <p class="note" style="margin-top:10px">Gehörte Vögel zählen für deinen ArtenDex (halbe XP). Aufs Schul-Radar kommen nur Foto-Funde. Erkannt mit BirdNET.</p><div class="btns"><button class="btn2" data-ls="again">Nochmal lauschen</button></div>`)}
-function lsStop(){cancelAnimationFrame(LS.raf);try{LS.stream&&LS.stream.getTracks().forEach(t=>t.stop())}catch(e){}LS.stream=null;try{LS.ctx&&LS.ctx.suspend&&LS.ctx.suspend()}catch(e){}}
+function lsStop(){cancelAnimationFrame(LS.raf);try{LS.stream&&LS.stream.getTracks().forEach(t=>t.stop())}catch(e){}LS.stream=null;try{LS.ctx&&LS.ctx.close()}catch(e){}LS.ctx=null}
 
 
 // ===== App installieren (6.11): Aufforderung fuer Android (Installieren-Knopf) und iPhone (Anleitung) =====
@@ -4105,9 +3809,6 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
-  {v:'6.16',d:'2026-12-19',t:'Neues Duell! Wähle deinen Starter: Tagpfauenauge, Grasfrosch oder Amsel. Er wächst mit deinen XP vom Ei bis zum fertigen Tier. Im Duell kämpfst du jetzt mit echten Attacken und deinen eigenen Funden, auch mit Pflanzen!'},
-  {v:'6.14',d:'2026-12-19',t:'Neu: der Forscherpfad! Tippe unten auf „Leveln“, lerne Pflanzen, Insekten und Vögel kennen und sammle Lernkarten. Findest du die Art dann draußen, erwacht deine Karte!'},
-  {v:'6.13',d:'2026-12-19',t:'Neue Duellfrage: Vogelstimmen! Hör genau hin und tippe auf den Vogel, der da singt oder ruft.'},
   {v:'6.12',d:'2026-12-18',t:'Neu: Vogelstimmen erkennen! Tippe auf den Beobachten-Knopf und wähle „Vogelstimme“. Die App hört zu und sagt dir, wer singt.'},
   {v:'6.11',d:'2026-12-18',t:'Hol dir ArtenQuest als App auf deinen Startbildschirm! Achte auf den Hinweis unten.'},
   {v:'6.10',d:'2026-12-18',t:'Videos! Über 1.000 Naturfilme zu 426 Arten. Finde eine Art, dann schaltest du ihre Videos im ArtenDex frei.'},
