@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.19.1 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.20 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2483,6 +2483,29 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 @media (max-height:760px){.sp-c-burg,.sp-c-dachs{display:none}}
 .sp-ver{z-index:4!important;width:max-content;margin:0 auto;background:#0b0d26cc;border-radius:8px;padding:1px 8px}
 .evx.flash::after,.evx-rays,.evx-sp,.evx-stage{pointer-events:none!important}.evx-end{z-index:6}
+/* 6.20: lebendige Figuren */
+@media (prefers-reduced-motion:no-preference){
+.lv-breathe{animation:lvBreathe 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.lv-hop{animation:lvHop 2.6s ease-in-out infinite;transform-origin:50% 95%}
+.lv-frog{animation:lvFrog 3.4s ease-in-out infinite;transform-origin:50% 95%}
+.lv-wig{animation:lvWig 1.8s ease-in-out infinite;transform-origin:50% 80%}
+.lv-fly{position:relative;display:inline-block;animation:lvFloat 2.4s ease-in-out infinite}
+.lv-fly .lv-wl,.lv-fly .lv-wr{position:absolute;inset:0;width:100%;height:100%}
+.lv-fly .lv-wl{clip-path:inset(0 50% 0 0);transform-origin:50% 50%;animation:lvFlapL .5s ease-in-out infinite alternate}
+.lv-fly .lv-wr{clip-path:inset(0 0 0 50%);transform-origin:50% 50%;animation:lvFlapR .5s ease-in-out infinite alternate}
+}
+.stin .lv-fly{width:96px;height:96px;flex:none}.fgc .lv-fly{width:86px;height:86px}.evsteps .lv-fly{width:76px;height:76px}.mon.stfig .lv-fly{width:100%;height:100%}
+@keyframes lvBreathe{50%{transform:scale(1.035,.975)}}
+@keyframes lvHop{0%,40%,100%{transform:translateY(0) rotate(0)}48%{transform:translateY(-9%) rotate(-3deg)}56%{transform:translateY(0) scale(1.04,.96)}70%{transform:rotate(4deg)}82%{transform:rotate(0)}}
+@keyframes lvFrog{0%,60%,100%{transform:scale(1)}66%{transform:scale(1.03,1.06)}72%{transform:scale(1)}78%{transform:scale(1.03,1.06)}}
+@keyframes lvWig{0%,100%{transform:skewX(0) scaleX(1)}25%{transform:skewX(4deg) scaleX(1.03)}75%{transform:skewX(-4deg) scaleX(.97)}}
+@keyframes lvFloat{50%{transform:translateY(-6%)}}
+@keyframes lvFlapL{to{transform:perspective(300px) rotateY(55deg)}}@keyframes lvFlapR{to{transform:perspective(300px) rotateY(-55deg)}}
+.lv-fly .lv-wb{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(72% 0 0 0)}
+.lv-fly .lv-wl{clip-path:inset(0 50% 28% 0)!important}.lv-fly .lv-wr{clip-path:inset(0 0 28% 50%)!important}
+.lv-fly{animation:none!important}
+@media (prefers-reduced-motion:no-preference){.lv-hover{animation:lvFloat 1.6s ease-in-out infinite,lvBuzz .12s linear infinite}}
+@keyframes lvBuzz{50%{translate:.6px -.4px}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3332,7 +3355,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.19.1';
+const APPVER='6.20';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -4123,6 +4146,16 @@ function fighterBox(){const b=$('tmBox');if(!b)return;const A=allSp().filter(s=>
     return `<button class="fgc t${s.g}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}">${I?`<img src="${evoPic(s.sci,I.g)}" alt="">`:`<span class="fgi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>`}
      <b>${esc(I?I.name:s.de)}</b><span class="fgl"><span class="mlv">Lv ${lv}</span>${I?`<em>${'●'.repeat(I.g)}${'○'.repeat(I.max-I.g)}</em>`:''}</span><span class="stbar"><i style="width:${pc}%"></i></span>
      ${I&&I.g<I.max?`<small>${nd&&!ok?'🔍 braucht '+esc((sp(nd.sp[0])||{de:''}).de):'Entwicklung bei Lv '+I.nx}</small>`:I?'<small>✨ voll entwickelt</small>':''}</button>`}).join('')}</div>`;refreshAllPhotos(b)}
+
+// ===== Lebendige Figuren (6.20): Atmen, Wippen, Fluegelschlag; Falter klappt die Fluegel =====
+function liveImg(img){if(!img||img.dataset.live)return;img.dataset.live=1;const s=img.getAttribute('src')||'';
+  const fly=/starter-tagpfauenauge-4|aeshna-cyanea-2/.test(s),hover=/apis-mellifera-2/.test(s),hop=/amsel-[34]|parus-major-3|turdus|starter-amsel-[34]/.test(s),frog=/grasfrosch-[34]|bufo-bufo-3/.test(s),wig=/raupe|tagpfauenauge-2|coccinella-septempunctata-1|kaulquappe|grasfrosch-2|bufo-bufo-2/.test(s);
+  if(fly){const w=document.createElement('span');w.className='lv-fly';w.style.cssText=getComputedStyle(img).position==='absolute'?'position:absolute;inset:0':'';img.replaceWith(w);
+    const L=img.cloneNode(),R=img.cloneNode(),Bt=img.cloneNode();L.className=img.className+' lv-wl';R.className=img.className+' lv-wr';Bt.className=img.className+' lv-wb';L.dataset.live=R.dataset.live=Bt.dataset.live=1;w.append(Bt,L,R);return}
+  img.classList.add(hover?'lv-hover':hop?'lv-hop':frog?'lv-frog':wig?'lv-wig':'lv-breathe');img.style.animationDelay=(-Math.random()*3).toFixed(2)+'s'}
+function liveScan(root){(root||document).querySelectorAll('.stin>img,.fgc>img,.evsteps span.cur img,.mon.stfig img.dfig,.sc-art.evart img,.lp-card img').forEach(liveImg)}
+new MutationObserver(m=>{for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1)liveScan(n)}).observe(document.body,{childList:true,subtree:true});
+liveScan();
 // ===== Forscherpfad (6.14): Lernen wie bei Duolingo, Lernkarten zum Draussen-Finden =====
 const LPATHS=[
  {id:'P',n:'Pflanzen & Pilze',e:'🌿',g:'PF',c:'#2fb36b'},
