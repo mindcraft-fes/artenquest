@@ -142,7 +142,9 @@ const similar = (row, n, filt) => QDATA.filter(r => r[1] !== row[1] && r[0] !== 
 const names = (row, t) => { const s = String(t).toLowerCase(); return tok(row[0]).some(w => s.includes(w.slice(0, 5)) || (w.length > 6 && s.includes(w.slice(-6)))); };
 function makeQ(row, g, de, type) {
   let text, right, wrong = [], sci = null, about = row ? row[0] : de;
-  if (row && type === 'img') {
+  if (row && type === 'snd' && row[2] === 'B') {
+    text = 'Welcher Vogel ist hier zu h\u00f6ren?'; right = row[0]; wrong = pickN(similar(row, 6, r => r[2] === 'B'), 3).map(r => r[0]); sci = row[1];
+  } else if (row && type === 'img') {
     text = 'Welche Art ist auf dem Foto?'; right = row[0]; wrong = pickN(similar(row, 5), 3).map(r => r[0]); sci = row[1];
   } else if (row && type === 'sci') {
     text = `Wie lautet der wissenschaftliche Name von ${row[0]}?`; right = row[1]; wrong = pickN(similar(row, 5), 3).map(r => r[1]); about = row[0];
@@ -172,7 +174,8 @@ function makeQ(row, g, de, type) {
   const opts = pickN([right, ...wrong], 4);
   return { type, text, opts, sci, sp: row ? row[1] : null, about, ans: opts.indexOf(right), key: type + '|' + (row ? row[1] : de) };
 }
-const QTYPES = ['img', 'rfact', 'rfact', 'hab', 'rhab', 'fact', 'fact', 'tf', 'tf', 'sci', 'rare', 'img'];
+const QTYPES = ['img', 'rfact', 'rfact', 'hab', 'rhab', 'fact', 'fact', 'tf', 'tf', 'sci', 'rare', 'img', 'snd', 'snd'];
+const QBIRDS = QDATA.filter(r => r[2] === 'B');
 function genOffers(s, i) {
   // 3 verschiedene Frage-Karten, ohne Wiederholung im selben Duell
   const me = s.p[i], op = s.p[1 - i];
@@ -182,9 +185,10 @@ function genOffers(s, i) {
   const out = [], usedSci = new Set(), usedTy = new Set();
   for (let guard = 0; out.length < 3 && guard < 120; guard++) {
     const roll = Math.random();
-    const row = roll < 0.15 && own.length ? pickN(own, 1)[0] : roll < 0.27 && opp ? opp : pickN(QDATA, 1)[0];
+    let row = roll < 0.15 && own.length ? pickN(own, 1)[0] : roll < 0.27 && opp ? opp : pickN(QDATA, 1)[0];
     if (!row || usedSci.has(row[1])) continue;
     let ty = out.length === 0 && Math.random() < 0.45 ? 'img' : pickN(QTYPES, 1)[0];
+    if (ty === 'snd' && row[2] !== 'B') { const b = pickN(QBIRDS.filter(r => !usedSci.has(r[1])), 1)[0]; if (!b) continue; row = b; }
     if (usedTy.has(ty) && guard < 80) continue;
     if (seen.has(ty + '|' + row[1]) && guard < 100) continue;
     const q = makeQ(row, row[2], row[0], ty);
@@ -440,6 +444,41 @@ export default {
       const body = JSON.stringify(out);
       await caches.default.put(ck, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (res ? 2592000 : 86400) } }));
       return new Response(body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+    }
+    // Vogelstimme zu einer Art (Tonaufnahmen von observation.org), 7 Tage zwischengespeichert
+    if (url.pathname === '/snd' && req.method === 'GET') {
+      const sci = String(url.searchParams.get('sci') || '').trim();
+      if (!/^[A-Za-z][A-Za-z .\-]{2,80}$/.test(sci)) return json({ error: 'ung\u00fcltig' }, 400);
+      const ck = new Request('https://cache.artenquest/snd1/' + encodeURIComponent(sci));
+      const hit = await caches.default.match(ck); if (hit) return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+      const H = { 'Accept-Language': 'de' }; if (env.OBS_TOKEN) H['Authorization'] = 'Bearer ' + env.OBS_TOKEN;
+      let list = [];
+      try {
+        const s = await (await fetch('https://observation.org/api/v1/species/search/?q=' + encodeURIComponent(sci), { headers: H })).json();
+        const sp = (s.results || []).find(x => String(x.scientific_name || '').toLowerCase() === sci.toLowerCase()) || (s.results || [])[0];
+        if (sp && sp.id) {
+          for (const off of [0, 100, 200]) {
+            const o = await (await fetch(`https://observation.org/api/v1/species/${sp.id}/observations/?limit=100&offset=${off}`, { headers: H })).json();
+            for (const r of (o.results || [])) for (const u of (r.sounds || [])) if (/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u)) list.push({ u, page: 'https://observation.org/observation/' + r.id + '/' });
+            if (list.length >= 6 || !(o.results || []).length) break;
+          }
+        }
+      } catch (e) { /* kein Ton */ }
+      const out = { sounds: list.slice(0, 6).map(x => ({ src: url.origin + '/sndf?u=' + encodeURIComponent(x.u), page: x.page })) };
+      const body = JSON.stringify(out);
+      await caches.default.put(ck, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (list.length ? 604800 : 86400) } }));
+      return new Response(body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+    }
+    if (url.pathname === '/sndf' && req.method === 'GET') {
+      const u = String(url.searchParams.get('u') || '');
+      if (!/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u)) return new Response('Nicht erlaubt', { status: 400, headers: cors });
+      const ck = new Request('https://cache.artenquest/sndf/' + encodeURIComponent(u));
+      const hit = await caches.default.match(ck); if (hit) return hit;
+      const r = await fetch(u);
+      if (!r.ok) return new Response('Ton nicht verf\u00fcgbar', { status: 502, headers: cors });
+      const resp = new Response(r.body, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'audio/mpeg', 'Cache-Control': 'public, max-age=2592000', 'Access-Control-Allow-Origin': '*' } });
+      await caches.default.put(ck, resp.clone());
+      return resp;
     }
     if (url.pathname === '/imgf' && req.method === 'GET') {
       const u = String(url.searchParams.get('u') || '');

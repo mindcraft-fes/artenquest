@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.12.4 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.13 · 18.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2179,6 +2179,14 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .lsfoot{display:flex;align-items:center;justify-content:center;gap:16px}.lsfoot .lsring{margin:4px 0}.lsfoot .btn{min-width:120px}
 
 .lsdiag{font:12px/1.4 ui-monospace,monospace;color:var(--mute);background:#0004;border-radius:10px;padding:6px 8px;margin:8px 0;text-align:left;word-break:break-word}
+
+/* 6.13: Vogelstimmen-Frage */
+.qs-snd{display:grid!important;place-items:center;align-content:center;gap:8px;background:radial-gradient(circle at 50% 40%,#1f6f8b,#0b2633)!important}
+.sndplay{width:76px;height:76px;border-radius:50%;background:var(--gold);color:#2a1a00;font-size:32px;box-shadow:0 5px 0 #0007,0 0 0 0 #ffcf3366;display:grid;place-items:center}
+.qs-snd.play .sndplay{animation:lsR 1s ease-out infinite}.sp-i{transform:translateX(3px)}.qs-snd.play .sp-i{transform:none}
+.qs-snd.play .sp-i::after{content:""}.sndwave{display:flex;gap:3px;align-items:center;height:26px}.sndwave i{width:4px;height:6px;border-radius:2px;background:#4fd1ff;opacity:.6}
+.qs-snd.play .sndwave i{animation:sndW .9s ease-in-out infinite}.sndwave i:nth-child(3n){animation-delay:.15s}.sndwave i:nth-child(3n+1){animation-delay:.3s}.sndwave i:nth-child(4n){animation-delay:.45s}
+@keyframes sndW{50%{height:24px;opacity:1}}.sndst{color:#cfeaf5;font-weight:700;font-size:12px}.sndst.fb{position:absolute;bottom:6px;left:0;right:0;text-align:center;z-index:2;text-shadow:0 1px 3px #000}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2784,7 +2792,7 @@ function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySele
   const land=true;if(land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
   const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
-const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8']};
+const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8'],snd:['🔊','Vogelstimme','#1f6f8b','#4fd1ff']};
 const CARD_EMB='<svg viewBox="0 0 24 24" class="memb"><circle cx="12" cy="12" r="10" fill="#1a1300"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#ffcf33" stroke-width="1.6"/><path d="M12 12L12 4.5A7.5 7.5 0 0 1 18.5 8.3Z" fill="#7ad7ff"/><path d="M12 7c2.6 1.4 3.2 4.6 1.2 6.6-1 1-2.6 1-3.4.2C8.5 12.4 9.4 9 12 7z" fill="#fff"/></svg>';
 function spByName(de){return (typeof BY!=='undefined'&&[...BY.values()].find(x=>x.de===de))||null}
 function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555','#999'],sid=o.sci||o.sp,s=sid?(BY.get(sid)||sp(sid)):spByName(o.about),sci=sid||(s&&s.sci),r=(s&&s.r)||1;
@@ -2994,11 +3002,11 @@ addEventListener('resize',()=>setTimeout(()=>fitQs(),120));
 function qSheet(q,from,fresh,opt){opt=opt||{};const pv=opt.preview;const T_=CTYPE[q.type]||['❓','Frage','#555','#999'],sid=q.sci||q.sp,s=sid?(BY.get(sid)||sp(sid)):null;
   const showArt=q.type==='img'?q.sci:(['fact','hab','sci','rare','tf'].includes(q.type)&&sid);
   const L=Math.max(...q.opts.map(o=>String(o).length)),one=L>34||(q.type==='hab'&&L>24),small=L>60;
-  const title=q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':q.type==='tf'?'Stimmt das?':T_[1];
-  let txt=String(q.text||'');if(q.type==='img'&&!pv)txt='';if(q.type==='img'&&pv)txt='Welche Art ist auf dem Foto?';
-  return `<div class="qs${fresh?' incoming':''}${q.type==='img'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
+  const title=q.type==='snd'?'Wer ist hier zu hören?':q.type==='img'?'Welche Art ist das?':q.type==='rfact'?'Wer bin ich?':q.type==='rhab'?'Wer lebt hier?':q.type==='tf'?'Stimmt das?':T_[1];
+  let txt=String(q.text||'');if((q.type==='img'||q.type==='snd')&&!pv)txt='';if(q.type==='img'&&pv)txt='Welche Art ist auf dem Foto?';
+  return `<div class="qs${fresh?' incoming':''}${q.type==='img'||q.type==='snd'?' isimg':''}${s&&s.r>=3?' foil':''}" style="--fc:${T_[2]};--fc2:${T_[3]}">
    <div class="qs-h"><span class="qs-ic">${T_[0]}</span><b>${esc(title)}</b>${pv?`<small class="qs-tp">${esc(T_[1])}</small>`:`<small>von ${esc(from)}</small>`}</div>
-   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}
+   ${q.type==='img'?`<div class="qs-art" data-pimg="${esc(q.sci)}">${ico((s&&s.g)||'B')}</div>`:''}${q.type==='snd'&&!pv?`<div class="qs-art qs-snd" data-snd="${esc(q.sci)}"><button class="sndplay" data-sndplay="1" aria-label="Vogelstimme abspielen"><span class="sp-i">▶</span></button><div class="sndwave" aria-hidden="true">${'<i></i>'.repeat(18)}</div><small class="sndst">Ton wird geladen …</small></div>`:''}
    ${txt&&!(pv&&q.type==='img')?`<div class="qs-q">${showArt?`<span class="qs-th" data-pimg="${esc(sid)}">${ico((s&&s.g)||'B')}</span>`:''}<span>${esc(txt)}</span></div>`:''}
    <div class="qs-a${one?' one':''}${small?' sm':''}">${q.opts.map((o,k)=>pv?`<span class="qa${o===q.sol?' ok':''}" lang="de"><i>${o===q.sol?'✓':'ABCD'[k]}</i><span>${esc(o)}</span></span>`:`<button data-qans="${k}" lang="de"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>
   </div>`}
@@ -3014,7 +3022,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.12.4';
+const APPVER='6.13';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3551,6 +3559,7 @@ document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.t
  if(t.dataset.dnext){dropClose();return}
  if(t.dataset.dinv){dropClose(1);return}
  if(t.dataset.sc){scOpen(t.dataset.sc);return}
+ if(t.dataset.sndplay){sndPlay(t.closest('.qs-snd'));return}
  if(t.dataset.vid){vidOpen(t.dataset.vid);return}
  if(t.dataset.obs){if(t.dataset.obs==='photo'){close();photoFile=null;$('file').click()}else{lsPrime();listenStart()}return}
  if(t.dataset.ls){const a=t.dataset.ls;if(a==='go'||a==='again')lsPrime();if(a==='x')lsClose();else if(a==='go')lsGo();else if(a==='again')lsRecord();else if(a==='done')lsFinish();return}
@@ -3713,6 +3722,19 @@ $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand v
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 
+// ===== Vogelstimmen-Fragen im Duell (6.13): Ton von observation.org ueber den Server =====
+const SND={a:null,cur:null,cache:{}};
+function sndInit(el){if(el.dataset.sndinit)return;el.dataset.sndinit='1';const sci=el.dataset.snd;const st=el.querySelector('.sndst');
+  const fail=()=>{el.classList.remove('qs-snd');el.removeAttribute('data-snd');el.innerHTML=ico('B');el.dataset.pimg=sci;st&&0;try{wantImg(sci)}catch(e){}try{refreshPhotos(sci)}catch(e){}el.insertAdjacentHTML('beforeend','<small class="sndst fb">Kein Ton gefunden, hier das Foto</small>')};
+  const go=j=>{const L=(j&&j.sounds)||[];if(!L.length)return fail();const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];el.dataset.src=pick.src;st&&(st.textContent='Tippe auf ▶ zum Anhören');sndPlay(el,true)};
+  if(SND.cache[sci])return go(SND.cache[sci]);
+  getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent(sci)}`).then(j=>{SND.cache[sci]=j;go(j)}).catch(fail)}
+function sndStop(){try{SND.a&&SND.a.pause()}catch(e){}document.querySelectorAll('.qs-snd.play').forEach(x=>{x.classList.remove('play');const st=x.querySelector('.sndst');st&&(st.textContent='Tippe auf ▶ zum nochmal Anhören')});try{musDuck(false)}catch(e){}}
+function sndPlay(el,auto){if(!el||!el.dataset.src)return;if(!SND.a){SND.a=new Audio();SND.a.preload='auto';SND.a.addEventListener('ended',sndStop)}
+  if(SND.cur===el&&!SND.a.paused){sndStop();return}sndStop();SND.cur=el;if(SND.a.src!==el.dataset.src)SND.a.src=el.dataset.src;SND.a.currentTime=0;
+  SND.a.play().then(()=>{el.classList.add('play');try{musDuck(true)}catch(e){}const st=el.querySelector('.sndst');st&&(st.textContent='Hör genau hin …')}).catch(()=>{const st=el.querySelector('.sndst');st&&(st.textContent=auto?'Tippe auf ▶ zum Anhören':'Ton lässt sich nicht abspielen')})}
+new MutationObserver(()=>{document.querySelectorAll('[data-snd]:not([data-sndinit])').forEach(sndInit);if(SND.cur&&!SND.cur.isConnected){sndStop();SND.cur=null}}).observe(document.body,{childList:true,subtree:true});
+
 // ===== Vogelstimmen lauschen (6.12): BirdNET laeuft auf dem Geraet, keine Aufnahme verlaesst das Handy =====
 function obsChoose(){open(`<h2>Was hast du entdeckt?</h2><div class="obsch"><button class="obc" data-obs="photo"><span class="obi">📷</span><b>Foto machen</b><small>Tiere, Pflanzen, Pilze</small></button><button class="obc" data-obs="listen"><span class="obi">🎧</span><b>Vogelstimme</b><small>Lauschen und erkennen</small></button></div>`)}
 function lsPrime(){try{if(!LS.ctx||LS.ctx.state==='closed')LS.ctx=new (window.AudioContext||window.webkitAudioContext)();LS.ctx.resume&&LS.ctx.resume();const o=LS.ctx.createOscillator(),g=LS.ctx.createGain();g.gain.value=0;o.connect(g);g.connect(LS.ctx.destination);o.start();o.stop(LS.ctx.currentTime+.05)}catch(e){}}
@@ -3814,6 +3836,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.13',d:'2026-12-19',t:'Neue Duellfrage: Vogelstimmen! Hör genau hin und tippe auf den Vogel, der da singt oder ruft.'},
   {v:'6.12',d:'2026-12-18',t:'Neu: Vogelstimmen erkennen! Tippe auf den Beobachten-Knopf und wähle „Vogelstimme“. Die App hört zu und sagt dir, wer singt.'},
   {v:'6.11',d:'2026-12-18',t:'Hol dir ArtenQuest als App auf deinen Startbildschirm! Achte auf den Hinweis unten.'},
   {v:'6.10',d:'2026-12-18',t:'Videos! Über 1.000 Naturfilme zu 426 Arten. Finde eine Art, dann schaltest du ihre Videos im ArtenDex frei.'},
