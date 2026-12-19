@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.14 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.15 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2258,6 +2258,29 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .lrn-stars{font-size:52px;letter-spacing:4px;color:#ffffff30}.lrn-stars .on{color:#ffcf33;text-shadow:0 3px 0 #a06a00}
 .lrn-xp{font-weight:800;display:flex;justify-content:center;align-items:center;gap:6px}.lrn-xp .flame{width:22px;height:22px}
 .lrn-end h3{margin:16px 0 0}
+/* 6.15: Lernpfad als Level-Karte */
+.lmap{display:grid;gap:0;margin-top:8px;border-radius:22px;overflow:hidden;border:3px solid #ffffff22;box-shadow:0 6px 0 #0005}
+.lm-world{position:relative;background:radial-gradient(120% 60% at 50% 0,#ffffff22,transparent 60%),linear-gradient(180deg,var(--b1),var(--b2));overflow:hidden}
+.lm-world+.lm-world{border-top:4px dashed #ffffff55}
+.lm-world.locked{filter:grayscale(.75) brightness(.65)}
+.lm-sign{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;display:grid;justify-items:center;padding:6px 16px 7px;border-radius:12px;background:#8a5a2b;border:3px solid #5a3712;box-shadow:0 4px 0 #3a230b;color:#fff8e6;white-space:nowrap;text-align:center}
+.lm-sign::after{content:'';position:absolute;left:50%;bottom:-14px;width:8px;height:12px;margin-left:-4px;background:#5a3712}
+.lm-sign span{position:absolute;left:-14px;top:-10px;font-size:24px}.lm-sign b{font-size:15px}.lm-sign small{font-size:11px;font-weight:800;opacity:.9}
+.lm-dec{position:absolute;z-index:1;filter:drop-shadow(0 3px 0 #0003);pointer-events:none}
+.lm-road{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.lm-r1{fill:none;stroke:#7a5a2e;stroke-width:26;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lm-r2{fill:none;stroke:#e9cf8f;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 14;vector-effect:non-scaling-stroke}
+.lm-node,.lm-goal{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;background:none;border:0;padding:0;color:#fff}
+.lm-stone{width:58px;height:50px;border-radius:14px;display:grid;place-items:center;font:900 18px Nunito,system-ui;background:linear-gradient(180deg,#fff3b0,#ffcf33);color:#5a3a00;border:3px solid #a06a00;box-shadow:0 6px 0 #6b4700,inset 0 -5px 0 #e0a800}
+.lm-node:disabled .lm-stone{background:linear-gradient(180deg,#c9c9d6,#8f90a6);border-color:#5d5e75;box-shadow:0 6px 0 #3d3e52;color:#3d3e52;font-size:16px}
+.lm-node.done .lm-stone{background:linear-gradient(180deg,#8cf0a0,#2fb36b);border-color:#16703f;box-shadow:0 6px 0 #0d4a29,inset 0 -5px 0 #24924f;color:#fff}
+.lm-node.cur .lm-stone{animation:lmBob 1.2s ease-in-out infinite;box-shadow:0 6px 0 #6b4700,0 0 0 6px #ffffff55,0 0 24px #fff8}
+.lm-st{margin-top:8px;font-size:14px;color:#ffe14d;text-shadow:0 2px 0 #0007;letter-spacing:-1px;min-height:14px}.lm-st i{font-style:normal;color:#ffffff55}
+.lm-me{position:absolute;top:-52px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#fff;box-shadow:0 4px 0 #0005;animation:lmHop .9s ease-in-out infinite;z-index:3}
+.lm-goal span{font-size:46px;filter:drop-shadow(0 4px 0 #0005)}.lm-goal small{font-size:11px;font-weight:900;background:#0006;border-radius:8px;padding:1px 7px;margin-top:-4px}
+.lm-goal.done span{animation:lmBob 2s ease-in-out infinite}.lm-flag{position:absolute;top:-16px;font-style:normal;font-size:22px}
+@keyframes lmBob{50%{transform:translateY(-5px)}}
+@keyframes lmHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-10px)}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3093,7 +3116,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.14';
+const APPVER='6.15';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3845,17 +3868,26 @@ function learnRender(){const el=$('lrnPage');if(!el)return;const L=L_(),p=LPATHS
    ${L.rev.length?`<button class="lp-rev" data-lrev="1">🔁 Fehler wiederholen <b>${Math.min(L.rev.length,7)}</b></button>`:''}
    <div class="lp-tabs">${LPATHS.map(x=>`<button data-lpath="${x.id}" aria-pressed="${x.id===p.id}" style="--pc:${x.c}"><span>${x.e}</span>${esc(x.n)}${L.crown[x.id]?' 👑':''}</button>`).join('')}</div>`;
   if(p.snd&&LP.sndOK===false)h+=`<div class="lp-lock">🔊 Die Vogelstimmen brauchen noch ein Server-Update. Bald geht's los!</div>`;
-  else{const LS_=lLessons(p);h+=`<div class="lp-path" style="--pc:${p.c}">`;
-    LS_.forEach((les,si)=>{const st=LSTG[si],op=lStageOpen(p,si),dn=lStageDone(p,si);
-      h+=`<div class="lp-st${op.ok?'':' locked'}"><div class="lp-sth"><span class="lp-med">${st.m}</span><b>${st.n}</b><small>${dn?'👑 geschafft':op.ok?les.length+' Lektionen':'🔒 '+op.why}</small></div><div class="lp-nodes">`;
-      les.forEach((sps,li)=>{const k=lKey(p,si,li),r=L.les[k],o=lLessonOpen(p,si,li),nx=o&&!r;
-        h+=`<button class="lp-node${r?' done':''}${nx?' next':''}" ${o?`data-lles="${si}.${li}"`:'disabled'} style="--i:${li}" aria-label="Lektion ${li+1}: ${esc(sps.map(s=>s.de).join(', '))}"><span class="lp-ni">${r?'★'.repeat(r):o?(p.snd?'🔊':st.m):'🔒'}</span><small>${esc(sps.slice(0,2).map(s=>s.de).join(', '))}${sps.length>2?' …':''}</small></button>`});
-      h+=`</div></div>`});h+=`</div>`}
+  else h+=lMap(p);
   h+=`<div class="lp-cards"><h2>Meine Lernkarten <small>${got} / ${allC}</small></h2><p class="note">Lernkarten bekommst du in den Lektionen. Findest du die Art draußen, wird sie zur echten Fundkarte und erwacht!</p><div class="lp-cgrid">`;
   const C=SP.filter(s=>L.lc[s.sci]).sort((a,b)=>(!!S.finds[a.sci]-!!S.finds[b.sci])||a.no-b.no);
   h+=C.length?C.map(s=>{const f=!!S.finds[s.sci];return `<div class="lp-card${f?' found':''}"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${f?'✓ gefunden':'Finde mich draußen!'}</small></div>`}).join(''):`<p class="note">Noch keine Lernkarten. Starte deine erste Lektion!</p>`;
   h+=`</div></div>`;el.innerHTML=h;refreshAllPhotos(el);
   if(p.snd&&LP.sndOK==null)getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent('Turdus merula')}`).then(j=>{LP.sndOK=!!(j&&j.sounds);SND.cache['Turdus merula']=j;learnRender()}).catch(()=>{LP.sndOK=false;learnRender()})}
+// Level-Karte im Mario-Stil: jede Stufe ist eine Welt mit Weg, Level-Steinen und Burg am Ende
+const LWORLD=[{n:'Blumenwiese',bg:['#4fbf5a','#2f8f45'],d:['🌼','🌷','🌳','🦋','🌾','🍀']},{n:'Zauberwald',bg:['#2d7a4a','#1a4f33'],d:['🌲','🍄','🌳','🪵','🦔','🌿']},{n:'Teichland',bg:['#2f8fa8','#1d5f7a'],d:['🪷','🐸','🌾','🪨','💧','🦆']},{n:'Gipfelberg',bg:['#6a5fb8','#3d347a'],d:['🏔️','🪨','🌲','❄️','🦅','⛰️']}];
+function lMap(p){const L=L_(),LS_=lLessons(p),c=lookOf(S).char,face='v3-char-'+(CHAR[c]?c:'wanderer')+'-face.webp';let h='',cur=null;
+  LS_.forEach((les,si)=>{if(cur)return;les.forEach((_,li)=>{if(!cur&&lLessonOpen(p,si,li)&&!L.les[lKey(p,si,li)])cur=si+'.'+li})});
+  LS_.forEach((les,si)=>{const W=LWORLD[si],st=LSTG[si],op=lStageOpen(p,si),dn=lStageDone(p,si),N=les.length+1,step=92,H=150+N*step;
+    const pts=[];for(let i=0;i<N;i++)pts.push([50+28*Math.sin(i*1.25+si),135+i*step]);
+    const d=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+    let dec='';for(let k=0;k<7;k++){const y=40+((k*137+si*53)%(H-60)),left=k%2===0,x=left?4+((k*29)%12):84+((k*17)%10);dec+=`<span class="lm-dec" style="left:${x}%;top:${y}px;font-size:${22+((k*7)%14)}px">${W.d[k%W.d.length]}</span>`}
+    h+=`<section class="lm-world${op.ok?'':' locked'}" style="--b1:${W.bg[0]};--b2:${W.bg[1]};height:${H}px"><div class="lm-sign"><span>${st.m}</span><b>Welt ${si+1}: ${W.n}</b><small>${st.n}${dn?' · 👑':op.ok?'':' · 🔒 '+op.why}</small></div>${dec}
+     <svg class="lm-road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="lm-r1"/><path d="${d}" class="lm-r2"/></svg>`;
+    les.forEach((sps,li)=>{const[x,y]=pts[li],k=lKey(p,si,li),r=L.les[k],o=lLessonOpen(p,si,li),me=cur===si+'.'+li;
+      h+=`<button class="lm-node${r?' done':''}${me?' cur':''}" style="left:${x}%;top:${y}px" ${o?`data-lles="${si}.${li}"`:'disabled'} aria-label="Level ${si+1}-${li+1}: ${esc(sps.map(s=>s.de).join(', '))}">${me?`<img class="lm-me" src="${face}" alt="">`:''}<span class="lm-stone">${o?(si+1)+'-'+(li+1):'🔒'}</span><span class="lm-st">${r?'★'.repeat(r)+'<i>'+'★'.repeat(3-r)+'</i>':''}</span></button>`});
+    const[x,y]=pts[N-1];h+=`<div class="lm-goal${dn?' done':''}" style="left:${x}%;top:${y}px"><span>${dn?'🏰':'🏯'}</span><small>${dn?'Krone geholt!':'Burg: Krone + 50 XP'}</small>${dn?'<i class="lm-flag">👑</i>':''}</div></section>`});
+  return `<div class="lmap" style="--pc:${p.c}">${h}</div>`}
 // ----- Lektion -----
 function lStart(si,li,review){const p=LPATHS.find(x=>x.id===LP.path);let list,Q;
   if(review){const L=L_(),R=L.rev.slice(0,7);list=[];Q=R.map(r=>{const s=BY.get(r.sci),pp=LPATHS.find(x=>x.id===r.p)||p;return s?{...lQ(r.t,s,Math.min(r.si||0,3),lPool(pp)),rev:1}:null}).filter(Boolean)}
