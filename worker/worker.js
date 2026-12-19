@@ -491,6 +491,22 @@ function botMove(s) {
   const sp = a.mv && a.mv[1], useSp = a.cd === 0 && sp && (!sp.p ? (sp.heal ? a.hp < a.max * 0.7 : Math.random() < 0.5) : Math.random() < [0.4, 0.55, 0.7][lv - 1]);
   return { t: 'atk', m: useSp ? 1 : 0 };
 }
+// Neuer Schluessel: Codes werden beim naechsten Speichern/Anmelden ueber den eigenen Spielstand bestaetigt und umgestellt
+async function codeOK(env, pid, code, row) {
+  const h = await hmac(env.SECRET, 'code|' + code);
+  if (row.code_hash === h) return true;
+  let d = {}; try { d = JSON.parse(row.data || '{}'); } catch (e) {}
+  if (!code || String(d.code || '').toUpperCase() !== String(code).toUpperCase()) return false;
+  await env.DB.prepare('UPDATE players SET code_hash = ? WHERE pid = ?').bind(h, pid).run();
+  row.code_hash = h; return true;
+}
+async function findByCode(env, code, school) {
+  const h = await hmac(env.SECRET, 'code|' + code);
+  let r = (await env.DB.prepare('SELECT pid, name, cls, data, code_hash FROM players WHERE code_hash = ? AND school = ?').bind(h, school).all()).results[0];
+  if (r) return r;
+  r = (await env.DB.prepare('SELECT pid, name, cls, data, code_hash FROM players WHERE school = ? AND data LIKE ? LIMIT 1').bind(school, '%"code":"' + code + '"%').all()).results[0];
+  return r && await codeOK(env, r.pid, code, r) ? r : null;
+}
 let duelReady = false;
 async function ensureDuel(db) {
   if (duelReady) return;
@@ -708,8 +724,8 @@ export default {
       if (!/^[a-z0-9]{8,32}$/.test(b.pid || '') || !CODE_RE.test(b.code || '') || typeof b.data !== 'string' || b.data.length > MAX_SAVE) return json({ error: 'ung\u00fcltig' }, 400);
       const hash = await hmac(env.SECRET, 'code|' + b.code);
       await ensureTable(env.DB);
-      const row = (await env.DB.prepare('SELECT code_hash FROM players WHERE pid = ?').bind(b.pid).all()).results[0];
-      if (row && row.code_hash !== hash) return json({ error: 'Code passt nicht' }, 403);
+      const row = (await env.DB.prepare('SELECT code_hash, data FROM players WHERE pid = ?').bind(b.pid).all()).results[0];
+      if (row && !(await codeOK(env, b.pid, b.code, row))) return json({ error: 'Code passt nicht' }, 403);
       const name = NAME_RE.test(b.name || '') ? b.name : null;
       const cls = /^[A-Za-z0-9\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\- ]{1,12}$/.test(String(b.cls || '').trim()) ? String(b.cls).trim().toLowerCase() : null;
       try {
@@ -727,8 +743,7 @@ export default {
       const code = String(b.code || '').trim().toUpperCase().replace(/\s+/g, '').replace(/^([A-Z]+)([2-9A-HJ-NP-Z]{5})$/, '$1-$2');
       if (!schools.includes(b.school) || !CODE_RE.test(code)) return json({ error: 'Code ung\u00fcltig' }, 400);
       await ensureTable(env.DB);
-      const row = (await env.DB.prepare('SELECT pid, name, cls, data FROM players WHERE code_hash = ? AND school = ?')
-        .bind(await hmac(env.SECRET, 'code|' + code), b.school).all()).results[0];
+      const row = await findByCode(env, code, b.school);
       if (!row) return json({ error: 'Code nicht gefunden' }, 404);
       return json({ ok: true, code, pid: row.pid, name: row.name, cls: row.cls, data: row.data });
     }
@@ -740,7 +755,7 @@ export default {
       const key = String(b.key || '').slice(0, 120), sci = String(b.sci || '').slice(0, 80);
       if (!schools.includes(b.school) || !/^[a-z0-9]{8,32}$/.test(b.pid || '') || !CODE_RE.test(b.code || '') || !key || !sci) return json({ error: 'ung\u00fcltig' }, 400);
       await ensureTable(env.DB);
-      const me = (await env.DB.prepare('SELECT pid FROM players WHERE code_hash = ? AND school = ?').bind(await hmac(env.SECRET, 'code|' + b.code), b.school).all()).results[0];
+      const me = await findByCode(env, String(b.code), b.school);
       if (!me || me.pid !== b.pid) return json({ error: 'nicht erlaubt' }, 403);
       const has = (await env.DB.prepare('SELECT 1 AS x FROM likes WHERE from_pid = ? AND to_key = ? AND sci = ?').bind(b.pid, key, sci).all()).results.length > 0;
       if (has) await env.DB.prepare('DELETE FROM likes WHERE from_pid = ? AND to_key = ? AND sci = ?').bind(b.pid, key, sci).run();
@@ -892,7 +907,7 @@ export default {
       // Ab hier: nur mit g\u00fcltigem Spieler (Forscher-Code)
       if (!/^[a-z0-9]{8,32}$/.test(b.pid || '') || !CODE_RE.test(b.code || '')) return json({ error: 'ung\u00fcltig' }, 400);
       const prow = (await env.DB.prepare('SELECT code_hash, name, cls, data FROM players WHERE pid = ? AND school = ?').bind(b.pid, b.school).all()).results[0];
-      if (!prow || prow.code_hash !== await hmac(env.SECRET, 'code|' + b.code)) return json({ error: 'Spielstand noch nicht gespeichert. Bitte kurz warten und nochmal versuchen.' }, 403);
+      if (!prow || !(await codeOK(env, b.pid, b.code, prow))) return json({ error: 'Spielstand noch nicht gespeichert. Bitte kurz warten und nochmal versuchen.' }, 403);
 
       let XPM = {};
       if (['/aq/duel/new', '/aq/duel/challenge', '/aq/duel/bot', '/aq/duel/join', '/aq/duel/mons'].includes(url.pathname)) { for (const r of ((await env.DB.prepare('SELECT sci, xp FROM mon_xp WHERE pid = ?').bind(b.pid).all()).results || [])) XPM[r.sci] = r.xp; }

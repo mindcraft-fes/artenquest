@@ -4,6 +4,8 @@
 - App: `index.html` (eine Datei), online unter https://mindcraft-fes.github.io/artenquest/
 - Worker: `worker/worker.js`. NICHT automatisch veroeffentlicht (Git-Verbindung in Cloudflare getrennt, weil ein Auto-Deploy das Secret `SECRET` geloescht hat).
   Aenderungen gibt Claude Florin als Datei fuer den Cloudflare-Editor. Niemals `SECRET` neu setzen.
+  Am 19.12.2026 war der alte SECRET verloren und wurde neu angelegt; der Worker stellt alte Codes beim naechsten Speichern/Anmelden automatisch um (codeOK/findByCode). Diese Umstellung nicht entfernen.
+  Vor Code-Deploy im Editor pruefen, dass unter Settings SECRET, SCHOOLS und Binding DB stehen.
   `worker.js` muss reines ASCII bleiben (Umlaute als `\uXXXX`).
 
 ## Vorschau vor jeder Veroeffentlichung
