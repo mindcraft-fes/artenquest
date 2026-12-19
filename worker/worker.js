@@ -581,14 +581,29 @@ export default {
     if (url.pathname === '/snd' && req.method === 'GET') {
       const sci = String(url.searchParams.get('sci') || '').trim();
       if (!/^[A-Za-z][A-Za-z .\-]{2,80}$/.test(sci)) return json({ error: 'ung\u00fcltig' }, 400);
-      const ck = new Request('https://cache.artenquest/snd2/' + encodeURIComponent(sci));
-      const hit = await caches.default.match(ck); if (hit) return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+      const ck = new Request('https://cache.artenquest/snd4/' + encodeURIComponent(sci));
+      const fresh = url.searchParams.has('fresh');
+      const hit = fresh ? null : await caches.default.match(ck); if (hit) return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
       const H = { 'Accept-Language': 'de' }; if (env.OBS_TOKEN) H['Authorization'] = 'Bearer ' + env.OBS_TOKEN;
-      let list = [];
-      // 1. Wahl: iNaturalist (Forschungsqualitaet, freie Lizenz, ohne Schluessel)
+      let list = []; const xc = { key: !!env.XC_KEY, tries: [] };
+      // 1. Wahl: xeno-canto (beste Aufnahmen, Qualitaet A, Gesang; braucht kostenlosen Schluessel XC_KEY)
+      if (env.XC_KEY) try {
+        const len = s => { const m = String(s || '').split(':').map(Number); return m.length === 2 ? m[0] * 60 + m[1] : 999; };
+        for (const q of [' q:A type:song cnt:germany', ' q:A type:song', ' q:A', ' q:B']) {
+          const r = await fetch('https://xeno-canto.org/api/3/recordings?per_page=50&key=' + encodeURIComponent(env.XC_KEY) + '&query=' + encodeURIComponent('sp:"' + sci.toLowerCase() + '"' + q), { headers: { 'User-Agent': 'ArtenQuest/1.0 (Schulprojekt Friedrich-Ebert-Schule Ratingen; https://mindcraft-fes.github.io/artenquest/)' } });
+          if (!r.ok) { xc.tries.push({ q, status: r.status, msg: (await r.text()).slice(0, 200) }); continue; }
+          const j = await r.json();
+          xc.tries.push({ q, status: r.status, found: (j.recordings || []).length, first: (j.recordings || [])[0] ? { file: j.recordings[0].file, lic: j.recordings[0].lic, length: j.recordings[0].length } : null });
+          const R = (j.recordings || []).filter(x => /creativecommons/.test(String(x.lic || '')) && /^https:\/\/(www\.)?xeno-canto\.org\/\d+\/download$/.test(String(x.file || '').replace(/^\/\//, 'https://')) && len(x.length) >= 6 && len(x.length) <= 60)
+            .sort((a, b) => Math.abs(len(a.length) - 20) - Math.abs(len(b.length) - 20));
+          for (const x of R.slice(0, 6)) list.push({ u: String(x.file).replace(/^\/\//, 'https://'), page: 'https://xeno-canto.org/' + x.id, by: String(x.rec || '').slice(0, 60), lic: 'CC ' + String(x.lic).replace(/.*licenses\//, '').replace(/\/.*$/, '').toUpperCase(), src: 'xeno-canto' });
+          if (list.length >= 3) break;
+        }
+      } catch (e) { xc.err = String(e && e.message || e).slice(0, 200); }
+      // 2. Wahl: iNaturalist (Forschungsqualitaet, freie Lizenz, ohne Schluessel)
       try {
         const UA = { 'User-Agent': 'ArtenQuest/1.0 (Schulprojekt Friedrich-Ebert-Schule Ratingen; https://mindcraft-fes.github.io/artenquest/)' };
-        for (const q of ['&quality_grade=research&place_id=7207', '&quality_grade=research', '']) {
+        if (list.length < 3) for (const q of ['&quality_grade=research&place_id=7207', '&quality_grade=research', '']) {
           const r = await fetch('https://api.inaturalist.org/v1/observations?sounds=true&per_page=30&order_by=votes&taxon_name=' + encodeURIComponent(sci) + q, { headers: UA });
           if (!r.ok) continue;
           const j = await r.json();
@@ -596,7 +611,7 @@ export default {
             const u = String(snd.file_url || '').replace(/^http:/, 'https:');
             if (!/^cc/i.test(String(snd.license_code || ''))) continue;
             if (!/^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/sounds\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)(\?\d+)?$/i.test(u)) continue;
-            if (!list.some(x => x.u === u)) list.push({ u, page: 'https://www.inaturalist.org/observations/' + o.id, by: String(snd.attribution || '').replace(/\(c\)\s*/i, '').replace(/,?\s*(some|all|no) rights reserved.*$/i, '').trim().slice(0, 60), lic: String(snd.license_code).toUpperCase().replace(/^CC-/, 'CC ') });
+            if (!list.some(x => x.u === u)) list.push({ u, page: 'https://www.inaturalist.org/observations/' + o.id, by: String(snd.attribution || '').replace(/\(c\)\s*/i, '').replace(/,?\s*(some|all|no) rights reserved.*$/i, '').trim().slice(0, 60), lic: String(snd.license_code).toUpperCase().replace(/^CC-/, 'CC '), src: 'iNaturalist' });
           }
           if (list.length >= 3) break;
         }
@@ -612,14 +627,14 @@ export default {
           }
         }
       } catch (e) { /* kein Ton */ }
-      const out = { sounds: list.slice(0, 6).map(x => ({ src: url.origin + '/sndf?u=' + encodeURIComponent(x.u), page: x.page, by: x.by || '', lic: x.lic || '' })) };
+      const out = { sounds: list.slice(0, 6).map(x => ({ src: url.origin + '/sndf?u=' + encodeURIComponent(x.u), page: x.page, by: x.by || '', lic: x.lic || '', from: x.src || 'observation.org' })), xc };
       const body = JSON.stringify(out);
-      await caches.default.put(ck, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (list.length ? 604800 : 86400) } }));
+      await caches.default.put(ck, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (list.length && list[0].src === 'xeno-canto' ? 604800 : 3600) } }));
       return new Response(body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     }
     if (url.pathname === '/sndf' && req.method === 'GET') {
       const u = String(url.searchParams.get('u') || '');
-      if (!/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u) && !/^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/sounds\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)(\?\d+)?$/i.test(u)) return new Response('Nicht erlaubt', { status: 400, headers: cors });
+      if (!/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u) && !/^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/sounds\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)(\?\d+)?$/i.test(u) && !/^https:\/\/(www\.)?xeno-canto\.org\/\d+\/download$/.test(u)) return new Response('Nicht erlaubt', { status: 400, headers: cors });
       const ck = new Request('https://cache.artenquest/sndf/' + encodeURIComponent(u));
       const hit = await caches.default.match(ck); if (hit) return hit;
       const r = await fetch(u, { headers: { 'User-Agent': 'ArtenQuest/1.0 (Schulprojekt Friedrich-Ebert-Schule Ratingen)' } });
