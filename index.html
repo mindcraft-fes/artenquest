@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.16 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.16.1 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2307,6 +2307,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .mvlist button:disabled{opacity:.45}.mvlist small{display:block;font-size:11.5px;color:#c9cbf0}
 .mvi{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tc,#555);color:#fff;flex:none;position:relative}.mvi svg{width:24px;height:24px}.mvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mvback{min-height:42px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font:800 14px Nunito,system-ui}
+.sndcr{display:block;font-size:10px;opacity:.6;margin-top:4px;text-align:center}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3143,7 +3144,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.16';
+const APPVER='6.16.1';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3995,7 +3996,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-lpath],[da
 const SND={a:null,cur:null,cache:{}};
 function sndInit(el){if(el.dataset.sndinit)return;el.dataset.sndinit='1';const sci=el.dataset.snd;const st=el.querySelector('.sndst');
   const fail=()=>{el.classList.remove('qs-snd');el.removeAttribute('data-snd');el.innerHTML=ico('B');el.dataset.pimg=sci;st&&0;try{wantImg(sci)}catch(e){}try{refreshPhotos(sci)}catch(e){}el.insertAdjacentHTML('beforeend','<small class="sndst fb">Kein Ton gefunden, hier das Foto</small>')};
-  const go=j=>{const L=(j&&j.sounds)||[];if(!L.length)return fail();const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];el.dataset.src=pick.src;st&&(st.textContent='Tippe auf ▶ zum Anhören');sndPlay(el,true)};
+  const go=j=>{const L=(j&&j.sounds)||[];if(!L.length)return fail();const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];el.dataset.src=pick.src;st&&(st.textContent='Tippe auf ▶ zum Anhören');if(pick.by&&!el.querySelector('.sndcr'))el.insertAdjacentHTML('beforeend',`<small class="sndcr">Ton: ${esc(pick.by)}${pick.lic?' · '+esc(pick.lic):''} (iNaturalist)</small>`);sndPlay(el,true)};
   if(SND.cache[sci])return go(SND.cache[sci]);
   getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent(sci)}`).then(j=>{SND.cache[sci]=j;go(j)}).catch(fail)}
 function sndStop(){try{SND.a&&SND.a.pause()}catch(e){}document.querySelectorAll('.qs-snd.play').forEach(x=>{x.classList.remove('play');const st=x.querySelector('.sndst');st&&(st.textContent='Tippe auf ▶ zum nochmal Anhören')});try{musDuck(false)}catch(e){}}

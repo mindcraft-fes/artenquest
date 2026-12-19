@@ -581,11 +581,27 @@ export default {
     if (url.pathname === '/snd' && req.method === 'GET') {
       const sci = String(url.searchParams.get('sci') || '').trim();
       if (!/^[A-Za-z][A-Za-z .\-]{2,80}$/.test(sci)) return json({ error: 'ung\u00fcltig' }, 400);
-      const ck = new Request('https://cache.artenquest/snd1/' + encodeURIComponent(sci));
+      const ck = new Request('https://cache.artenquest/snd2/' + encodeURIComponent(sci));
       const hit = await caches.default.match(ck); if (hit) return new Response(hit.body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
       const H = { 'Accept-Language': 'de' }; if (env.OBS_TOKEN) H['Authorization'] = 'Bearer ' + env.OBS_TOKEN;
       let list = [];
+      // 1. Wahl: iNaturalist (Forschungsqualitaet, freie Lizenz, ohne Schluessel)
       try {
+        const UA = { 'User-Agent': 'ArtenQuest/1.0 (Schulprojekt Friedrich-Ebert-Schule Ratingen; https://mindcraft-fes.github.io/artenquest/)' };
+        for (const q of ['&quality_grade=research&place_id=7207', '&quality_grade=research', '']) {
+          const r = await fetch('https://api.inaturalist.org/v1/observations?sounds=true&per_page=30&order_by=votes&taxon_name=' + encodeURIComponent(sci) + q, { headers: UA });
+          if (!r.ok) continue;
+          const j = await r.json();
+          for (const o of (j.results || [])) for (const snd of (o.sounds || [])) {
+            const u = String(snd.file_url || '').replace(/^http:/, 'https:');
+            if (!/^cc/i.test(String(snd.license_code || ''))) continue;
+            if (!/^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/sounds\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)(\?\d+)?$/i.test(u)) continue;
+            if (!list.some(x => x.u === u)) list.push({ u, page: 'https://www.inaturalist.org/observations/' + o.id, by: String(snd.attribution || '').replace(/\(c\)\s*/i, '').replace(/,?\s*(some|all|no) rights reserved.*$/i, '').trim().slice(0, 60), lic: String(snd.license_code).toUpperCase().replace(/^CC-/, 'CC ') });
+          }
+          if (list.length >= 3) break;
+        }
+      } catch (e) { /* weiter mit observation.org */ }
+      if (list.length < 3) try {
         const s = await (await fetch('https://observation.org/api/v1/species/search/?q=' + encodeURIComponent(sci), { headers: H })).json();
         const sp = (s.results || []).find(x => String(x.scientific_name || '').toLowerCase() === sci.toLowerCase()) || (s.results || [])[0];
         if (sp && sp.id) {
@@ -596,17 +612,17 @@ export default {
           }
         }
       } catch (e) { /* kein Ton */ }
-      const out = { sounds: list.slice(0, 6).map(x => ({ src: url.origin + '/sndf?u=' + encodeURIComponent(x.u), page: x.page })) };
+      const out = { sounds: list.slice(0, 6).map(x => ({ src: url.origin + '/sndf?u=' + encodeURIComponent(x.u), page: x.page, by: x.by || '', lic: x.lic || '' })) };
       const body = JSON.stringify(out);
       await caches.default.put(ck, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (list.length ? 604800 : 86400) } }));
       return new Response(body, { headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     }
     if (url.pathname === '/sndf' && req.method === 'GET') {
       const u = String(url.searchParams.get('u') || '');
-      if (!/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u)) return new Response('Nicht erlaubt', { status: 400, headers: cors });
+      if (!/^https:\/\/observation\.org\/media\/sound\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)$/i.test(u) && !/^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/sounds\/[\w\-\.\/]+\.(mp3|wav|m4a|ogg)(\?\d+)?$/i.test(u)) return new Response('Nicht erlaubt', { status: 400, headers: cors });
       const ck = new Request('https://cache.artenquest/sndf/' + encodeURIComponent(u));
       const hit = await caches.default.match(ck); if (hit) return hit;
-      const r = await fetch(u);
+      const r = await fetch(u, { headers: { 'User-Agent': 'ArtenQuest/1.0 (Schulprojekt Friedrich-Ebert-Schule Ratingen)' } });
       if (!r.ok) return new Response('Ton nicht verf\u00fcgbar', { status: 502, headers: cors });
       const resp = new Response(r.body, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'audio/mpeg', 'Cache-Control': 'public, max-age=2592000', 'Access-Control-Allow-Origin': '*' } });
       await caches.default.put(ck, resp.clone());
