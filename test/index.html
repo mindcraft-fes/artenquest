@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.13 · 18.12.2026</p>
+  <p class="sp-ver">Version 6.14 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1598,6 +1598,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
 <nav class="nav" aria-label="Hauptmenü"><div class="in">
   <button data-v="radar" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12L19 6"/></svg>Radar</button>
   <button data-v="dex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>ArtenDex</button>
+  <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/><path d="M22 8v6"/></svg>Lernen</button>
   <button class="lensbtn" id="obsBtn" aria-label="Beobachten: Foto machen und Art erkennen lassen"></button>
   <button data-v="duel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L15 9M15 9l1.5-5 4-1-1 4-4.5 2M19 19L9 9M9 9L7.5 4l-4-1 1 4 4.5 2"/><path d="M5 19l-2 2M19 19l2 2"/></svg>Duell</button>
   <button data-v="news" class="nwbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>News<i class="nwdot hide" id="nwDot"></i><i class="nwcnt hide" id="nwCnt" aria-label="ungelesene News"></i></button>
@@ -1992,6 +1993,7 @@ details.panel summary{cursor:pointer;font-family:"Baloo 2";font-size:22px;font-w
 code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:600px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer{grid-template-columns:1fr;justify-items:start}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";font-weight:800}}
 </style>
+<main id="v-learn" class="hide"><div class="wrap lpage" id="lrnPage"></div></main>
 <main id="v-news" class="hide"><div class="wrap nwpage">
   <div class="nw-hero"><span class="nw-tag">LIVE</span><h1>ArtenQuest News</h1><p id="nwSub">Was diese Woche an unserer Schule los ist</p></div>
   <section class="news" id="newsCard" aria-label="ArtenQuest News"><p class="note">News werden geladen …</p></section>
@@ -2187,6 +2189,75 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .qs-snd.play .sp-i::after{content:""}.sndwave{display:flex;gap:3px;align-items:center;height:26px}.sndwave i{width:4px;height:6px;border-radius:2px;background:#4fd1ff;opacity:.6}
 .qs-snd.play .sndwave i{animation:sndW .9s ease-in-out infinite}.sndwave i:nth-child(3n){animation-delay:.15s}.sndwave i:nth-child(3n+1){animation-delay:.3s}.sndwave i:nth-child(4n){animation-delay:.45s}
 @keyframes sndW{50%{height:24px;opacity:1}}.sndst{color:#cfeaf5;font-weight:700;font-size:12px}.sndst.fb{position:absolute;bottom:6px;left:0;right:0;text-align:center;z-index:2;text-shadow:0 1px 3px #000}
+
+/* 6.14: Forscherpfad */
+.nav .in{grid-template-columns:1fr 1fr 1fr 64px 1fr 1fr!important}
+.nav button[data-v]{font-size:11px!important}
+.nav button[data-v=learn]{--tc:#2fb36b}
+.lpage{padding-block:12px 120px;max-width:640px}
+.lp-hero{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.lp-hero h1{margin:0;font-size:clamp(26px,7vw,34px)}.lp-hero p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:14px}
+.lp-stats{display:flex;gap:10px;flex:none}
+.lp-goal,.lp-fl{display:grid;justify-items:center;gap:0;min-width:58px}
+.lp-goal{width:58px;height:58px;border-radius:50%;place-content:center;background:radial-gradient(circle,var(--card,#1c1f55) 0 60%,transparent 61%),conic-gradient(#2fb36b calc(var(--p)*1%),#ffffff22 0)}
+.lp-goal b,.lp-fl b{font-size:16px;line-height:1}.lp-goal small,.lp-fl small{font-size:10px;color:var(--mute);font-weight:800}
+.lp-fl .flame{width:26px;height:26px}
+.lp-rev{width:100%;min-height:46px;margin:0 0 10px;border-radius:14px;border:2px solid #ffcf3355;background:#ffcf3318;color:#fff;font:800 15px Nunito,system-ui;display:flex;align-items:center;justify-content:center;gap:8px}
+.lp-rev b{background:#ff3d6e;border-radius:10px;padding:1px 8px;font-size:13px}
+.lp-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.lp-tabs button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:21px;border:2px solid #ffffff22;background:#ffffff10;color:#fff;font:800 13.5px Nunito,system-ui;white-space:nowrap}
+.lp-tabs button span{font-size:18px}
+.lp-tabs button[aria-pressed=true]{background:var(--pc);border-color:transparent;color:#10140f;box-shadow:0 3px 0 #0006}
+.lp-lock{margin:12px 0;padding:16px;border-radius:16px;background:#ffffff10;text-align:center;font-weight:800}
+.lp-path{display:grid;gap:14px;margin-top:6px}
+.lp-st{border-radius:20px;padding:12px 12px 16px;background:linear-gradient(180deg,#ffffff12,#ffffff06);border:2px solid #ffffff14}
+.lp-st.locked{opacity:.55}
+.lp-sth{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lp-sth b{font-size:18px}.lp-sth small{margin-left:auto;color:var(--mute);font-weight:800;font-size:12.5px}
+.lp-med{font-size:24px}
+.lp-nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px}
+.lp-node{display:grid;justify-items:center;gap:5px;background:none;border:0;color:#fff;padding:0;cursor:pointer;transform:translateY(calc(sin(var(--i)*1.3rad)*6px))}
+.lp-ni{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#ffffff1c;border:3px solid #ffffff30;box-shadow:0 5px 0 #0006}
+.lp-node.done .lp-ni{background:var(--pc);border-color:#ffffff66;color:#ffef9a;font-size:15px;letter-spacing:-1px;text-shadow:0 1px 0 #0008}
+.lp-node.next .lp-ni{background:var(--gold,#ffcf33);border-color:#fff;animation:lpPulse 1.6s ease-in-out infinite}
+.lp-node:disabled{cursor:default}.lp-node:disabled .lp-ni{font-size:18px}
+.lp-node small{font-size:11px;font-weight:800;color:#d6d8ff;text-align:center;line-height:1.15;max-width:96px}
+@keyframes lpPulse{50%{transform:scale(1.08);box-shadow:0 5px 0 #0006,0 0 0 8px #ffcf3333}}
+.lp-cards{margin-top:20px}.lp-cards h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}.lp-cards h2 small{color:var(--mute);font-size:14px}
+.lp-cgrid,.lrn-ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.lp-card{display:grid;justify-items:center;gap:4px;padding:8px 6px;border-radius:14px;background:#f3ead2;color:#3a2e12;border:2px dashed #8a7342;text-align:center}
+.lp-card b{font-size:12.5px;line-height:1.1}.lp-card small{font-size:10.5px;font-weight:800;color:#7a6532}
+.lp-cimg,.lrn-ii{width:72px;height:72px;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative;color:#8a7342}
+.lp-cimg svg,.lrn-ii svg{width:44px;height:44px}
+.lp-cimg img,.lrn-ii img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-card:not(.found) .lp-cimg img{filter:grayscale(1) sepia(.55) contrast(1.15) brightness(1.05)}
+.lp-card.found{background:linear-gradient(160deg,#2fb36b,#1f7d4a);color:#fff;border:2px solid #ffffff55}.lp-card.found small{color:#d9ffe6}
+.lp-card.new{animation:lpPop .5s ease-out both}
+@keyframes lpPop{from{transform:scale(.6);opacity:0}}
+.lrn{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#1b1f5a,#10123a);display:grid;grid-template-rows:auto 1fr auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.lrn-top{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.lrn-x{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:18px}
+.lrn-bar{flex:1;height:14px;border-radius:7px;background:#ffffff1c;overflow:hidden}.lrn-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fb36b,#7fe08a);border-radius:7px;transition:width .35s}
+.lrn-body{overflow:auto;display:grid;align-content:center;max-width:560px;width:100%;margin:0 auto;padding:10px 0}
+.lrn-q .qs{max-width:520px;margin:0 auto}
+.lrn-q .qs-a button.lok{background:#2fb36b!important;color:#fff!important}.lrn-q .qs-a button.lbad{background:#ff5470!important;color:#fff!important}
+.lrn-q .qs-a button:disabled{cursor:default;opacity:1}
+.lrn-q .qs-a button:disabled:not(.lok):not(.lbad){opacity:.55}
+.lp-cgrid>.note{grid-column:1/-1}
+.lrn-rv{display:block;text-align:center;font-weight:800;color:#ffcf33;margin-bottom:6px}
+.lrn-intro,.lrn-end{text-align:center}.lrn-intro h2,.lrn-end h2{margin:4px 0}
+.lrn-ic{display:grid;justify-items:center;gap:4px;padding:8px;border-radius:14px;background:#ffffff12}
+.lrn-ic b{font-size:14px}.lrn-ic small{font-size:11.5px;color:#d6d8ff;line-height:1.2}
+.lrn-ii{width:96px;height:96px;color:#c9cbf0}
+.lrn-ip{min-height:36px;padding:0 12px;border-radius:18px;border:0;background:#4fd1ff;color:#10123a;font:800 13px Nunito,system-ui}
+.lrn-foot{max-width:560px;width:100%;margin:0 auto;min-height:20px}
+.lrn-go{width:100%;min-height:52px;font-size:17px}
+.lrn-fb{display:grid;gap:6px;padding:12px 14px;border-radius:16px;animation:lpPop .25s ease-out both}
+.lrn-fb.ok{background:#2fb36b33;border:2px solid #2fb36b}.lrn-fb.bad{background:#ff547033;border:2px solid #ff5470}
+.lrn-fb b{font-size:17px}.lrn-fb small{font-size:13px;color:#e6e7ff;line-height:1.3}
+.lrn-fb .btn{min-height:48px}
+.lrn-stars{font-size:52px;letter-spacing:4px;color:#ffffff30}.lrn-stars .on{color:#ffcf33;text-shadow:0 3px 0 #a06a00}
+.lrn-xp{font-weight:800;display:flex;justify-content:center;align-items:center;gap:6px}.lrn-xp .flame{width:22px;height:22px}
+.lrn-end h3{margin:16px 0 0}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2792,7 +2863,7 @@ function placeOv(ov){const el=$('duel');if(!el||!ov)return;const ar=el.querySele
   const land=true;if(land){ov.style.top='';ov.style.left='';ov.style.right='';ov.style.bottom='';return}
   const qn=ov.id==='qov'&&!land?Math.min(a.bottom-6,innerHeight-Math.min(470,innerHeight*.62)):a.bottom-6;ov.style.top=(land?Math.max(0,t.bottom):Math.max(t.bottom,qn))+'px';ov.style.left=(land?a.right+4:0)+'px';ov.style.right='0';ov.style.bottom='0'}
 addEventListener('resize',()=>setTimeout(()=>{placeOv($('hand'));placeOv($('qov'))},150));
-const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8'],snd:['🔊','Vogelstimme','#1f6f8b','#4fd1ff']};
+const CTYPE={img:['📷','Bestimmung','#2f6fd6','#5fa0ff'],fact:['💡','Wissen','#b98a12','#f3cf5a'],hab:['🏞️','Lebensraum','#21864a','#5fcf86'],rfact:['🔎','Steckbrief','#6a35c8','#b58cff'],rhab:['🧭','Fundort','#17806f','#5fd4c2'],rare:['💎','Seltenheit','#a52a63','#ff7ab8'],tf:['⚖️','Wahr oder falsch','#a8471e','#ff9a62'],grp:['🧬','Gruppe','#444a5a','#9aa3b8'],snd:['🔊','Vogelstimme','#1f6f8b','#4fd1ff'],mon:['📅','Jahreszeit','#7a4a12','#f0a94a'],sci:['🔬','Fachname','#3b4a8a','#8fa8ff']};
 const CARD_EMB='<svg viewBox="0 0 24 24" class="memb"><circle cx="12" cy="12" r="10" fill="#1a1300"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#ffcf33" stroke-width="1.6"/><path d="M12 12L12 4.5A7.5 7.5 0 0 1 18.5 8.3Z" fill="#7ad7ff"/><path d="M12 7c2.6 1.4 3.2 4.6 1.2 6.6-1 1-2.6 1-3.4.2C8.5 12.4 9.4 9 12 7z" fill="#fff"/></svg>';
 function spByName(de){return (typeof BY!=='undefined'&&[...BY.values()].find(x=>x.de===de))||null}
 function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555','#999'],sid=o.sci||o.sp,s=sid?(BY.get(sid)||sp(sid)):spByName(o.about),sci=sid||(s&&s.sci),r=(s&&s.r)||1;
@@ -3022,7 +3093,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.13';
+const APPVER='6.14';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3437,6 +3508,7 @@ function reward(p,q){
  if(hasAb('glueck')&&Math.random()<.1){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Glückstreffer! Doppelte XP',t0])}
  if(p.src==='birdnet'){const t0=lines.reduce((a,l)=>a+l[1],0);lines.push(['Gehört statt fotografiert · halbe XP',-Math.round(t0/2)])}
  else if(had&&S.finds[sci].h&&!S.finds[sci].ph)lines.push(['Jetzt auch fotografiert!',75]);
+ if(!had&&S.learn&&S.learn.lc&&S.learn.lc[sci])lines.push(['Lernkarte erwacht!',20]);
  const tot=lines.reduce((a,l)=>a+l[1],0);
  S.xp+=tot;S.groups[s.g]=1;S.finds[sci]=had?{...S.finds[sci],n:S.finds[sci].n+1}:{n:1,d};if(p.src==='birdnet')S.finds[sci].h=1;else S.finds[sci].ph=1;S.log.unshift({sci,d,xp:tot});S.log=S.log.slice(0,50);
  S.mine.unshift({sci,de:s.de,g:s.g,r:s.r,lat:round200(me.lat),lng:round200(me.lng),ts:Date.now(),prob:p.prob});S.mine=S.mine.slice(0,30);save();
@@ -3524,7 +3596,7 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
+function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -3722,6 +3794,116 @@ $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand v
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 
+// ===== Forscherpfad (6.14): Lernen wie bei Duolingo, Lernkarten zum Draussen-Finden =====
+const LPATHS=[
+ {id:'P',n:'Pflanzen & Pilze',e:'🌿',g:'PF',c:'#2fb36b'},
+ {id:'I',n:'Insekten & Krabbler',e:'🐞',g:'ISW',c:'#ff9d2e'},
+ {id:'B',n:'Vögel',e:'🐦',g:'B',c:'#2ec5e8'},
+ {id:'snd',n:'Vogelstimmen',e:'🔊',g:'B',c:'#4fd1ff',snd:1},
+ {id:'MA',n:'Säugetiere & Amphibien',e:'🦔',g:'MA',c:'#b58cff'}];
+const LSTG=[{n:'Entdecker',m:'🥉',lv:1,o:2},{n:'Kenner',m:'🥈',lv:2,o:3},{n:'Profi',m:'🥇',lv:4,o:4},{n:'Experte',m:'💎',lv:6,o:4}];
+const LMON=['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const LGOAL=2;
+const LP={path:'P',run:null,sndOK:null};window._LP=LP;
+function L_(){S.learn=S.learn||{};const L=S.learn;L.les=L.les||{};L.lc=L.lc||{};L.rev=L.rev||[];L.day=L.day||{};L.st=L.st||{n:0,last:''};L.crown=L.crown||{};return L}
+const lPool=p=>SP.filter(s=>p.g.includes(s.g)&&!EXCLUDE.has(s.sci));
+// Arten nach Seltenheit sortiert und auf die Stufen verteilt (Experte = alle Arten, schwerere Fragen)
+function lTiers(p){const A=lPool(p).slice().sort((a,b)=>(a.r-b.r)||(a.no-b.no)),n=A.length,c1=Math.round(n*.36),c2=Math.round(n*.68);
+  return [A.slice(0,c1),A.slice(c1,c2),A.slice(c2),A.slice()]}
+function lChunks(arr,stage){const k=stage===3?5:4,out=[];for(let i=0;i<arr.length;i+=k)out.push(arr.slice(i,i+k));if(out.length>1&&out[out.length-1].length<2)out[out.length-2].push(...out.pop());return out}
+function lLessons(p){return lTiers(p).map((t,si)=>lChunks(si===3?t.slice().sort((a,b)=>a.g.localeCompare(b.g)||a.no-b.no):t,si))}
+const lKey=(p,si,li)=>p.id+'.'+si+'.'+li;
+function lStageDone(p,si){const L=L_();return lLessons(p)[si].every((_,li)=>L.les[lKey(p,si,li)])}
+function lStageOpen(p,si){if(si===0)return{ok:1};const lv=lvlOf(S.xp).l;if(!lStageDone(p,si-1))return{ok:0,why:'Schaffe erst alle Lektionen davor'};if(lv<LSTG[si].lv)return{ok:0,why:'ab Level '+LSTG[si].lv};return{ok:1}}
+function lLessonOpen(p,si,li){if(!lStageOpen(p,si).ok)return false;if(li===0)return true;return !!L_().les[lKey(p,si,li-1)]}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lWords=t=>new Set(String(t).toLowerCase().split(/[^a-zäöüß]+/).filter(w=>w.length>3));
+function lMonTxt(s){return s.m1===1&&s.m2===12?'das ganze Jahr':`${LMON[s.m1]} bis ${LMON[s.m2]}`}
+// Falsche Antworten: leicht = irgendeine Art, schwer = ähnliche Arten derselben Gruppe
+function lWrong(s,n,hard,pool){let C=(hard?SP.filter(x=>x.g===s.g):pool.length>=n+1?pool:SP).filter(x=>x.sci!==s.sci&&!EXCLUDE.has(x.sci));
+  if(hard)C=C.sort((a,b)=>Math.abs(a.no-s.no)-Math.abs(b.no-s.no)).slice(0,Math.max(n+2,5));if(C.length<n)C=C.concat(SP.filter(x=>x.sci!==s.sci&&!C.includes(x)));return shuf(C).slice(0,n)}
+function lQ(type,s,si,pool){const o=LSTG[si].o,hard=si>=2;let opts,sol,text='';
+  if(type==='img'||type==='snd'){sol=s.de;opts=[s.de,...lWrong(s,o-1,hard||type==='snd'&&si>0,type==='snd'?SP.filter(x=>x.g==='B'):pool).map(x=>x.de)]}
+  else if(type==='rfact'){let f=String(s.f||'');s.de.split(/[\s-]+/).filter(w=>w.length>3).forEach(w=>f=f.replace(new RegExp(w,'gi'),'…'));text=f;sol=s.de;opts=[s.de,...lWrong(s,o-1,hard,pool).map(x=>x.de)]}
+  else if(type==='hab'){const W=lWords(s.h);const H=[...new Set(SP.filter(x=>x.sci!==s.sci&&x.h!==s.h&&![...lWords(x.h)].some(w=>W.has(w))).map(x=>x.h))];text=`Wo suchst du am besten nach: ${s.de}?`;sol=s.h;opts=[s.h,...shuf(H).slice(0,o-1)]}
+  else if(type==='grp'){const G=Object.keys(T).filter(k=>k!==s.g);text=`Zu welcher Gruppe gehört: ${s.de}?`;sol=T[s.g][0];opts=[sol,...shuf(G).slice(0,o-1).map(k=>T[k][0])]}
+  else if(type==='mon'){sol=lMonTxt(s);const M=[...new Set(SP.map(lMonTxt))].filter(x=>x!==sol);text=`Wann kannst du ${s.de} draußen entdecken?`;opts=[sol,...shuf(M).slice(0,o-1)]}
+  else if(type==='sci'){sol=s.sci;text=`Wie heißt ${s.de} wissenschaftlich?`;opts=[s.sci,...lWrong(s,o-1,true,pool).map(x=>x.sci)]}
+  return {type,sci:s.sci,text,sol,opts:shuf(opts)}}
+const LTYPES=[['img','img','grp','hab'],['img','img','hab','rfact'],['img','rfact','hab','mon'],['img','rfact','mon','sci']];
+function lBuild(p,si,list,review){const Q=[],pool=lPool(p);
+  if(p.snd){list.forEach(s=>Q.push(lQ('snd',s,si,pool)));shuf(list).forEach(s=>Q.push(lQ(si>=2?'snd':'img',s,si,pool)))}
+  else{list.forEach(s=>Q.push(lQ('img',s,si,pool)));const ty=LTYPES[si];let k=0;while(Q.length<7){const s=list[k%list.length];Q.push(lQ(ty[(k+1)%ty.length],s,si,pool));k++}}
+  const L=L_();(review||L.rev.filter(r=>r.p===p.id).slice(0,2)).forEach(r=>{const s=BY.get(r.sci);if(s)Q.push({...lQ(r.t,s,Math.min(r.si||0,3),pool),rev:1})});
+  const first=Q.slice(0,list.length),rest=shuf(Q.slice(list.length));return first.concat(rest).slice(0,9)}
+// ----- Seite -----
+function learnRender(){const el=$('lrnPage');if(!el)return;const L=L_(),p=LPATHS.find(x=>x.id===LP.path)||LPATHS[0],d=today(),done=L.day[d]||0,lv=lvlOf(S.xp).l;
+  const allC=LPATHS.filter(x=>!x.snd).reduce((a,x)=>a+lPool(x).length,0),got=Object.keys(L.lc).length;
+  const strk=L.st.last===d||L.st.last===dstr(new Date(Date.now()-864e5))?L.st.n:0;
+  let h=`<div class="lp-hero"><div><h1>Forscherpfad</h1><p>Lerne Arten kennen, sammle Lernkarten und finde sie dann draußen!</p></div>
+   <div class="lp-stats"><span class="lp-goal" style="--p:${Math.min(100,100*done/LGOAL)}"><b>${Math.min(done,LGOAL)}/${LGOAL}</b><small>Tagesziel</small></span><span class="lp-fl">${flame(strk)}<b>${strk}</b><small>Tage</small></span></div></div>
+   ${L.rev.length?`<button class="lp-rev" data-lrev="1">🔁 Fehler wiederholen <b>${Math.min(L.rev.length,7)}</b></button>`:''}
+   <div class="lp-tabs">${LPATHS.map(x=>`<button data-lpath="${x.id}" aria-pressed="${x.id===p.id}" style="--pc:${x.c}"><span>${x.e}</span>${esc(x.n)}${L.crown[x.id]?' 👑':''}</button>`).join('')}</div>`;
+  if(p.snd&&LP.sndOK===false)h+=`<div class="lp-lock">🔊 Die Vogelstimmen brauchen noch ein Server-Update. Bald geht's los!</div>`;
+  else{const LS_=lLessons(p);h+=`<div class="lp-path" style="--pc:${p.c}">`;
+    LS_.forEach((les,si)=>{const st=LSTG[si],op=lStageOpen(p,si),dn=lStageDone(p,si);
+      h+=`<div class="lp-st${op.ok?'':' locked'}"><div class="lp-sth"><span class="lp-med">${st.m}</span><b>${st.n}</b><small>${dn?'👑 geschafft':op.ok?les.length+' Lektionen':'🔒 '+op.why}</small></div><div class="lp-nodes">`;
+      les.forEach((sps,li)=>{const k=lKey(p,si,li),r=L.les[k],o=lLessonOpen(p,si,li),nx=o&&!r;
+        h+=`<button class="lp-node${r?' done':''}${nx?' next':''}" ${o?`data-lles="${si}.${li}"`:'disabled'} style="--i:${li}" aria-label="Lektion ${li+1}: ${esc(sps.map(s=>s.de).join(', '))}"><span class="lp-ni">${r?'★'.repeat(r):o?(p.snd?'🔊':st.m):'🔒'}</span><small>${esc(sps.slice(0,2).map(s=>s.de).join(', '))}${sps.length>2?' …':''}</small></button>`});
+      h+=`</div></div>`});h+=`</div>`}
+  h+=`<div class="lp-cards"><h2>Meine Lernkarten <small>${got} / ${allC}</small></h2><p class="note">Lernkarten bekommst du in den Lektionen. Findest du die Art draußen, wird sie zur echten Fundkarte und erwacht!</p><div class="lp-cgrid">`;
+  const C=SP.filter(s=>L.lc[s.sci]).sort((a,b)=>(!!S.finds[a.sci]-!!S.finds[b.sci])||a.no-b.no);
+  h+=C.length?C.map(s=>{const f=!!S.finds[s.sci];return `<div class="lp-card${f?' found':''}"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${f?'✓ gefunden':'Finde mich draußen!'}</small></div>`}).join(''):`<p class="note">Noch keine Lernkarten. Starte deine erste Lektion!</p>`;
+  h+=`</div></div>`;el.innerHTML=h;refreshAllPhotos(el);
+  if(p.snd&&LP.sndOK==null)getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent('Turdus merula')}`).then(j=>{LP.sndOK=!!(j&&j.sounds);SND.cache['Turdus merula']=j;learnRender()}).catch(()=>{LP.sndOK=false;learnRender()})}
+// ----- Lektion -----
+function lStart(si,li,review){const p=LPATHS.find(x=>x.id===LP.path);let list,Q;
+  if(review){const L=L_(),R=L.rev.slice(0,7);list=[];Q=R.map(r=>{const s=BY.get(r.sci),pp=LPATHS.find(x=>x.id===r.p)||p;return s?{...lQ(r.t,s,Math.min(r.si||0,3),lPool(pp)),rev:1}:null}).filter(Boolean)}
+  else{list=lLessons(p)[si][li];Q=lBuild(p,si,list)}
+  if(!Q.length)return;Q.forEach(q=>wantImg(q.sci));
+  LP.run={p,si,li,review,list,Q,i:0,bad:0,wrongSeen:new Set(),newC:[]};
+  document.body.insertAdjacentHTML('beforeend',`<div class="lrn" id="lrn" role="dialog" aria-modal="true" aria-label="Lektion"><div class="lrn-top"><button class="lrn-x" data-lx="1" aria-label="Lektion beenden">✕</button><div class="lrn-bar"><i id="lrnFill"></i></div></div><div class="lrn-body" id="lrnBody"></div><div class="lrn-foot" id="lrnFoot"></div></div>`);
+  document.body.classList.add('enc-open');
+  if(list.length&&!review)lIntro();else lShow()}
+function lIntro(){const R=LP.run;$('lrnBody').innerHTML=`<div class="lrn-intro"><h2>${R.p.snd?'Neue Vogelstimmen':'Neue Arten'}</h2><p class="note">Schau sie dir gut an${R.p.snd?' und hör rein':''}!</p><div class="lrn-ig">${R.list.map(s=>`<div class="lrn-ic"><span class="lrn-ii" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b>${R.p.snd?`<button class="lrn-ip" data-lplay="${esc(s.sci)}">▶ Anhören</button>`:`<small>${esc(s.f||s.h||'')}</small>`}</div>`).join('')}</div></div>`;
+  $('lrnFoot').innerHTML=`<button class="btn lrn-go" data-lgo="1">Los geht's!</button>`;refreshAllPhotos($('lrnBody'))}
+function lShow(){const R=LP.run,q=R.Q[R.i];$('lrnFill').style.width=(100*R.i/R.Q.length)+'%';
+  $('lrnBody').innerHTML=`<div class="lrn-q">${q.rev?'<span class="lrn-rv">🔁 Wiederholung</span>':''}${qSheet(q,'Forscherpfad',true).replace(/data-qans=/g,'data-lans=').replace('von Forscherpfad',R.review?'Wiederholung':LSTG[R.si].m+' '+LSTG[R.si].n)}</div>`;
+  $('lrnFoot').innerHTML='';refreshAllPhotos($('lrnBody'))}
+function lPlayIntro(sci,btn){const go=j=>{const L=(j&&j.sounds)||[];if(!L.length){btn.textContent='Kein Ton';return}if(!SND.a){SND.a=new Audio();SND.a.addEventListener('ended',sndStop)}sndStop();SND.a.src=L[0].src;SND.a.currentTime=0;SND.a.play().then(()=>{try{musDuck(true)}catch(e){}}).catch(()=>{})};
+  if(SND.cache[sci])return go(SND.cache[sci]);btn.textContent='lädt …';getJSON(`${CFG.PROXY}/snd?sci=${encodeURIComponent(sci)}`).then(j=>{SND.cache[sci]=j;btn.textContent='▶ Nochmal';go(j)}).catch(()=>btn.textContent='Kein Ton')}
+function lAnswer(k){const R=LP.run;if(!R||R.locked)return;const q=R.Q[R.i],pick=q.opts[k],ok=pick===q.sol;R.locked=1;sndStop();
+  document.querySelectorAll('#lrnBody [data-lans]').forEach(b=>{const o=q.opts[+b.dataset.lans];b.disabled=true;if(o===q.sol)b.classList.add('lok');else if(+b.dataset.lans===k)b.classList.add('lbad')});
+  const L=L_(),s=BY.get(q.sci);sfx(ok?'correct':'wrong');
+  if(!ok){R.bad++;const key=q.type+'|'+q.sci;if(!R.wrongSeen.has(key)){R.wrongSeen.add(key);R.Q.push({...q,opts:shuf(q.opts),rev:1})}
+    if(!L.rev.some(r=>r.sci===q.sci&&r.t===q.type))L.rev.push({p:R.p.id,sci:q.sci,t:q.type,si:R.si||0});L.rev=L.rev.slice(-30)}
+  else if(q.rev)L.rev=L.rev.filter(r=>!(r.sci===q.sci&&r.t===q.type));
+  $('lrnFoot').innerHTML=`<div class="lrn-fb ${ok?'ok':'bad'}"><b>${ok?['Super!','Richtig!','Klasse!','Stark!'][Math.floor(Math.random()*4)]:'Richtig wäre: '+esc(q.sol)}</b>${s&&s.f&&q.type!=='rfact'?`<small>💡 ${esc(s.f)}</small>`:''}<button class="btn" data-lnext="1">Weiter</button></div>`}
+function lNext(){const R=LP.run;R.locked=0;R.i++;if(R.i<R.Q.length)return lShow();lFinish()}
+function lFinish(){const R=LP.run,L=L_(),d=today();$('lrnFill').style.width='100%';
+  const stars=R.bad===0?3:R.bad<=2?2:1;let xp=R.review?10:15+(stars===3?5:0),crown=false;
+  if(!R.review){const k=lKey(R.p,R.si,R.li);L.les[k]=Math.max(L.les[k]||0,stars);
+    R.list.forEach(s=>{if(!L.lc[s.sci]){L.lc[s.sci]=1;R.newC.push(s)}});
+    if(lStageDone(R.p,R.si)&&!L.crown[R.p.id+R.si]){L.crown[R.p.id+R.si]=1;xp+=50;crown=true}
+    if(lLessons(R.p).every((_,si)=>lStageDone(R.p,si)))L.crown[R.p.id]=1}
+  const y=dstr(new Date(Date.now()-864e5));if(L.st.last!==d){L.st.n=L.st.last===y?L.st.n+1:1;L.st.last=d}
+  L.day={[d]:(L.day[d]||0)+1};S.xp+=xp;save();renderTop();sfx(crown?'level':'medal');
+  $('lrnBody').innerHTML=`<div class="lrn-end"><div class="lrn-stars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}">★</span>`).join('')}</div><h2>${R.review?'Wiederholung geschafft!':crown?'Stufe geschafft! 👑':'Lektion geschafft!'}</h2>
+   <p class="lrn-xp">+${xp} XP · ${flame(L.st.n)} ${L.st.n} ${L.st.n===1?'Tag':'Tage'} in Folge</p>
+   ${R.newC.length?`<h3>Neue Lernkarten</h3><div class="lrn-ig">${R.newC.map(s=>`<div class="lp-card new"><span class="lp-cimg" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><b>${esc(s.de)}</b><small>${S.finds[s.sci]?'✓ schon gefunden':'Finde mich draußen!'}</small></div>`).join('')}</div>`:''}
+   ${crown?`<p class="note">Mit dem neuen Duell bekommst du dafür bald eine Aktionskarte!</p>`:''}</div>`;
+  $('lrnFoot').innerHTML=`<button class="btn lrn-go" data-lx="1">Weiter</button>`;refreshAllPhotos($('lrnBody'))}
+function lClose(){sndStop();const o=$('lrn');o&&o.remove();document.body.classList.remove('enc-open');LP.run=null;learnRender()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lpath],[data-lles],[data-lrev],[data-lx],[data-lgo],[data-lans],[data-lnext],[data-lplay]');if(!t)return;
+  if(t.dataset.lpath){LP.path=t.dataset.lpath;learnRender();return}
+  if(t.dataset.lles){const[a,b]=t.dataset.lles.split('.').map(Number);lStart(a,b);return}
+  if(t.dataset.lrev){lStart(0,0,true);return}
+  if(t.dataset.lx){if(LP.run&&LP.run.i>0&&LP.run.i<LP.run.Q.length&&!confirm('Lektion wirklich abbrechen?'))return;lClose();return}
+  if(t.dataset.lgo){lShow();return}
+  if(t.dataset.lans!=null){lAnswer(+t.dataset.lans);return}
+  if(t.dataset.lnext){lNext();return}
+  if(t.dataset.lplay){lPlayIntro(t.dataset.lplay,t);return}});
+
 // ===== Vogelstimmen-Fragen im Duell (6.13): Ton von observation.org ueber den Server =====
 const SND={a:null,cur:null,cache:{}};
 function sndInit(el){if(el.dataset.sndinit)return;el.dataset.sndinit='1';const sci=el.dataset.snd;const st=el.querySelector('.sndst');
@@ -3836,6 +4018,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.14',d:'2026-12-19',t:'Neu: der Forscherpfad! Tippe unten auf „Lernen“, lerne Pflanzen, Insekten und Vögel kennen und sammle Lernkarten. Findest du die Art dann draußen, erwacht deine Karte!'},
   {v:'6.13',d:'2026-12-19',t:'Neue Duellfrage: Vogelstimmen! Hör genau hin und tippe auf den Vogel, der da singt oder ruft.'},
   {v:'6.12',d:'2026-12-18',t:'Neu: Vogelstimmen erkennen! Tippe auf den Beobachten-Knopf und wähle „Vogelstimme“. Die App hört zu und sagt dir, wer singt.'},
   {v:'6.11',d:'2026-12-18',t:'Hol dir ArtenQuest als App auf deinen Startbildschirm! Achte auf den Hinweis unten.'},
