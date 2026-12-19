@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.22 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.23 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2532,6 +2532,12 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .bookv .bv-white{position:absolute;inset:0;background:#fefdf9;opacity:0;transition:opacity .25s;pointer-events:none}
 .bookv.white .bv-white{opacity:1}.bookv.gone{opacity:0}
 .bookv .bv-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#ffffff88;pointer-events:none}
+.fxvid{pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%)}
+.fx-evo{opacity:.85;position:absolute;left:50%;top:50%;width:min(150vw,720px);height:min(150vw,720px);transform:translate(-50%,-52%);z-index:1}
+.evx .evx-t,.evx .evx-stage{z-index:2}
+.fx-cele{opacity:.6;position:absolute;left:50%;top:40%;width:min(140vw,680px);height:min(140vw,680px);transform:translate(-50%,-50%);z-index:0}
+.fx-atk{position:fixed;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:2}.fx-atk.crit{width:400px;height:400px;margin:-200px 0 0 -200px}
+.duiv{background:#06040e}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2837,7 +2843,17 @@ let BOOKT=0;
 function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$(id))return null;document.body.insertAdjacentHTML('beforeend',html);const o=$(id);const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;setTimeout(end,ms);return o}
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
 function profOpen(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
-function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui'))return;
+function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui')||$('duiv'))return;
+  document.body.insertAdjacentHTML('beforeend','<div class="bookv duiv" id="duiv" aria-hidden="true"><video src="vid/duell-intro.mp4" muted playsinline preload="auto"></video><div class="bv-skip">Tippen zum Überspringen</div></div>');
+  const b=$('duiv'),v=b.querySelector('video');let done=0,ts=[];
+  const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);b.classList.add('gone');setTimeout(()=>b.remove(),500)};
+  const fb=()=>{if(!done){done=1;ts.forEach(clearTimeout);b.remove();swordsOpenCss()}};
+  b.onclick=end;v.onended=end;v.onerror=fb;const p=v.play();if(p&&p.catch)p.catch(fb);
+  sfx('swords');[[1230,'clang'],[1300,'atk']].forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n,n==='atk'?'M':undefined)},t)));
+  ts.push(setTimeout(end,4000))}
+setTimeout(()=>{try{fetch('vid/duell-intro.mp4')}catch(e){}},7000);
+function fxVid(name,cls,host){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return null;const v=document.createElement('video');v.className='fxvid '+(cls||'');v.src='vid/fx/'+name+'.mp4';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.onended=()=>v.remove();v.onerror=()=>v.remove();(host||document.body).appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>v.remove());return v}
+function swordsOpenCss(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui'))return;
   document.body.insertAdjacentHTML('beforeend',`<div class="dui" id="dui" aria-hidden="true"><div class="du-rays"></div><div class="du-col"><img class="du-l" src="img/duell-oben.webp" alt=""><div class="du-mid"><div class="du-bang"></div><div class="du-t bst">DUELL!</div></div><img class="du-r" src="img/duell-unten.webp" alt=""></div></div>`);
   const o=$('dui');const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),380)};o.onclick=end;
   sfx('swords');setTimeout(()=>{o.classList.add('hit');sfx('clang')},620);setTimeout(()=>sfx('atk','M'),760);setTimeout(end,2100)}
@@ -3349,6 +3365,7 @@ function bigHit(atk,def,e){try{
   const pj=document.createElement('div');pj.className='fxp';pj.textContent=c[1];pj.style.setProperty('--c',c[0]);pj.style.left=x1+'px';pj.style.top=y1+'px';L.appendChild(pj);
   pj.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:0},{transform:`translate(calc(-50% + ${(x2-x1)*.5}px),calc(-50% + ${(y2-y1)*.5-60}px)) scale(1.4) rotate(200deg)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${x2-x1}px),calc(-50% + ${y2-y1}px)) scale(1) rotate(400deg)`,opacity:1}],{duration:300,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{pj.remove();
+    {const fv=fxVid('atk-'+(FXC[e.ag]?e.ag:'M'),'fx-atk'+(e.crit?' crit':''),L);if(fv){fv.style.left=x2+'px';fv.style.top=y2+'px'}}
     // Blitz am Ziel
     const fl=document.createElement('div');fl.className='fxf';fl.style.left=x2+'px';fl.style.top=y2+'px';fl.style.setProperty('--c',c[0]);fl.style.setProperty('--s',(e.crit?1.7:e.m>1?1.35:1));L.appendChild(fl);
     // Funken
@@ -3393,7 +3410,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.22';
+const APPVER='6.23';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3816,7 +3833,7 @@ function reward(p,q){
  S.mine[0].shared=null;const mineRef=S.mine[0];shareFind(p,s).then(res=>{mineRef.shared=res.ok;if(res.ok)rkAt=0;mineRef.why=res.ok?'':res.why;save();setTimeout(()=>toast(res.ok?'Geteilt! Dein Fund erscheint in '+CFG.DELAY_MIN+' Minuten auf dem Schul-Radar der anderen.':res.why),2500);setTimeout(fetchSchool,1000);renderRadar()});
  const L1=lvlOf(S.xp).l,m0=medal(gotBefore,all),m1=medal(gotBefore+(had?0:1),all);
  close();renderAll();
- const seq=[{g:s.g,q:s.r,snd:'catch',html:`<div class="kick">${['','Gefangen!','Gefangen!','Seltener Fang!','Legendärer Fund!'][s.r]} ${['Okay','Gut gemacht','Perfekt'][q]}!</div><div class="big" data-count="${tot}">+0 XP</div>${had?'':'<p style="font-weight:900;color:var(--gold);font-size:18px">Neu im ArtenDex!</p>'}<p>${rchip(s.r)}${had?'':'<span style="font-size:13px">für die Liga, sobald geteilt</span>'}</p>${card(s,1)}<div class="lines">${lines.map((l,i)=>`<div style="animation-delay:${.6+i*.12}s"><span>${esc(l[0])}</span><b>+${l[1]}</b></div>`).join('')}</div>`,conf:had?40:s.r>=3?170:100}];
+ const seq=[{g:s.g,q:s.r,snd:'catch',html:`<div class="kick">${['','Gefangen!','Gefangen!','Seltener Fang!','Legendärer Fund!'][s.r]} ${['Okay','Gut gemacht','Perfekt'][q]}!</div><div class="big" data-count="${tot}">+0 XP</div>${had?'':'<p style="font-weight:900;color:var(--gold);font-size:18px">Neu im ArtenDex!</p>'}<p>${rchip(s.r)}${had?'':'<span style="font-size:13px">für die Liga, sobald geteilt</span>'}</p>${card(s,1)}<div class="lines">${lines.map((l,i)=>`<div style="animation-delay:${.6+i*.12}s"><span>${esc(l[0])}</span><b>+${l[1]}</b></div>`).join('')}</div>`,conf:had?40:s.r>=3?170:100,fx:had?'':'fund'}];
  if(newGroup)seq.push({g:s.g,snd:'unlock',html:`<div class="kick" style="color:var(--gold)">Neue Kategorie freigeschaltet!</div><div class="gicon">${ico(s.g)}</div><div class="big" style="font-size:clamp(34px,8vw,54px);color:#fff">${T[s.g][0]}</div><p>Ab jetzt sammelst du ${T[s.g][0]} in deinem ArtenDex. Noch ${all-1} warten auf dich.</p>`,conf:190});
  if(m1>m0){const o=ordenList().find(x=>x.id===s.g);seq.push({g:s.g,snd:'medal',html:`<div class="kick" style="color:var(--gold)">Orden verdient!</div><div class="obig">${ordenSvg(o,1)}</div><div class="big" style="font-size:40px">${o.n}</div><p>Stufe <b>${OTIER[m1]}</b> für ${T[s.g][0]}</p>`,conf:150})}
  if(raidHit)seq.push({g:s.g,snd:'medal',html:`<div class="kick" style="color:var(--gold)">Schul-Raid geknackt!</div><div class="gicon" style="background:#e8572a;font-size:84px">🎯</div><div class="big" style="font-size:34px;color:#fff">Du hast die Raid-Art gefunden!</div><p>+300 XP für dich. Und die ganze Schule bekommt eine Belohnung, sobald dein Fund geteilt ist.</p>`,conf:220});
@@ -3829,8 +3846,8 @@ function reward(p,q){
      {g:s.g,snd:tier>=3?'medal':'reward',html:`<div class="kick" style="color:var(--gold)">${TN} geöffnet!</div><div class="lchest t${tier} open"><div class="lrays"></div>${CHEST_SVG}</div><div class="loot">${lt.map((x,i)=>`<div style="animation-delay:${.3+i*.25}s"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`,conf:60+tier*40})}
  seq.push(...QF.seq);
  if(streak()>st0&&streak()>=2)seq.push({g:s.g,snd:'streak',html:`<div class="kick" style="color:var(--gold)">Serie verlängert!</div><div class="gicon" style="background:#2a1a08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:44px;font-weight:800;color:#ffcf33;line-height:1">${flame(streak()).replace('class="flame','style="width:96px;height:96px" class="flame')}${streak()}</div><div class="big" style="font-size:36px;color:#fff">Tage am Stück</div>${streak()>=3?'<p>Ab jetzt +25 % XP auf jeden Fang.</p>':'<p>Ab 3 Tagen gibt es +25 % XP.</p>'}`,conf:80});
- if(L1>L0)seq.push({g:s.g,snd:'level',html:`<div class="kick" style="color:var(--gold)">Level aufgestiegen!</div><div class="gicon" style="background:var(--xp);color:#151843;font-family:'Baloo 2';font-size:80px;font-weight:800">${L1}</div><div class="big" style="font-size:40px">${title(L1)}</div>`,conf:160});
- if(!had){const n1=myCount(),s1=stageOf(n1),s0=stageOf(n1-1);if(s1>s0){const c=lookOf(S).char;seq.push({g:s.g,snd:'level',html:`<div class="kick" style="color:var(--gold)">Deine Figur entwickelt sich!</div><div class="evoup"><img src="${evoImg(c,s0)}" alt=""><span>➜</span><img class="nw" src="${evoImg(c,s1)}" alt=""></div><div class="big" style="font-size:36px">Stufe ${s1}: ${STN[s1]}</div><p>${n1} Arten entdeckt!${s1<5?' Nächste Stufe ab '+STAGE[s1]+' Arten.':' Du bist eine ArtenQuest-Legende!'}</p>`,conf:200})}}
+ if(L1>L0)seq.push({g:s.g,snd:'level',fx:'level',html:`<div class="kick" style="color:var(--gold)">Level aufgestiegen!</div><div class="gicon" style="background:var(--xp);color:#151843;font-family:'Baloo 2';font-size:80px;font-weight:800">${L1}</div><div class="big" style="font-size:40px">${title(L1)}</div>`,conf:160});
+ if(!had){const n1=myCount(),s1=stageOf(n1),s0=stageOf(n1-1);if(s1>s0){const c=lookOf(S).char;seq.push({g:s.g,snd:'level',fx:'fund',html:`<div class="kick" style="color:var(--gold)">Deine Figur entwickelt sich!</div><div class="evoup"><img src="${evoImg(c,s0)}" alt=""><span>➜</span><img class="nw" src="${evoImg(c,s1)}" alt=""></div><div class="big" style="font-size:36px">Stufe ${s1}: ${STN[s1]}</div><p>${n1} Arten entdeckt!${s1<5?' Nächste Stufe ab '+STAGE[s1]+' Arten.':' Du bist eine ArtenQuest-Legende!'}</p>`,conf:200})}}
  if(L1>L0){const newIt=[];for(const k in OUT)for(const id in OUT[k].it){const n=lvNeed(k,id);if(n>L0&&n<=L1)newIt.push([k,id])}
    if(newIt.length){const L=lookOf(S);seq.push({g:s.g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Neu für deine Figur!</div><svg viewBox="-16 -31 32 34" style="width:150px;height:160px;display:block;margin:8px auto">${avatarSvg(Object.assign({},L,{xp:undefined},newIt.some(([k])=>!['char','pet','aura'].includes(k))?{char:'figur'}:{},Object.fromEntries(newIt.map(([k,id])=>[k,id]))),'')}</svg><div class="big" style="font-size:30px;color:#fff">${newIt.map(([k,id])=>esc(OUT[k].it[id][0])).join(' · ')}</div><p>Im Profil unter „Forscher-Outfit“ anziehen.</p>`,conf:120})}}
  if(L1>L0)REW.filter(r=>r.l>L0&&r.l<=L1).forEach(r=>seq.push({g:s.g,snd:'reward',html:`<div class="kick" style="color:var(--gold)">Belohnung freigeschaltet!</div><div class="gicon" style="${r.k==='skin'?`background:radial-gradient(circle at 50% 60%,${SKINS[r.id].c[0]},${SKINS[r.id].c[1]});box-shadow:0 0 0 8px ${SKINS[r.id].c[2]},0 0 60px ${SKINS[r.id].c[2]}`:'background:var(--gold)'}">${r.k==='skin'?'':rewIcon(r).replace('width="30" height="30"','width="90" height="90"')}</div><div class="big" style="font-size:34px;color:#fff">${esc(r.n)}</div><p>${esc(r.d)}${r.k==='skin'?' – im Profil unter „Belohnungen“ anlegen.':''}</p>`,conf:140}));
@@ -3838,10 +3855,10 @@ function reward(p,q){
 function qPops(){const L=window._qpop||[];window._qpop=[];L.forEach((x,k)=>setTimeout(()=>{const d=document.createElement('div');d.className='qpop';d.innerHTML=`<span>🎯</span><div><small>Aufgabe</small><b>${esc(x.t)}</b><i><em style="width:${100*Math.min(1,x.have/x.need)}%"></em></i></div><strong>${Math.min(x.have,x.need)}/${x.need}</strong>`;document.body.appendChild(d);sfx('tick',2);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3100)},k*900))}
 function celebrate(seq,done){const c=$('cele');let i=0;musDuck(true);const done0=done;done=()=>{musDuck(false);setTimeout(qPops,250);done0&&done0()};
  const show=()=>{if(i>=seq.length){c.classList.add('hide');c.innerHTML='';done&&done();return}const st=seq[i++];
-  c.className='cele t'+st.g+(st.q?' q'+st.q:'');c.innerHTML=`<div class="rays"></div><div class="in">${st.html}<p class="tap">${i<seq.length?'Tippe für mehr':'Tippe zum Weitersammeln'}</p></div>`;
+  c.className='cele t'+st.g+(st.q?' q'+st.q:'');c.innerHTML=`<div class="rays"></div>${st.fx?`<video class="fxvid fx-cele" src="vid/fx/${st.fx}.mp4" muted playsinline autoplay aria-hidden="true"></video>`:''}<div class="in">${st.html}<p class="tap">${i<seq.length?'Tippe für mehr':'Tippe zum Weitersammeln'}</p></div>`;
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cols=['#ffcf33','#2fb36b','#3d9bff','#9b6bd6','#e8873a','#ffffff','#e46aa8'];for(let k=0;k<st.conf;k++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${cols[k%7]};--t:${2+Math.random()*2.5}s;--d:${Math.random()*.8}s;--dx:${(Math.random()-.5)*220}px;--rot:${Math.random()*900}deg`;c.appendChild(e)}}
   const big=c.querySelector('[data-count]');if(big){const n=+big.dataset.count,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);big.textContent='+'+Math.round(n*k*(2-k))+' XP';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-  if(st.snd)sfx(st.snd,st.q);c.focus();c._ready=Date.now()};
+  if(st.fx){const fv=c.querySelector('.fx-cele');if(fv){fv.onended=()=>fv.remove();const pp=fv.play();if(pp&&pp.catch)pp.catch(()=>fv.remove())}}if(st.snd)sfx(st.snd,st.q);c.focus();c._ready=Date.now()};
  c.onclick=()=>{if(Date.now()-c._ready>500)show()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();show()}};
  show()}
 
@@ -4141,7 +4158,7 @@ function evoShow(o){const reduce=matchMedia('(prefers-reduced-motion:reduce)').m
    <p class="evx-t" id="evoT">Was ist das? <b>${esc(o.an)}</b> verändert sich …</p>
    <div class="evx-stage"><img class="evx-a" src="${o.a}" alt=""><img class="evx-b" src="${o.b}" alt=""></div>
    <div class="evx-end hide" id="evoEnd"><h2>Glückwunsch!</h2><p>Aus <b>${esc(o.an)}</b> wurde <b>${esc(o.bn)}</b>!</p><small>Level ${o.lv} · ${esc(o.next)}</small><button class="btn" data-evox="1">Weiter</button></div></div>`);
-  const el=$('evo');sfx('appear');
+  const el=$('evo');sfx('appear');if(!reduce)fxVid('evo','fx-evo',el);
   if(reduce){el.classList.add('done');$('evoEnd').classList.remove('hide');sfx('level');return}
   let k=0;const beat=()=>{if(!$('evo'))return;k++;el.classList.toggle('flip',k%2===1);sfx('tick',2+k%4);if(k<11)setTimeout(beat,Math.max(110,520-k*42));else setTimeout(()=>{el.classList.add('flash');sfx('boxopen');setTimeout(()=>{el.classList.remove('flip');el.classList.add('done');sfx('level');setTimeout(()=>sfx('reward'),500);$('evoT').innerHTML=`<b>${esc(o.bn)}</b>!`;setTimeout(()=>$('evoEnd')&&$('evoEnd').classList.remove('hide'),900)},350)},300)};
   setTimeout(()=>{el.classList.add('go');beat()},900)}
@@ -4456,6 +4473,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.23',d:'2026-12-19',t:'Neue Effekte! Das Duell startet in einer Feuer-Arena mit Blitz und Donner. Jede Tiergruppe hat ihre eigene Attacke: Krallen, Windböen, Stromblitze, Spinnennetz, Wasserwelle, Wirbel, Blattsturm und Sporenwolke. Und wenn du eine neue Art findest, ein Level aufsteigst oder sich ein Tier entwickelt, wird es richtig magisch!'},
   {v:'6.22',d:'2026-12-19',t:'Der ArtenDex ist jetzt ein magisches Lederbuch! Das Siegel zerspringt mit Funken und Blitz, die Seiten voller Artenkarten blättern auf und du fliegst hinein in deine Sammlung.'},
   {v:'6.19',d:'2026-12-19',t:'Neue Musik! Jeder Bereich hat jetzt sein eigenes Stück: Gitarre und Flöte beim Erkunden, Harfe im ArtenDex, Marimba beim Leveln und Trommeln im Duell.'},
   {v:'6.18',d:'2026-12-19',t:'Arten entwickeln sich! Eichel wird Eiche, Larve wird Marienkäfer, Laich wird Kröte. Finde eine Art öfter oder kämpfe mit ihr, dann wächst sie. Manche brauchen einen Partner: Die Eiche wächst erst, wenn du ein Eichhörnchen gefunden hast!'},
