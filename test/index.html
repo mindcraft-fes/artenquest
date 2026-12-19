@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.18.3 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.19 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2440,6 +2440,23 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .sp-logoh{margin:0;line-height:0}.sp-logoimg{width:min(88vw,460px);height:auto;filter:drop-shadow(0 8px 14px #0008);animation:spLogo .8s cubic-bezier(.2,1.5,.4,1) both}
 .sp-scene .spc{display:none!important}
 @keyframes spLogo{from{transform:scale(.4) translateY(30px);opacity:0}}
+/* 6.19: Startbildschirm im Stil von Logo, Duell und ArtenDex */
+.splash{background:radial-gradient(110% 70% at 50% 30%,#2a3680 0,#161a4a 45%,#0b0d26 100%)!important}
+.splash::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffcf3312 0 7deg,transparent 7deg 14deg);animation:evoSpin 40s linear infinite;pointer-events:none;z-index:0}
+.splash::after{content:'';position:absolute;left:0;right:0;bottom:0;height:38%;background:radial-gradient(80% 100% at 50% 100%,#2f7d3a66,transparent 70%);pointer-events:none;z-index:0}
+.splash>*{position:relative;z-index:1}
+.splash svg.sp-logo,.sp-radar,.sp-rings,.sp-sweep,.sp-blips{display:none!important}
+.sp-logoimg{width:min(92vw,470px)!important;margin-top:-6px}
+.sp-scene{height:min(250px,30vh)!important;margin:-6px 0 4px!important}
+.sp-scene::before{content:'';position:absolute;left:50%;bottom:2%;width:62%;aspect-ratio:4/1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#ffd76a99,#d4a93a44 60%,transparent);box-shadow:0 0 40px #ffcf3355}
+.sp-char{height:82%!important;bottom:6%!important}
+.sp-ping{background:#13153a!important;border:3px solid #d4a93a!important;box-shadow:0 4px 0 #6b4a10,0 0 16px #ffcf3344!important}
+.sp-feat span{background:linear-gradient(180deg,#1d2260,#13153a)!important;border:2px solid #d4a93a!important;color:#fff5d6;box-shadow:0 3px 0 #6b4a10}
+.sp-tease{background:linear-gradient(180deg,#1d2260ee,#13153aee)!important;border:3px solid #d4a93a!important;box-shadow:0 5px 0 #6b4a10,0 10px 24px #0008}
+.sp-ver{color:#d4a93acc!important}
+.sp-bar{background:#ffffff14!important;border:2px solid #d4a93a88}.sp-bar i{background:linear-gradient(90deg,#2f9e4a,#ffcf33)!important}
+.sp-feat{flex-wrap:nowrap!important;gap:6px!important}.sp-feat span{padding:4px 9px!important;font-size:12.5px!important;white-space:nowrap}
+.sp-scene::after{display:none!important}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3289,7 +3306,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.18.3';
+const APPVER='6.19';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3793,12 +3810,12 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
+function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood({duel:'duel',dex:'dex',learn:'learn'}[v]||'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
  if(t.hasAttribute('data-close'))return close();
- if(t.dataset.v){showView(t.dataset.v);return}
+ if(t.dataset.v){try{({radar:()=>sfx('radarup'),learn:()=>sfx('quest'),news:()=>sfx('ping')}[t.dataset.v]||(()=>0))()}catch(e){}showView(t.dataset.v);return}
  if(t.dataset.t){dT=t.dataset.t;renderDex();return}
  if(t.dataset.navsel&&window._selG){startNav(window._selG);return}
  if(t.dataset.navf&&FOC){startNav(FOC.pts[+t.dataset.navf]);return}
@@ -3955,12 +3972,19 @@ function mStep(c,out,S_,step,t){const bar=Math.floor(step/16)%4,s=step%16,ch=S_.
   if(duel&&s%2===0){const n=ch[(s/2)%4]+12;mTone(c,out,t,mf(n),sp*1.4,.07,'square',2400)}
   if(phrase%4!==3||duel)MUS.mel.filter(x=>x[0]===bar&&x[1]===s).forEach(x=>{mTone(c,out,t,mf(x[2]),sp*(duel?2:3)*x[3],duel?.11:.13,duel?'square':'triangle',duel?3000:0);if(!duel)mTone(c,out,t,mf(x[2]+12),sp*2,.03,'sine')})}
 function musRender(mood,secs){const S_=SONGS[mood],c=new OfflineAudioContext(1,44100*secs,44100),g=c.createGain();g.gain.value=S_.vol*.5;g.connect(c.destination);const sv=[MUS.seed,MUS.melBar,MUS.nb];MUS.seed=mood==='duel'?7:1;MUS.melBar=-1;MUS.nb=null;const sp=60/S_.bpm/4;for(let i=0,t=.05;t<secs-.5;i++,t+=sp)mStep(c,g,S_,i,t);[MUS.seed,MUS.melBar,MUS.nb]=sv;MUS.nb=null;return c.startRendering().then(b=>Array.from(b.getChannelData(0)))}
-function musTick(){const c=AC;if(!c||!MUS.out||c.state!=='running')return;const S_=SONGS[MUS.mood],sp=60/S_.bpm/4;if(MUS.next<c.currentTime)MUS.next=c.currentTime+.05;while(MUS.next<c.currentTime+.25){mStep(c,MUS.out,S_,MUS.step,MUS.next);MUS.step++;MUS.next+=sp}}
+// 6.19: eigene Musikstuecke je Reiter (komponiert fuer ArtenQuest), nahtlos geloopt
+const MTRACK={explore:['music/erkunden.mp3',41.7391],dex:['music/artendex.mp3',50.5263],learn:['music/leveln.mp3',45.7143],duel:['music/duell.mp3',29.0909]};
+MUS.buf={};MUS.loading={};
+function musLoad(m){if(MUS.buf[m])return Promise.resolve(MUS.buf[m]);if(MUS.loading[m])return MUS.loading[m];return MUS.loading[m]=fetch(MTRACK[m][0]).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>MUS.buf[m]=b).catch(e=>{MUS.loading[m]=null;throw e})}
+function musTick(){const c=AC;if(!c||!MUS.out||c.state!=='running')return;const m=MTRACK[MUS.mood]?MUS.mood:'explore';if(MUS.cur===m||MUS.want===m)return;MUS.want=m;
+  musLoad(m).then(b=>{if(MUS.want!==m)return;const t=c.currentTime;if(MUS.src){const os=MUS.src,og=MUS.sg;og.gain.cancelScheduledValues(t);og.gain.setTargetAtTime(0,t,.35);setTimeout(()=>{try{os.stop()}catch(e){}},2500)}
+    const g=c.createGain();g.gain.value=0;g.connect(MUS.out);const s=c.createBufferSource();s.buffer=b;s.loop=true;const L=MTRACK[m][1],pad=Math.max(0,b.duration-L);s.loopStart=Math.min(pad,1105/b.sampleRate);s.loopEnd=s.loopStart+Math.min(L,b.duration);
+    s.connect(g);s.start(t,s.loopStart);g.gain.setTargetAtTime(.9,t,.5);MUS.src=s;MUS.sg=g;MUS.cur=m;MUS.want=null}).catch(()=>{MUS.want=null})}
 function musStart(){if(!MUS.on||!sndOn||document.hidden)return;const c=ac();if(!c)return;if(!MUS.out){MUS.out=c.createGain();MUS.out.gain.value=0;MUS.out.connect(c.destination)}
-  const v=MUS.hold?0:SONGS[MUS.mood].vol*.5;MUS.out.gain.cancelScheduledValues(c.currentTime);MUS.out.gain.setTargetAtTime(v,c.currentTime,.6);if(!MUS.timer){MUS.next=c.currentTime+.1;MUS.timer=setInterval(musTick,60)}}
+  const v=MUS.hold?0:(SONGS[MUS.mood]||SONGS.explore).vol*.5;MUS.out.gain.cancelScheduledValues(c.currentTime);MUS.out.gain.setTargetAtTime(v,c.currentTime,.6);if(!MUS.timer){MUS.next=c.currentTime+.1;MUS.timer=setInterval(musTick,60)}}
 function musStop(){if(MUS.out&&AC){MUS.out.gain.cancelScheduledValues(AC.currentTime);MUS.out.gain.setTargetAtTime(0,AC.currentTime,.25)}clearInterval(MUS.timer);MUS.timer=0}
 function musMood(m){if(MUS.mood===m)return;MUS.mood=m;MUS.step=0;MUS.melBar=-1;MUS.seed=m==='duel'?7:1;if(MUS.timer&&AC){MUS.out.gain.setValueAtTime(0,AC.currentTime);MUS.next=AC.currentTime+.15;musStart()}}
-function musDuck(on,mute){MUS.hold=!!mute;if(!MUS.out||!AC||!MUS.timer)return;MUS.out.gain.cancelScheduledValues(AC.currentTime);MUS.out.gain.setTargetAtTime(mute?0:on?SONGS[MUS.mood].vol*.18:SONGS[MUS.mood].vol*.5,AC.currentTime,mute?.05:.15)}
+function musDuck(on,mute){MUS.hold=!!mute;if(!MUS.out||!AC||!MUS.timer)return;MUS.out.gain.cancelScheduledValues(AC.currentTime);MUS.out.gain.setTargetAtTime(mute?0:on?(SONGS[MUS.mood]||SONGS.explore).vol*.18:(SONGS[MUS.mood]||SONGS.explore).vol*.5,AC.currentTime,mute?.05:.15)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musStop();else setTimeout(musStart,300)});
 function setAudioSession(){try{if(navigator.audioSession)navigator.audioSession.type=localStorage.getItem('artenquest.sndMute')==='1'?'playback':'auto'}catch(e){}}
 setAudioSession();
@@ -4335,6 +4359,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.19',d:'2026-12-19',t:'Neue Musik! Jeder Bereich hat jetzt sein eigenes Stück: Gitarre und Flöte beim Erkunden, Harfe im ArtenDex, Marimba beim Leveln und Trommeln im Duell.'},
   {v:'6.18',d:'2026-12-19',t:'Arten entwickeln sich! Eichel wird Eiche, Larve wird Marienkäfer, Laich wird Kröte. Finde eine Art öfter oder kämpfe mit ihr, dann wächst sie. Manche brauchen einen Partner: Die Eiche wächst erst, wenn du ein Eichhörnchen gefunden hast!'},
   {v:'6.17',d:'2026-12-19',t:'Der Forscherpfad ist jetzt eine große Abenteuerkarte mit 10 Welten: vom Vogelwald bis zur Sternennacht! Schaffe eine Welt, hol dir die Krone in der Burg und deine Figur läuft weiter in die nächste.'},
   {v:'6.16',d:'2026-12-19',t:'Neues Duell! Wähle deinen Starter: Tagpfauenauge, Grasfrosch oder Amsel. Er wächst mit deinen XP vom Ei bis zum fertigen Tier. Im Duell kämpfst du jetzt mit echten Attacken und deinen eigenen Funden, auch mit Pflanzen!'},
