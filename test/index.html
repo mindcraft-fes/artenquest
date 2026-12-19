@@ -1545,10 +1545,10 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
    <g class="sp-blips"><circle cx="138" cy="70" r="6" fill="#ffcf33"/><circle cx="70" cy="128" r="5" fill="#4aa8ff"/><circle cx="62" cy="64" r="4.5" fill="#c070ff"/></g>
    <g class="sp-leaf"><path d="M100 58C128 70 134 104 116 126C106 138 90 140 80 134C80 104 86 76 100 58Z" fill="#fff" stroke="#0d2430" stroke-width="5" stroke-linejoin="round"/><path d="M82 132C92 112 100 96 112 84" stroke="#0d2430" stroke-width="5" stroke-linecap="round" fill="none"/></g>
   </svg>
-  <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
+  <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.18.2 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.18.3 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2436,6 +2436,10 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .du-col .du-r{margin-top:0}
 .du-mid{position:relative;height:clamp(70px,11vh,110px);display:grid;place-items:center}
 .du-mid .du-t{position:relative;top:auto;margin:0}.du-mid .du-bang{top:50%;bottom:auto;margin-top:-15px}
+/* 6.18.3: neues Logo auf dem Startbildschirm */
+.sp-logoh{margin:0;line-height:0}.sp-logoimg{width:min(88vw,460px);height:auto;filter:drop-shadow(0 8px 14px #0008);animation:spLogo .8s cubic-bezier(.2,1.5,.4,1) both}
+.sp-scene .spc{display:none!important}
+@keyframes spLogo{from{transform:scale(.4) translateY(30px);opacity:0}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3285,7 +3289,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.18.2';
+const APPVER='6.18.3';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
