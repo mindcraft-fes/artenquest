@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.16.2 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.16.3 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -3144,7 +3144,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.16.2';
+const APPVER='6.16.3';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3811,10 +3811,10 @@ function mStep(c,out,S_,step,t){const bar=Math.floor(step/16)%4,s=step%16,ch=S_.
 function musRender(mood,secs){const S_=SONGS[mood],c=new OfflineAudioContext(1,44100*secs,44100),g=c.createGain();g.gain.value=S_.vol*.5;g.connect(c.destination);const sv=[MUS.seed,MUS.melBar,MUS.nb];MUS.seed=mood==='duel'?7:1;MUS.melBar=-1;MUS.nb=null;const sp=60/S_.bpm/4;for(let i=0,t=.05;t<secs-.5;i++,t+=sp)mStep(c,g,S_,i,t);[MUS.seed,MUS.melBar,MUS.nb]=sv;MUS.nb=null;return c.startRendering().then(b=>Array.from(b.getChannelData(0)))}
 function musTick(){const c=AC;if(!c||!MUS.out||c.state!=='running')return;const S_=SONGS[MUS.mood],sp=60/S_.bpm/4;if(MUS.next<c.currentTime)MUS.next=c.currentTime+.05;while(MUS.next<c.currentTime+.25){mStep(c,MUS.out,S_,MUS.step,MUS.next);MUS.step++;MUS.next+=sp}}
 function musStart(){if(!MUS.on||!sndOn||document.hidden)return;const c=ac();if(!c)return;if(!MUS.out){MUS.out=c.createGain();MUS.out.gain.value=0;MUS.out.connect(c.destination)}
-  const v=SONGS[MUS.mood].vol*.5;MUS.out.gain.cancelScheduledValues(c.currentTime);MUS.out.gain.setTargetAtTime(v,c.currentTime,.6);if(!MUS.timer){MUS.next=c.currentTime+.1;MUS.timer=setInterval(musTick,60)}}
+  const v=MUS.hold?0:SONGS[MUS.mood].vol*.5;MUS.out.gain.cancelScheduledValues(c.currentTime);MUS.out.gain.setTargetAtTime(v,c.currentTime,.6);if(!MUS.timer){MUS.next=c.currentTime+.1;MUS.timer=setInterval(musTick,60)}}
 function musStop(){if(MUS.out&&AC){MUS.out.gain.cancelScheduledValues(AC.currentTime);MUS.out.gain.setTargetAtTime(0,AC.currentTime,.25)}clearInterval(MUS.timer);MUS.timer=0}
 function musMood(m){if(MUS.mood===m)return;MUS.mood=m;MUS.step=0;MUS.melBar=-1;MUS.seed=m==='duel'?7:1;if(MUS.timer&&AC){MUS.out.gain.setValueAtTime(0,AC.currentTime);MUS.next=AC.currentTime+.15;musStart()}}
-function musDuck(on,mute){if(!MUS.out||!AC||!MUS.timer)return;MUS.out.gain.setTargetAtTime(mute?0:on?SONGS[MUS.mood].vol*.18:SONGS[MUS.mood].vol*.5,AC.currentTime,mute?.05:.15)}
+function musDuck(on,mute){MUS.hold=!!mute;if(!MUS.out||!AC||!MUS.timer)return;MUS.out.gain.cancelScheduledValues(AC.currentTime);MUS.out.gain.setTargetAtTime(mute?0:on?SONGS[MUS.mood].vol*.18:SONGS[MUS.mood].vol*.5,AC.currentTime,mute?.05:.15)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musStop();else setTimeout(musStart,300)});
 function setAudioSession(){try{if(navigator.audioSession)navigator.audioSession.type=localStorage.getItem('artenquest.sndMute')==='1'?'playback':'auto'}catch(e){}}
 setAudioSession();
