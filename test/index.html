@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.18.1 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.18.2 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2411,6 +2411,20 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .fgi{border-radius:14px;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--tc,#444)}.fgi svg{width:44px;height:44px}.fgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fgc b{font-size:12.5px;line-height:1.15;min-height:29px;display:grid;place-items:center}.fgl{display:flex;gap:6px;align-items:center}.fgl em{font-style:normal;font-size:10px;color:#ffcf33;letter-spacing:1px}
 .fgc .stbar{width:100%;height:7px}.fgc small{font-size:10.5px;color:#c9cbf0;font-weight:800;line-height:1.15}
+/* 6.18.2: neues Duell-Intro */
+.dui{position:fixed;inset:0;z-index:70;overflow:hidden;background:radial-gradient(circle at 50% 50%,#ff9d2e,#7a2a10 45%,#1a0d2a 80%);display:grid;place-items:center;transition:opacity .38s}
+.dui.gone{opacity:0}
+.du-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffffff18 0 8deg,transparent 8deg 16deg);animation:evoSpin 6s linear infinite}
+.du-l,.du-r{position:absolute;bottom:20%;width:min(52vw,330px);filter:drop-shadow(0 10px 10px #0007)}
+.du-l{left:-2%;animation:duL .62s cubic-bezier(.3,1.4,.5,1) both}.du-r{right:-2%;animation:duR .62s cubic-bezier(.3,1.4,.5,1) both}
+.dui.hit .du-l{animation:duL .62s cubic-bezier(.3,1.4,.5,1) both,duShk .3s ease-in-out .62s 2}.dui.hit .du-r{animation:duR .62s cubic-bezier(.3,1.4,.5,1) both,duShk .3s ease-in-out .62s 2}
+.du-bang{position:absolute;left:50%;bottom:34%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle,#fff,#ffe066 40%,transparent 70%);opacity:0}
+.dui.hit .du-bang{animation:duBang .6s ease-out forwards}
+.du-t{position:absolute;top:16%;font-size:clamp(52px,16vw,96px);color:#ffe066;text-shadow:0 6px 0 #a03a00,0 0 30px #ff6a00;transform:scale(0);letter-spacing:.02em}
+.dui.hit .du-t{animation:duT .5s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes duL{from{transform:translateX(-110%) rotate(-8deg)}}@keyframes duR{from{transform:translateX(110%) rotate(8deg)}}
+@keyframes duShk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes duBang{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(14)}}@keyframes duT{to{transform:scale(1)}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2716,7 +2730,11 @@ let BOOKT=0;
 function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$(id))return null;document.body.insertAdjacentHTML('beforeend',html);const o=$(id);const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;setTimeout(end,ms);return o}
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
 function profOpen(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
-function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('swi'))return;
+function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui'))return;
+  document.body.insertAdjacentHTML('beforeend',`<div class="dui" id="dui" aria-hidden="true"><div class="du-rays"></div><img class="du-l" src="img/duell-links.webp" alt=""><img class="du-r" src="img/duell-rechts.webp" alt=""><div class="du-bang"></div><div class="du-t bst">DUELL!</div></div>`);
+  const o=$('dui');const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),380)};o.onclick=end;
+  sfx('swords');setTimeout(()=>{o.classList.add('hit');sfx('clang')},620);setTimeout(()=>sfx('atk','M'),760);setTimeout(end,2100)}
+function swordsOpenOld(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('swi'))return;
   const sword=`<svg viewBox="0 0 40 200"><defs><linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#e8f0ff"/><stop offset=".5" stop-color="#9fb2cc"/><stop offset="1" stop-color="#e8f0ff"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#b07d00"/></linearGradient></defs><path d="M20 4 L27 22 L27 138 L13 138 L13 22 Z" fill="url(#bl)" stroke="#2a3348" stroke-width="2"/><path d="M20 10 L20 136" stroke="#ffffffaa" stroke-width="1.5"/><rect x="2" y="136" width="36" height="9" rx="4" fill="url(#gd)" stroke="#5a3c12" stroke-width="2"/><rect x="15" y="145" width="10" height="36" rx="3" fill="#6b3416" stroke="#3a1a08" stroke-width="2"/><circle cx="20" cy="188" r="8" fill="url(#gd)" stroke="#5a3c12" stroke-width="2"/></svg>`;
   document.body.insertAdjacentHTML('beforeend',`<div class="swi" id="swi" aria-hidden="true"><div class="sw-glow"></div><div class="sw l">${sword}</div><div class="sw r">${sword}</div><div class="sw-seal"><span>⚔️</span></div><div class="sw-t bst">DUELL</div></div>`);
   const o=$('swi');const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;
@@ -3256,7 +3274,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.18.1';
+const APPVER='6.18.2';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
