@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title" aria-label="ArtenQuest"><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.41s">r</span><span style="animation-delay:0.47s">t</span><span style="animation-delay:0.53s">e</span><span style="animation-delay:0.59s">n</span><span style="animation-delay:0.65s">Q</span><span style="animation-delay:0.71s">u</span><span style="animation-delay:0.77s">e</span><span style="animation-delay:0.83s">s</span><span style="animation-delay:0.89s">t</span></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.18 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.18.1 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1943,7 +1943,7 @@ details.panel>summary{cursor:pointer;font-weight:800;font-size:17px}
 .rankbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 </style>
 <main id="v-duel" class="hide"><div class="wrap">
-  <div class="qhead"><h1>Duell</h1></div><section id="stBox"></section>
+  <div class="qhead"><h1>Duell</h1></div><section id="stBox"></section><section id="tmBox"></section>
   <h2 class="dh" style="margin-top:8px">Gegen Bots</h2>
   <div class="bots"><button class="botb" data-bot="1" style="--bc:#3fc35a"><span>🐦</span><b>Spatz-Bot</b><small>Leicht</small></button><button class="botb" data-bot="2" style="--bc:#ff9d2e"><span>🦊</span><b>Fuchs-Bot</b><small>Mittel</small></button><button class="botb" data-bot="3" style="--bc:#b14ef0"><span>🦉</span><b>Uhu-Bot</b><small>Schwer</small></button></div>
   <h2 class="dh">Gegen Spieler:innen</h2><div class="online" id="onlineList"></div><p class="note" id="onlineNote">Lade …</p>
@@ -2403,6 +2403,14 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .b2-pages{opacity:0;transition:opacity .3s}.book2.open .b2-pages{opacity:1}
 .sc-art.evart img{object-fit:contain!important;padding:6px}
 .scb .evline{margin:6px 0}.scb .evsteps span{width:70px}.scb .evsteps img{width:56px;height:56px}.scb .evline .pdh{color:#5a3a12;margin:0 0 4px}
+/* 6.18.1: Meine Kaempfer */
+#tmBox{margin:0 0 10px}#tmBox .dh small{font-size:13px;opacity:.6}
+.fgrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fgc{flex:none;width:122px;scroll-snap-align:start;display:grid;justify-items:center;gap:4px;padding:8px 8px 10px;border-radius:16px;border:2px solid #ffffff1f;background:linear-gradient(180deg,#2d3180,#1c1f55);color:#fff;text-align:center}
+.fgc img,.fgi{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 4px 3px #0006)}
+.fgi{border-radius:14px;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--tc,#444)}.fgi svg{width:44px;height:44px}.fgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fgc b{font-size:12.5px;line-height:1.15;min-height:29px;display:grid;place-items:center}.fgl{display:flex;gap:6px;align-items:center}.fgl em{font-style:normal;font-size:10px;color:#ffcf33;letter-spacing:1px}
+.fgc .stbar{width:100%;height:7px}.fgc small{font-size:10.5px;color:#c9cbf0;font-weight:800;line-height:1.15}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3248,7 +3256,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.18';
+const APPVER='6.18.1';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3752,7 +3760,7 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox()}scrollTo(0,0)}
+function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood(v==='duel'?'duel':'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -4023,6 +4031,15 @@ function evoLine(sci){const I=evoInfo(sci);if(!I)return '';const E=EVO[sci],x=ev
    ${nd?`<p class="evneed ${nd.sp.some(z=>S.finds[z])?'ok':''}">${nd.sp.some(z=>S.finds[z])?'✓':'🔍'} Braucht: <b>${nd.sp.map(z=>esc((sp(z)||{de:z}).de)).join(' oder ')}</b><small>${esc(nd.why)}</small></p>`:''}</div>`}
 {const _ec=evoCheck;evoCheck=function(){if(S&&S.finds&&!evoBusy()&&evoSpCheck())return;_ec()}}
 setInterval(()=>{if(S&&S.finds&&!(S.starter))evoSpCheck()},4500);
+
+// ===== Meine Kaempfer auf der Duell-Seite (6.18.1) =====
+function fighterBox(){const b=$('tmBox');if(!b)return;const A=allSp().filter(s=>S.finds[s.sci]&&!EXCLUDE.has(s.sci));
+  if(!A.length){b.innerHTML=`<h2 class="dh">Meine Kämpfer</h2><p class="note">Fotografiere Tiere und Pflanzen, dann kämpfen sie hier mit deinem Starter.</p>`;return}
+  const row=A.map(s=>{const I=evoInfo(s.sci),M=monLv(s.sci);return{s,I,lv:I?I.lv:M.lv,pc:I?(I.g>=I.max?100:Math.min(100,Math.round(100*(evoXP(s.sci)-25*(I.lv-1)**2)/(25*I.lv**2-25*(I.lv-1)**2)))):M.pc}}).sort((a,b)=>(!!b.I-!!a.I)||(b.lv-a.lv)||(a.s.no-b.s.no));
+  b.innerHTML=`<h2 class="dh">Meine Kämpfer <small>${A.length}</small></h2><div class="fgrow">${row.map(({s,I,lv,pc})=>{const nd=I&&(I.blocked||(I.need?{sp:I.need[0]}:null)),ok=nd&&nd.sp.some(z=>S.finds[z]);
+    return `<button class="fgc t${s.g}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}">${I?`<img src="${evoPic(s.sci,I.g)}" alt="">`:`<span class="fgi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>`}
+     <b>${esc(I?I.name:s.de)}</b><span class="fgl"><span class="mlv">Lv ${lv}</span>${I?`<em>${'●'.repeat(I.g)}${'○'.repeat(I.max-I.g)}</em>`:''}</span><span class="stbar"><i style="width:${pc}%"></i></span>
+     ${I&&I.g<I.max?`<small>${nd&&!ok?'🔍 braucht '+esc((sp(nd.sp[0])||{de:''}).de):'Entwicklung bei Lv '+I.nx}</small>`:I?'<small>✨ voll entwickelt</small>':''}</button>`}).join('')}</div>`;refreshAllPhotos(b)}
 // ===== Forscherpfad (6.14): Lernen wie bei Duolingo, Lernkarten zum Draussen-Finden =====
 const LPATHS=[
  {id:'P',n:'Pflanzen & Pilze',e:'🌿',g:'PF',c:'#2fb36b'},
