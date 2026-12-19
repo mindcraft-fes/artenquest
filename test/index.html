@@ -3910,11 +3910,11 @@ load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplas
 const STARTER={tagpfauenauge:{sci:'Aglais io',g:'I',e:'🦋',n:['Tagpfauenauge-Eier','Tagpfauenauge-Raupe','Tagpfauenauge-Puppe','Tagpfauenauge'],d:'Vom Ei über Raupe und Puppe zum Schmetterling'},
  grasfrosch:{sci:'Rana temporaria',g:'A',e:'🐸',n:['Froschlaich','Kaulquappe','Jungfrosch','Grasfrosch'],d:'Vom Laich über die Kaulquappe zum Frosch'},
  amsel:{sci:'Turdus merula',g:'B',e:'🐦',n:['Amsel-Ei','Amsel-Nestling','Amsel-Ästling','Amsel'],d:'Vom Ei im Nest bis zur fertigen Amsel'}};
-const stLv=xp=>Math.min(40,1+Math.floor(Math.sqrt(Math.max(0,xp||0)/12))),stStg=l=>l>=30?4:l>=15?3:l>=5?2:1,ST_AT=[5,15,30];
+const stLv=xp=>Math.min(40,1+Math.floor(Math.sqrt(Math.max(0,xp||0)/5))),stStg=l=>l>=20?4:l>=10?3:l>=5?2:1,ST_AT=[5,10,20];
 const stImg=(id,g)=>`st/starter-${id}-${g}.webp`;
 const stXP=()=>{if(S.starter&&S.starterXp0==null){S.starterXp0=S.xp;save()}return Math.max(0,S.xp-(S.starterXp0||0))};
-function starterInfo(){const id=S.starter;if(!STARTER[id])return null;const X=stXP(),lv=stLv(X),g=stStg(lv),nx=ST_AT.find(x=>x>lv)||0,prev=[1,5,15,30][g-1];return{...STARTER[id],grp:STARTER[id].g,id,lv,g,nx,name:STARTER[id].n[g-1],pc:nx?Math.round(100*(X-12*(prev-1)**2)/(12*(nx-1)**2-12*(prev-1)**2)):100}}
-function starterChoose(then){window._stThen=then;open(`<h2>Wähle deinen Starter!</h2><p class="note">Er startet als Ei und wächst mit jeder XP, die du ab jetzt sammelst. Bei Level 5, 15 und 30 entwickelt er sich weiter. Du kannst ihn später nicht mehr tauschen.</p>
+function starterInfo(){const id=S.starter;if(!STARTER[id])return null;const X=stXP(),lv=stLv(X),g=stStg(lv),nx=ST_AT.find(x=>x>lv)||0,prev=[1,5,10,20][g-1];return{...STARTER[id],grp:STARTER[id].g,id,lv,g,nx,name:STARTER[id].n[g-1],pc:nx?Math.round(100*(X-5*(prev-1)**2)/(5*(nx-1)**2-5*(prev-1)**2)):100}}
+function starterChoose(then){window._stThen=then;open(`<h2>Wähle deinen Starter!</h2><p class="note">Er startet als Ei und wächst mit jeder XP, die du ab jetzt sammelst. Bei Level 5, 10 und 20 entwickelt er sich weiter. Du kannst ihn später nicht mehr tauschen.</p>
   <div class="stch">${Object.entries(STARTER).map(([id,s])=>`<button class="stc" data-stpick="${id}"><span class="stimgs"><img src="${stImg(id,1)}" alt=""><i>→</i><img src="${stImg(id,4)}" alt=""></span><b>${s.e} ${esc(s.n[3])}</b><small>${esc(s.d)}</small></button>`).join('')}</div>`);dlg.classList.add('wide')}
 function starterBox(){const b=$('stBox');if(!b)return;const I=starterInfo();
   if(!I){b.innerHTML=`<button class="stnone" data-stchoose="1"><span>🥚</span><b>Wähle deinen Starter</b><small>Tagpfauenauge, Grasfrosch oder Amsel</small></button>`;return}
