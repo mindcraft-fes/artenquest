@@ -3914,7 +3914,7 @@ async function recognise(){const b=$('recog');b.disabled=true;b.textContent='Erk
 
 // ===== 3D-Figuren (seit 6.29, zuerst nur der Wanderer) =====
 // 3D-Tiere im Duell (seit 6.31): Platzhalter .m3d wird automatisch belebt
-const M3D={'Vespa crabro':'3d/hornisse.glb'},M3D_ST={hornisse:'Vespa crabro'};
+const M3D={'Vespa crabro':'3d/hornisse.glb','Aglais io':'3d/tagpfauenauge.glb'},M3D_ST={hornisse:'Vespa crabro',tagpfauenauge:'Aglais io'};
 new MutationObserver(()=>{document.querySelectorAll('.m3d:not(.on)').forEach(async h=>{h.classList.add('on');const mon=h.closest('.mon');const m=await f3dLib();if(!m||!h.isConnected)return;
   try{const c=await m.mountBug(h,{model:M3D[h.dataset.m3d],face:mon&&mon.classList.contains('op')?'l':'r',mon});if(c&&mon)mon.classList.add('is3d')}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});
 
@@ -4710,7 +4710,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
-  {v:'6.32',d:'2026-12-21',t:'Neuer Starter: die Hornisse! 🐝 Vom Ei in der Wabe über Larve und Puppe zur 3D-Hornisse. Wer schon einen Starter hat, darf jetzt einmal wechseln – die XP bleiben erhalten.'},
+  {v:'6.32',d:'2026-12-21',t:'Neuer Starter: die Hornisse! 🐝 Vom Ei in der Wabe über Larve und Puppe zur 3D-Hornisse. Auch das Tagpfauenauge flattert jetzt im Duell als echter 3D-Schmetterling 🦋. Wer schon einen Starter hat, darf jetzt einmal wechseln – die XP bleiben erhalten.'},
   {v:'6.31',d:'2026-12-21',t:'Neue Art: die Hornisse! 🐝 Du findest sie an Waldrändern und hohlen Bäumen. Im Duell kämpft sie als echte 3D-Hornisse mit schwirrenden Flügeln und giftigem Stich.'},
   {v:'6.30',d:'2026-12-21',t:'Alle Forscher sind jetzt als 3D-Wanderer unterwegs! 🧭 Die anderen Figuren kommen bald ebenfalls in 3D zurück.'},
   {v:'6.29',d:'2026-12-21',t:'Der Wanderer ist jetzt eine echte 3D-Figur! 🧭 Im Profil kannst du ihn mit dem Finger drehen und antippen – dann lacht er, ärgert sich oder erschrickt. Und nach dem Duell jubelt er mit dir.'},

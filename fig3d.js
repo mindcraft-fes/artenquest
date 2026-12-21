@@ -109,7 +109,10 @@ export async function mount(host, opt={}){
 // ===== Fliegende Tiere ohne Skelett (seit 6.31, zuerst die Hornisse) =====
 // Flügel: Vertex-Attribut _WING (Gewicht, Seite +1/-1), Schlag um die Körperachse (Modell-Y).
 // Reaktion auf Klassen der Duell-Karte: lunge = Angriff, hit = Treffer, faint = K.o.
-const BUGS = { '3d/hornisse.glb': { hinge: { 1: [0.05, 0.08], [-1]: [-0.06, 0.08] }, amp: 0.62, hz: 17 } };
+const BUGS = {
+  '3d/hornisse.glb': { hinge: { 1: [0.05, 0.08], [-1]: [-0.06, 0.08] }, amp: 0.62, hz: 17, bias: 0, yaw: 2.0, camY: .75, size: 1.15 },
+  '3d/tagpfauenauge.glb': { hinge: { 1: [0.03, 0.162], [-1]: [-0.03, 0.162] }, amp: 0.7, hz: 3.2, bias: 0.2, yaw: 0.75, camY: 2.1, size: 1.3, glide: 1 }
+};
 export async function mountBug(host, opt = {}){
   const o = Object.assign({ model:'3d/hornisse.glb', face:'r', mon:null }, opt);
   const cfg = BUGS[o.model] || BUGS['3d/hornisse.glb'];
@@ -136,10 +139,10 @@ export async function mountBug(host, opt = {}){
   fig.rotation.x = -Math.PI/2;
   const bb = new THREE.Box3().setFromObject(body), size = bb.getSize(new THREE.Vector3()), ctr = bb.getCenter(new THREE.Vector3());
   fig.position.sub(ctr);
-  const sc = 1.15/Math.max(size.x,size.y,size.z); body.scale.setScalar(sc);
-  const yaw = new THREE.Group(); yaw.add(body); yaw.rotation.y = o.face==='r' ? -2.0 : 2.0;
+  const sc = (cfg.size||1.15)/Math.max(size.x,size.y,size.z); body.scale.setScalar(sc);
+  const yaw = new THREE.Group(); yaw.add(body); yaw.rotation.y = o.face==='r' ? -cfg.yaw : cfg.yaw;
   const root = new THREE.Group(); root.add(yaw); root.position.y=.55; S.add(root);
-  C.position.set(0,.75,2.35); C.lookAt(0,.5,0);
+  C.position.set(0,cfg.camY||.75,2.35); C.lookAt(0,.5,0);
   // Zustände
   let mode='idle', mt=0, t=0, wingOn=1, dead=false;
   const dir = o.face==='r' ? 1 : -1;
@@ -166,7 +169,8 @@ export async function mountBug(host, opt = {}){
     else if(mode==='ko'){ const k=Math.min(mt/1.2,1); wingOn=Math.max(0,1-k*1.6); y=.05-ease(k)*.5; rz+=dir*ease(k)*2.6; rx+=ease(k)*.6 }
     root.position.set(x,.55+y,z); root.rotation.set(rx,ry,rz);
     shadow.scale.setScalar(1-(root.position.y-.55)*.6); shadow.position.x=x;
-    flap(Math.sin(t*cfg.hz*Math.PI*2)*cfg.amp*(mode==='atk'?1.25:1));
+    const ph=t*cfg.hz*Math.PI*2*(mode==='atk'?1.6:1); let fa=Math.sin(ph); if(cfg.glide) fa=Math.sign(fa)*Math.pow(Math.abs(fa),.7);
+    flap(((cfg.bias||0)+fa*cfg.amp)*(mode==='ko'?wingOn:1));
     R.render(S,C);
   });
   host.classList.add('has3d');
