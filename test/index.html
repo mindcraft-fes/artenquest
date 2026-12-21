@@ -2,6 +2,7 @@
 <html lang="de">
 <head><base href="../"><meta name="robots" content="noindex">
 <meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>ArtenQuest</title>
 <meta name="claude:search" content="ArtenQuest is a school nature-collecting game in German, styled like Pokémon Go. A radar start screen shows nearby species sightings and recent finds from the school, players photograph wild species to have them recognised and unlocked in an ArtenDex with type colours and rarity stars, and daily quests, levels, medals and celebrations reward progress. App-style bottom navigation with a big lens button.">
@@ -1548,7 +1549,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.28 · 21.12.2026</p>
+  <p class="sp-ver">Version 6.29 · 21.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2000,7 +2001,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 </div></main>
 <main id="v-me" class="hide"><div class="wrap">
   <section class="pstage" id="phero">
-   <div class="pfig"><div id="heroAva" class="heroimg"></div></div>
+   <div class="pfig" id="pfig"><div id="heroAva" class="heroimg"></div><div id="hero3d" class="h3d" aria-label="Deine Figur in 3D. Antippen für eine Reaktion, wischen zum Drehen."></div><span class="h3hint" id="h3hint">👆 Tippen &amp; drehen</span></div>
    <div class="pinfo"><h1 id="pName">–</h1><div class="ptitle" id="pTitle"></div>
     <div class="plvrow"><span class="plvb">Level <b id="pLvl">1</b></span><div class="xpbar"><i id="pXpFill"></i></div></div><div class="xptxt" id="pXpTxt"></div><div id="pNext"></div></div>
    <div class="pstats"><div><b id="pDex">0</b><span>Arten</span></div><div><b id="pRare">0</b><span>seltene</span></div><div><b id="pOrd">0</b><span>Orden</span></div><div><b id="pStreak">0</b><span>Tage Serie</span></div></div>
@@ -2619,6 +2620,20 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .albhero{margin:-6px -6px 10px;border-radius:18px;min-height:130px;display:flex;align-items:flex-end;padding:12px 14px;background:linear-gradient(180deg,#0000 30%,#000a),var(--hb) center/cover;border:2px solid color-mix(in srgb,var(--ac) 60%,transparent)}
 .albhero h2{margin:0;color:#fff;text-shadow:0 2px 6px #000}
 .e-pic video.e-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
+.pfig.is3d{height:min(78vw,360px)}
+.h3d{position:absolute;inset:-6% -10% 0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+.pfig.is3d .h3d{pointer-events:auto;opacity:1}
+.h3d canvas.f3d{width:100%;height:100%;display:block;cursor:grab}
+.pfig.is3d .heroimg>img{opacity:0;transition:opacity .4s}
+.pfig.is3d .heroimg .stg{z-index:5}
+.pfig.is3d::after{opacity:.55}
+.h3hint{position:absolute;right:2%;top:4%;z-index:6;font-size:11.5px;font-weight:700;color:#fff;background:#0007;border-radius:10px;padding:3px 9px;opacity:0;pointer-events:none;transition:opacity .4s}
+.pfig.is3d .h3hint{opacity:.9;animation:h3pulse 2.4s ease-in-out 1s 3}
+.h3hint.gone{opacity:0!important;animation:none}
+@keyframes h3pulse{50%{transform:scale(1.08)}}
+.endchar .e3d{position:absolute;left:50%;transform:translateX(-50%);width:max(150%,270px);top:-42%;bottom:-6%;z-index:3}
+.endchar .e3d canvas{width:100%;height:100%;display:block}
+.endchar.is3d>img{opacity:0;transition:opacity .4s}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2998,7 +3013,7 @@ function rewThumb(r){if(r.k==='item'&&r.slot==='char')return `<img src="v3-evo-$
 const rewName=r=>r.k==='item'?r.n:r.n;
 function scrollPath(){const r=$('rpath'),c=r&&(r.querySelector('.cur')||r.querySelector('.lock')||r.lastElementChild);if(c&&r.offsetParent)r.scrollLeft=c.offsetLeft-r.clientWidth/2+c.clientWidth/2}
 function renderMe(){const A=allSp(),L=lvlOf(S.xp),O=ordenList(),st=streak();
-  {const L=lookOf(S);$('heroAva').innerHTML=`${L.stage>1?`<i class="aura" style="--ac:${STGLOW[L.stage]}">${L.stage>2?[...Array(L.stage*2)].map((_,i)=>`<b style="left:${12+((i*37)%76)}%;animation-delay:${(i*0.45).toFixed(2)}s"></b>`).join(''):''}</i>`:''}<img class="g${L.stage}${L.stage<5?' cut':''}" src="${L.stage<5?`v4-cut-${L.char}-${L.stage}.webp`:`v3-char-${L.char}-5.webp`}" onerror="this.onerror=null;this.classList.remove('cut');this.src='v3-char-${L.char}${L.stage===5?'-5':''}.webp'" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=(S.title||title(L.l))+(S.cls?' · Klasse '+S.cls:'');{const ib=$('invBadge');if(ib){const n=(S.drops||[]).length;ib.textContent=n||'';ib.classList.toggle('on',!!n)}}
+  {const L=lookOf(S);$('heroAva').innerHTML=`${L.stage>1?`<i class="aura" style="--ac:${STGLOW[L.stage]}">${L.stage>2?[...Array(L.stage*2)].map((_,i)=>`<b style="left:${12+((i*37)%76)}%;animation-delay:${(i*0.45).toFixed(2)}s"></b>`).join(''):''}</i>`:''}<img class="g${L.stage}${L.stage<5?' cut':''}" src="${L.stage<5?`v4-cut-${L.char}-${L.stage}.webp`:`v3-char-${L.char}-5.webp`}" onerror="this.onerror=null;this.classList.remove('cut');this.src='v3-char-${L.char}${L.stage===5?'-5':''}.webp'" alt="${esc(OUT.char.it[L.char][0])}, Stufe ${L.stage}"><span class="stg">Stufe ${L.stage} ${'★'.repeat(L.stage)} · ${esc(STN[L.stage])}</span>${gadHTML(L)}`}setTimeout(hero3dSync,0);$('pLvl').textContent=L.l;$('pName').textContent=S.name;$('pTitle').textContent=(S.title||title(L.l))+(S.cls?' · Klasse '+S.cls:'');{const ib=$('invBadge');if(ib){const n=(S.drops||[]).length;ib.textContent=n||'';ib.classList.toggle('on',!!n)}}
   $('pXpFill').style.width=Math.max(3,Math.round(100*L.cur/L.nxt))+'%';$('pXpTxt').innerHTML=L.l>=30&&false?'':`<b>${L.cur} / ${L.nxt} XP</b> · noch <b>${L.nxt-L.cur} XP</b> bis Level ${L.l+1}`;
   let nl=L.l+1,nr=[];while(nl<=30&&!(nr=rewardsAt(nl)).length)nl++;
   $('pNext').innerHTML=nr.length?`<button class="pnext" data-gopath="1"><span class="mini">${rewThumb(nr[0])}</span><span><small>Level ${nl}</small><b>${esc(nr.map(rewName).join(' + '))}</b></span></button>`:'';
@@ -3351,7 +3366,7 @@ function renderTrophy(){const b=$('troBox');if(!b)return;const t=S.tro||0,nx=ROA
    <div class="road" id="road">${ROAD.map((r,i)=>`<div class="rn${i<(S.road||0)?' got':i===(S.road||0)?' next':''}"><span class="ri">${roadIcon(r)}</span><b>${r[0]}</b><small>${roadTxt(r)}</small></div>`).join('')}</div>`;
   const rd=$('road'),cur=rd&&rd.children[Math.max(0,(S.road||0)-1)];if(cur)rd.scrollLeft=cur.offsetLeft-20}
 function duelQuest(){if(demo)return;const d=today(),Q=S.quests[d]||(S.quests[d]={});Q.du=(Q.du||0)+1;const QF=questFinish(Q,'B');if(QF.lines.length){S.xp+=QF.lines.reduce((a,l)=>a+l[1],0);window._pendCele=QF.seq}save();renderAll()}
-function duelClose(){$('hand')&&$('hand').remove();$('qov')&&$('qov').remove();musMood('explore');if(DUEL&&DUEL.s.status==='fight'&&DUEL.s.you>=0&&!DUEL.T)duelTrophies(false,false);document.body.classList.remove('induel');lockOri('portrait');$('emoPop')&&$('emoPop').remove();if(window._pendCele){const q=window._pendCele;window._pendCele=null;setTimeout(()=>celebrate(q),350)}if(!DUEL)return;clearTimeout(DUEL.timer);if(DUEL.s.status!=='end'&&DUEL.s.status!=='declined'){duelSend('leave',{duel:DUEL.code}).catch(()=>{})}DUEL=null;const el=$('duel');el&&el.remove();document.body.classList.remove('enc-open');fetchDuelRank()}
+function duelClose(){if(E3D){E3D.dispose();E3D=null}$('hand')&&$('hand').remove();$('qov')&&$('qov').remove();musMood('explore');if(DUEL&&DUEL.s.status==='fight'&&DUEL.s.you>=0&&!DUEL.T)duelTrophies(false,false);document.body.classList.remove('induel');lockOri('portrait');$('emoPop')&&$('emoPop').remove();if(window._pendCele){const q=window._pendCele;window._pendCele=null;setTimeout(()=>celebrate(q),350)}if(!DUEL)return;clearTimeout(DUEL.timer);if(DUEL.s.status!=='end'&&DUEL.s.status!=='declined'){duelSend('leave',{duel:DUEL.code}).catch(()=>{})}DUEL=null;const el=$('duel');el&&el.remove();document.body.classList.remove('enc-open');fetchDuelRank()}
 async function duelPoll(){if(!DUEL)return;clearTimeout(DUEL.timer);
   try{const j=await getJSON(`${CFG.PROXY}/aq/duel/state?school=${encodeURIComponent(CFG.SCHOOL)}&pid=${encodeURIComponent(S.pid)}&code=${encodeURIComponent(S.code)}&duel=${DUEL.code}`,6000);if(DUEL&&j&&j.v!==undefined&&j.v>=DUEL.s.v)duelUpdate(j)}catch(e){}
   if(DUEL&&DUEL.s.status!=='end'&&DUEL.s.status!=='declined')DUEL.timer=setTimeout(duelPoll,1200)}
@@ -3381,6 +3396,7 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
      ${!T.bot&&T.d===0&&!win&&!draw?'<p class="note" style="color:#d9dbf7">Unter 50 Trophäen verlierst du nichts. Weiter so!</p>':''}
      <p style="font-size:16px;margin:0">${win?`Du hast ${esc(O.name)} besiegt.`:draw?'Beide Teams sind gleich stark.':`${esc(O.name)} hat gewonnen. Fang mehr Arten und trainiere dein Team!`}</p><p class="note" style="color:#d9dbf7;margin:0">${s.log.length&&s.log[s.log.length-1].why&&s.log[s.log.length-1].why!=='besiegt'?'Grund: '+esc(s.log[s.log.length-1].why):''}</p>
      <div class="btns"><button class="btn bsbtn" id="duelDone">Weiter</button><button class="btn2" id="duelRank">Duell-Rangliste</button></div></div>`;
+    end3dSync(el,win,draw);
     if(s.gain&&!DUEL.gained){DUEL.gained=1;s.gain.forEach(x=>{MONS[x.sci]=x.xp});try{localStorage.setItem('aq_mons',JSON.stringify(MONS))}catch(e){}if(s.gain.some(x=>x.lv>x.lv0))setTimeout(()=>sfx('level'),2600)}setTimeout(()=>refreshAllPhotos(el),0);
     const c=el.querySelector('[data-cnt]');if(c&&!DUEL.cnted){DUEL.cnted=1;const a=+c.dataset.from,b=+c.dataset.cnt,t0=performance.now();setTimeout(()=>{if(b!==a)sfx(b>a?'reward':'err');const st=()=>{const k=Math.min(1,(performance.now()-t0-600)/900);c.textContent=Math.round(a+(b-a)*Math.max(0,k));if(k<1)requestAnimationFrame(st)};st()},600)}else if(c)c.textContent=c.dataset.cnt;return}
   if(full||!$('mon-me')){el.innerHTML=`<div class="d-top"><button class="d-x d-give" id="duelGive" aria-label="Duell aufgeben">🏳️<span>Aufgeben</span></button><span class="d-turn" id="dTurn"></span><span class="dtb"><button class="emob rotb" data-rot="1" aria-label="Ins Querformat drehen">📱↻</button><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div>
@@ -3526,7 +3542,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.28';
+const APPVER='6.29';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3884,6 +3900,20 @@ async function recognise(){const b=$('recog');b.disabled=true;b.textContent='Erk
   const test=res[0].src==='claude';
   $('sugg').innerHTML=`<p style="margin:14px 0 0;font-weight:800">Welche Art ist auf deinem Foto? <span class="src${test?' test':''}">${test?'Testmodus: bestimmt von Claude':'Erkannt von ObsIdentify'}</span></p><div class="sugg">${res.map((p,i)=>{const s=sp(p.sci)||{...p.tmp,sci:p.sci};return `<button class="t${s.g}" data-sugg="${i}"><i>${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(p.sci)}</small>${stars(s.r)}</span><span class="pct">${Math.round(p.prob*100)} %</span></button>`}).join('')}</div><p class="note">Stimmt keine? Dann neues Foto machen.</p>`}
 
+
+// ===== 3D-Figuren (seit 6.29, zuerst nur der Wanderer) =====
+const F3D_CHARS={wanderer:'3d/wanderer.glb'};
+let F3D=null,H3D=null,H3Dkey='',E3D=null;
+const f3dWant=L=>L&&F3D_CHARS[L.char]&&L.stage<5;
+function f3dLib(){if(!F3D)F3D=import('./fig3d.js').then(m=>m.supported()?m:null).catch(()=>null);return F3D}
+async function hero3dSync(){const host=$('hero3d'),pf=$('pfig');if(!host||!pf)return;const L=lookOf(S),key=f3dWant(L)?L.char:'';
+ if(key===H3Dkey)return;H3Dkey=key;if(H3D){H3D.dispose();H3D=null}pf.classList.remove('is3d');if(!key)return;
+ const m=await f3dLib();if(!m||H3Dkey!==key)return;try{const c=await m.mount(host,{model:F3D_CHARS[key],anim:'swagger',camZ:2.45,camY:.95});if(H3Dkey!==key){c&&c.dispose();return}H3D=c;if(c){pf.classList.add('is3d');host.onf3dtap=null}}catch(e){pf.classList.remove('is3d')}}
+document.addEventListener('f3dtap',e=>{if(e.target&&e.target.id==='hero3d'){try{sfx('appear')}catch(x){}const h=$('h3hint');h&&h.classList.add('gone')}});
+window.aqEnd3d=(...a)=>end3dSync(...a);
+async function end3dSync(el,win,draw){if(E3D){E3D.dispose();E3D=null}const L=lookOf(S);if(!f3dWant(L))return;const box=el.querySelector('.endchar');if(!box)return;
+ const host=document.createElement('div');host.className='e3d';box.appendChild(host);const m=await f3dLib();if(!m||!host.isConnected)return;
+ try{E3D=await m.mount(host,{model:F3D_CHARS[L.char],anim:'swagger',once:win?'laugh_02':draw?'angry_02':'afraid',onTap:true,camZ:2.7,camY:1,ring:win?'#ffd766':'#9fb8ff'});if(E3D)box.classList.add('is3d')}catch(e){}}
 // ===== Begegnung (Vollbild) mit Fokus-Ring und Forscher-Kapsel =====
 window.aqFocus=(...a)=>focusGame(...a);
 async function focusGame(p){const s=sp(p.sci)||{...p.tmp,sci:p.sci};close();
@@ -4661,6 +4691,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.29',d:'2026-12-21',t:'Der Wanderer ist jetzt eine echte 3D-Figur! 🧭 Im Profil kannst du ihn mit dem Finger drehen und antippen – dann lacht er, ärgert sich oder erschrickt. Und nach dem Duell jubelt er mit dir.'},
   {v:'6.28',d:'2026-12-21',t:'Igel, Fuchs und Eichhörnchen erscheinen bei der Begegnung jetzt als echtes 3D-Tier 🦔🦊🐿️, die Lebensraum-Alben haben gemalte Landschaften, und nach dem Duell funkelt ein Pokal neben deiner Figur 🏆.'},
   {v:'6.27',d:'2026-12-21',t:'Nach jedem Duell gibt es jetzt eine Siegerehrung mit Pokal und Konfetti 🏆 – und wer verliert, bekommt eine Medaille fürs gute Kämpfen. Findest du eine seltene Art, erstrahlt sie in legendärem Gold! ✨ Außerdem leuchten alle Filme jetzt in kräftigeren Farben.'},
   {v:'6.26',d:'2026-12-21',t:'Neue elektronische Musik, ein Start-Film und im Duell jetzt Schnellchat 💬 und animierte Emotes ✨, die du mit deinem Level freischaltest. Außerdem gibt es ein neues App-Symbol: Installiere die App einmal neu, dein Code bleibt gleich!'},
