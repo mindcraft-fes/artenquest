@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.24 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.25 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2559,6 +2559,14 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .stv .note{opacity:.7;font-size:13px;margin-top:20px}.stv .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.stv button{border:0;border-radius:14px;padding:10px 16px;font:800 15px Nunito,system-ui;cursor:pointer;background:#ffcf33;color:#151843}.stv button.g{background:#ffffff18;color:#fff}
 .stv input{font:700 16px Nunito,system-ui;padding:10px 12px;border-radius:12px;border:0;width:min(320px,100%)}
 @media (max-width:380px){.onlb{padding:0 8px;height:32px}}
+.fx-self{position:fixed;width:230px;height:230px;margin:-115px 0 0 -115px;z-index:91;opacity:.8}.fx-self.big{width:300px;height:300px;margin:-150px 0 0 -150px;opacity:.95}
+.pab{position:absolute;left:50%;top:-6px;transform:translateX(-50%);white-space:nowrap;background:#1d1f4ee6;border:2px solid #ffcf33;color:#ffcf33;font:900 13px Nunito,system-ui;padding:3px 10px;border-radius:12px;z-index:5;animation:pabIn 1.5s ease-out forwards;pointer-events:none}
+@keyframes pabIn{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+.pal{display:block;margin-top:4px;opacity:.9;font-size:12.5px}.pal b{color:#ffcf33}
+.effhelp{margin:14px 0 0;background:#ffffff0d;border-radius:16px;padding:10px 12px}.effhelp summary{cursor:pointer;font-weight:800}.effhelp table{border-collapse:separate;border-spacing:3px;margin-top:8px;font-size:13px}.effhelp td,.effhelp th{text-align:center;padding:3px 4px;border-radius:6px;min-width:26px}.effhelp .up{background:#2e7d32}.effhelp .up2{background:#43a047;font-weight:900}.effhelp .dn{background:#8e2b2b}.effhelp .dn2{background:#b71c1c}
+.effhelp th svg{width:18px;height:18px;vertical-align:middle}
+#pcard{animation:pcardIn .55s cubic-bezier(.2,1.4,.4,1)}#pcard .nki{box-shadow:0 0 0 3px #ffcf33,0 0 26px #ffcf3399}
+@keyframes pcardIn{0%{opacity:0;transform:perspective(600px) rotateY(80deg) scale(.6)}60%{opacity:1}100%{transform:perspective(600px) rotateY(0) scale(1)}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2863,7 +2871,18 @@ function scOpen(sci){const L=dx2List(),i=Math.max(0,L.findIndex(s=>s.sci===sci))
 let BOOKT=0;
 function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$(id))return null;document.body.insertAdjacentHTML('beforeend',html);const o=$(id);const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;setTimeout(end,ms);return o}
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
-function profOpen(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
+function filmOpen(key,src,plan,after,fallback){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('vop')){fallback&&fallback();return}
+  let last=0;try{last=+sessionStorage.getItem('aq.op.'+key)||0}catch(e){}if(Date.now()-last<600000){fallback&&fallback();return}try{sessionStorage.setItem('aq.op.'+key,Date.now())}catch(e){}
+  document.body.insertAdjacentHTML('beforeend',`<div class="bookv vop" id="vop" aria-hidden="true"><video src="${src}" muted playsinline preload="auto"></video><div class="bv-white"></div><div class="bv-skip">Tippen zum Überspringen</div></div>`);
+  const b=$('vop'),v=b.querySelector('video');let done=0,ts=[];
+  const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);b.classList.add('gone');setTimeout(()=>b.remove(),500);after&&after()};
+  const fb=()=>{if(!done){done=1;ts.forEach(clearTimeout);b.remove();fallback&&fallback()}};
+  b.onclick=end;v.onended=()=>{b.classList.add('white');setTimeout(end,200)};v.onerror=fb;const p=v.play();if(p&&p.catch)p.catch(fb);
+  (plan||[]).forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));ts.push(setTimeout(end,5500))}
+setTimeout(()=>{try{fetch('vid/opening-profil.mp4');fetch('vid/opening-leveln.mp4')}catch(e){}},12000);
+function profOpen(){filmOpen('me','vid/opening-profil.mp4',[[0,'book'],[700,'pageturn'],[1400,'unlock'],[1650,'unlock'],[1900,'unlock'],[2600,'appear']],()=>setTimeout(profOpenCss,150),profOpenCss)}
+function learnOpen(){filmOpen('learn','vid/opening-leveln.mp4',[[0,'pageturn'],[1000,'quest'],[2300,'appear']])}
+function profOpenCss(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
 function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui')||$('duiv'))return;
   document.body.insertAdjacentHTML('beforeend','<div class="bookv duiv" id="duiv" aria-hidden="true"><video src="vid/duell-intro.mp4" muted playsinline preload="auto"></video><div class="bv-skip">Tippen zum Überspringen</div></div>');
   const b=$('duiv'),v=b.querySelector('video');let done=0,ts=[];
@@ -3119,7 +3138,14 @@ function renderFocus(){const fb=$('focusBar');$('radar')&&$('radar').classList.t
 const DT={B:{hp:80,atk:20,spd:9,move:'Schnabelhieb',spec:'Sturzflug',sd:'starker Angriff, trifft nicht immer'},I:{hp:70,atk:16,spd:8,move:'Kieferbiss',spec:'Schwarmangriff',sd:'3 schnelle Treffer'},S:{hp:72,atk:18,spd:7,move:'Giftbiss',spec:'Netzfalle',sd:'Gegner hängt evtl. eine Runde fest'},P:{hp:115,atk:15,spd:3,move:'Dornenranke',spec:'Photosynthese',sd:'heilt viele Lebenspunkte'},F:{hp:95,atk:16,spd:2,move:'Sporenstoß',spec:'Giftsporen',sd:'vergiftet für 3 Runden'},M:{hp:95,atk:20,spd:6,move:'Krallenhieb',spec:'Kraftakt',sd:'sehr stark, kostet eigene LP'},A:{hp:85,atk:17,spd:5,move:'Zungenschuss',spec:'Froschsprung',sd:'Angriff und dem nächsten ausweichen'},W:{hp:92,atk:14,spd:1,move:'Raspelzunge',spec:'Schneckenhaus',sd:'halbiert Schaden für 2 Runden'}};
 const EATS={B:['I','S','W','A','M'],A:['I','S','W'],M:['I','W','B'],S:['I'],I:['P'],W:['P','F'],F:['P'],P:[]};
 const SH={B:'Vögel',I:'Insekten',S:'Spinnen',P:'Pflanzen',F:'Pilze',M:'Säugetiere',A:'Amphibien',W:'Schnecken'};
-const eats=(a,d)=>`${SH[a]} ${a==='F'?'zersetzen':'fressen'} ${SH[d]}`;
+const EFFT={B:{I:2,S:2,W:2,A:1.5,M:1.25},A:{I:2,S:1.5,W:1.5},M:{I:1.5,W:1.5,B:1.25,F:1.25},S:{I:2},I:{P:2,F:1.25},W:{P:2,F:2},F:{P:1.5,M:1.25},P:{A:1.5,M:1.5,B:1.5,S:1.25}};
+const effM=(a,d)=>{const x=(EFFT[a]||{})[d]||1,y=(EFFT[d]||{})[a]||1;return x*(y>=2?.5:y>=1.5?.75:1)};
+const WHY={'P|B':'Pflanzen wehren sich mit Dornen, Gift und Brennhaaren','P|M':'Pflanzen wehren sich mit Dornen, Gift und Brennhaaren','P|S':'Pflanzen wehren sich mit Dornen und klebrigen Haaren','P|A':'Pflanzen saugen das Wasser auf',
+ 'F|P':'Pilze zersetzen Pflanzen','F|M':'Pilzgift wirkt bei Säugetieren','I|F':'Insekten fressen Pilze','M|F':'Säugetiere fressen Pilze','M|B':'Säugetiere jagen Vögel','B|M':'Greifvögel jagen Säugetiere'};
+const eats=(a,d)=>WHY[a+'|'+d]||`${SH[a]} ${a==='F'?'zersetzen':'fressen'} ${SH[d]}`;
+const MFX={peck:['#ffe9b0','🪶'],claw:['#ff8a3d','💥'],bite:['#ff6b6b','🦷'],sting:['#c77dff','📍'],wind:['#bfe8ff','🌪️'],dive:['#ffd28a','☄️'],leaf:['#6fdc6f','🍃'],vine:['#4caf50','🌿'],seed:['#c9a36b','🌰'],spore:['#ff6fd8','🍄'],sun:['#ffe14d','☀️'],drain:['#7dff9b','🌱'],water:['#4dc3ff','💧'],web:['#e5d9ff','🕸️'],slime:['#b8e986','🫧'],sound:['#9ad7ff','🎵'],tongue:['#ff8fb1','👅'],swarm:['#d9c08a','🐜'],shield:['#7fb7ff','🛡️'],heal:['#7dff9b','💚'],power:['#ff7a3d','💪'],speed:['#e0f7ff','💨'],cloud:['#c4b5dd','🌫️'],poison:['#b46cff','🧪'],thorn:['#9ccc65','🌵']};
+const CARDFX={heal:'heal',nectar:'heal',regen:'heal',team:'heal',guard:'shield',dodge:'speed',fast:'speed',boost:'power',ready:'power',slow:'slime',trap:'vine',blind:'cloud',poison:'poison',drain:'drain',break:'thorn'};
+function selfFx(side,fx,big){const m=$('mon-'+side);if(!m||!fx)return;const r=m.getBoundingClientRect(),v=fxVid('m-'+fx,'fx-self'+(big?' big':''));if(v){v.style.left=(r.left+r.width/2)+'px';v.style.top=(r.top+r.height/2)+'px'}}
 const hashVar=t=>{let x=0;for(const c of t)x=(x*31+c.charCodeAt(0))>>>0;return .92+(x%1000)/1000*.16};
 let MONS={};try{MONS=JSON.parse(localStorage.getItem('aq_mons')||'{}')}catch(e){}
 const lvOf=xp=>Math.min(10,1+Math.floor(Math.sqrt(Math.max(0,xp||0)/30))),lvXP=lv=>30*(lv-1)*(lv-1);
@@ -3339,10 +3365,11 @@ async function duelAct(a){const s=DUEL.s;me_().ready=true;duelActions(true);sfx(
 function evText(e,you){const mine=e.w===you,who=x=>esc(x);
   switch(e.t){case'start':return `Das Duell beginnt! ${who(e.a)} gegen ${who(e.b)}.`;
    case'move':return `${who(e.a)} setzt <b>${e.name}</b> ein!`;case'spec':return `✨ ${who(e.a)} setzt <b>${e.name}</b> ein!`;
-   case'hit':return `${e.crit?'Volltreffer! ':''}${who(e.d)} verliert ${e.dmg} LP.${e.m>1?` <span class="eff">Sehr effektiv! ${eats(e.ag,e.dg)}.</span>`:e.m<1?` <span class="weak">Wenig Wirkung, denn ${eats(e.dg,e.ag)}.</span>`:''}${e.shell?' Das Schneckenhaus fängt viel ab.':''}`;
-   case'dodge':return `${who(e.d)} ${e.why}! Ausgewichen.`;case'miss':return `${who(e.a)} verfehlt das Ziel!`;
+   case'hit':return `${e.pa?`✦ ${esc(e.pa)}! `:''}${e.crit?'Volltreffer! ':''}${who(e.d)} verliert ${e.dmg} LP.${e.m>1?` <span class="eff">Sehr effektiv! ${eats(e.ag,e.dg)}.</span>`:e.m<1?` <span class="weak">Wenig Wirkung, denn ${eats(e.dg,e.ag)}.</span>`:''}${e.shell?' Das Schneckenhaus fängt viel ab.':''}`;
+   case'dodge':return `${who(e.d)} ${e.why}!${e.pa?` <span class="eff">✦ ${esc(e.pa)}</span>`:' Ausgewichen.'}`;
+   case'passive':return `✦ <b>${esc(e.n)}</b> von ${who(e.a)}: ${esc(e.txt)}!`;case'leeched':return `🌱 Saugsamen wachsen an ${who(e.d)}!`;case'leech':return `🌱 Saugsamen ziehen ${who(e.a)} ${e.dmg} LP ab${e.h?` und heilen ${who(e.b)}`:''}.`;case'miss':return `${who(e.a)} verfehlt das Ziel!`;
    case'trap':return `${who(e.a)} wird festgehalten und kann nicht angreifen!`;case'trapped':return `${who(e.d)} sitzt fest!`;
-   case'heal':return `${who(e.a)} heilt ${e.h} LP.`;case'sun':return `${who(e.a)} heilt durch Photosynthese ${e.h} LP.`;
+   case'heal':return `${who(e.a)} heilt ${e.h} LP.`;case'sun':return `${who(e.a)} heilt durch ${esc(e.pa||'Photosynthese')} ${e.h} LP.`;
    case'poisoned':return `${who(e.d)} ist vergiftet!`;case'poison':return `${who(e.a)} leidet unter dem Gift: −${e.dmg} LP.`;
    case'recoil':return `${who(e.a)} hat sich verausgabt: −${e.dmg} LP.`;case'shell':return `${who(e.a)} ist geschützt und nimmt nur halben Schaden.`;
    case'faint':return `${who(e.a)} ist erschöpft und zieht sich zurück!`;case'swap':return `${mine?'Du schickst':DUEL.s.p[e.w].name+' schickt'} ${who(e.a)} ins Duell!`;
@@ -3350,7 +3377,7 @@ function evText(e,you){const mine=e.w===you,who=x=>esc(x);
    case'ask':return e.w===you?`❓ Du fragst ${esc(DUEL.s.p[1-you].name)}: „${esc(e.text)}“${e.about?' ('+esc(e.about)+')':''}`:`❓ ${esc(DUEL.s.p[e.w].name)} stellt dir eine Frage!`;
    case'quiz':return mine?(e.ok?`✅ <b>Richtig!</b> ${esc(e.right)}. ${esc(e.a)} greift an!`:`❌ <b>Leider falsch.</b> Richtig wäre: <b>${esc(e.right)}</b>.${e.chosen?'':' (Zeit abgelaufen)'} Du wirst getroffen!`):(e.ok?`${esc(DUEL.s.p[e.w].name)} wusste es: <b>${esc(e.right)}</b>. Du wirst getroffen!`:`${esc(DUEL.s.p[e.w].name)} lag falsch (richtig: <b>${esc(e.right)}</b>). Dein Tier greift an!`);
    case'counter':return `${who(e.a)} nutzt die Chance: <b>${e.name}</b>!`;
-   case'blinded':return `${who(e.a)} wird getäuscht und greift ins Leere!`;case'regen':return `${who(e.a)} heilt ${e.h} LP.`;
+   case'blinded':return `${who(e.a)} wird getäuscht und greift ins Leere!`;case'regen':return `${who(e.a)} heilt${e.pa?' durch '+esc(e.pa):''} ${e.h} LP.`;
    case'end':return e.w===-1?'Unentschieden!':e.w===you?'Du hast gewonnen!':'Du hast verloren.';}return ''}
 async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DUEL.s.you;
   if(!$('mon-me')&&DUEL.s.status!=='wait')duelRender(true);
@@ -3362,14 +3389,17 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
   while(DUEL&&(QUEUE.length||DUEL.shownLog<(DUEL.s.logBase||0)+DUEL.s.log.length)){if(!QUEUE.length){const base=DUEL.s.logBase||0;QUEUE=order(DUEL.s.log.slice(Math.max(0,DUEL.shownLog-base)));DUEL.shownLog=base+DUEL.s.log.length}const e=QUEUE.shift();if(e.t==='turn'||skip.has(e))continue;
     if(!flashed&&(e.t==='move'||e.t==='spec'||e.t==='counter')){flashed=true;phaseFlash('fight');musDuck(true);await wait(1000)}const txt=evText(e,you),msg=$('dMsg');if(!txt||!msg)continue;msg.innerHTML=txt;
     const atk=$('mon-'+side(e.w)),def=$('mon-'+side(1-e.w));
-    if((e.t==='move'||e.t==='spec'||e.t==='counter')&&atk){atk.classList.remove('lunge');void atk.offsetWidth;atk.classList.add('lunge');sfx('atk',e.g)}
+    if((e.t==='move'||e.t==='spec'||e.t==='counter')&&atk){if(e.self&&e.fx){selfFx(side(e.w),e.fx);sfx(e.fx==='heal'?'quest':'unlock')}else{atk.classList.remove('lunge');void atk.offsetWidth;atk.classList.add('lunge');sfx('atk',e.g)}}
     if(e.t==='hit'&&def){bigHit(atk,def,e);def.classList.remove('hit');void def.offsetWidth;def.classList.add('hit');def.insertAdjacentHTML('beforeend',`<div class="dmg${e.m>1?' eff':''}">−${e.dmg}</div><div class="impact${e.crit?' crit':''}"></div>`);setTimeout(()=>{def.querySelectorAll('.impact').forEach(x=>x.remove())},700);sfx('hit',e);duelBar(side(1-e.w),e.hp,e.max);const ar=document.querySelector('.duel .arena');if(ar&&(e.crit||e.m>1)){ar.classList.remove('shake');void ar.offsetWidth;ar.classList.add('shake')}}
     if(e.t==='ask')continue;
     if(e.t==='quiz'){const Q=[e];for(const x of QUEUE){if(x.t==='turn')break;if(x.t==='quiz'){Q.push(x);skip.add(x)}}await duelResult(Q,you);continue}
-    if(e.t==='card'){await duelCardShow(e,e.w===you);const tgtSide=['poison','trap','blind','slow','drain','break'].includes(e.fx)?side(1-e.w):side(e.w);duelFx(tgtSide,e.fx);}
+    if(e.t==='card'){await duelCardShow(e,e.w===you);const tgtSide=['poison','trap','blind','slow','drain','break'].includes(e.fx)?side(1-e.w):side(e.w);duelFx(tgtSide,e.fx);selfFx(tgtSide,CARDFX[e.fx],1)}
     if(e.t==='card'){sfx('reward');const m=$('mon-'+side(e.w));if(e.h&&m){m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`)}duelBar(side(e.w),e.hp,e.max);if(e.dmg){const d=$('mon-'+side(1-e.w));d&&(d.classList.remove('hit'),void d.offsetWidth,d.classList.add('hit'),d.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(1-e.w),e.dhp,e.dmax)}}
     if(['heal','sun','shell','regen'].includes(e.t)){const m=$('mon-'+side(e.w));e.h&&m&&m.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);sfx('quest');duelBar(side(e.w),e.hp,e.max)}
     if(['poison','recoil'].includes(e.t)){const m=$('mon-'+side(e.w));m&&(m.classList.remove('hit'),void m.offsetWidth,m.classList.add('hit'),m.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));sfx('err');duelBar(side(e.w),e.hp,e.max)}
+    if(e.t==='passive'){const m=$('mon-'+side(e.w));m&&m.insertAdjacentHTML('beforeend',`<div class="pab">✦ ${esc(e.n)}</div>`);setTimeout(()=>m&&m.querySelectorAll('.pab').forEach(x=>x.remove()),1500);if(e.dmg){const o=$('mon-'+side(1-e.w));o&&(o.classList.remove('hit'),void o.offsetWidth,o.classList.add('hit'),o.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(1-e.w),e.hp,e.max)}sfx('unlock')}
+    if(e.t==='leeched')selfFx(side(1-e.w),'drain');
+    if(e.t==='leech'){const m=$('mon-'+side(e.w));m&&(m.classList.remove('hit'),void m.offsetWidth,m.classList.add('hit'),m.insertAdjacentHTML('beforeend',`<div class="dmg">−${e.dmg}</div>`));duelBar(side(e.w),e.hp,e.max);if(e.h){const b=$('mon-'+side(e.by));b&&b.insertAdjacentHTML('beforeend',`<div class="dmg heal">+${e.h}</div>`);duelBar(side(e.by),e.bhp,e.bmax)}selfFx(side(e.w),'drain')}
     if(e.t==='faint'){const m=$('mon-'+side(e.w));m&&m.classList.add('faint');sfx('faint');await wait(1300)}
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
     if(e.t==='swap'){await wait(150);const P=DUEL.s.p[e.w],idx=P.team.findIndex(x=>x.de===e.a);if(idx>=0){const m=$('mon-'+side(e.w));const t=P.team[idx];m&&(m.outerHTML=monHTML(t,side(e.w)));const nm=$('mon-'+side(e.w));nm.classList.add('enter');nm.dataset.sci=t.sci;const pl=$('plate-'+side(e.w));if(pl){const tmp={...P,act:idx,team:P.team.map(x=>x===t?{...t,hp:t.hp}:x)};pl.outerHTML=plateHTML(tmp,side(e.w))}}}
@@ -3380,13 +3410,13 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
 const FXC={B:['#7fd3ff','🪶'],I:['#ffd23f','⚡'],S:['#c77dff','🕸️'],M:['#ff8a3d','💥'],A:['#4dff9a','💧'],W:['#b8e986','🌀'],P:['#6fdc6f','🍃'],F:['#ff6fd8','✨']};
 function bigHit(atk,def,e){try{
   const L=document.createElement('div');L.className='fxl';document.body.appendChild(L);setTimeout(()=>L.remove(),1600);
-  const r1=(atk||def).getBoundingClientRect(),r2=def.getBoundingClientRect(),c=FXC[e.ag]||['#fff','💥'];
+  const r1=(atk||def).getBoundingClientRect(),r2=def.getBoundingClientRect(),c=(e.fx&&MFX[e.fx])||FXC[e.ag]||['#fff','💥'];
   const x1=r1.left+r1.width/2,y1=r1.top+r1.height/2,x2=r2.left+r2.width/2,y2=r2.top+r2.height/2;
   // Geschoss
   const pj=document.createElement('div');pj.className='fxp';pj.textContent=c[1];pj.style.setProperty('--c',c[0]);pj.style.left=x1+'px';pj.style.top=y1+'px';L.appendChild(pj);
   pj.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:0},{transform:`translate(calc(-50% + ${(x2-x1)*.5}px),calc(-50% + ${(y2-y1)*.5-60}px)) scale(1.4) rotate(200deg)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${x2-x1}px),calc(-50% + ${y2-y1}px)) scale(1) rotate(400deg)`,opacity:1}],{duration:300,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{pj.remove();
-    {const fv=fxVid('atk-'+(FXC[e.ag]?e.ag:'M'),'fx-atk'+(e.crit?' crit':''),L);if(fv){fv.style.left=x2+'px';fv.style.top=y2+'px'}}
+    {const fv=fxVid(e.fx&&MFX[e.fx]?'m-'+e.fx:'atk-'+(FXC[e.ag]?e.ag:'M'),'fx-atk'+(e.crit?' crit':''),L);if(fv){fv.style.left=x2+'px';fv.style.top=y2+'px'}}
     // Blitz am Ziel
     const fl=document.createElement('div');fl.className='fxf';fl.style.left=x2+'px';fl.style.top=y2+'px';fl.style.setProperty('--c',c[0]);fl.style.setProperty('--s',(e.crit?1.7:e.m>1?1.35:1));L.appendChild(fl);
     // Funken
@@ -3431,7 +3461,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.24';
+const APPVER='6.25';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3935,7 +3965,7 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
 function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
   open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
-function showView(v){if(v==='learn')setTimeout(learnRender,0);if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood({duel:'duel',dex:'dex',learn:'learn'}[v]||'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
+function showView(v){if(v==='learn'){setTimeout(learnRender,0);if(document.body.dataset.view!=='learn')learnOpen()}if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood({duel:'duel',dex:'dex',learn:'learn'}[v]||'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
 document.addEventListener('click',e=>{if(DROP&&e.target.closest('#dropOv')&&!e.target.closest('#dOrb,[data-dnext],[data-dinv]')){if(DROP.done)dropClose();else dropTap();return}if($('emoPop')&&!e.target.closest('#emoPop,#emoBtn'))$('emoPop').remove();if(Date.now()<noClick&&e.target.closest('#radar'))return;const t=e.target.closest('button,[data-close],.blip');if(!t)return;
@@ -4212,12 +4242,12 @@ function starterBox(){const b=$('stBox');if(!b)return;const I=starterInfo();
    <div class="stbar"><i style="width:${I.pc}%"></i></div><small>${I.nx?`Nächste Entwicklung bei Level ${I.nx}: ${esc(I.n[I.g])}`:'Voll entwickelt!'}</small>
    <span class="ststeps">${[1,2,3,4].map(k=>`<img class="${k<=I.g?'on':''}" src="${stImg(I.id,k)}" alt="${esc(I.n[k-1])}" title="${esc(I.n[k-1])}">`).join('')}</span></div></div>`}
 function duelMoveUI(box,msg){const s=DUEL.s,M=me_(),O=op_(),t=M.team[M.act],o=O.team[O.act];if(!t.mv){box.innerHTML='';return}
-  const mm=(EATS[t.g].includes(o.g)?2:1)*(EATS[o.g].includes(t.g)?.5:1)*(t.g==='P'&&'BM'.includes(o.g)?1.5:1);
-  if(msg)msg.innerHTML=mm>1?`<span class="eff">Vorteil: ${esc(t.de)} ist stark gegen ${esc(o.de)}!</span>`:mm<1?`<span class="weak">Vorsicht: ${esc(o.de)} ist im Vorteil. Vielleicht wechseln?</span>`:`Was soll <b>${esc(t.de)}</b> tun?`;
+  const mm=effM(t.g,o.g);
+  if(msg)msg.innerHTML=(mm>1?`<span class="eff">Vorteil (×${mm}): ${esc(eats(t.g,o.g))}!</span>`:mm<1?`<span class="weak">Vorsicht (×${mm}): ${esc(eats(o.g,t.g))}. Vielleicht wechseln?</span>`:`Was soll <b>${esc(t.de)}</b> tun?`)+(t.pa?`<br><small class="pal">✦ Fähigkeit <b>${esc(t.pa.n)}</b>: ${esc(t.pa.d)}</small>`:'');
   const v=DUEL.mvView||'';
   if(v==='swap'){box.innerHTML=`<div class="mvlist">${M.team.map((x,i)=>`<button data-dswap="${i}" ${x.hp<=0||i===M.act?'disabled':''}><span class="mvi t${x.g}" data-pimg="${esc(x.sci)}">${ico(x.g)}</span><span><b>${esc(x.de)}</b><small>${x.hp}/${x.max} LP</small></span></button>`).join('')}<button class="mvback" data-mvback="1">← Zurück</button></div>`;refreshAllPhotos(box);return}
   if(v==='cards'){box.innerHTML=`<div class="mvlist">${(M.cards||[]).map((c,i)=>`<button data-dcard="${i}" ${c.used?'disabled':''}><span class="mvi tP" data-pimg="${esc(c.sci)}">${ico('P')}</span><span><b>${esc(c.de)}</b><small>${c.used?'schon benutzt':esc((CARDINFO[c.sci]||[''])[0])}</small></span></button>`).join('')}<button class="mvback" data-mvback="1">← Zurück</button></div>`;refreshAllPhotos(box);return}
-  box.innerHTML=`<div class="mvgrid">${t.mv.map((m,i)=>`<button class="mvb${i?' sp':''}" data-dmv="${i}" ${i&&t.cd>0?'disabled':''}><b>${i?'✨ ':''}${esc(m.n)}</b><small>${esc(m.d)}</small>${i?`<em>${t.cd>0?'bereit in '+t.cd+' Runde'+(t.cd>1?'n':''):'Spezial'}</em>`:''}</button>`).join('')}</div>
+  box.innerHTML=`<div class="mvgrid">${t.mv.map((m,i)=>`<button class="mvb${i?' sp':''}" data-dmv="${i}" ${i&&t.cd>0?'disabled':''}><b>${m.fx&&MFX[m.fx]?MFX[m.fx][1]+' ':i?'✨ ':''}${esc(m.n)}</b><small>${esc(m.d)}</small>${i?`<em>${t.cd>0?'bereit in '+t.cd+' Runde'+(t.cd>1?'n':''):'Spezial'}</em>`:''}</button>`).join('')}</div>
    <div class="mvrow"><button class="mvs" data-mvview="swap" ${M.team.filter(x=>x.hp>0).length<2?'disabled':''}>🔄 Wechseln</button><button class="mvs" data-mvview="cards" ${!(M.cards||[]).some(c=>!c.used)?'disabled':''}>🌿 Naturkarte</button></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-stpick],[data-stchoose],[data-dmv],[data-mvview],[data-mvback]');if(!t)return;
   if(t.dataset.stpick){S.starter=t.dataset.stpick;S.starterXp0=S.xp;S.stSeen=1;save();cloudSave();sfx('level');close();starterBox();toast(`${STARTER[S.starter].e} Willkommen, ${STARTER[S.starter].n[0]}!`);const f=window._stThen;window._stThen=null;if(f)setTimeout(f,400);return}
@@ -4277,7 +4307,8 @@ function fighterBox(){const b=$('tmBox');if(!b)return;const A=allSp().filter(s=>
   b.innerHTML=`<h2 class="dh">Meine Kämpfer <small>${A.length}</small></h2><div class="fgrow">${row.map(({s,I,lv,pc})=>{const nd=I&&(I.blocked||(I.need?{sp:I.need[0]}:null)),ok=nd&&nd.sp.some(z=>S.finds[z]);
     return `<button class="fgc t${s.g}" data-sc="${esc(s.sci)}" aria-label="${esc(s.de)}">${I?`<img src="${evoPic(s.sci,I.g)}" alt="">`:`<span class="fgi" data-pimg="${esc(s.sci)}">${ico(s.g)}</span>`}
      <b>${esc(I?I.name:s.de)}</b><span class="fgl"><span class="mlv">Lv ${lv}</span>${I?`<em>${'●'.repeat(I.g)}${'○'.repeat(I.max-I.g)}</em>`:''}</span><span class="stbar"><i style="width:${pc}%"></i></span>
-     ${I&&I.g<I.max?`<small>${nd&&!ok?'🔍 braucht '+esc((sp(nd.sp[0])||{de:''}).de):'Entwicklung bei Lv '+I.nx}</small>`:I?'<small>✨ voll entwickelt</small>':''}</button>`}).join('')}</div>`;refreshAllPhotos(b)}
+     ${I&&I.g<I.max?`<small>${nd&&!ok?'🔍 braucht '+esc((sp(nd.sp[0])||{de:''}).de):'Entwicklung bei Lv '+I.nx}</small>`:I?'<small>✨ voll entwickelt</small>':''}</button>`}).join('')}</div>${effHelp()}`;refreshAllPhotos(b)}
+function effHelp(){const G='BISMAWPF';return `<details class="effhelp"><summary>📊 Wer ist stark gegen wen?</summary><p class="note" style="margin:6px 0 0">Zeile greift Spalte an. Grün = mehr Schaden, Rot = weniger. Wie in der Natur: Wer frisst, ist im Vorteil. Pflanzen wehren sich mit Dornen und Gift.</p><table><tr><th></th>${[...G].map(g=>`<th title="${SH[g]}">${ico(g)}</th>`).join('')}</tr>${[...G].map(a=>`<tr><th title="${SH[a]}">${ico(a)}</th>${[...G].map(d=>{const v=effM(a,d);return `<td class="${v>=2?'up2':v>1?'up':v<=.5?'dn2':v<1?'dn':''}" title="${SH[a]} gegen ${SH[d]}: ×${v}">${v===1?'·':'×'+String(v).replace('.',',')}</td>`}).join('')}</tr>`).join('')}</table></details>`}
 
 // ===== Lebendige Figuren (6.20): Atmen, Wippen, Fluegelschlag; Falter klappt die Fluegel =====
 function liveImg(img){return;if(!img||img.dataset.live)return;img.dataset.live=1;const s=img.getAttribute('src')||'';
@@ -4550,6 +4581,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.25',d:'2026-12-21',t:'Neues Kampfsystem! Jedes Tier und jede Pflanze hat jetzt eine eigene Fähigkeit und zwei passende Attacken: Pflanzen kämpfen mit Rasierblatt, Ranken, Saugsamen und Dornen, Vögel mit Schnabel und Sturzflug. Jede Attacke hat ihren eigenen Effekt, und unter „Meine Kämpfer“ siehst du, wer gegen wen stark ist. Außerdem: Dein Forscherpass und die Schatzkarte beim Leveln öffnen sich jetzt mit einem Film!'},
   {v:'6.24',d:'2026-12-21',t:'Oben siehst du jetzt mit dem grünen Punkt, wie viele Forscher:innen gerade online sind. Tippe drauf und fordere sie direkt zum Duell heraus! Außerdem verdecken die Attacken-Effekte die Tiere nicht mehr.'},
   {v:'6.23',d:'2026-12-19',t:'Neue Effekte! Das Duell startet in einer Feuer-Arena mit Blitz und Donner. Jede Tiergruppe hat ihre eigene Attacke: Krallen, Windböen, Stromblitze, Spinnennetz, Wasserwelle, Wirbel, Blattsturm und Sporenwolke. Und wenn du eine neue Art findest, ein Level aufsteigst oder sich ein Tier entwickelt, wird es richtig magisch!'},
   {v:'6.22',d:'2026-12-19',t:'Der ArtenDex ist jetzt ein magisches Lederbuch! Das Siegel zerspringt mit Funken und Blitz, die Seiten voller Artenkarten blättern auf und du fliegst hinein in deine Sammlung.'},
