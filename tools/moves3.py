@@ -172,6 +172,12 @@ G = {
 }
 # Starter: je Stufe Faehigkeit + 2 Attacken
 ST = {
+'hornisse': {'sci':'Vespa crabro','g':'I','n':['Hornissen-Ei','Hornissen-Larve','Hornissen-Puppe','Hornisse'],
+  'pa':['panzer','bande','panzer','jagd'],
+  'm':[[m('Kullern','power',p=.8), m('Wabenschutz','shield',shell=2,heal=.1)],
+       [m('Hungriger Biss','bite',p=1), m('Arbeiterinnen-Fütterung','heal',heal=.3)],
+       [m('Zucken','power',p=.9), m('Verwandlung','heal',heal=.25,boost=1.8)],
+       [m('Kieferzange','bite',p=1.1,vs={'I':1.3}), m('Hornissenstich','sting',p=1.6,poison=2,miss=.15)]]},
 'tagpfauenauge': {'sci':'Aglais io','g':'I','n':['Tagpfauenauge-Eier','Tagpfauenauge-Raupe','Tagpfauenauge-Puppe','Tagpfauenauge'],
   'pa':['panzer','brenn','panzer','tarn'],
   'm':[[m('Kullern','power',p=.8), m('Brennnessel-Schutz','shield',shell=2,heal=.1)],
