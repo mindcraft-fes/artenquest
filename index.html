@@ -1549,7 +1549,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.29 · 21.12.2026</p>
+  <p class="sp-ver">Version 6.30 · 21.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2634,6 +2634,8 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .endchar .e3d{position:absolute;left:50%;transform:translateX(-50%);width:max(150%,270px);top:-42%;bottom:-6%;z-index:3}
 .endchar .e3d canvas{width:100%;height:100%;display:block}
 .endchar.is3d>img{opacity:0;transition:opacity .4s}
+.chr.soon{opacity:.45;filter:grayscale(.7)}
+.chr .n3d{background:linear-gradient(#ffd766,#f0a91c);color:#3a2400;border-radius:8px;padding:0 6px;font-weight:800}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3542,7 +3544,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.29';
+const APPVER='6.30';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3616,7 +3618,7 @@ function renderOutfit(){const L=lookOf(S),lv=lvlOf(S.xp).l,n=myCount(),st=L.stag
   const nx=STAGE[st];
   $('outSlots').innerHTML=`<div class="evo">${[1,2,3,4,5].map(k=>`<div class="ev${k<=st?' got':''}${k===st?' cur':''}"><div class="ei"><img src="${evoImg(L.char,k)}" alt="" loading="lazy">${k>st?'<span class="lk">🔒</span>':''}</div><b>Stufe ${k}</b><small>${STN[k]}${k>1?' · '+STAGE[k-1]+' Arten':''}</small></div>`).join('')}</div>
    <p class="note">${st<5?`Noch <b>${nx-n} ${nx-n===1?'Art':'Arten'}</b> bis Stufe ${st+1} „${STN[st+1]}“. Jede neue Art im ArtenDex zählt.`:'Höchste Stufe erreicht: Du bist eine ArtenQuest-Legende!'}</p>
-   <div class="oslot"><h3>Charakter wählen</h3><div class="chars">${Object.entries(OUT.char.it).map(([id,it])=>{const ok=lv>=it[1];return `<button class="chr${L.char===id?' on':''}" data-look="char:${id}" aria-pressed="${L.char===id}" ${ok?'':'disabled'}><span class="cf"><img src="v3-evo-${id}-${st}.webp" alt=""></span><b>${esc(it[0])}</b>${ok?'':`<small>ab Level ${it[1]}</small>`}</button>`}).join('')}</div></div>
+   <div class="oslot"><h3>Charakter wählen</h3><div class="chars">${Object.entries(OUT.char.it).map(([id,it])=>{const ok=id==='wanderer';return `<button class="chr${L.char===id?' on':''}${ok?'':' soon'}" data-look="char:${id}" aria-pressed="${L.char===id}" ${ok?'':'disabled'}><span class="cf"><img src="v3-evo-${id}-${st}.webp" alt=""></span><b>${esc(it[0])}</b>${ok?'<small class="n3d">3D</small>':'<small>Bald in 3D</small>'}</button>`}).join('')}</div></div>
    ${['schulter','boden','flug'].map(k=>{const its=Object.entries(OUT[k].it).filter(([id,it])=>!it[3]||it[3]===L.char);return `<div class="oslot"><h3>${OUT[k].n}</h3><div class="gads">${its.map(([id,it])=>{const ok=lv>=it[1];return `<button class="gad${L[k]===id?' on':''}" data-look="${k}:${id}" aria-pressed="${L[k]===id}" ${ok?'':'disabled'}><span>${it[2]||'✖️'}</span><b>${esc(it[0])}</b>${it[3]?'<em>Rolle</em>':''}${ok?'':`<small>Lv ${it[1]}</small>`}</button>`}).join('')}</div></div>`}).join('')}
    <p class="note">Jede Rolle hat eigene Begleiter (mit „Rolle“ markiert). Wechselst du die Rolle, siehst du andere.</p>
    <div class="oslot"><h3>Aura</h3><div class="ochips">${Object.entries(OUT.aura.it).map(([id,it])=>{const need=lvNeed('aura',id),ok=lv>=need;return `<button class="ochip" data-look="aura:${id}" aria-pressed="${L.aura===id}" ${ok?'':'disabled'}>${esc(it[0])}${ok?'':`<span class="lk">Lv ${need}</span>`}</button>`}).join('')}</div></div>`}
@@ -3649,7 +3651,7 @@ function gadHTML(L){if(!L)return '';const e=(k)=>{const it=OUT[k]&&OUT[k].it[L[k
 const EPIC=l=>l>=25?'leg':l>=20?'epic':l>=13?'rare':'';
 const lvNeed=(slot,id)=>{const it=OUT[slot]&&OUT[slot].it[id];return it&&typeof it[1]==='number'?it[1]:1};
 function lookOf(src){const raw=(src&&src.look)||{},L={char:raw.char,aura:raw.aura,boden:raw.boden,schulter:raw.schulter,flug:raw.flug},lv=src&&src.xp!=null?lvlOf(src.xp).l:99;
-  for(const k in LOOK0){if(!OUT[k].it[L[k]]||lvNeed(k,L[k])>lv)L[k]=LOOK0[k]}for(const k of ['boden','schulter','flug'])if(!gadOk(k,L[k],L.char))L[k]='none';L.stage=src===S?stageOf(myCount()):(src&&src.stage)||1;return L}
+  for(const k in LOOK0){if(!OUT[k].it[L[k]]||lvNeed(k,L[k])>lv)L[k]=LOOK0[k]}L.char='wanderer';/* seit 6.30: vorerst nur der Wanderer (3D) */for(const k of ['boden','schulter','flug'])if(!gadOk(k,L[k],L.char))L[k]='none';L.stage=src===S?stageOf(myCount()):(src&&src.stage)||1;return L}
 let avN=0;
 // ===== Charaktere mit 5 Entwicklungsstufen =====
 const STAGE=[0,10,25,50,100],STN=['','Entdecker','Forscher','Experte','Meister','Legende'];
@@ -4691,6 +4693,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.30',d:'2026-12-21',t:'Alle Forscher sind jetzt als 3D-Wanderer unterwegs! 🧭 Die anderen Figuren kommen bald ebenfalls in 3D zurück.'},
   {v:'6.29',d:'2026-12-21',t:'Der Wanderer ist jetzt eine echte 3D-Figur! 🧭 Im Profil kannst du ihn mit dem Finger drehen und antippen – dann lacht er, ärgert sich oder erschrickt. Und nach dem Duell jubelt er mit dir.'},
   {v:'6.28',d:'2026-12-21',t:'Igel, Fuchs und Eichhörnchen erscheinen bei der Begegnung jetzt als echtes 3D-Tier 🦔🦊🐿️, die Lebensraum-Alben haben gemalte Landschaften, und nach dem Duell funkelt ein Pokal neben deiner Figur 🏆.'},
   {v:'6.27',d:'2026-12-21',t:'Nach jedem Duell gibt es jetzt eine Siegerehrung mit Pokal und Konfetti 🏆 – und wer verliert, bekommt eine Medaille fürs gute Kämpfen. Findest du eine seltene Art, erstrahlt sie in legendärem Gold! ✨ Außerdem leuchten alle Filme jetzt in kräftigeren Farben.'},
