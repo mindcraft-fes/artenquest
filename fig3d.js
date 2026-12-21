@@ -105,3 +105,72 @@ export async function mount(host, opt={}){
       S.traverse(x=>{ if(x.geometry&&x!==fig) x.geometry.dispose?.() }); R.dispose(); R.forceContextLoss?.(); cv.remove(); host.classList.remove('has3d') }
   };
 }
+
+// ===== Fliegende Tiere ohne Skelett (seit 6.31, zuerst die Hornisse) =====
+// Flügel: Vertex-Attribut _WING (Gewicht, Seite +1/-1), Schlag um die Körperachse (Modell-Y).
+// Reaktion auf Klassen der Duell-Karte: lunge = Angriff, hit = Treffer, faint = K.o.
+const BUGS = { '3d/hornisse.glb': { hinge: { 1: [0.05, 0.08], [-1]: [-0.06, 0.08] }, amp: 0.62, hz: 17 } };
+export async function mountBug(host, opt = {}){
+  const o = Object.assign({ model:'3d/hornisse.glb', face:'r', mon:null }, opt);
+  const cfg = BUGS[o.model] || BUGS['3d/hornisse.glb'];
+  const gl = await load(o.model);
+  if(!host.isConnected) return null;
+  const cv = document.createElement('canvas'); cv.className='f3d'; host.appendChild(cv);
+  const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'low-power'});
+  R.setPixelRatio(Math.min(devicePixelRatio||1, 2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.2;
+  R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(32,1,.05,50);
+  S.add(new THREE.HemisphereLight(0xfff4e0,0x3a2a18,1.7));
+  const sun = new THREE.DirectionalLight(0xfff0d0,2.6); sun.position.set(1.2,3,2); sun.castShadow=true; sun.shadow.mapSize.set(512,512); sun.shadow.radius=6;
+  Object.assign(sun.shadow.camera,{left:-1,right:1,top:1,bottom:-1,near:.5,far:8}); S.add(sun);
+  const rim = new THREE.DirectionalLight(o.face==='r'?0x7fd8ff:0xff8a96,2.2); rim.position.set(-1.5,1.5,-2); S.add(rim);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(.6,40), new THREE.ShadowMaterial({opacity:.35})); shadow.rotation.x=-Math.PI/2; shadow.receiveShadow=true; S.add(shadow);
+  // Modell klonen (eigene Geometrie, damit die Flügel je Karte unabhängig schlagen)
+  const fig = gl.scene.clone(true); let mesh=null;
+  fig.traverse(m=>{ if(m.isMesh){ m.geometry=m.geometry.clone(); m.castShadow=true; m.frustumCulled=false; mesh=m; if(m.material){m.material=m.material.clone();m.material.side=THREE.DoubleSide} } });
+  const geo = mesh.geometry, P = geo.attributes.position, N = geo.attributes.normal, WA = geo.attributes._wing;
+  const base = P.array.slice(), nbase = N ? N.array.slice() : null, idx=[];
+  if(WA) for(let i=0;i<WA.count;i++) if(WA.array[i*2]>0) idx.push(i);
+  // Ausrichtung: Kopf nach vorn (Blickrichtung), Rücken nach oben, leicht zur Kamera gedreht
+  const body = new THREE.Group(); body.add(fig);
+  fig.rotation.x = -Math.PI/2;
+  const bb = new THREE.Box3().setFromObject(body), size = bb.getSize(new THREE.Vector3()), ctr = bb.getCenter(new THREE.Vector3());
+  fig.position.sub(ctr);
+  const sc = 1.15/Math.max(size.x,size.y,size.z); body.scale.setScalar(sc);
+  const yaw = new THREE.Group(); yaw.add(body); yaw.rotation.y = o.face==='r' ? -2.0 : 2.0;
+  const root = new THREE.Group(); root.add(yaw); root.position.y=.55; S.add(root);
+  C.position.set(0,.75,2.35); C.lookAt(0,.5,0);
+  // Zustände
+  let mode='idle', mt=0, t=0, wingOn=1, dead=false;
+  const dir = o.face==='r' ? 1 : -1;
+  function act(m){ if(mode==='ko') return; mode=m; mt=0 }
+  // Klassen der Duell-Karte beobachten
+  let mo=null; function watch(el){ mo&&mo.disconnect(); if(!el) return; mo=new MutationObserver(()=>{
+      if(el.classList.contains('faint')) act('ko'); else if(el.classList.contains('lunge')) act('atk'); else if(el.classList.contains('hit')) act('hit') });
+    mo.observe(el,{attributes:true,attributeFilter:['class']}) }
+  watch(o.mon);
+  function flap(a){ if(!idx.length) return; const p=P.array, n=N&&N.array, w=WA.array;
+    for(const i of idx){ const wt=w[i*2]*wingOn, sd=w[i*2+1], h=cfg.hinge[sd]; const ang=-sd*a*wt, c=Math.cos(ang), s=Math.sin(ang);
+      const x=base[i*3]-h[0], z=base[i*3+2]-h[1]; p[i*3]=h[0]+x*c+z*s; p[i*3+2]=h[1]-x*s+z*c;
+      if(n){ const nx=nbase[i*3], nz=nbase[i*3+2]; n[i*3]=nx*c+nz*s; n[i*3+2]=-nx*s+nz*c } }
+    P.needsUpdate=true; if(N) N.needsUpdate=true }
+  function size_(){ const w=host.clientWidth||160, h=host.clientHeight||160; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix() }
+  const ro=new ResizeObserver(size_); ro.observe(host); size_();
+  const clk=new THREE.Clock(), ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  R.setAnimationLoop(()=>{
+    if(!host.isConnected){ api.dispose(); return }
+    const dt=Math.min(clk.getDelta(),.05); if(document.hidden) return; t+=dt; mt+=dt;
+    let x=0, y=Math.sin(t*2.4)*.05, z=0, rz=Math.sin(t*1.7)*.06, rx=Math.sin(t*2.4+1)*.05, ry=0;
+    if(mode==='atk'){ const k=Math.min(mt/.6,1), f=k<.35?ease(k/.35):1-ease((k-.35)/.65); x=dir*f*.34; y-=f*.1; rz+=-dir*f*.35; if(k>=1) mode='idle' }
+    else if(mode==='hit'){ const k=Math.min(mt/.55,1); x=-dir*Math.sin(k*Math.PI)*.25; rz+=Math.sin(k*40)*.25*(1-k); ry=Math.sin(k*30)*.3*(1-k); if(k>=1) mode='idle' }
+    else if(mode==='ko'){ const k=Math.min(mt/1.2,1); wingOn=Math.max(0,1-k*1.6); y=.05-ease(k)*.5; rz+=dir*ease(k)*2.6; rx+=ease(k)*.6 }
+    root.position.set(x,.55+y,z); root.rotation.set(rx,ry,rz);
+    shadow.scale.setScalar(1-(root.position.y-.55)*.6); shadow.position.x=x;
+    flap(Math.sin(t*cfg.hz*Math.PI*2)*cfg.amp*(mode==='atk'?1.25:1));
+    R.render(S,C);
+  });
+  host.classList.add('has3d');
+  const api={ play:act, watch,
+    dispose(){ if(dead) return; dead=true; R.setAnimationLoop(null); ro.disconnect(); mo&&mo.disconnect(); geo.dispose(); R.dispose(); R.forceContextLoss?.(); cv.remove() } };
+  return api;
+}

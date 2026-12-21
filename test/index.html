@@ -1549,7 +1549,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.30 · 21.12.2026</p>
+  <p class="sp-ver">Version 6.31 · 21.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2636,6 +2636,10 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .endchar.is3d>img{opacity:0;transition:opacity .4s}
 .chr.soon{opacity:.45;filter:grayscale(.7)}
 .chr .n3d{background:linear-gradient(#ffd766,#f0a91c);color:#3a2400;border-radius:8px;padding:0 6px;font-weight:800}
+.mon.m3 .m3d{position:absolute;left:-55%;width:210%;top:-40%;height:155%;z-index:2;pointer-events:none}
+.mon.m3 .m3d canvas{width:100%;height:100%;display:block}
+.mon.m3.is3d .dring{opacity:0}
+.mon.m3.is3d.faint .dring{animation:none}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2665,8 +2669,8 @@ const ALB=[
  {id:'hecke',n:'Hecke & Garten',e:'🌿',c:'#3fae5a',sp:['Turdus merula','Erithacus rubecula','Troglodytes troglodytes','Prunella modularis','Erinaceus europaeus','Araneus diadematus','Cepaea nemoralis','Cornu aspersum','Urtica dioica','Aglais io','Aglais urticae','Hedera helix']},
  {id:'wiese',n:'Wiese & Rasen',e:'🌼',c:'#e6c229',sp:['Bellis perennis','Plantago lanceolata','Cardamine pratensis','Coccinella septempunctata','Apis mellifera','Bombus terrestris','Episyrphus balteatus','Picus viridis','Talpa europaea','Oryctolagus cuniculus','Argiope bruennichi','Coprinus comatus']},
  {id:'teich',n:'Teich & Ufer',e:'💧',c:'#3d9bff',sp:['Ardea cinerea','Ardea alba','Alopochen aegyptiaca','Cygnus atratus','Alcedo atthis','Myocastor coypus','Bufo bufo','Rana temporaria','Ichthyosaura alpestris','Lissotriton vulgaris','Aeshna cyanea']},
- {id:'wald',n:'Wald & alte Bäume',e:'🌳',c:'#2f8f6b',sp:['Dendrocopos major','Dryocopus martius','Strix aluco','Parus major','Fringilla coelebs','Sciurus vulgaris','Quercus robur','Fagus sylvatica','Anemone nemorosa','Allium ursinum','Arum maculatum','Lucanus cervus']},
- {id:'totholz',n:'Totholz & Pilze',e:'🍄',c:'#b0703c',sp:['Trametes versicolor','Auricularia auricula-judae','Flammulina velutipes','Coprinellus micaceus','Ganoderma adspersum','Stereum hirsutum','Amanita muscaria','Fuligo septica','Porcellio scaber','Philoscia muscorum']}];
+ {id:'wald',n:'Wald & alte Bäume',e:'🌳',c:'#2f8f6b',sp:['Vespa crabro','Dendrocopos major','Dryocopus martius','Strix aluco','Parus major','Fringilla coelebs','Sciurus vulgaris','Quercus robur','Fagus sylvatica','Anemone nemorosa','Allium ursinum','Arum maculatum','Lucanus cervus']},
+ {id:'totholz',n:'Totholz & Pilze',e:'🍄',c:'#b0703c',sp:['Vespa crabro','Trametes versicolor','Auricularia auricula-judae','Flammulina velutipes','Coprinellus micaceus','Ganoderma adspersum','Stereum hirsutum','Amanita muscaria','Fuligo septica','Porcellio scaber','Philoscia muscorum']}];
 const RAR=[['Selten','#3fc35a'],['Super selten','#3d9bff'],['Episch','#b14ef0'],['Mythisch','#ff3b5c'],['Legendär','#ffcf33']];
 const PIN0=['👍','😄','😮','😢','😤','🤝'];
 const PINS=[['🌼','🐞','🐌'],['🦔','🐿️','🐦'],['🦊','🐸','🦋'],['🦉','🐝','🍄'],['👑','🏆','🌈']];
@@ -2775,7 +2779,8 @@ const SP=[
 ['Glimmer-Tintling','Coprinellus micaceus','F',1,1,12,'Baumstümpfe','Junge Hüte glitzern wie mit Glimmer bestreut.'],
 ['Wulstiger Lackporling','Ganoderma adspersum','F',2,1,12,'Stämme alter Bäume','Er wächst über viele Jahre am Stamm weiter.'],
 ['Striegeliger Schichtpilz','Stereum hirsutum','F',1,1,12,'Totholz','Bildet gelb-orange, behaarte Konsolen.'],
-['Gewöhnliche Gelbflechte','Xanthoria parietina','F',1,1,12,'Baumrinde, Mauern','Flechten sind eine Partnerschaft aus Pilz und Alge.']
+['Gewöhnliche Gelbflechte','Xanthoria parietina','F',1,1,12,'Baumrinde, Mauern','Flechten sind eine Partnerschaft aus Pilz und Alge.'],
+['Hornisse','Vespa crabro','I',2,5,10,'Waldränder, hohle Bäume, Dachböden','Hornissen sind friedlicher als Wespen – und sie fangen viele Fliegen und Mücken.'],
 ].map((s,i)=>({no:i+1,de:s[0],sci:s[1],g:s[2],r:s[3],m1:s[4],m2:s[5],h:s[6],f:s[7]}));
 const IC={
 bird:'<ellipse cx="30" cy="38" rx="18" ry="12"/><circle cx="44" cy="25" r="9"/><path d="M52 23l9 3-9 4z"/><path d="M15 36L2 29l5 13z"/><path d="M27 49l-2 9h3l2-9zM34 49l2 9h3l-2-9z"/>',
@@ -3377,7 +3382,8 @@ function duelUpdate(j){const old=DUEL.s;DUEL.s=j;DUEL.recvAt=Date.now();duelPrel
   if((j.logBase||0)+j.log.length>DUEL.shownLog||j.status!==old.status)duelPlay();else if(!DUEL.busy)duelRender(false)}
 const me_=()=>DUEL.s.p[DUEL.s.you],op_=()=>DUEL.s.p[1-DUEL.s.you];
 const DIMG=new Set(["Dendrocopos major", "Gonepteryx rhamni", "Macroglossum stellatarum", "Erithacus rubecula", "Apis mellifera", "Bombus terrestris", "Aglais urticae", "Pyrrhocoris apterus", "Episyrphus balteatus", "Chrysoperla carnea", "Turdus merula", "Aeshna cyanea", "Harmonia axyridis", "Coccinella septempunctata", "Buteo buteo", "Falco tinnunculus", "Strix aluco", "Prunella modularis"]);
-function monHTML(t,side){if(side==='me'&&!t.starter&&typeof EVO!=='undefined'){const I=evoInfo(t.sci);if(I)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${evoPic(t.sci,I.g)}" alt="${esc(t.de)}"></div>`}if(t.starter)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${stImg(t.starter,t.stg||1)}" alt="${esc(t.de)}"></div>`;if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
+window.aqMonHTML=(...a)=>monHTML(...a);
+function monHTML(t,side){if(side==='me'&&!t.starter&&typeof EVO!=='undefined'){const I=evoInfo(t.sci);if(I)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${evoPic(t.sci,I.g)}" alt="${esc(t.de)}"></div>`}if(t.starter)return `<div class="mon fig stfig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="${stImg(t.starter,t.stg||1)}" alt="${esc(t.de)}"></div>`;if(M3D[t.sci]){wantImg(t.sci);return `<div class="mon fig m3 ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div><div class="m3d" data-m3d="${esc(t.sci)}"></div></div>`}if(DIMG.has(t.sci))return `<div class="mon fig ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><img class="dfig" src="d-${t.sci.replace(/ /g,'-')}-${side==='me'?'r':'l'}.webp" alt="${esc(t.de)}" onerror="this.parentNode.classList.remove('fig');this.outerHTML='<div class=&quot;dring&quot; data-pimg=&quot;${esc(t.sci)}&quot;>'+ico('${t.g}')+'</div>';refreshAllPhotos(document.getElementById('duel'))"></div>`;wantImg(t.sci);return `<div class="mon ${side} t${t.g}" id="mon-${side}" data-sci="${esc(t.sci)}"><div class="dring" data-pimg="${esc(t.sci)}">${ico(t.g)}</div></div>`}
 const STB={shell:['🛡️','Schutz: halber Schaden'],poison:['☠️','vergiftet'],trap:['🕸️','hängt fest'],fast:['💨','schneller'],slow:['🐌','langsamer'],boost:['🔥','nächster Angriff stärker'],blind:['🌫️','verfehlt gleich'],regen:['🌿','heilt jede Runde'],jump:['🍃','weicht aus']};
 const stBadges=st=>{const k=Object.keys(st||{}).filter(x=>STB[x]);return k.length?`<div class="stb">${k.map(x=>`<span title="${STB[x][1]}">${STB[x][0]} ${STB[x][1]}</span>`).join('')}</div>`:''};
 const faceOf=c=>`<img src="v3-char-${CHAR[c]?c:'wanderer'}-face.webp" alt="">`;
@@ -3544,7 +3550,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.30';
+const APPVER='6.31';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -3904,6 +3910,11 @@ async function recognise(){const b=$('recog');b.disabled=true;b.textContent='Erk
 
 
 // ===== 3D-Figuren (seit 6.29, zuerst nur der Wanderer) =====
+// 3D-Tiere im Duell (seit 6.31): Platzhalter .m3d wird automatisch belebt
+const M3D={'Vespa crabro':'3d/hornisse.glb'};
+new MutationObserver(()=>{document.querySelectorAll('.m3d:not(.on)').forEach(async h=>{h.classList.add('on');const mon=h.closest('.mon');const m=await f3dLib();if(!m||!h.isConnected)return;
+  try{const c=await m.mountBug(h,{model:M3D[h.dataset.m3d],face:mon&&mon.classList.contains('op')?'l':'r',mon});if(c&&mon)mon.classList.add('is3d')}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});
+
 const F3D_CHARS={wanderer:'3d/wanderer.glb'};
 let F3D=null,H3D=null,H3Dkey='',E3D=null;
 const f3dWant=L=>L&&F3D_CHARS[L.char]&&L.stage<5;
@@ -4693,6 +4704,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.31',d:'2026-12-21',t:'Neue Art: die Hornisse! 🐝 Du findest sie an Waldrändern und hohlen Bäumen. Im Duell kämpft sie als echte 3D-Hornisse mit schwirrenden Flügeln und giftigem Stich.'},
   {v:'6.30',d:'2026-12-21',t:'Alle Forscher sind jetzt als 3D-Wanderer unterwegs! 🧭 Die anderen Figuren kommen bald ebenfalls in 3D zurück.'},
   {v:'6.29',d:'2026-12-21',t:'Der Wanderer ist jetzt eine echte 3D-Figur! 🧭 Im Profil kannst du ihn mit dem Finger drehen und antippen – dann lacht er, ärgert sich oder erschrickt. Und nach dem Duell jubelt er mit dir.'},
   {v:'6.28',d:'2026-12-21',t:'Igel, Fuchs und Eichhörnchen erscheinen bei der Begegnung jetzt als echtes 3D-Tier 🦔🦊🐿️, die Lebensraum-Alben haben gemalte Landschaften, und nach dem Duell funkelt ein Pokal neben deiner Figur 🏆.'},

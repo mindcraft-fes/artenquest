@@ -91,6 +91,7 @@ M = {
 'Harmonia axyridis': ('schwarm', m('Läusefresser','bite',p=1), m('Schwarm-Invasion','swarm',k=3,p=.45)),
 'Apis mellifera': ('stachel', m('Stachelstich','sting',p=1,poison=1), m('Schwänzeltanz','heal',heal=.3)),
 'Bombus terrestris': ('pelz', m('Brummstoß','wind',p=1), m('Pollenladung','power',boost=1.6,heal=.1)),
+'Vespa crabro': ('jagd', m('Kieferzange','bite',p=1,vs={'I':1.3}), m('Hornissenstich','sting',p=1.6,poison=2,miss=.15)),
 'Pyrrhocoris apterus': ('warn', m('Saugrüssel','drain',p=.9,drain=.4), m('Feuerwanzen-Schar','swarm',k=3,p=.4)),
 'Episyrphus balteatus': ('schwirr', m('Schwirrstoß','wind',p=1), m('Wespen-Verkleidung','cloud',blind=1,jump=1)),
 'Aglais io': ('tarn', m('Flügelschlag','wind',p=1), m('Augenflecken-Schreck','cloud',p=.6,blind=1)),
