@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>ArtenQuest</title>
 <meta name="claude:search" content="ArtenQuest is a school nature-collecting game in German, styled like Pokémon Go. A radar start screen shows nearby species sightings and recent finds from the school, players photograph wild species to have them recognised and unlocked in an ArtenDex with type colours and rarity stars, and daily quests, levels, medals and celebrations reward progress. App-style bottom navigation with a big lens button.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <meta name="theme-color" content="#13153a"><meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.25 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.26 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2538,6 +2538,7 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .fx-cele{opacity:.6;position:absolute;left:50%;top:40%;width:min(140vw,680px);height:min(140vw,680px);transform:translate(-50%,-50%);z-index:0}
 .fx-atk{position:fixed;width:200px;height:200px;margin:-100px 0 0 -100px;z-index:2;opacity:.55;-webkit-mask-image:radial-gradient(circle,transparent 0 16%,#000 34%,#000 50%,transparent 70%);mask-image:radial-gradient(circle,transparent 0 16%,#000 34%,#000 50%,transparent 70%)}.fx-atk.crit{width:250px;height:250px;margin:-125px 0 0 -125px;opacity:.7}
 .duiv{background:#06040e}
+.vop{z-index:99995}
 .onlb{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:17px;border:0;background:#ffffff14;color:#fff;font:800 14px Nunito,system-ui;cursor:pointer}
 .onlb i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8499;animation:onlP 2s infinite}
 @keyframes onlP{0%{box-shadow:0 0 0 0 #3ddc8499}70%{box-shadow:0 0 0 7px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
@@ -2567,6 +2568,39 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .effhelp th svg{width:18px;height:18px;vertical-align:middle}
 #pcard{animation:pcardIn .55s cubic-bezier(.2,1.4,.4,1)}#pcard .nki{box-shadow:0 0 0 3px #ffcf33,0 0 26px #ffcf3399}
 @keyframes pcardIn{0%{opacity:0;transform:perspective(600px) rotateY(80deg) scale(.6)}60%{opacity:1}100%{transform:perspective(600px) rotateY(0) scale(1)}}
+.icn{position:fixed;inset:0;z-index:99990;background:#070b22f2;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.icn .box{max-width:440px;width:100%;background:var(--card,#1d1f4e);border-radius:24px;padding:20px 18px;color:#fff;text-align:center;box-shadow:0 20px 60px #000a}
+.icn-ic{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 30px #ffcf3355;animation:icnB 1.6s ease-in-out infinite}
+@keyframes icnB{50%{transform:translateY(-6px) scale(1.04)}}
+.icn h2{margin:12px 0 6px}.icn p{opacity:.9;font-size:15px}.icn ol{text-align:left;padding-left:22px;font-size:14.5px;line-height:1.45}
+.icn-code{background:#ffffff12;border-radius:16px;padding:10px;margin:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px}.icn-code b{font-size:26px;letter-spacing:.06em;color:#ffcf33}
+.icn-code button,.icn-ok{border:0;border-radius:14px;padding:10px 16px;font:800 15px Nunito,system-ui;cursor:pointer}.icn-code button{background:#ffffff22;color:#fff}.icn-ok{background:#ffcf33;color:#151843;width:100%;margin-top:6px}
+.emtabs{grid-column:1/-1;display:flex;gap:6px;margin-bottom:2px}.emtabs button{flex:1;height:36px!important;width:auto!important;font-size:20px!important;background:#ffffff10!important}.emtabs button.on{background:#ffcf33!important}
+.emopop.wide{grid-template-columns:1fr;max-width:280px}.qch{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}.qch button{width:100%!important;height:auto!important;min-height:40px;font:800 15px Nunito,system-ui!important;text-align:left;padding:8px 12px!important;color:#fff}
+.emopop .aemo{position:relative}.emopop .aemo.lock{opacity:.45;filter:grayscale(1)}.emopop .aemo em{position:absolute;left:0;right:0;bottom:1px;font:800 9px Nunito,system-ui;font-style:normal;color:#fff}
+.emob2.chat{font:900 17px Nunito,system-ui;color:#1b1d4a;padding:10px 14px;max-width:240px;white-space:normal;text-align:center}
+.emob2.anim{background:transparent;box-shadow:none;font-size:64px;padding:0;overflow:visible}.emob2.anim::after{display:none}.emob2.anim span{display:inline-block;filter:drop-shadow(0 4px 8px #0008)}
+.emob2.anim i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;opacity:0}
+.emob2.conf span{animation:aeBounce .6s 3}.emob2.conf i{animation:aeBurst 1.4s ease-out forwards}.emob2.conf i:nth-child(3n){background:#ff5c8a}.emob2.conf i:nth-child(3n+1){background:#ffcf33}.emob2.conf i:nth-child(3n+2){background:#4dc3ff}
+.emob2.fire span{animation:aeFlicker .25s infinite alternate}.emob2.fire i{background:#ff7a1a;animation:aeRise 1.2s ease-out infinite}
+.emob2.clap span{animation:aeShake .18s 10}.emob2.clap i{background:#ffe9a8;animation:aeBurst 1s ease-out forwards}
+.emob2.spin span{animation:aeSpin .7s linear 4}.emob2.spin i{background:#bfe8ff;animation:aeBurst 1.6s ease-out forwards}
+.emob2.pulse span{animation:aePulse .5s 5}.emob2.pulse i{background:#ff5a3d;animation:aeRise 1s ease-out infinite}
+.emob2.rain span{animation:aeBounce .8s 3}.emob2.rain i:nth-child(6n){background:#ff4d4d}.emob2.rain i:nth-child(6n+1){background:#ff9f1a}.emob2.rain i:nth-child(6n+2){background:#ffe14d}.emob2.rain i:nth-child(6n+3){background:#4dd96a}.emob2.rain i:nth-child(6n+4){background:#4dc3ff}.emob2.rain i:nth-child(6n+5){background:#a66bff}.emob2.rain i{animation:aeArc 1.6s ease-out forwards}
+.emob2.stars span{animation:aeSpin 1.2s ease-in-out 2}.emob2.stars i{background:#ffe14d;clip-path:polygon(50% 0,61% 38%,100% 38%,68% 60%,80% 100%,50% 75%,20% 100%,32% 60%,0 38%,39% 38%);width:16px;height:16px;border-radius:0;animation:aeFall 1.8s ease-in forwards}
+.emob2.roar span{animation:aeRoar .5s 4}.emob2.roar i{background:#ffcf33;width:6px;height:22px;border-radius:3px;animation:aeBurst 1s ease-out 2}
+.emob2.crown span{animation:aeFloat 1s ease-in-out 3}.emob2.crown i{background:#ffd700;width:7px;height:7px;animation:aeTwinkle 1.2s ease-in-out infinite}
+.emob2.dragon span{animation:aeRoar .6s 4;font-size:80px}.emob2.dragon i{background:radial-gradient(#fff3,#ff5a1a);width:18px;height:18px;animation:aeFlame 1s ease-out infinite}
+.emob2.anim i:nth-child(2){--a:0deg}.emob2.anim i:nth-child(3){--a:30deg}.emob2.anim i:nth-child(4){--a:60deg}.emob2.anim i:nth-child(5){--a:90deg}.emob2.anim i:nth-child(6){--a:120deg}.emob2.anim i:nth-child(7){--a:150deg}.emob2.anim i:nth-child(8){--a:180deg}.emob2.anim i:nth-child(9){--a:210deg}.emob2.anim i:nth-child(10){--a:240deg}.emob2.anim i:nth-child(11){--a:270deg}.emob2.anim i:nth-child(12){--a:300deg}.emob2.anim i:nth-child(13){--a:330deg}
+.emob2.anim i:nth-child(odd){animation-delay:.15s}.emob2.anim i:nth-child(4n){animation-delay:.3s}
+@keyframes aeBurst{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-90px) scale(.4)}}
+@keyframes aeRise{0%{opacity:1;transform:translate(calc(-50% + (var(--a) / 6deg) * 1px - 30px),0) scale(1)}100%{opacity:0;transform:translate(calc(-50% + (var(--a) / 6deg) * 1px - 30px),-90px) scale(.3)}}
+@keyframes aeArc{0%{opacity:1;transform:translate(-50%,-50%) rotate(calc(var(--a) / 2 - 90deg)) translateY(0)}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--a) / 2 - 90deg)) translateY(-80px)}}
+@keyframes aeFall{0%{opacity:1;transform:translate(calc(-50% + (var(--a) / 3deg) * 1px - 60px),-90px) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + (var(--a) / 3deg) * 1px - 60px),60px) rotate(360deg)}}
+@keyframes aeTwinkle{0%,100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-55px) scale(.4)}50%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-55px) scale(1.4)}}
+@keyframes aeFlame{0%{opacity:1;transform:translate(-50%,-50%) rotate(calc(var(--a) / 6 + 60deg)) translateY(-10px) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--a) / 6 + 60deg)) translateY(-120px) scale(2)}}
+@keyframes aeBounce{50%{transform:translateY(-18px) scale(1.15)}}@keyframes aeFlicker{to{transform:scale(1.12) rotate(4deg)}}@keyframes aeShake{50%{transform:rotate(-14deg) scale(1.1)}}
+@keyframes aeSpin{to{transform:rotate(360deg)}}@keyframes aePulse{50%{transform:scale(1.35)}}@keyframes aeRoar{30%{transform:scale(1.3) rotate(-6deg)}60%{transform:scale(1.15) rotate(6deg)}}@keyframes aeFloat{50%{transform:translateY(-12px)}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2872,7 +2906,6 @@ let BOOKT=0;
 function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$(id))return null;document.body.insertAdjacentHTML('beforeend',html);const o=$(id);const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;setTimeout(end,ms);return o}
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
 function filmOpen(key,src,plan,after,fallback){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('vop')){fallback&&fallback();return}
-  let last=0;try{last=+sessionStorage.getItem('aq.op.'+key)||0}catch(e){}if(Date.now()-last<600000){fallback&&fallback();return}try{sessionStorage.setItem('aq.op.'+key,Date.now())}catch(e){}
   document.body.insertAdjacentHTML('beforeend',`<div class="bookv vop" id="vop" aria-hidden="true"><video src="${src}" muted playsinline preload="auto"></video><div class="bv-white"></div><div class="bv-skip">Tippen zum Überspringen</div></div>`);
   const b=$('vop'),v=b.querySelector('video');let done=0,ts=[];
   const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);b.classList.add('gone');setTimeout(()=>b.remove(),500);after&&after()};
@@ -2880,7 +2913,7 @@ function filmOpen(key,src,plan,after,fallback){if(matchMedia('(prefers-reduced-m
   b.onclick=end;v.onended=()=>{b.classList.add('white');setTimeout(end,200)};v.onerror=fb;const p=v.play();if(p&&p.catch)p.catch(fb);
   (plan||[]).forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));ts.push(setTimeout(end,5500))}
 setTimeout(()=>{try{fetch('vid/opening-profil.mp4');fetch('vid/opening-leveln.mp4')}catch(e){}},12000);
-function profOpen(){filmOpen('me','vid/opening-profil.mp4',[[0,'book'],[700,'pageturn'],[1400,'unlock'],[1650,'unlock'],[1900,'unlock'],[2600,'appear']],()=>setTimeout(profOpenCss,150),profOpenCss)}
+function profOpen(){filmOpen('me','vid/opening-profil.mp4',[[0,'book'],[700,'pageturn'],[1400,'unlock'],[1650,'unlock'],[1900,'unlock'],[2600,'appear']],null,profOpenCss)}
 function learnOpen(){filmOpen('learn','vid/opening-leveln.mp4',[[0,'pageturn'],[1000,'quest'],[2300,'appear']])}
 function profOpenCss(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
 function swordsOpen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('dui')||$('duiv'))return;
@@ -3245,9 +3278,21 @@ function mtgCard(o,opt){opt=opt||{};const T_=CTYPE[o.type]||['❓','Frage','#555
 const isAndroid=()=>/Android/i.test(navigator.userAgent);
 async function goLandscape(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){toast('Dreh dein Handy quer. Klappt es nicht, schalte in den Handy-Einstellungen „Automatisch drehen“ ein.')}}
 // Pins im Duell
-function emoMenu(){const old=$('emoPop');if(old){old.remove();return}const b=$('emoBtn');if(!b)return;const r=b.getBoundingClientRect();
-  document.body.insertAdjacentHTML('beforeend',`<div class="emopop" id="emoPop" style="top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px">${myPins().map(e=>`<button data-emo="${e}">${e}</button>`).join('')}<small>${(S.pins||[]).length?'':'Mehr Pins gibt es im Trophäenpfad und in Natur-Drops.'}</small></div>`)}
-function emoShow(side,e){const m=$('mon-'+side);if(!m)return;const r=m.getBoundingClientRect();const d=document.createElement('div');d.className='emob2 '+side;d.textContent=e;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);sfx('tick');setTimeout(()=>d.remove(),2600)}
+const QCHAT=['Viel Glück! 🍀','Gutes Duell! 🤝','Wow, starker Zug!','Das war knapp! 😅','Na warte! 💪','Mein Team ist bereit!','Gut gespielt! 👏','Revanche? 🔁','Hihi, daneben! 😄','Danke! 💚','Oh nein! 😱','Los geht’s! 🚀'];
+const AEMO=[['a1','🎉','Konfetti',2,'conf'],['a2','🔥','Feuer',3,'fire'],['a3','👏','Applaus',4,'clap'],['a4','🌪️','Wirbel',5,'spin'],['a5','💪','Power',6,'pulse'],['a6','🌈','Regenbogen',8,'rain'],['a7','⭐','Sternenregen',10,'stars'],['a8','🦁','Brüller',12,'roar'],['a9','👑','Königlich',15,'crown'],['a10','🐉','Drache',20,'dragon']];
+const EMOOK=new Set([...PIN0,...PINS.flat(),'😎','🤝']);
+function emoMenu(tab){const old=$('emoPop');if(old&&!tab){old.remove();return}old&&old.remove();const b=$('emoBtn');if(!b)return;const r=b.getBoundingClientRect();tab=tab||DUEL&&DUEL.emoTab||'e';if(DUEL)DUEL.emoTab=tab;const L=lvlOf(S.xp||0).l;
+  const body=tab==='c'?`<div class="qch">${QCHAT.map((t,i)=>`<button data-emo="c${i}">${esc(t)}</button>`).join('')}</div>`
+    :tab==='a'?AEMO.map(([id,e,n,lv])=>L>=lv?`<button data-emo="${id}" class="aemo" title="${n}">${e}</button>`:`<button class="aemo lock" disabled title="${n}: ab Level ${lv}">${e}<em>Lv ${lv}</em></button>`).join('')+`<small>Animierte Emotes schaltest du mit deinem Forscher-Level frei.</small>`
+    :myPins().map(e=>`<button data-emo="${e}">${e}</button>`).join('')+`<small>${(S.pins||[]).length?'':'Mehr Pins gibt es im Trophäenpfad und in Natur-Drops.'}</small>`;
+  document.body.insertAdjacentHTML('beforeend',`<div class="emopop${tab==='c'?' wide':''}" id="emoPop" style="top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px"><div class="emtabs"><button data-emtab="e" class="${tab==='e'?'on':''}">😄</button><button data-emtab="a" class="${tab==='a'?'on':''}">✨</button><button data-emtab="c" class="${tab==='c'?'on':''}">💬</button></div>${body}</div>`)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-emtab]');if(t){e.stopPropagation();emoMenu(t.dataset.emtab)}},true);
+function emoShow(side,e){const m=$('mon-'+side);if(!m)return;const r=m.getBoundingClientRect();const d=document.createElement('div');let ms=2600;
+  const c=/^c(\d+)$/.exec(e),a=AEMO.find(x=>x[0]===e);
+  if(c&&QCHAT[+c[1]]){d.className='emob2 chat '+side;d.textContent=QCHAT[+c[1]];ms=3200}
+  else if(a){d.className='emob2 anim '+a[4]+' '+side;d.innerHTML=`<span>${a[1]}</span>`+'<i></i>'.repeat(12);ms=3000}
+  else if(EMOOK.has(e)){d.className='emob2 '+side;d.textContent=e}else return;
+  d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);sfx(a?'unlock':'tick');setTimeout(()=>d.remove(),ms)}
 async function emoSend(e){$('emoPop')&&$('emoPop').remove();if(!DUEL)return;const now=Date.now();if(now-(DUEL.emT||0)<1600)return;DUEL.emT=now;emoShow('me',e);try{const j=await duelSend('act',{duel:DUEL.code,turn:DUEL.s.turn,act:{t:'emote',e}});if(DUEL&&j&&j.em)DUEL.emSeen=Object.assign(DUEL.emSeen||{},{[DUEL.s.you]:j.em[DUEL.s.you]&&j.em[DUEL.s.you].t})}catch(x){}}
 function emoCheck(j){if(!j.em||j.you<0)return;DUEL.emSeen=DUEL.emSeen||{};const o=1-j.you,x=j.em[o];if(x&&x.t!==DUEL.emSeen[o]){const first=DUEL.emSeen[o]===undefined&&Date.now()-x.t>8000;DUEL.emSeen[o]=x.t;if(!first)emoShow('op',x.e)}}
 // Natur-Drops (wie Starr Drops)
@@ -3461,12 +3506,12 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.25';
+const APPVER='6.26';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
 // ===== Ladesequenz =====
-async function runSplash(){const sp=$('splash');if(!sp)return;const t0=Date.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function runSplash(){const sp=$('splash');if(!sp)return;try{filmOpen('start','vid/opening-start.mp4',[[500,'appear'],[1250,'unlock'],[1750,'unlock'],[2250,'unlock'],[3100,'quest']])}catch(e){}const t0=Date.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
   const facts=allSp().filter(x=>x.f);const tip=()=>{const f=facts[(Math.random()*facts.length)|0];if(f)$('spTip').innerHTML=`<b>Wusstest du?</b> ${esc(f.f)} <i>(${esc(f.de)})</i>`};tip();const tI=setInterval(()=>{$('spTip').style.opacity=0;setTimeout(()=>{tip();$('spTip').style.opacity=1},400)},3800);
   const step=(p,t)=>{$('spFill').style.width=p+'%';$('spStep').textContent=t};
   await wait(900);step(18,'Forscherausrüstung wird gepackt …');await wait(650);step(38,'Radar wird kalibriert …');await wait(650);
@@ -4128,7 +4173,7 @@ function mStep(c,out,S_,step,t){const bar=Math.floor(step/16)%4,s=step%16,ch=S_.
   if(phrase%4!==3||duel)MUS.mel.filter(x=>x[0]===bar&&x[1]===s).forEach(x=>{mTone(c,out,t,mf(x[2]),sp*(duel?2:3)*x[3],duel?.11:.13,duel?'square':'triangle',duel?3000:0);if(!duel)mTone(c,out,t,mf(x[2]+12),sp*2,.03,'sine')})}
 function musRender(mood,secs){const S_=SONGS[mood],c=new OfflineAudioContext(1,44100*secs,44100),g=c.createGain();g.gain.value=S_.vol*.5;g.connect(c.destination);const sv=[MUS.seed,MUS.melBar,MUS.nb];MUS.seed=mood==='duel'?7:1;MUS.melBar=-1;MUS.nb=null;const sp=60/S_.bpm/4;for(let i=0,t=.05;t<secs-.5;i++,t+=sp)mStep(c,g,S_,i,t);[MUS.seed,MUS.melBar,MUS.nb]=sv;MUS.nb=null;return c.startRendering().then(b=>Array.from(b.getChannelData(0)))}
 // 6.19: eigene Musikstuecke je Reiter (komponiert fuer ArtenQuest), nahtlos geloopt
-const MTRACK={explore:['music/erkunden.mp3',41.7391],dex:['music/artendex.mp3',50.5263],learn:['music/leveln.mp3',45.7143],duel:['music/duell.mp3',29.0909]};
+const MTRACK={explore:['music/e-erkunden.mp3',34.2857],dex:['music/e-artendex.mp3',40],learn:['music/e-leveln.mp3',32],duel:['music/e-duell.mp3',27.4286]};
 MUS.buf={};MUS.loading={};
 function musLoad(m){if(MUS.buf[m])return Promise.resolve(MUS.buf[m]);if(MUS.loading[m])return MUS.loading[m];return MUS.loading[m]=fetch(MTRACK[m][0]).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>MUS.buf[m]=b).catch(e=>{MUS.loading[m]=null;throw e})}
 function musTick(){const c=AC;if(!c||!MUS.out||c.state!=='running')return;const m=MTRACK[MUS.mood]?MUS.mood:'explore';if(MUS.cur===m||MUS.want===m)return;MUS.want=m;
@@ -4225,6 +4270,19 @@ async function statsOpen(){const KEYS='artenquest.statskey';let key='';try{key=l
 function statsClose(){$('stv')&&$('stv').remove();try{history.replaceState(null,'',location.pathname)}catch(e){}}
 if(/[?&]stats\b/.test(location.search))setTimeout(statsOpen,1200);
 window.aqOnline={tick:onlTick,open:onlOpen,stats:statsOpen};
+// ===== Neues App-Symbol (6.26): installierte App einmal neu installieren =====
+function iconCheck(){try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!sa||demo)return;
+  if(localStorage.getItem('aq.icon2'))return;if(!S||!S.code){localStorage.setItem('aq.icon2','1');return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  document.body.insertAdjacentHTML('beforeend',`<div class="icn" id="icn" role="dialog" aria-modal="true"><div class="box"><img src="icon-192-v2.png" alt="" class="icn-ic"><h2>Neues App-Symbol!</h2>
+   <p>ArtenQuest hat ein neues Logo. Damit es auf deinem Startbildschirm erscheint, installiere die App bitte <b>einmal neu</b>. Dein Spielstand bleibt erhalten.</p>
+   <div class="icn-code"><small>Dein Code (aufschreiben!)</small><b>${esc(S.code)}</b><small>${esc(S.name||'')}</small><button id="icnCopy">📋 Code kopieren</button></div>
+   <ol>${ios?'<li>Code oben aufschreiben oder kopieren.</li><li>Auf dem Startbildschirm das ArtenQuest-Symbol lange drücken → <b>App entfernen</b>.</li><li>In Safari <b>mindcraft-fes.github.io/artenquest</b> öffnen.</li><li><b>Teilen</b> (□↑) → <b>Zum Home-Bildschirm</b>.</li><li>Neue App öffnen und mit deinem Code anmelden.</li>':'<li>Code oben aufschreiben oder kopieren.</li><li>Das ArtenQuest-Symbol lange drücken → <b>Deinstallieren</b>.</li><li>In Chrome <b>mindcraft-fes.github.io/artenquest</b> öffnen.</li><li>Menü ⋮ → <b>App installieren</b>.</li><li>Falls du abgemeldet bist: mit deinem Code anmelden.</li>'}</ol>
+   <button class="icn-ok" id="icnOk">Erledigt, ich habe neu installiert</button></div></div>`);
+  $('icnCopy').onclick=()=>{try{navigator.clipboard.writeText(S.code);$('icnCopy').textContent='✔ Kopiert'}catch(e){}};
+  $('icnOk').onclick=()=>{try{localStorage.setItem('aq.icon2','1')}catch(e){}$('icn').remove()}}catch(e){}}
+setTimeout(iconCheck,3500);
+
 
 // ===== Starter und Duell 2 (6.16): Attacken statt Fragen =====
 const STARTER={tagpfauenauge:{sci:'Aglais io',g:'I',e:'🦋',n:['Tagpfauenauge-Eier','Tagpfauenauge-Raupe','Tagpfauenauge-Puppe','Tagpfauenauge'],d:'Vom Ei über Raupe und Puppe zum Schmetterling'},
@@ -4581,6 +4639,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.26',d:'2026-12-21',t:'Neue elektronische Musik, ein Start-Film und im Duell jetzt Schnellchat 💬 und animierte Emotes ✨, die du mit deinem Level freischaltest. Außerdem gibt es ein neues App-Symbol: Installiere die App einmal neu, dein Code bleibt gleich!'},
   {v:'6.25',d:'2026-12-21',t:'Neues Kampfsystem! Jedes Tier und jede Pflanze hat jetzt eine eigene Fähigkeit und zwei passende Attacken: Pflanzen kämpfen mit Rasierblatt, Ranken, Saugsamen und Dornen, Vögel mit Schnabel und Sturzflug. Jede Attacke hat ihren eigenen Effekt, und unter „Meine Kämpfer“ siehst du, wer gegen wen stark ist. Außerdem: Dein Forscherpass und die Schatzkarte beim Leveln öffnen sich jetzt mit einem Film!'},
   {v:'6.24',d:'2026-12-21',t:'Oben siehst du jetzt mit dem grünen Punkt, wie viele Forscher:innen gerade online sind. Tippe drauf und fordere sie direkt zum Duell heraus! Außerdem verdecken die Attacken-Effekte die Tiere nicht mehr.'},
   {v:'6.23',d:'2026-12-19',t:'Neue Effekte! Das Duell startet in einer Feuer-Arena mit Blitz und Donner. Jede Tiergruppe hat ihre eigene Attacke: Krallen, Windböen, Stromblitze, Spinnennetz, Wasserwelle, Wirbel, Blattsturm und Sporenwolke. Und wenn du eine neue Art findest, ein Level aufsteigst oder sich ein Tier entwickelt, wird es richtig magisch!'},
