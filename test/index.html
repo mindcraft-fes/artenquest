@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.27 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.28 · 21.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -2605,6 +2605,15 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .vop .ftitle.gold{background:linear-gradient(#fff6c4,#ffd23f 45%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vop .ftitle.blue{font-size:clamp(34px,10vw,64px);background:linear-gradient(#ffffff,#bfe0ff 50%,#6ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #0d1f4d;filter:drop-shadow(0 6px 0 #0007) drop-shadow(0 0 20px #8fc2ff88)}
 @keyframes ftIn{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+.endchar{position:relative}.endcup{position:absolute;right:calc(min(120px,30vw)*-.6);bottom:2%;width:min(120px,30vw);animation:cupIn .8s .35s cubic-bezier(.2,1.5,.4,1) both}
+.endchar .endcup img{width:100%!important;height:auto!important;max-height:none!important;display:block;animation:cupFloat 2.4s 1.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0008)}
+.endcup.gold::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,#ffd76699,#ffd76600 65%);z-index:-1;animation:cupGlow 2.4s ease-in-out infinite}
+.endcup.silver{width:min(70px,18vw);right:calc(min(70px,18vw)*-.7)}.endcup.silver::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,#bfe0ff77,#bfe0ff00 65%);z-index:-1}
+.endcup::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff9 50%,transparent 60%);background-size:250% 100%;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;animation:cupShine 3s 1.3s ease-in-out infinite}
+.endcup.gold{--m:url(img/pokal.webp)}.endcup.silver{--m:url(img/medaille.webp)}
+@keyframes cupIn{0%{opacity:0;transform:translateY(-60px) scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
+@keyframes cupFloat{50%{transform:translateY(-6px) rotate(2deg)}}@keyframes cupGlow{50%{opacity:.6;transform:scale(1.1)}}
+@keyframes cupShine{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2916,7 +2925,7 @@ function filmOpen(key,src,plan,after,fallback,title){if(matchMedia('(prefers-red
   const fb=()=>{if(!done){done=1;ts.forEach(clearTimeout);b.remove();fallback&&fallback()}};
   b.onclick=end;v.onended=()=>{b.classList.add('white');setTimeout(end,200)};v.onerror=fb;const p=v.play();if(p&&p.catch)p.catch(fb);
   (plan||[]).forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));ts.push(setTimeout(end,5500))}
-setTimeout(()=>{try{fetch('vid/opening-profil2.mp4');fetch('vid/opening-leveln2.mp4');fetch('vid/duell-sieg25.mp4');fetch('vid/duell-gg25.mp4')}catch(e){}},12000);
+setTimeout(()=>{try{fetch('vid/opening-profil2.mp4');fetch('vid/opening-leveln2.mp4')}catch(e){}},12000);
 function profOpen(){filmOpen('me','vid/opening-profil2.mp4',[[0,'book'],[700,'pageturn'],[1400,'unlock'],[1650,'unlock'],[1900,'unlock'],[2600,'appear']],null,profOpenCss)}
 function learnOpen(){filmOpen('learn','vid/opening-leveln2.mp4',[[0,'pageturn'],[1000,'quest'],[2300,'appear']])}
 function profOpenCss(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
@@ -3357,7 +3366,7 @@ function duelRender(full){if(!DUEL)return;const s=DUEL.s,el=$('duel');
   if(s.status==='end'&&!DUEL.busy){const win=s.winner===s.you,draw=s.winner===-1;const T=duelTrophies(win,draw);
     el.innerHTML=`<div class="d-top"><button class="d-x" id="duelX" aria-label="Schließen">×</button><span class="d-turn">Runde ${Math.max(1,s.turn-1)}</span><span class="dtb"><button class="emob" id="emoBtn" aria-label="Pin senden">😄</button></span></div><div class="endbox bs ${win?'win':draw?'draw':'lose'}">
      <h2 class="bst">${win?'SIEG!':draw?'UNENTSCHIEDEN':'NIEDERLAGE'}</h2>
-     <div class="endchar"><img src="v3-char-${lookOf(S).char}${lookOf(S).stage===5?'-5':''}.webp" alt="">${gadHTML(lookOf(S))}</div>
+     <div class="endchar"><img src="v3-char-${lookOf(S).char}${lookOf(S).stage===5?'-5':''}.webp" alt="">${gadHTML(lookOf(S))}<span class="endcup ${win?'gold':'silver'}"><img src="img/${win?'pokal':'medaille'}.webp" alt="${win?'Pokal':'Medaille'}"></span></div>
      ${T.bot?`<div class="trorow"><span class="tro">⭐ +${T.xp} XP</span></div>`:`<div class="trorow"><span class="tro">🏆 <b data-cnt="${T.tot}" data-from="${T.tot-T.d}">${T.tot-T.d}</b></span><span class="trod ${T.d>0?'up':T.d<0?'down':''}">${T.d>0?'+':''}${T.d}</span></div>`}
      ${duelGain(s.gain)}
      ${T.streak>1&&win?`<p class="wst">🔥 ${T.streak} Siege in Folge! Serienbonus +${Math.min(5,T.streak-1)}</p>`:''}
@@ -3452,7 +3461,7 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if(e.t==='faint'){const m=$('mon-'+side(e.w));m&&m.classList.add('faint');sfx('faint');await wait(1300)}
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
     if(e.t==='swap'){await wait(150);const P=DUEL.s.p[e.w],idx=P.team.findIndex(x=>x.de===e.a);if(idx>=0){const m=$('mon-'+side(e.w));const t=P.team[idx];m&&(m.outerHTML=monHTML(t,side(e.w)));const nm=$('mon-'+side(e.w));nm.classList.add('enter');nm.dataset.sci=t.sci;const pl=$('plate-'+side(e.w));if(pl){const tmp={...P,act:idx,team:P.team.map(x=>x===t?{...t,hp:t.hp}:x)};pl.outerHTML=plateHTML(tmp,side(e.w))}}}
-    if(e.t==='end'){sfx(e.w===you?'win':'lose');try{e.w===you?filmOpen('sieg','vid/duell-sieg25.mp4',[[700,'reward'],[1150,'appear'],[1300,'quest']],null,null,{t:'SIEG!',c:'gold'}):filmOpen('gg','vid/duell-gg25.mp4',[[800,'unlock'],[1150,'quest']],null,null,{t:e.w===-1?'UNENTSCHIEDEN!':'GUT GEKÄMPFT!',c:'blue'})}catch(x){}}
+    if(e.t==='end'){sfx(e.w===you?'win':'lose')}
     await wait(e.t==='hit'||e.t==='faint'?1300:1050)}
   musDuck(false);if(!DUEL)return;DUEL.busy=false;duelRender(DUEL.s.status==='end');if(DUEL.s.status==='end'){fetchDuelRank();if(!DUEL.qd){DUEL.qd=1;duelQuest()}}}
 
@@ -3510,7 +3519,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.27';
+const APPVER='6.28';
 async function checkUpdate(){try{const r=await fetch('test/index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -4643,6 +4652,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  '🏆 Nach dem Duell funkelt jetzt ein echter Pokal neben dir, wenn du gewinnst – sonst gibt es eine Medaille.',
   {v:'6.27',d:'2026-12-21',t:'Nach jedem Duell gibt es jetzt eine Siegerehrung mit Pokal und Konfetti 🏆 – und wer verliert, bekommt eine Medaille fürs gute Kämpfen. Findest du eine seltene Art, erstrahlt sie in legendärem Gold! ✨ Außerdem leuchten alle Filme jetzt in kräftigeren Farben.'},
   {v:'6.26',d:'2026-12-21',t:'Neue elektronische Musik, ein Start-Film und im Duell jetzt Schnellchat 💬 und animierte Emotes ✨, die du mit deinem Level freischaltest. Außerdem gibt es ein neues App-Symbol: Installiere die App einmal neu, dein Code bleibt gleich!'},
   {v:'6.25',d:'2026-12-21',t:'Neues Kampfsystem! Jedes Tier und jede Pflanze hat jetzt eine eigene Fähigkeit und zwei passende Attacken: Pflanzen kämpfen mit Rasierblatt, Ranken, Saugsamen und Dornen, Vögel mit Schnabel und Sturzflug. Jede Attacke hat ihren eigenen Effekt, und unter „Meine Kämpfer“ siehst du, wer gegen wen stark ist. Außerdem: Dein Forscherpass und die Schatzkarte beim Leveln öffnen sich jetzt mit einem Film!'},
