@@ -1548,7 +1548,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
   <h1 class="sp-title sp-logoh" aria-label="ArtenQuest"><img class="sp-logoimg" src="img/logo.webp" alt="ArtenQuest"></h1>
   <div class="sp-scene" aria-hidden="true"><div class="sp-radar"><i></i><i></i></div><div class="spc c0" style="--fc:#2f6fd6"><b>Turmfalke</b><span class="spc-a"><img src="d-Falco-tinnunculus-r.webp" alt=""></span><small>Vogel</small><span class="spc-g"><i></i><i></i><i></i></span></div><div class="spc c1" style="--fc:#b98a12"><b>Marienkäfer</b><span class="spc-a"><img src="d-Coccinella-septempunctata-r.webp" alt=""></span><small>Insekt</small><span class="spc-g"><i></i></span></div><div class="spc c2" style="--fc:#21864a"><b>Igel</b><span class="spc-a"><img src="d-Erinaceus-europaeus-r.webp" alt=""></span><small>Säugetier</small><span class="spc-g"><i></i><i></i></span></div><img class="sp-char" id="spChar" src="v3-char-wanderer.webp" alt=""><span class="sp-ping p1">📷</span><span class="sp-ping p2">⚔️</span><span class="sp-ping p3">🏆</span></div>
   <div class="sp-feat"><span><i>📷</i>Entdecken</span><span><i>🃏</i>Sammeln</span><span><i>⚔️</i>Duellieren</span></div>
-  <p class="sp-ver">Version 6.23 · 19.12.2026</p>
+  <p class="sp-ver">Version 6.24 · 19.12.2026</p>
   <div class="sp-load" id="spLoad"><div class="sp-bar"><i id="spFill"></i></div><div class="sp-step" id="spStep">Forscherausrüstung wird gepackt …</div></div>
   <div class="sp-ready hide" id="spReady"></div>
  </div>
@@ -1582,7 +1582,7 @@ dialog.wide .btns{position:sticky;bottom:-2px;z-index:3;background:linear-gradie
 <header class="top"><div class="wrap">
   <button class="toprof" data-v="me" aria-label="Profil öffnen"><div class="avatar" id="avatar" style="--p:0"><img id="tface" alt=""><b id="tlvl">1</b><i class="qbadge" id="qBadge"></i></div>
   <div class="who"><b id="tname">–</b><small id="tsub">–</small><small class="profhint">Profil ›</small></div></button>
-  <div class="pill"><button class="sndb" id="sndBtn" aria-pressed="true" aria-label="Töne an oder aus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="sndX" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button><span class="streak" id="streak">0 Tage</span><button class="dropbtn hide" id="dropBtn" aria-label="Natur-Drops öffnen"><span class="dgem"></span><b id="dropN">0</b></button><span id="mode">Demo</span></div>
+  <div class="pill"><button class="sndb" id="sndBtn" aria-pressed="true" aria-label="Töne an oder aus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="sndX" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button><button class="onlb hide" id="onlBtn" aria-label="Wer ist gerade online?"><i></i><b id="onlN">0</b></button><span class="streak" id="streak">0 Tage</span><button class="dropbtn hide" id="dropBtn" aria-label="Natur-Drops öffnen"><span class="dgem"></span><b id="dropN">0</b></button><span id="mode">Demo</span></div>
 </div></header>
 
 <style>
@@ -2536,8 +2536,29 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 .fx-evo{opacity:.85;position:absolute;left:50%;top:50%;width:min(150vw,720px);height:min(150vw,720px);transform:translate(-50%,-52%);z-index:1}
 .evx .evx-t,.evx .evx-stage{z-index:2}
 .fx-cele{opacity:.6;position:absolute;left:50%;top:40%;width:min(140vw,680px);height:min(140vw,680px);transform:translate(-50%,-50%);z-index:0}
-.fx-atk{position:fixed;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:2}.fx-atk.crit{width:400px;height:400px;margin:-200px 0 0 -200px}
+.fx-atk{position:fixed;width:200px;height:200px;margin:-100px 0 0 -100px;z-index:2;opacity:.55;-webkit-mask-image:radial-gradient(circle,transparent 0 16%,#000 34%,#000 50%,transparent 70%);mask-image:radial-gradient(circle,transparent 0 16%,#000 34%,#000 50%,transparent 70%)}.fx-atk.crit{width:250px;height:250px;margin:-125px 0 0 -125px;opacity:.7}
 .duiv{background:#06040e}
+.onlb{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:17px;border:0;background:#ffffff14;color:#fff;font:800 14px Nunito,system-ui;cursor:pointer}
+.onlb i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8499;animation:onlP 2s infinite}
+@keyframes onlP{0%{box-shadow:0 0 0 0 #3ddc8499}70%{box-shadow:0 0 0 7px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+@keyframes onlsIn{from{opacity:0}to{opacity:1}}
+.onls{position:fixed;inset:0;z-index:60;background:#050a1ccc;display:flex;align-items:flex-end;justify-content:center;animation:onlsIn .2s}
+.onls .box{width:100%;max-width:520px;max-height:78vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0008}
+.onls h3{margin:0 0 2px;font-size:22px}.onls .sub{margin:0 0 12px;opacity:.8;font-size:14px}.onls .onlx{float:right;border:0;background:#ffffff14;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.onls .ol{width:100%;margin-bottom:8px}
+.stv{position:fixed;inset:0;z-index:80;background:#0b1030;overflow:auto;padding:16px 14px 40px;color:#fff;font-family:Nunito,system-ui}
+.stv .in{max-width:760px;margin:0 auto}.stv h2{margin:0 0 4px;font-size:26px}.stv h3{margin:22px 0 8px;font-size:17px}
+.stv .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stv .k{background:#ffffff10;border-radius:16px;padding:12px}.stv .k b{display:block;font-size:30px;line-height:1.1;color:#ffcf33}.stv .k small{opacity:.8;font-size:13px}
+.stv .bars{display:flex;align-items:flex-end;gap:3px;height:140px;background:#ffffff08;border-radius:14px;padding:10px 8px 22px;position:relative}
+.stv .bars div{flex:1;background:linear-gradient(#ffcf33,#e8873a);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.stv .bars div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;opacity:.7;white-space:nowrap}
+.stv .bars div em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;opacity:.9}
+.stv table.hm{border-collapse:separate;border-spacing:2px;font-size:11px;width:100%}.stv .hm td{height:20px;border-radius:4px;text-align:center}.stv .hm th{font-weight:700;opacity:.7}
+.stv .cl{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center;margin:4px 0;font-size:14px}.stv .cl i{display:block;height:14px;border-radius:7px;background:#3d9bff}
+.stv .note{opacity:.7;font-size:13px;margin-top:20px}.stv .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.stv button{border:0;border-radius:14px;padding:10px 16px;font:800 15px Nunito,system-ui;cursor:pointer;background:#ffcf33;color:#151843}.stv button.g{background:#ffffff18;color:#fff}
+.stv input{font:700 16px Nunito,system-ui;padding:10px 12px;border-radius:12px;border:0;width:min(320px,100%)}
+@media (max-width:380px){.onlb{padding:0 8px;height:32px}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -3410,7 +3431,7 @@ function duelFx(side,fx){const m=$('mon-'+side);if(!m)return;const o=document.cr
 function duelBar(side,hp,max){const pl=$('plate-'+side);if(!pl)return;const i=pl.querySelector('.hp i'),pc=hp/max;i.style.width=Math.round(pc*100)+'%';i.className=pc<.25?'low':pc<.5?'mid':'';const t=$('hpt-'+side);if(t)t.textContent=`${hp} / ${max} LP`}
 
 // ===== Neue Version erkennen (z. B. wenn das iPhone eine alte Fassung zwischengespeichert hat) =====
-const APPVER='6.23';
+const APPVER='6.24';
 async function checkUpdate(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
   if(m&&m[1]!==APPVER&&!document.getElementById('updBar')){document.body.insertAdjacentHTML('beforeend',`<div id="updBar" class="updbar" role="alert"><b>Neue Version ${m[1]} verfügbar</b><button class="btn" id="updGo">Jetzt aktualisieren</button></div>`)}}catch(e){}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60000);
@@ -4119,6 +4140,62 @@ $('reset').onclick=()=>{open(`<h2>Wirklich neu starten?</h2><p>Dein Spielstand v
 relOri();addEventListener('orientationchange',()=>{if(!document.body.classList.contains('induel')&&matchMedia('(orientation:portrait)').matches)document.body.classList.remove('rotok')});
 load();useSnapshot();setStatus();renderAll();autoZoom();startLocation();runSplash().then(()=>{if(demo)welcome()});if(!demo)setTimeout(cloudSave,4000);
 
+// ===== Wer ist online (ueberall) + Nutzungsstatistik (?stats) =====
+let ONLG=null,onlGT=0,ONLTODAY=null;
+async function onlTick(){clearTimeout(onlGT);if(demo||!CFG.PROXY||!S||!S.pid)return;
+  if(!document.hidden){try{const j=await getJSON(`${CFG.PROXY}/aq/duel/online?school=${encodeURIComponent(CFG.SCHOOL)}&pid=${encodeURIComponent(S.pid)}`);ONLG=j.players||[];ONLTODAY=j.today;onlPaint();if($('onlSheet'))onlSheetRender()}catch(e){}}
+  onlGT=setTimeout(onlTick,20000)}
+function onlPaint(){const b=$('onlBtn');if(!b||!ONLG)return;b.classList.remove('hide');$('onlN').textContent=ONLG.length;b.setAttribute('aria-label',ONLG.length===1?'1 andere Person ist online':ONLG.length+' andere sind online')}
+function onlSheetRender(){const bx=$('onlSheet');if(!bx)return;const L=ONLG||[];
+  bx.querySelector('.sub').textContent=(L.length?(L.length===1?'1 Forscher:in ist gerade mit dir online.':L.length+' Forscher:innen sind gerade mit dir online.'):'Gerade ist außer dir niemand online.')+(ONLTODAY?' Heute waren schon '+ONLTODAY+' unterwegs.':'');
+  bx.querySelector('.lst').innerHTML=L.map(p=>`<button class="ol" data-ochal="${esc(p.pid)}" data-cname="${esc(p.name)}" ${p.busy?'disabled':''}><span class="olf"><img src="v3-char-${CHAR[p.char]?p.char:'wanderer'}-face.webp" alt=""></span><span class="oln"><b>${esc(p.name)}</b><small>${p.cls?'Klasse '+esc(p.cls)+' · ':''}Stufe ${p.stage} ${'★'.repeat(p.stage)}</small></span><span class="olb">${p.busy?'im Duell':'Herausfordern'}</span></button>`).join('')}
+function onlOpen(){if($('onlSheet'))return;document.body.insertAdjacentHTML('beforeend','<div class="onls" id="onlSheet" role="dialog" aria-modal="true" aria-label="Wer ist online?"><div class="box"><button class="onlx" aria-label="Schließen">✕</button><h3>Gerade online</h3><p class="sub"></p><div class="lst"></div></div></div>');
+  const sh=$('onlSheet');onlSheetRender();onlTick();
+  sh.addEventListener('click',e=>{const c=e.target.closest('[data-ochal]');if(c&&!c.disabled){sh.remove();showView('duel');setTimeout(()=>duelPick(false,{target:c.dataset.ochal,name:c.dataset.cname}),250);return}
+    if(e.target===sh||e.target.closest('.onlx'))sh.remove()})}
+document.addEventListener('click',e=>{if(e.target.closest('#onlBtn')){e.stopPropagation();try{sfx('ping')}catch(x){}onlOpen()}},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)onlTick()});
+setTimeout(onlTick,6000);
+// Nutzungsstatistik nur fuer die Lehrkraft: App mit ?stats oeffnen
+async function statsOpen(){const KEYS='artenquest.statskey';let key='';try{key=localStorage.getItem(KEYS)||''}catch(e){}
+  if(!$('stv'))document.body.insertAdjacentHTML('beforeend','<div class="stv" id="stv"><div class="in"></div></div>');
+  const box=$('stv').querySelector('.in');
+  const ask=msg=>{box.innerHTML=`<h2>Nutzungsstatistik</h2><p>${msg||'Nur für Lehrkräfte. Gib den Statistik-Schlüssel ein (STATS_KEY aus Cloudflare).'}</p><input id="stk" type="password" autocomplete="off" placeholder="Schlüssel"><div class="btns"><button id="stOk">Anzeigen</button><button class="g" id="stX">Zur App</button></div>`;
+    $('stOk').onclick=()=>{try{localStorage.setItem(KEYS,$('stk').value.trim())}catch(e){}statsOpen()};$('stX').onclick=statsClose};
+  if(!CFG.PROXY){ask('Die Statistik gibt es nur in der Live-Version.');return}
+  if(!key){ask();return}
+  box.innerHTML='<h2>Nutzungsstatistik</h2><p>Lade …</p>';
+  let j;try{const r=await fetch(`${CFG.PROXY}/aq/duel/stats?school=${encodeURIComponent(CFG.SCHOOL)}&key=${encodeURIComponent(key)}`);j=await r.json();if(!r.ok){try{localStorage.removeItem(KEYS)}catch(e){}ask(esc(j.error||'Schlüssel falsch.'));return}}catch(e){box.innerHTML='<h2>Nutzungsstatistik</h2><p>Server nicht erreichbar.</p><div class="btns"><button class="g" id="stX">Zur App</button></div>';$('stX').onclick=statsClose;return}
+  const dstr=n=>{const t=new Date(Date.now()-n*864e5);return t.toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})};
+  const days=[];for(let n=29;n>=0;n--)days.push(dstr(n));
+  const dm=Object.fromEntries((j.days||[]).map(r=>[r.day,r.n]));
+  const short=d=>{const [y,m,dd]=d.split('-');return +dd+'.'+(+m)+'.'};
+  const wd=d=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(d+'T12:00:00').getDay()];
+  const bars=(vals,labels,every)=>{const mx=Math.max(1,...vals);return `<div class="bars">${vals.map((v,i)=>`<div style="height:${Math.round(v/mx*100)}%" title="${labels[i]}: ${v}">${v?`<em>${v}</em>`:''}${i%every===0?`<span>${labels[i]}</span>`:''}</div>`).join('')}</div>`};
+  const H=[];for(let h=6;h<=22;h++)H.push(h);const hm={};(j.hours||[]).forEach(r=>hm[r.hour]=r.n);
+  // Heatmap: Durchschnitt aktiver Kinder je Wochentag und Stunde (letzte 4 Wochen)
+  const hs={},hc={};(j.heat||[]).forEach(r=>{const k=wd(r.day)+'|'+r.hour;hs[k]=(hs[k]||0)+r.n});
+  const dc={};for(let n=0;n<28;n++){const w=wd(dstr(n));dc[w]=(dc[w]||0)+1}
+  const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];let hmx=0;WD.forEach(w=>H.forEach(h=>{hmx=Math.max(hmx,(hs[w+'|'+h]||0)/(dc[w]||1))}));
+  const heat=`<table class="hm"><tr><th></th>${H.map(h=>`<th>${h}</th>`).join('')}</tr>${WD.map(w=>`<tr><th>${w}</th>${H.map(h=>{const v=(hs[w+'|'+h]||0)/(dc[w]||1),a=hmx?v/hmx:0;return `<td style="background:rgba(255,207,51,${(a*.9+(v?.08:0)).toFixed(2)})" title="${w} ${h} Uhr: Ø ${v.toFixed(1)}">${v>=1?Math.round(v):''}</td>`}).join('')}</tr>`).join('')}</table>`;
+  const cmx=Math.max(1,...(j.classes||[]).map(c=>c.n));
+  const cls=(j.classes||[]).filter(c=>c.cls).map(c=>`<div class="cl"><b>${esc(c.cls)}</b><i style="width:${Math.round(c.n/cmx*100)}%"></i><span>${c.n}</span></div>`).join('')||'<p>Noch keine Daten.</p>';
+  const fd=days.map(d=>(j.finds||{})[d]||0),du=days.map(d=>(j.duels||{})[d]||0);
+  box.innerHTML=`<h2>Nutzungsstatistik</h2><p style="opacity:.8;margin:0">${esc(CFG.SCHOOL)} · Stand ${new Date().toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}</p>
+   <div class="kp"><div class="k"><b>${j.online}</b><small>gerade online</small></div><div class="k"><b>${j.today}</b><small>heute aktiv</small></div><div class="k"><b>${j.week}</b><small>aktiv in 7 Tagen</small></div><div class="k"><b>${j.month}</b><small>aktiv in 30 Tagen</small></div><div class="k"><b>${j.players}</b><small>Spielstände gesamt</small></div><div class="k"><b>${j.saved30}</b><small>Spielstände genutzt (30 T.)</small></div></div>
+   <h3>Aktive Kinder pro Tag (30 Tage)</h3>${bars(days.map(d=>dm[d]||0),days.map(d=>wd(d)+' '+short(d)),5)}
+   <h3>Heute nach Uhrzeit</h3>${bars(H.map(h=>hm[h]||0),H.map(h=>h+' Uhr'),2)}
+   <h3>Wann wird gespielt? (Ø aktive Kinder, letzte 4 Wochen)</h3>${heat}
+   <h3>Aktive Kinder je Klasse (30 Tage)</h3>${cls}
+   <h3>Funde pro Tag (30 Tage)</h3>${bars(fd,days.map(d=>short(d)),5)}
+   <h3>Duelle pro Tag (30 Tage)</h3>${bars(du,days.map(d=>short(d)),5)}
+   <p class="note">Gezählt werden nur pseudonyme Spieler-Kennungen pro Stunde, keine Namen und keine Orte. Die Zähldaten werden nach 120 Tagen gelöscht.${j.since?' Zählung seit '+short(j.since)+(j.since.slice(0,4))+'.':''} Funde und Duelle stammen aus dem Ranking (ein Halbjahr).</p>
+   <div class="btns"><button id="stR">Aktualisieren</button><button class="g" id="stX">Zur App</button><button class="g" id="stL">Schlüssel vergessen</button></div>`;
+  $('stR').onclick=statsOpen;$('stX').onclick=statsClose;$('stL').onclick=()=>{try{localStorage.removeItem(KEYS)}catch(e){}statsClose()}}
+function statsClose(){$('stv')&&$('stv').remove();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(/[?&]stats\b/.test(location.search))setTimeout(statsOpen,1200);
+window.aqOnline={tick:onlTick,open:onlOpen,stats:statsOpen};
+
 // ===== Starter und Duell 2 (6.16): Attacken statt Fragen =====
 const STARTER={tagpfauenauge:{sci:'Aglais io',g:'I',e:'🦋',n:['Tagpfauenauge-Eier','Tagpfauenauge-Raupe','Tagpfauenauge-Puppe','Tagpfauenauge'],d:'Vom Ei über Raupe und Puppe zum Schmetterling'},
  grasfrosch:{sci:'Rana temporaria',g:'A',e:'🐸',n:['Froschlaich','Kaulquappe','Jungfrosch','Grasfrosch'],d:'Vom Laich über die Kaulquappe zum Frosch'},
@@ -4473,6 +4550,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
+  {v:'6.24',d:'2026-12-21',t:'Oben siehst du jetzt mit dem grünen Punkt, wie viele Forscher:innen gerade online sind. Tippe drauf und fordere sie direkt zum Duell heraus! Außerdem verdecken die Attacken-Effekte die Tiere nicht mehr.'},
   {v:'6.23',d:'2026-12-19',t:'Neue Effekte! Das Duell startet in einer Feuer-Arena mit Blitz und Donner. Jede Tiergruppe hat ihre eigene Attacke: Krallen, Windböen, Stromblitze, Spinnennetz, Wasserwelle, Wirbel, Blattsturm und Sporenwolke. Und wenn du eine neue Art findest, ein Level aufsteigst oder sich ein Tier entwickelt, wird es richtig magisch!'},
   {v:'6.22',d:'2026-12-19',t:'Der ArtenDex ist jetzt ein magisches Lederbuch! Das Siegel zerspringt mit Funken und Blitz, die Seiten voller Artenkarten blättern auf und du fliegst hinein in deine Sammlung.'},
   {v:'6.19',d:'2026-12-19',t:'Neue Musik! Jeder Bereich hat jetzt sein eigenes Stück: Gitarre und Flöte beim Erkunden, Harfe im ArtenDex, Marimba beim Leveln und Trommeln im Duell.'},
