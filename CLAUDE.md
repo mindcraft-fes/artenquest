@@ -21,3 +21,10 @@ Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertsko
 - Blender-Datei liegt bei Florin: ~/Movies/ArtenQuest/artendex_buch.blend (Szenen Scene=Buch, Duell, FX; Text-Datenbloecke fxlib/fxatk = Effekt-Baukasten).
 - Texturen fuer Blender in `tools/blender/` (Blender laedt sie per raw.githubusercontent).
 - Bei Video-Fehlern fallen bookOpenCss / swordsOpenCss als alte CSS-Animation ein.
+
+## 3D-Figuren (seit 6.29)
+- `fig3d.js` (ES-Modul, per `import()` nachgeladen) + three.js lokal unter `lib/three/` (importmap im `<head>`, keine CDN).
+- Modelle in `3d/` (z. B. `3d/wanderer.glb`, aus Tripo: gerigged, Mixamo-Knochennamen, Animationen swagger/laugh_02/angry_02/afraid).
+- In index.html: `F3D_CHARS` (welche Figuren 3D haben), `hero3dSync()` (Profil, Stufe 1-4), `end3dSync()` (Sieger-Bildschirm). Ohne WebGL bleibt das Bild.
+- 3D-Tier-Clips fuer die Begegnung: `vid/tier/*.mp4`, Zuordnung `TIER3D` (Credits in der Art-Detailansicht).
+- Lebensraum-Bilder: `img/hab/<album-id>.webp` (Poly Haven HDRI + Kuwahara-Filter in Blender).
