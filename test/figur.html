@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ArtenQuest – 3D-Figur (Test)</title>
+<style>
+html,body{margin:0;height:100%;background:#0e1030;color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;padding:14px 16px calc(10px);text-align:center;pointer-events:none}
+.top h1{margin:0;font-size:20px;letter-spacing:.5px}
+.top p{margin:4px 0 0;font-size:13px;opacity:.7}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:linear-gradient(#0e103000,#0e1030ee 40%)}
+.bar button{border:0;border-radius:14px;padding:11px 14px;font-size:15px;font-weight:700;color:#fff;background:#2b2f6b;box-shadow:0 3px 0 #171a45;cursor:pointer}
+.bar button.on{background:linear-gradient(#ffd766,#f0a91c);color:#3a2400;box-shadow:0 3px 0 #a86a00}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;opacity:.85}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><h1>Dein Wanderer in 3D</h1><p>Mit dem Finger drehen · Bewegung unten wählen</p></div>
+<div id="load">Lade Figur …</div>
+<div class="bar" id="bar"></div>
+<script type="importmap">{"imports":{"three":"../lib/three/three.module.js","three/addons/":"../lib/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+// Hintergrund: weicher Verlauf
+const g=document.createElement('canvas');g.width=2;g.height=256;const gx=g.getContext('2d');const gr=gx.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#3a3f9e');gr.addColorStop(.6,'#1a1d55');gr.addColorStop(1,'#0e1030');gx.fillStyle=gr;gx.fillRect(0,0,2,256);
+const bg=new THREE.CanvasTexture(g);bg.colorSpace=THREE.SRGBColorSpace;S.background=bg;
+const C=new THREE.PerspectiveCamera(32,1,.05,50);C.position.set(0,1.0,3.2);
+const O=new OrbitControls(C,cv);O.target.set(0,.55,0);O.enablePan=false;O.enableDamping=true;O.minDistance=1.6;O.maxDistance=7;O.minPolarAngle=.6;O.maxPolarAngle=1.62;O.autoRotate=false;
+S.add(new THREE.HemisphereLight(0xdfe8ff,0x3a2a1a,1.6));
+const sun=new THREE.DirectionalLight(0xfff1dd,2.6);sun.position.set(1.5,3,2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=.5;sun.shadow.camera.far=8;sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-1,right:1,top:1.5,bottom:-.5});S.add(sun);
+const rim=new THREE.DirectionalLight(0x9fb8ff,1.4);rim.position.set(-2,2,-2);S.add(rim);
+// Boden: runde Plattform mit Leuchtrand
+const disc=new THREE.Mesh(new THREE.CircleGeometry(.55,64),new THREE.MeshStandardMaterial({color:0x2c7a4b,roughness:.9}));disc.rotation.x=-Math.PI/2;disc.receiveShadow=true;S.add(disc);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.55,.59,64),new THREE.MeshBasicMaterial({color:0xffd766}));ring.rotation.x=-Math.PI/2;ring.position.y=.002;S.add(ring);
+const NAMES={swagger:'😎 Lässig',laugh_02:'😂 Lachen',angry_02:'😤 Wütend',afraid:'😱 Angst'};
+let mixer,acts={},cur;
+new GLTFLoader().load('../3d/wanderer.glb',gl=>{
+  const m=gl.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  const b=new THREE.Box3().setFromObject(m);const h=b.max.y-b.min.y;const sc=1/h;m.scale.setScalar(sc);
+  const b2=new THREE.Box3().setFromObject(m);m.position.y-=b2.min.y;m.position.x-=(b2.min.x+b2.max.x)/2;m.position.z-=(b2.min.z+b2.max.z)/2;
+  S.add(m);mixer=new THREE.AnimationMixer(m);
+  const bar=document.getElementById('bar');
+  const order=['swagger','laugh_02','angry_02','afraid'];
+  gl.animations.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name)).forEach(cl=>{
+    acts[cl.name]=mixer.clipAction(cl);
+    const bt=document.createElement('button');bt.textContent=NAMES[cl.name]||cl.name;bt.onclick=()=>play(cl.name,bt);bar.appendChild(bt);
+  });
+  document.getElementById('load').remove();
+  play(order.find(n=>acts[n])||gl.animations[0].name,bar.firstChild);
+},undefined,e=>{document.getElementById('load').textContent='Figur konnte nicht geladen werden.'});
+function play(n,bt){const a=acts[n];if(!a)return;document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===bt));
+  a.reset().setEffectiveWeight(1).play();if(cur&&cur!==a)cur.crossFadeTo(a,.35,false);cur=a}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w/h<.7?4.9:3.4;C.position.y=w/h<.7?1.15:1.0;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const clk=new THREE.Clock();
+R.setAnimationLoop(()=>{const dt=clk.getDelta();mixer&&mixer.update(dt);O.update();R.render(S,C)});
+</script></body></html>
