@@ -2614,6 +2614,11 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 @keyframes cupIn{0%{opacity:0;transform:translateY(-60px) scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
 @keyframes cupFloat{50%{transform:translateY(-6px) rotate(2deg)}}@keyframes cupGlow{50%{opacity:.6;transform:scale(1.1)}}
 @keyframes cupShine{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+.alb{position:relative;overflow:hidden;background:linear-gradient(180deg,#0000 0%,#0006 45%,color-mix(in srgb,var(--ac) 30%,#0b0d24ee) 100%),var(--hb) center/cover,var(--card);min-height:150px;justify-content:flex-end}
+.alb b,.alb small{text-shadow:0 1px 4px #000,0 0 2px #000}.alb b{color:#fff!important}.alb small{color:#e8ecffcc}.alb .ae{filter:drop-shadow(0 2px 4px #0009)}
+.albhero{margin:-6px -6px 10px;border-radius:18px;min-height:130px;display:flex;align-items:flex-end;padding:12px 14px;background:linear-gradient(180deg,#0000 30%,#000a),var(--hb) center/cover;border:2px solid color-mix(in srgb,var(--ac) 60%,transparent)}
+.albhero h2{margin:0;color:#fff;text-shadow:0 2px 6px #000}
+.e-pic video.e-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2869,7 +2874,9 @@ function refreshAllPhotos(root){(root||document).querySelectorAll('[data-pimg]')
 function refreshPhotos(sci){const m=IMG[sci];if(!m||!m.src)return;document.querySelectorAll('[data-pimg]').forEach(el=>{if(el.dataset.pimg!==sci||el.querySelector('img.ph'))return;el.insertAdjacentHTML('afterbegin',`<img class="ph" src="${esc(m.src)}" alt="" referrerpolicy="no-referrer"${m.alt?` data-alt="${esc(m.alt)}"`:''} onerror="imgErr(this)">`);el.classList.add('hasimg');el.style.setProperty('--ph',`url("${m.src.replace(/"/g,'%22')}")`)})}
 function imgErr(el){const a=el.dataset.alt;if(a){el.removeAttribute('data-alt');el.src=a}else{const p=el.parentNode;el.remove();p&&p.classList&&p.classList.remove('hasimg')}}
 function applyImg(el,sci){if(el.querySelector('img'))return;const t=imgTag(sci);if(t){el.insertAdjacentHTML('afterbegin',t);el.classList.add('hasimg')}}
-function credit(sci){const m=IMG[sci];if(!m||!m.src)return '';return `<p class="note" style="font-size:12px;margin:4px 0 0">Foto: ${esc(m.author||'unbekannt')}${m.lic?' · '+esc(m.lic):''} · <a href="${esc(m.filePage||m.page||'#')}" target="_blank" rel="noopener">Wikimedia Commons</a>${m.page?` · <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`}
+const TIER3D={'Erinaceus europaeus':['igel','s8819296','36ef74a11f0f45c79ead4425f8e6c205'],'Vulpes vulpes':['fuchs','s8819296','3278bddb17024f3287aa374cc1e9f6f6'],'Sciurus vulgaris':['eichhoernchen','rt699448','0b5e2372910c4bd18e5c2fe2f1ee0b4c']};
+const credit3d=sci=>{const t=TIER3D[sci];return t?`<p class="note" style="font-size:12px;margin:4px 0 0">3D-Modell: ${t[1]} · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/${t[2]}" target="_blank" rel="noopener">Sketchfab</a> · Hintergrund: Poly Haven (CC0)</p>`:''};
+function credit(sci){const m=IMG[sci];if(!m||!m.src)return credit3d(sci);return credit3d(sci)+`<p class="note" style="font-size:12px;margin:4px 0 0">Foto: ${esc(m.author||'unbekannt')}${m.lic?' · '+esc(m.lic):''} · <a href="${esc(m.filePage||m.page||'#')}" target="_blank" rel="noopener">Wikimedia Commons</a>${m.page?` · <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`}
 const RNs=['','Häufig','Mittel','Selten','Legendär'];
 const pill=(g)=>`<span class="pill t${g}">${T[g][0]}</span>`;
 function card(s,show){const f=S.finds[s.sci],lock=!f&&!show;if(!lock)wantImg(s.sci);const img=!lock&&IMG[s.sci]&&IMG[s.sci].src;
@@ -3878,6 +3885,7 @@ async function recognise(){const b=$('recog');b.disabled=true;b.textContent='Erk
   $('sugg').innerHTML=`<p style="margin:14px 0 0;font-weight:800">Welche Art ist auf deinem Foto? <span class="src${test?' test':''}">${test?'Testmodus: bestimmt von Claude':'Erkannt von ObsIdentify'}</span></p><div class="sugg">${res.map((p,i)=>{const s=sp(p.sci)||{...p.tmp,sci:p.sci};return `<button class="t${s.g}" data-sugg="${i}"><i>${ico(s.g)}</i><span>${esc(s.de)}<small>${esc(p.sci)}</small>${stars(s.r)}</span><span class="pct">${Math.round(p.prob*100)} %</span></button>`}).join('')}</div><p class="note">Stimmt keine? Dann neues Foto machen.</p>`}
 
 // ===== Begegnung (Vollbild) mit Fokus-Ring und Forscher-Kapsel =====
+window.aqFocus=(...a)=>focusGame(...a);
 async function focusGame(p){const s=sp(p.sci)||{...p.tmp,sci:p.sci};close();
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,tag=['','Häufig','Mittel','Selten!','Legendär!'][s.r];
  let ov=$('enc');if(!ov){ov=document.createElement('div');ov.id='enc';document.body.appendChild(ov)}
@@ -3895,6 +3903,7 @@ async function focusGame(p){const s=sp(p.sci)||{...p.tmp,sci:p.sci};close();
  // Foto laden (max. 1,5 s warten)
  if(IMG[s.sci]===undefined)await Promise.race([fetchImg(s.sci),new Promise(r=>setTimeout(r,1500))]);
  const m=IMG[s.sci];if(m&&m.src){$('ePic').insertAdjacentHTML('afterbegin',`<img src="${esc(m.src)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`);$('ePic').classList.add('hasimg')}
+ const t3=TIER3D[s.sci];if(t3&&!rm){$('ePic').insertAdjacentHTML('afterbegin',`<video class="e-3d" src="vid/tier/${t3[0]}.mp4" autoplay loop muted playsinline preload="auto" onerror="this.remove()"></video>`);$('ePic').classList.add('hasimg')}
  requestAnimationFrame(()=>ov.classList.add('in'));sfx('appear',s.r);
  const rr=$('rr');let sc=1,go=false;const spd=[0,1.6,2.1,2.8,3.6][s.r]*(hasAb('hand')?.8:1);
  setTimeout(()=>{go=true;$('shoot').disabled=false;$('eHint').textContent='Tippe, wenn der Ring im gelben Kreis ist';const t0=performance.now();
@@ -4020,9 +4029,9 @@ function renderLogbook(){const box=$('logb');if(!box)return;const L=Object.entri
     const dt=f.d?new Date(f.d).toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'';
     return `<button class="lgi t${s.g}" data-det="${esc(s.sci)}"><span class="lgp" data-pimg="${esc(s.sci)}">${ico(s.g)}</span><span class="lgt"><b>${esc(s.de)}${DIMG.has(s.sci)?' <em>✨ Figur</em>':''}</b><small>${T[s.g]?T[s.g][0]:''} · ${f.n||1}× gefangen${dt?' · zuletzt '+dt:''}</small>${use}</span><span class="lgr">${stars(s.r||1)}</span></button>`}).join('');
   refreshAllPhotos(box)}
-function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c}"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
+function renderAlbums(){const b=$('albs');if(!b)return;b.innerHTML=ALB.map(a=>{const g=albGot(a),n=a.sp.length,full=g===n;return `<button class="alb${full?' full':''}" data-alb="${a.id}" style="--ac:${a.c};--hb:url(img/hab/${a.id}.webp)"><span class="ae">${a.e}</span><b>${esc(a.n)}</b><span class="at"><i style="width:${100*g/n}%"></i></span><small>${full?'Komplett! 🏅':g+' / '+n+' Arten'}</small></button>`}).join('')}
 function showAlbum(id){const a=ALB.find(x=>x.id===id);if(!a)return;const g=albGot(a),n=a.sp.length;
-  open(`<h2>${a.e} ${esc(a.n)}</h2><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
+  open(`<div class="albhero" style="--hb:url(img/hab/${a.id}.webp);--ac:${a.c}"><h2>${a.e} ${esc(a.n)}</h2></div><p class="note">${g} von ${n} Arten gefunden. Bei der Hälfte gibt es +100 XP, für das ganze Album +400 XP und ein goldenes Siegel. Tippe auf eine Art, um zu sehen, wo du suchen kannst.</p><div class="pgrid">${a.sp.map(x=>BY.get(x)).filter(Boolean).map(s=>card(s,0).replace('<button class="card','<button data-sci2="'+esc(s.sci)+'" class="card')).join('')}</div>`);dlg.classList.add('wide')}
 function showView(v){if(v==='learn'){setTimeout(learnRender,0);if(document.body.dataset.view!=='learn')learnOpen()}if(v==='news'){NEWS.open=true;loadNews();newsSeen()}if(v==='quest'){v='dex';DX2.f='liga'}if(v==='dex')bookOpen();if(v==='duel'&&!DUEL)swordsOpen();if(v==='radar'&&document.body.dataset.view&&document.body.dataset.view!=='radar')radarOpen();if(v==='me'&&document.body.dataset.view!=='me')profOpen();try{if(!DUEL)musMood({duel:'duel',dex:'dex',learn:'learn'}[v]||'explore')}catch(e){}document.body.dataset.view=v;if(v==='me')fetchSchoolGoal();if(v==='radar')setTimeout(fitRadar,60);if(v==='me')setTimeout(scrollPath,60);if(v==='quest'){fetchRanking();fetchSchoolGoal()}document.querySelectorAll('.nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['radar','dex','duel','quest','me','news','learn'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='duel'){fetchOnline();fetchDuelRank();renderTrophy();starterBox();fighterBox()}scrollTo(0,0)}
 
 // ===== Ereignisse =====
@@ -4652,7 +4661,7 @@ function vidPlay(b){const id=b.dataset.vplay,t=+b.dataset.vt||0;let ok=false;try
 const NEWS={open:false,items:null,say:'',at:0,kw:0};
 // Neuigkeiten der App: bei jeder Veroeffentlichung oben einen Eintrag ergaenzen (erscheint 21 Tage lang in den News)
 const APPNEWS=[
-  {v:'6.28',d:'2026-12-21',t:'Nach dem Duell funkelt jetzt ein echter Pokal neben deiner Figur 🏆 – wer verliert, bekommt eine Medaille. Der lange Siegerehrungs-Film ist dafür weg.'},
+  {v:'6.28',d:'2026-12-21',t:'Igel, Fuchs und Eichhörnchen erscheinen bei der Begegnung jetzt als echtes 3D-Tier 🦔🦊🐿️, die Lebensraum-Alben haben gemalte Landschaften, und nach dem Duell funkelt ein Pokal neben deiner Figur 🏆.'},
   {v:'6.27',d:'2026-12-21',t:'Nach jedem Duell gibt es jetzt eine Siegerehrung mit Pokal und Konfetti 🏆 – und wer verliert, bekommt eine Medaille fürs gute Kämpfen. Findest du eine seltene Art, erstrahlt sie in legendärem Gold! ✨ Außerdem leuchten alle Filme jetzt in kräftigeren Farben.'},
   {v:'6.26',d:'2026-12-21',t:'Neue elektronische Musik, ein Start-Film und im Duell jetzt Schnellchat 💬 und animierte Emotes ✨, die du mit deinem Level freischaltest. Außerdem gibt es ein neues App-Symbol: Installiere die App einmal neu, dein Code bleibt gleich!'},
   {v:'6.25',d:'2026-12-21',t:'Neues Kampfsystem! Jedes Tier und jede Pflanze hat jetzt eine eigene Fähigkeit und zwei passende Attacken: Pflanzen kämpfen mit Rasierblatt, Ranken, Saugsamen und Dornen, Vögel mit Schnabel und Sturzflug. Jede Attacke hat ihren eigenen Effekt, und unter „Meine Kämpfer“ siehst du, wer gegen wen stark ist. Außerdem: Dein Forscherpass und die Schatzkarte beim Leveln öffnen sich jetzt mit einem Film!'},
