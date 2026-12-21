@@ -2601,6 +2601,10 @@ code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;ov
 @keyframes aeFlame{0%{opacity:1;transform:translate(-50%,-50%) rotate(calc(var(--a) / 6 + 60deg)) translateY(-10px) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--a) / 6 + 60deg)) translateY(-120px) scale(2)}}
 @keyframes aeBounce{50%{transform:translateY(-18px) scale(1.15)}}@keyframes aeFlicker{to{transform:scale(1.12) rotate(4deg)}}@keyframes aeShake{50%{transform:rotate(-14deg) scale(1.1)}}
 @keyframes aeSpin{to{transform:rotate(360deg)}}@keyframes aePulse{50%{transform:scale(1.35)}}@keyframes aeRoar{30%{transform:scale(1.3) rotate(-6deg)}60%{transform:scale(1.15) rotate(6deg)}}@keyframes aeFloat{50%{transform:translateY(-12px)}}
+.vop .ftitle{position:absolute;left:0;right:0;top:11%;text-align:center;font:900 clamp(44px,13vw,84px)/1 Nunito,system-ui;letter-spacing:.02em;opacity:0;transform:scale(2.2);animation:ftIn .55s cubic-bezier(.2,1.5,.4,1) forwards;pointer-events:none;-webkit-text-stroke:3px #3b1d00;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0007) drop-shadow(0 0 24px #ffd76699)}
+.vop .ftitle.gold{background:linear-gradient(#fff6c4,#ffd23f 45%,#e08a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vop .ftitle.blue{font-size:clamp(34px,10vw,64px);background:linear-gradient(#ffffff,#bfe0ff 50%,#6ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #0d1f4d;filter:drop-shadow(0 6px 0 #0007) drop-shadow(0 0 20px #8fc2ff88)}
+@keyframes ftIn{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
 </style>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="cele hide" id="cele" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
@@ -2905,14 +2909,14 @@ function scOpen(sci){const L=dx2List(),i=Math.max(0,L.findIndex(s=>s.sci===sci))
 let BOOKT=0;
 function introOv(id,html,ms){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$(id))return null;document.body.insertAdjacentHTML('beforeend',html);const o=$(id);const end=()=>{o.classList.add('gone');setTimeout(()=>o.remove(),350)};o.onclick=end;setTimeout(end,ms);return o}
 function radarOpen(){const o=introOv('rdi',`<div class="rdi" id="rdi" aria-hidden="true"><div class="rd-scope"><i class="rd-r r1"></i><i class="rd-r r2"></i><i class="rd-r r3"></i><i class="rd-x"></i><i class="rd-y"></i><i class="rd-sw"></i><i class="rd-b b1"></i><i class="rd-b b2"></i><i class="rd-b b3"></i></div><div class="rd-t bst">RADAR</div></div>`,1500);if(!o)return;sfx('radarup');setTimeout(()=>{o.classList.add('on');sfx('ping')},500);setTimeout(()=>o.classList.add('open'),1050)}
-function filmOpen(key,src,plan,after,fallback){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('vop')){fallback&&fallback();return}
-  document.body.insertAdjacentHTML('beforeend',`<div class="bookv vop" id="vop" aria-hidden="true"><video src="${src}" muted playsinline preload="auto"></video><div class="bv-white"></div><div class="bv-skip">Tippen zum Überspringen</div></div>`);
+function filmOpen(key,src,plan,after,fallback,title){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('vop')){fallback&&fallback();return}
+  document.body.insertAdjacentHTML('beforeend',`<div class="bookv vop" id="vop" aria-hidden="true"><video src="${src}" muted playsinline preload="auto"></video><div class="bv-white"></div>${title?`<div class="ftitle ${title.c||''}" style="animation-delay:${title.at||1150}ms">${esc(title.t)}</div>`:''}<div class="bv-skip">Tippen zum Überspringen</div></div>`);
   const b=$('vop'),v=b.querySelector('video');let done=0,ts=[];
   const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);b.classList.add('gone');setTimeout(()=>b.remove(),500);after&&after()};
   const fb=()=>{if(!done){done=1;ts.forEach(clearTimeout);b.remove();fallback&&fallback()}};
   b.onclick=end;v.onended=()=>{b.classList.add('white');setTimeout(end,200)};v.onerror=fb;const p=v.play();if(p&&p.catch)p.catch(fb);
   (plan||[]).forEach(([t,n])=>ts.push(setTimeout(()=>{if(!done)sfx(n)},t)));ts.push(setTimeout(end,5500))}
-setTimeout(()=>{try{fetch('vid/opening-profil2.mp4');fetch('vid/opening-leveln2.mp4');fetch('vid/duell-sieg.mp4');fetch('vid/duell-gutgekaempft.mp4')}catch(e){}},12000);
+setTimeout(()=>{try{fetch('vid/opening-profil2.mp4');fetch('vid/opening-leveln2.mp4');fetch('vid/duell-sieg25.mp4');fetch('vid/duell-gg25.mp4')}catch(e){}},12000);
 function profOpen(){filmOpen('me','vid/opening-profil2.mp4',[[0,'book'],[700,'pageturn'],[1400,'unlock'],[1650,'unlock'],[1900,'unlock'],[2600,'appear']],null,profOpenCss)}
 function learnOpen(){filmOpen('learn','vid/opening-leveln2.mp4',[[0,'pageturn'],[1000,'quest'],[2300,'appear']])}
 function profOpenCss(){const c=lookOf(S).char,face=`v3-char-${CHAR[c]?c:'wanderer'}.webp`;const o=introOv('pfi',`<div class="pfi" id="pfi" aria-hidden="true"><div class="pf-band"></div><div class="pf-wrap"><div class="pf-card"><div class="pf-f pf-front"><span class="pf-logo">🌿</span><b>FORSCHERAUSWEIS</b><small>ArtenQuest · FES Ratingen</small></div><div class="pf-f pf-back"><img src="${face}" alt=""><b>${esc(S.name||'Forscher:in')}</b><small>${S.cls?'Klasse '+esc(S.cls)+' · ':''}Level ${lvlOf(S.xp||0).l}</small><span class="pf-stamp">✔ GEPRÜFT</span></div></div></div></div>`,1600);if(!o)return;sfx('book');setTimeout(()=>{o.classList.add('flip');sfx('pageturn')},550);setTimeout(()=>{sfx('unlock')},900);setTimeout(()=>o.classList.add('open'),1150)}
@@ -3448,7 +3452,7 @@ async function duelPlay(){if(!DUEL||DUEL.busy)return;DUEL.busy=true;const you=DU
     if(e.t==='faint'){const m=$('mon-'+side(e.w));m&&m.classList.add('faint');sfx('faint');await wait(1300)}
     if(e.t==='dodge'){const m=$('mon-'+side(1-e.w));m&&(m.classList.remove('dodge'),void m.offsetWidth,m.classList.add('dodge'));sfx('dodge')}
     if(e.t==='swap'){await wait(150);const P=DUEL.s.p[e.w],idx=P.team.findIndex(x=>x.de===e.a);if(idx>=0){const m=$('mon-'+side(e.w));const t=P.team[idx];m&&(m.outerHTML=monHTML(t,side(e.w)));const nm=$('mon-'+side(e.w));nm.classList.add('enter');nm.dataset.sci=t.sci;const pl=$('plate-'+side(e.w));if(pl){const tmp={...P,act:idx,team:P.team.map(x=>x===t?{...t,hp:t.hp}:x)};pl.outerHTML=plateHTML(tmp,side(e.w))}}}
-    if(e.t==='end'){sfx(e.w===you?'win':'lose');try{e.w===you?filmOpen('sieg','vid/duell-sieg.mp4',[[700,'reward'],[1100,'appear'],[1300,'quest']]):filmOpen('gg','vid/duell-gutgekaempft.mp4',[[800,'unlock'],[1100,'quest']])}catch(x){}}
+    if(e.t==='end'){sfx(e.w===you?'win':'lose');try{e.w===you?filmOpen('sieg','vid/duell-sieg25.mp4',[[700,'reward'],[1150,'appear'],[1300,'quest']],null,null,{t:'SIEG!',c:'gold'}):filmOpen('gg','vid/duell-gg25.mp4',[[800,'unlock'],[1150,'quest']],null,null,{t:e.w===-1?'UNENTSCHIEDEN!':'GUT GEKÄMPFT!',c:'blue'})}catch(x){}}
     await wait(e.t==='hit'||e.t==='faint'?1300:1050)}
   musDuck(false);if(!DUEL)return;DUEL.busy=false;duelRender(DUEL.s.status==='end');if(DUEL.s.status==='end'){fetchDuelRank();if(!DUEL.qd){DUEL.qd=1;duelQuest()}}}
 
