@@ -46,6 +46,7 @@ new GLTFLoader().load('../3d/wanderer.glb',gl=>{
   S.add(m);mixer=new THREE.AnimationMixer(m);
   const bar=document.getElementById('bar');
   const order=['swagger','laugh_02','angry_02','afraid'];
+  gl.animations.forEach(cl=>cl.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const v=t.values,x0=v[0],z0=v[2];for(let i=0;i<v.length;i+=3){v[i]=x0;v[i+2]=z0}}}));
   gl.animations.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name)).forEach(cl=>{
     acts[cl.name]=mixer.clipAction(cl);
     const bt=document.createElement('button');bt.textContent=NAMES[cl.name]||cl.name;bt.onclick=()=>play(cl.name,bt);bar.appendChild(bt);
