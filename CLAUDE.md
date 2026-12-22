@@ -28,3 +28,8 @@ Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertsko
 - In index.html: `F3D_CHARS` (welche Figuren 3D haben), `hero3dSync()` (Profil, Stufe 1-4), `end3dSync()` (Sieger-Bildschirm). Ohne WebGL bleibt das Bild.
 - 3D-Tier-Clips fuer die Begegnung: `vid/tier/*.mp4`, Zuordnung `TIER3D` (Credits in der Art-Detailansicht).
 - Lebensraum-Bilder: `img/hab/<album-id>.webp` (Poly Haven HDRI + Kuwahara-Filter in Blender).
+
+## Forscherreise (seit 6.33)
+- Quelle `reise.js` (+ `reise-daten.js`, `reise.css`), die App laedt aber `reise.bundle.js` (three.js eingebaut, keine importmap noetig). Nach jeder Aenderung an reise.js: `sh tools/build_reise.sh` und die Versionsnummer im import (`reise.bundle.js?N`) erhoehen.
+- Start in index.html: `reiseOpen()` (Knopf im Duell-Bereich, oder `#reise` in der Adresse). Kaempfe laufen ueber `duelPick(...,{bot,foe,hurt})`; das Ergebnis kommt per `window._reiseCb` aus `duelClose()` zurueck.
+- Worker: `/aq/duel/bot` mit `foe` (Liste wissenschaftlicher Namen) + `foeName` = feste Gegner. Spielstand der Reise: localStorage `aq.reise2`.
