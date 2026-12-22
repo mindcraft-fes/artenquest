@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>ArtenQuest – Forscherreise (Prototyp)</title>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+<link rel="stylesheet" href="reise.css">
+</head><body>
+<canvas id="w"></canvas>
+<div id="hud">
+  <div class="top"><div id="team"></div><div class="stat"><span id="xp">0 XP</span><span id="buch"></span><span id="orden"></span></div></div>
+  <div id="hint">Tippe auf die Wiese, um loszulaufen 👆</div>
+</div>
+<div id="ov" class="hide"></div>
+<div id="toast"></div>
+<div id="load"><div><b>🧭 Forscherreise</b><span>Die Wiese wird geladen …</span></div></div>
+<script type="module" src="reise.js"></script>
+<div id="cred" style="position:fixed;left:6px;bottom:4px;font:10px system-ui;color:#fff;opacity:.55;pointer-events:none;text-shadow:0 1px 2px #000">3D: „Low Poly Trees &amp; Nature Pack“ von anastasita.3d · „Angler's house“ von SAIKIRAN.PANDHINA (Sketchfab, CC BY 4.0)</div>
+</body></html>
