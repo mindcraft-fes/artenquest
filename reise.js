@@ -22,7 +22,7 @@ const QUESTS=[
   {id:'forsch',t:'Erforsche 3 Arten im hohen Gras',d:'Lauf durch das dunkle, hohe Gras. Wenn sich etwas zeigt, wähle „Erforschen“ und beantworte die Wissens-Probe.',n:3},
   {id:'wild',t:'Gewinne ein Duell gegen eine wilde Art',d:'Wähle bei einer Begegnung „Duell wagen“. Du kämpfst im echten Duell mit deinem Starter und Arten aus deinem ArtenDex.'},
   {id:'station',t:'Besuche die Naturschutzstation',d:'Geh in das Haus mit dem blauen Dach und sprich mit Pfleger Ole. Dort werden verletzte Tiere wieder fit.'},
-  {id:'real',real:1,t:'Echte Welt: Fang draußen eine Wiesenart',d:'Geh nach draußen und fotografiere mit der App eine Art von der Wiese, z. B. Gänseblümchen, Spitzwegerich, Honigbiene, Hummel oder Marienkäfer.'},
+  {id:'real',real:1,t:'Echte Welt: Fang draußen eine Wiesenart',d:'Geh nach draußen und fotografiere mit der 📷 Forscher-Kamera (unten links) eine Art von der Wiese, z. B. Gänseblümchen, Spitzwegerich, Honigbiene, Hummel oder Marienkäfer.'},
   {id:'ranger',t:'Fordere Ranger Mia heraus',d:'Sie steht am Weg nach Norden. Besiege ihr Team und hol dir den Wiesen-Orden.'},
   {id:'wald',t:'Geschafft! Der Weg zum Wald ist offen',d:'Das nächste Gebiet kommt bald. Sammle bis dahin draußen weiter Arten und trainiere dein Team.'}
 ];
@@ -48,7 +48,7 @@ async function start2(host,api,step,showErr){
   // ---------- Oberfläche ----------
   host.innerHTML=`<canvas class="r-w"></canvas>
    <div class="r-top"><button class="r-ib" data-r="menu" aria-label="Menü">☰</button><button class="r-quest" data-r="quests"><small>Aktuelle Quest</small><b></b></button><button class="r-ib hide" data-r="map" aria-label="Karte">🗺️</button><button class="r-ib" data-r="tiere" aria-label="Deine Arten">🐾<span class="n hide"></span></button></div>
-   <div class="r-pts"></div><div class="r-hint" style="opacity:0"></div><button class="r-act"></button><div class="r-toast"></div>
+   <div class="r-pts"></div><button class="r-cam" data-r="cam" aria-label="Forscher-Kamera: Art fotografieren oder Vogelstimme aufnehmen"><span>📷</span><small>Forscher-Kamera</small></button><div class="r-hint" style="opacity:0"></div><button class="r-act"></button><div class="r-toast"></div>
    <div class="r-ov hide"></div><div class="r-fade"></div><div class="r-load"><div class="r-spin"></div><b>Die Wiese wird geladen …</b></div>`;
   const q$=s=>host.querySelector(s);
   const cv=q$('.r-w'),ov=q$('.r-ov'),actB=q$('.r-act');
@@ -124,8 +124,9 @@ async function start2(host,api,step,showErr){
       if(m==='go')closeOv();else if(m==='quests'){closeOv();questBook()}else if(m==='map'){closeOv();showMap()}else if(m==='tiere'){closeOv();tiere()}
       else if(m==='mus'){api.music&&api.music(true);menu()}else if(m==='home'){closeOv();quit()}};
   }
+  host.querySelector('.r-cam').addEventListener('click',()=>{if(busy)return;snd('tick');api.observe&&api.observe()});
   host.querySelector('.r-top').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||busy&&b.dataset.r!=='exit')return;
-    if(b.dataset.r==='menu')menu();else if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else tiere()});
+    if(b.dataset.r==='menu')menu();else if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else if(b.dataset.r==='cam'){snd('tick');api.observe&&api.observe()}else tiere()});
 
   // ---------- Darstellung ----------
   step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -260,7 +261,10 @@ async function start2(host,api,step,showErr){
   const leaF=npcModel(lea,1.62);leaF.g.position.set(LEA.x,0,LEA.z);leaF.g.rotation.y=.6;O.add(leaF.g);OUT.obst.push({x:LEA.x,z:LEA.z,r:.45});
   {const l=label('Insektenforscherin Lea','#fff','#1f7a8c',3);l.position.set(LEA.x,2.15,LEA.z);O.add(l)}
   const JONAS={x:4.4,z:14.2};const jon=npcModel(jonG,1.66);jon.g.position.set(JONAS.x,0,JONAS.z);jon.g.rotation.y=-1.4;O.add(jon.g);OUT.obst.push({x:JONAS.x,z:JONAS.z,r:.45});
-  {const l=label('Rivale Jonas','#fff','#d9631e',2.4);l.position.set(JONAS.x,2.25,JONAS.z);O.add(l)}
+  const RV=()=>G.char==='jonas'?'Kai':'Jonas';const jonLab=label('Rivale '+RV(),'#fff','#d9631e',2.4);jonLab.position.set(JONAS.x,2.25,JONAS.z);O.add(jonLab);
+  const jonCol=[];jon.fig.traverse(o=>{if(o.isMesh){o.material=o.material.clone();jonCol.push([o.material,o.material.color.clone()])}});
+  function rivalSync(){const kai=G.char==='jonas';jonCol.forEach(([m,c])=>m.color.copy(kai?new THREE.Color(0x9fb8ff):c));jonLab.material.map=label('Rivale '+RV(),'#fff','#d9631e',2.4).material.map;
+    try{for(const k of ['Jonas','Kai'])delete PF[k];PF[RV()]=jon;portraitReset(RV())}catch(e){}}
   OUT.acts.push({id:'jonas',x:JONAS.x,z:JONAS.z,r:2,label:'💬 Sprechen',face:jon,run:talkJonas});
   OUT.acts.push({id:'bruno',x:BRUNO.x,z:BRUNO.z,r:2,label:'💬 Sprechen',face:bruno,run:talkBruno});
   OUT.acts.push({id:'lea',x:LEA.x,z:LEA.z,r:2,label:'💬 Sprechen',face:leaF,run:talkLea});
@@ -294,9 +298,9 @@ async function start2(host,api,step,showErr){
   IN.acts.push({id:'exit',x:0,z:3.6,r:1,label:'🚪 Hinausgehen',run:()=>go(OUT,{x:DOOR.x,z:DOOR.z+.7},0)});
 
   // ---------- Porträts für Gespräche ----------
-  const PF={'Prof. Linde':prof,'Ranger Mia':rang,'Pfleger Ole':ole,'Förster Bruno':bruno,'Lea':leaF,'Jonas':jon};
+  const PF={'Prof. Linde':prof,'Ranger Mia':rang,'Pfleger Ole':ole,'Förster Bruno':bruno,'Lea':leaF};PF[RV()]=jon;let portraitReset=()=>{};
   {
-   const pC=new THREE.PerspectiveCamera(26,1,.05,30);const cache={};
+   const pC=new THREE.PerspectiveCamera(26,1,.05,30);const cache={};portraitReset=w=>{delete cache[w]};
    portraitOf=who=>{const f=PF[who];if(!f)return null;if(cache[who])return cache[who];
      const sc=f.g.parent;if(!sc)return null;f.g.updateMatrixWorld(true);
      const b=new THREE.Box3().setFromObject(f.g),h=b.max.y-b.min.y,ry=f.g.rotation.y,gp=f.g.position;
@@ -309,11 +313,11 @@ async function start2(host,api,step,showErr){
      try{cache[who]=c.toDataURL('image/jpeg',.88)}catch(e){return null}return cache[who]}}
   // ---------- Spieler ----------
   let P=figure(1.7),mix=new THREE.AnimationMixer(P.fig),walk=mix.clipAction(SWAG);walk.play();walk.timeScale=0;walk.time=IDLE_T;
-  const PCH={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62}};
+  const PCH={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62},jonas:{n:'Jonas',e:'😎',u:'3d/rivale-jonas.glb',h:1.66}};
   async function setPlayer(id){if(!PCH[id])id='wanderer';let f,clip;
     if(id==='wanderer'){f=figure(1.7);clip=SWAG}else{const gl=await loader.loadAsync(PCH[id].u);f=fitFig(gl.scene,PCH[id].h);clip=retarget(wan.scene,SWAG,gl.scene)}
     const op=P.g.position.clone(),or=P.g.rotation.y,par=P.g.parent;if(par)par.remove(P.g);mix.stopAllAction();
-    P=f;P.g.position.copy(op);P.g.rotation.y=or;if(par)par.add(P.g);mix=new THREE.AnimationMixer(P.fig);walk=mix.clipAction(clip);walk.play();walk.timeScale=0;walk.time=IDLE_T;G.char=id;save()}
+    P=f;P.g.position.copy(op);P.g.rotation.y=or;if(par)par.add(P.g);mix=new THREE.AnimationMixer(P.fig);walk=mix.clipAction(clip);walk.play();walk.timeScale=0;walk.time=IDLE_T;G.char=id;save();try{api.qchar&&api.qchar(id)}catch(e){}try{rivalSync()}catch(e){}}
   const STRIDE=NAT; // Meter pro Sekunde bei normaler Abspielgeschwindigkeit (an der 1,7-m-Figur gemessen)
   let W=G.pos&&G.pos.in?IN:OUT;
   W.scene.add(P.g);
@@ -329,7 +333,7 @@ async function start2(host,api,step,showErr){
     return {prof:{x:PROF.x,z:PROF.z,y:2.8},schild:{x:2.3,z:11.2,y:2.1},forsch:nearZone(),wild:nearZone(),station:{x:DOOR.x,z:DOOR.z,y:2.6},ranger:{x:RANGER.x,z:RANGER.z,y:2.85},wald:{x:2.6,z:-21.8,y:2.1}}[id]||null}
 
   // ---------- Szenenwechsel ----------
-  let camSnap=true;
+  let camSnap=true,setupMode=false;
   const savePos=()=>{G.pos={x:+P.g.position.x.toFixed(2),z:+P.g.position.z.toFixed(2),ry:+P.g.rotation.y.toFixed(2),in:W===IN};save()};
   async function go(to,pos,ry){busy=true;stopMove();actB.classList.remove('on');const f=q$('.r-fade');f.classList.add('on');await wait(380);
     W.scene.remove(P.g);W=to;W.scene.add(P.g);P.g.position.set(pos.x,0,pos.z);P.g.rotation.y=ry;camSnap=true;savePos();
@@ -371,7 +375,7 @@ async function start2(host,api,step,showErr){
       for(const sg of SIGNS){const [px,py]=M(sg.x,sg.z);x.font=`${fs*1.1}px system-ui`;x.fillText('📜',px,py)}
       {const [px,py]=M(PROF.x,PROF.z);x.font=`${fs*1.2}px system-ui`;x.fillText('👩‍🔬',px,py);lab('Prof. Linde',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(BRUNO.x,BRUNO.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🌲',px,py);lab('Förster Bruno',px,py+fs*1.5,fs*.75)}
-      {const [px,py]=M(JONAS.x,JONAS.z);x.font=`${fs*1.2}px system-ui`;x.fillText('😎',px,py);lab('Jonas',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(JONAS.x,JONAS.z);x.font=`${fs*1.2}px system-ui`;x.fillText('😎',px,py);lab(RV(),px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(LEA.x,LEA.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🐞',px,py);lab('Lea',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(RANGER.x,RANGER.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
       // Quest-Ziel (pulsierend)
@@ -392,20 +396,20 @@ async function start2(host,api,step,showErr){
       if(k===1)await talk('Prof. Linde',['Gute Frage! Viele Wiesen werden zu oft gemäht oder zugebaut. Dann fehlen Blüten, Verstecke und Futter.','Und wo weniger Insekten leben, finden auch Vögel, Igel und Fledermäuse weniger zu fressen. Alles hängt zusammen – wie ein Netz.']);
       const a=await talk('Prof. Linde',['Kleine Probe, bevor es losgeht: Was brauchen Bienen und Hummeln auf einer Wiese am meisten?'],{buttons:[{t:'🌼 Viele Blüten'},{t:'🌱 Kurz gemähten Rasen'}]});
       if(a===0){G.fp+=10;save();hud();await talk('Prof. Linde',['Genau richtig! Blüten liefern Nektar und Pollen. +10 FP für dich.'])}else await talk('Prof. Linde',['Nicht ganz! Kurzer Rasen ohne Blüten ist für Bienen wie ein leerer Kühlschrank. Sie brauchen <b>viele Blüten</b>.']);
-      await talk('Prof. Linde',['Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b> – mit einem Foto in der App. Hier auf der Reise trainierst du mit ihnen.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
+      await talk('Prof. Linde',['Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b>. Dafür hast du unten links die <b>📷 Forscher-Kamera</b>: Fotografiere Tiere, Pflanzen und Pilze oder nimm Vogelstimmen auf. Jede echte Art kommt in deinen ArtenDex.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
     if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
     await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
   }
   async function talkJonas(){
-    if(G.q<1){await talk('Jonas',['Hä? Du hast ja noch nicht mal mit Professorin Linde gesprochen. Komm wieder, wenn du ein richtiger Forscher bist!']);return}
-    if(G.exhausted){await talk('Jonas',['Dein Team ist ja total platt! Geh erst mal zur Naturschutzstation – gegen Erschöpfte kämpfe ich nicht.']);return}
+    if(G.q<1){await talk(RV(),['Hä? Du hast ja noch nicht mal mit Professorin Linde gesprochen. Komm wieder, wenn du ein richtiger Forscher bist!']);return}
+    if(G.exhausted){await talk(RV(),['Dein Team ist ja total platt! Geh erst mal zur Naturschutzstation – gegen Erschöpfte kämpfe ich nicht.']);return}
     const first=!G.jonas;
-    const k=await talk('Jonas',first?['Na, auch auf Quest? Ich bin Jonas – und ich war schon VIEL länger auf dieser Wiese als du!','Meine Hummel und mein Wildkaninchen sind unschlagbar. Traust du dich?']:['Revanche? Diesmal gewinne ich – ich hab trainiert!'],{buttons:[{t:'⚔️ Duell!',c:'gold'},{t:'Lieber nicht'}]});
-    if(k!==0){await talk('Jonas',['Hab ich mir gedacht. Feigling! 😜']);return}
-    const r=await duel({lv:1,name:'Rivale Jonas',foe:['Bombus terrestris','Oryctolagus cuniculus']});
-    if(r&&r.win){G.jonas=(G.jonas||0)+1;if(first){G.fp+=40;toast('Jonas besiegt! +40 FP',3000)}save();hud();await talk('Jonas',first?['Was?! Das war bestimmt Glück … Na gut, du bist nicht schlecht. Wir sehen uns wieder!']:['Schon wieder?! Okay, okay … du bist echt gut.'])}
-    else if(r&&r.end)await talk('Jonas',['Ha! Hab ich doch gesagt. Komm wieder, wenn dein Team fit ist!']);
+    const k=await talk(RV(),first?[`Na, auch auf Quest? Ich bin ${RV()} – und ich war schon VIEL länger auf dieser Wiese als du!`,'Meine Hummel und mein Wildkaninchen sind unschlagbar. Traust du dich?']:['Revanche? Diesmal gewinne ich – ich hab trainiert!'],{buttons:[{t:'⚔️ Duell!',c:'gold'},{t:'Lieber nicht'}]});
+    if(k!==0){await talk(RV(),['Hab ich mir gedacht. Feigling! 😜']);return}
+    const r=await duel({lv:1,name:'Rivale '+RV(),foe:['Bombus terrestris','Oryctolagus cuniculus']});
+    if(r&&r.win){G.jonas=(G.jonas||0)+1;if(first){G.fp+=40;toast(RV()+' besiegt! +40 FP',3000)}save();hud();await talk(RV(),first?['Was?! Das war bestimmt Glück … Na gut, du bist nicht schlecht. Wir sehen uns wieder!']:['Schon wieder?! Okay, okay … du bist echt gut.'])}
+    else if(r&&r.end)await talk(RV(),['Ha! Hab ich doch gesagt. Komm wieder, wenn dein Team fit ist!']);
   }
   async function talkBruno(){
     if(G.orden.includes('Wiese'))await talk('Förster Bruno',['Ah, der Wiesen-Orden! Dann darfst du bald mit in meinen Wald.','Dort leben Eichhörnchen, Spechte, Pilze und Käfer, die nur im Totholz wohnen. Ich bereite gerade alles vor – komm bald wieder!']);
@@ -539,7 +543,8 @@ async function start2(host,api,step,showErr){
     for(const f of NPCS){if(f.g.parent!==W.scene)continue;f.fig.scale.y=f.sy*(1+.007*Math.sin(WIND.value*2.1+f.ph));
       const dx=p.x-f.g.position.x,dz=p.z-f.g.position.z;if(dx*dx+dz*dz<16){let da=Math.atan2(dx,dz)-f.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));f.g.rotation.y+=da*Math.min(1,dt*3)}}
     mix.update(dt);
-    if(W===OUT){camOff.set(0,portrait?12.5:7.6,portrait?12:8.4);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
+    if(setupMode){camOff.set(portrait?0:1.05,1.25,portrait?4.6:3.6);look.set(p.x+(portrait?0:1.05),portrait?1.35:.95,p.z)}
+    else if(W===OUT){camOff.set(0,portrait?12.5:7.6,portrait?12:8.4);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
     else{camOff.set(0,portrait?8.2:6.2,portrait?8.6:7.2);look.set(p.x*.6,1,Math.max(-1.5,p.z*.6))}
     const want=look.clone().add(camOff);if(camSnap){camPos.copy(want);camSnap=false}else camPos.lerp(want,Math.min(1,dt*4));C.position.copy(camPos);C.lookAt(look);
     R.render(W.scene,C);
@@ -550,7 +555,30 @@ async function start2(host,api,step,showErr){
   // Während des Duells: Wiese anhalten und ausblenden (spart Grafikspeicher, wichtig fürs iPhone)
   function pauseWorld(on){if(!alive)return;if(on){R.setAnimationLoop(null);host.style.visibility='hidden'}else{host.style.visibility='';clk.getDelta();R.setAnimationLoop(loop)}}
   const ld=q$('.r-load');ld.classList.add('gone');setTimeout(()=>ld.remove(),700);
+  // Echte Funde regelmäßig prüfen (Forscher-Kamera)
+  const chk=setInterval(()=>{if(!alive){clearInterval(chk);return}if(!busy){questCheck();hud()}},3000);
+  if(!G.setup)await setupScreen();
   if(G.q===0)hint('Daumen auf den Bildschirm und ziehen = laufen. Oder einfach irgendwo hintippen. Geh zu Professorin Linde (!)',7000);
+  async function setupScreen(){
+    setupMode=true;busy=true;const camB=q$('.r-cam');camB.style.display='none';const ids=Object.keys(PCH);let i=Math.max(0,ids.indexOf(G.char||'wanderer'));
+    const box=document.createElement('div');box.className='r-setup';host.appendChild(box);
+    const cur=api.name?api.name():'';
+    box.innerHTML=`<h2>Wer bist du?</h2><p class="sub">Wähle deine Figur und gib dir einen Forschernamen.</p>
+      <div class="chsel"><button class="btn sm" data-d="-1" aria-label="vorherige Figur">◀</button><b class="chn"></b><button class="btn sm" data-d="1" aria-label="nächste Figur">▶</button></div>
+      <div class="chdots">${ids.map((k,j)=>`<button data-i="${j}" aria-label="${esc(PCH[k].n)}">${PCH[k].e}</button>`).join('')}</div>
+      <label class="nm"><span>Dein Forschername</span><input maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(cur)}" placeholder="z. B. Waldfee oder Käferprofi"></label>
+      <p class="warn">⚠️ Bitte <b>nicht</b> deinen echten Namen! Denk dir einen Forschernamen aus. Andere sehen ihn in Duellen und in der Liga.</p>
+      <p class="err" aria-live="polite"></p><button class="btn gold go">Los geht's!</button>`;
+    const inp=box.querySelector('input'),err=box.querySelector('.err');
+    const show=async()=>{box.querySelector('.chn').textContent=PCH[ids[i]].n;box.querySelectorAll('[data-i]').forEach((b,j)=>b.classList.toggle('on',j===i));if((G.char||'wanderer')!==ids[i]){try{await setPlayer(ids[i])}catch(e){}}P.g.rotation.y=0};
+    await show();
+    return new Promise(res=>{box.onclick=async e=>{const d=e.target.closest('[data-d]'),k=e.target.closest('[data-i]');
+      if(d){i=(i+ +d.dataset.d+ids.length)%ids.length;snd('tick');show();return}if(k){i=+k.dataset.i;snd('tick');show();return}
+      if(e.target.closest('.go')){const n=inp.value.trim().replace(/\s+/g,' ');const pr=api.nameProblem?api.nameProblem(n):'';if(pr){err.textContent=pr;snd('err');return}
+        e.target.disabled=true;err.textContent='Speichere …';let r='';try{r=api.setName?await api.setName(n):''}catch(x){r=''}e.target.disabled=false;
+        if(r){err.textContent=/vergeben/.test(r)?'Diesen Namen hat schon jemand an deiner Schule. Bitte wähle einen anderen.':r;snd('err');return}
+        G.setup=1;G.char=ids[i];save();try{api.qchar&&api.qchar(ids[i])}catch(x){}snd('unlock');box.remove();camB.style.display='';setupMode=false;busy=false;camSnap=true;P.g.rotation.y=Math.PI;res()}}})
+  }
   function quit(){alive=false;removeEventListener('orientationchange',resize);savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
   window.aqReise={portraitOf:w=>portraitOf(w),G,encounter,go,IN,OUT,P,walk,STRIDE,NAT,questDone,talkRanger,talkOle,duel,frame,R,tiere,questBook};
 }

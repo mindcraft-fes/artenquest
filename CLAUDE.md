@@ -30,7 +30,14 @@ Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertsko
 - Lebensraum-Bilder: `img/hab/<album-id>.webp` (Poly Haven HDRI + Kuwahara-Filter in Blender).
 
 ## Forscherreise (seit 6.33)
-- Quelle `reise.js` (+ `reise-daten.js`, `reise.css`), die App laedt aber `reise.bundle.js` (three.js eingebaut, keine importmap noetig). Nach jeder Aenderung an reise.js: `sh tools/build_reise.sh` und die Versionsnummer im import (`reise.bundle.js?N`) erhoehen.
+- Quelle `reise.js` (+ `reise-daten.js`, `reise.css`), die App laedt aber `quest.bundle.js` (bis 6.33: reise.bundle.js) (three.js eingebaut, keine importmap noetig). Nach jeder Aenderung an reise.js: `sh tools/build_reise.sh` und die Versionsnummer im import (`reise.bundle.js?N`) erhoehen.
 - Start in index.html: `reiseOpen()` (Knopf im Duell-Bereich, oder `#reise` in der Adresse). Kaempfe laufen ueber `duelPick(...,{bot,foe,hurt})`; das Ergebnis kommt per `window._reiseCb` aus `duelClose()` zurueck.
 - Musik der Reise: `music/e-reise.mp3` (48 s Loop, erzeugt mit `python3 tools/reisemusik.py music/e-reise.mp3`), Stimmung `reise` in MTRACK.
 - Worker: `/aq/duel/bot` mit `foe` (Liste wissenschaftlicher Namen) + `foeName` = feste Gegner. Spielstand der Reise: localStorage `aq.reise2`.
+
+## Quest statt Radar (seit 6.34)
+- Die Forscherreise heisst in der App "Quest" und ist der Startbildschirm (nach dem Splash `reiseOpen()`). Radar-Ansicht und Navigationseintrag sind entfernt, `showView('radar')` leitet auf den ArtenDex um.
+- Kein GPS mehr: `startLocation()` setzt `me` fest auf den Schulort (`CFG.FALLBACK`). Funde werden mit dem Schulort gespeichert, nicht mit dem Standort des Kindes.
+- Eigene Forschernamen: `nameProblem()` in index.html und `nameOK()` im Worker (gleiche Wortliste `BADW`, 3-16 Zeichen). Der Worker lehnt doppelte Namen pro Schule ab und stellt beim Umbenennen Funde, Duell-Ergebnisse und Herzen um.
+- Quest-Start: Figur (Wanderer, Forscherin, Bachforscherin, Jonas) und Name einmalig (`G.setup` in `aq.reise2`), Wahl auch in `S.qchar`. Spielt man Jonas, heisst der Rivale Kai (blau eingefaerbt).
+- Forscher-Kamera in der Quest ruft `obsChoose()` der App auf; Quests pruefen alle 3 s die echten Funde.
