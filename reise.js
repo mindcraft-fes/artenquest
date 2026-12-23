@@ -45,7 +45,7 @@ async function start2(host,api,step,showErr){
 
   // ---------- Oberfläche ----------
   host.innerHTML=`<canvas class="r-w"></canvas>
-   <div class="r-top"><button class="r-ib" data-r="exit" aria-label="Reise verlassen">✕</button><button class="r-quest" data-r="quests"><small>Aktuelle Quest</small><b></b></button><button class="r-ib" data-r="tiere" aria-label="Deine Arten">🐾<span class="n hide"></span></button></div>
+   <div class="r-top"><button class="r-ib" data-r="exit" aria-label="Reise verlassen">✕</button><button class="r-quest" data-r="quests"><small>Aktuelle Quest</small><b></b></button><button class="r-ib hide" data-r="map" aria-label="Karte">🗺️</button><button class="r-ib" data-r="tiere" aria-label="Deine Arten">🐾<span class="n hide"></span></button></div>
    <div class="r-pts"></div><div class="r-hint" style="opacity:0"></div><button class="r-act"></button><div class="r-toast"></div>
    <div class="r-ov hide"></div><div class="r-fade"></div><div class="r-load"><div class="r-spin"></div><b>Die Wiese wird geladen …</b></div>`;
   const q$=s=>host.querySelector(s);
@@ -70,6 +70,7 @@ async function start2(host,api,step,showErr){
   const realDone=()=>{const f=finds();return ALB_WIESE.some(s=>f[s])};
   function questText(){const Q=QUESTS[G.q];if(!Q)return '';if(Q.id==='forsch')return `${Q.t} (${Math.min(3,wieseStudiert())}/3)`;return Q.t}
   function hud(){
+    q$('[data-r=map]').classList.toggle('hide',!G.map);
     const b=q$('.r-quest');b.querySelector('b').textContent=(QUESTS[G.q].real?'🌍 ':'')+questText();b.classList.toggle('done',G.q>=QI('wald'));
     q$('.r-pts').textContent=`🔍 ${G.fp} FP · 📘 ${wieseStudiert()}/${WILD.length}`+(G.orden.length?' · 🏅':'');
     const n=q$('.r-ib .n');const h=G.exhausted?'!':G.hurt.length;n.textContent=h;n.classList.toggle('hide',!h);
@@ -105,7 +106,7 @@ async function start2(host,api,step,showErr){
     ov.onclick=e=>{if(e.target.closest('[data-c]')){closeOv();return}const b=e.target.closest('[data-sci]');if(b)api.detail(b.dataset.sci)};
   }
   host.querySelector('.r-top').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||busy&&b.dataset.r!=='exit')return;
-    if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else tiere()});
+    if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else tiere()});
 
   // ---------- Darstellung ----------
   step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -167,7 +168,7 @@ async function start2(host,api,step,showErr){
     for(const [w,col,a] of [[44,'#b99b62',.6],[34,'#d9bf86',1],[20,'#e6cf9a',.55]]){x.strokeStyle=col;x.globalAlpha=a;x.lineWidth=w;x.beginPath();PATH.forEach((p,i)=>{const [px,py]=P(p[0],p[1]);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
     x.globalAlpha=1;
     const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
-    OUT.ground=new THREE.Mesh(new THREE.PlaneGeometry(WS*2,WS*2),new THREE.MeshStandardMaterial({map:t,roughness:1}));OUT.ground.rotation.x=-Math.PI/2;OUT.ground.receiveShadow=true;OUT.scene.add(OUT.ground)}
+    OUT.mapCan=c;OUT.ground=new THREE.Mesh(new THREE.PlaneGeometry(WS*2,WS*2),new THREE.MeshStandardMaterial({map:t,roughness:1}));OUT.ground.rotation.x=-Math.PI/2;OUT.ground.receiveShadow=true;OUT.scene.add(OUT.ground)}
   {const o=new THREE.Mesh(new THREE.RingGeometry(WS,WS*3,48),new THREE.MeshStandardMaterial({color:0x5f9d3c,roughness:1}));o.rotation.x=-Math.PI/2;o.position.y=-.01;OUT.scene.add(o)}
   {const w=new THREE.Mesh(new THREE.CircleGeometry(POND.r,48),new THREE.MeshStandardMaterial({color:0x3a8fd8,roughness:.15,metalness:.1,transparent:true,opacity:.92}));w.rotation.x=-Math.PI/2;w.position.set(POND.x,.03,POND.z);OUT.scene.add(w)}
   OUT.obst.push({x:POND.x,z:POND.z,r:POND.r+.2});
@@ -187,10 +188,12 @@ async function start2(host,api,step,showErr){
   for(let a=0;a<360;a+=7){const r=WS-rnd(1.5,4.5),x=Math.cos(a*Math.PI/180)*r,z=Math.sin(a*Math.PI/180)*r;if(Math.abs(x)<3.4&&Math.abs(z)>20)continue;trees[pick(tn)].push([x,z,undefined,rnd(1.5,2.3)]);OUT.obst.push({x,z,r:.6})}
   for(const [x,z,n] of [[-14,-2,'K_Tree_05_3'],[-15,3,'K_Tree_05'],[16,9,'K_Tree_05'],[-6,-25,'K_Tree_02'],[19,-14,'K_Tree_01'],[-18,-15,'K_Tree_05_3'],[9,17,'K_Tree_05']]){trees[n].push([x,z,undefined,rnd(1.8,2.2)]);OUT.obst.push({x,z,r:.7})}
   for(const n of tn)inst(O,n,trees[n]);
+  const MAPTREES=tn.flatMap(n=>trees[n]);
   const bush=[],bush2=[],stone=[],stone2=[];
   for(let i=0;i<26;i++){const a=rnd(0,6.28),r=rnd(15,WS-4),x=Math.cos(a)*r,z=Math.sin(a)*r;if(nearPath(x,z,2.5)||blockedAt(OUT,x,z,1))continue;(i%2?bush:bush2).push([x,z,undefined,rnd(.9,1.4)]);OUT.obst.push({x,z,r:.7})}
   for(const [x,z] of [[10,1.5],[16,-6.5],[9.5,-6],[-5.5,14],[-12.8,12.5]]){bush.push([x,z,undefined,rnd(.8,1.1)]);OUT.obst.push({x,z,r:.6})}
   for(let i=0;i<10;i++){const x=rnd(-WS+4,WS-4),z=rnd(-WS+4,WS-4);if(nearPath(x,z,2)||blockedAt(OUT,x,z,1.2)||inZone(x,z))continue;(i%2?stone:stone2).push([x,z,undefined,rnd(.35,.6)]);OUT.obst.push({x,z,r:.55})}
+  const MAPBUSH=[...bush,...bush2];
   inst(O,'K_Bush_01',bush,{scale:1.1});inst(O,'K_Bush_02_1',bush2,{scale:.9});inst(O,'K_Stone_03',stone);inst(O,'K_Stone_02',stone2);
   const grass=[];for(const q of ZONES){const n=Math.round(q.r*q.r*9);for(let i=0;i<n;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*q.r;grass.push([q.x+Math.cos(a)*r,q.z+Math.sin(a)*r,undefined,rnd(1.7,2.6)])}}
   inst(O,'K_Grass_01',grass,{shadow:false,wind:.05});
@@ -267,6 +270,7 @@ async function start2(host,api,step,showErr){
   function questTarget(){const id=(QUESTS[G.q]||{}).id;
     if(W===IN)return (id==='station'||G.exhausted||G.hurt.length)?{x:-.6,z:-2.75,y:3.1}:{x:0,z:3.6,y:1.2};
     if(G.exhausted)return {x:DOOR.x,z:DOOR.z,y:2.6};
+    if(!G.map&&G.q>0)return {x:PROF.x,z:PROF.z,y:2.8};
     return {prof:{x:PROF.x,z:PROF.z,y:2.8},schild:{x:2.3,z:11.2,y:2.1},forsch:nearZone(),wild:nearZone(),station:{x:DOOR.x,z:DOOR.z,y:2.6},ranger:{x:RANGER.x,z:RANGER.z,y:2.85},wald:{x:2.6,z:-21.8,y:2.1}}[id]||null}
 
   // ---------- Szenenwechsel ----------
@@ -279,8 +283,55 @@ async function start2(host,api,step,showErr){
 
   // ---------- Gespräche ----------
   function faceTo(f){const p=P.g.position;f.g.rotation.y=Math.atan2(p.x-f.g.position.x,p.z-f.g.position.z);P.g.rotation.y=Math.atan2(f.g.position.x-p.x,f.g.position.z-p.z)}
+  async function giveMap(){
+    await talk('Prof. Linde',['Und hier – nimm meine <b>Wiesenkarte</b> 🗺️ mit! Darauf siehst du, wo du bist, wo das hohe Gras wächst und wohin deine nächste Quest führt.','Tippe oben auf 🗺️, um sie aufzuklappen. Viel Glück, Forscherin, Forscher!']);
+    G.map=true;save();hud();toast('🗺️ Du hast die <b>Wiesenkarte</b> bekommen!<br><small>Oben auf 🗺️ tippen</small>',3600);
+    const b=q$('[data-r=map]');b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),6000)}
+  function showMap(){
+    const vw=host.clientWidth,vh=host.clientHeight,land=vw>vh;
+    const sz=Math.round(Math.max(220,Math.min(560,land?vh-40:vw*.86,land?vw*.55:vh-200)));
+    openOv(`<div class="card list r-mapc"><div class="mapw"><canvas class="r-map" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas></div><div class="mapi"><h2>🗺️ Wiesental</h2>
+      <p class="leg"><span>🔴 Du</span><span><i class="lq"></i> Quest-Ziel</span><span><i class="lg"></i> hohes Gras</span><span>🏥 Station</span><span>📜 Schild</span></p>
+      <p style="font-size:13.5px;opacity:.9">🎯 ${esc(questText())}</p>${W===IN?'<p style="font-size:13px"><b>Du bist gerade in der Naturschutzstation.</b></p>':''}
+      <div class="btns"><button class="btn gold" data-c="1">Karte schließen</button></div></div></div>`);
+    const cvs=ov.querySelector('.r-map'),x=cvs.getContext('2d'),N=cvs.width,k=N/(2*WS),M=(wx,wz)=>[(wx+WS)*k,(wz+WS)*k];
+    let run=true,t0=performance.now();
+    const draw=()=>{if(!run||!cvs.isConnected)return;const t=(performance.now()-t0)/1000;
+      x.drawImage(OUT.mapCan,0,0,N,N);
+      x.fillStyle='rgba(255,250,230,.12)';x.fillRect(0,0,N,N);
+      // Wasser
+      {const [px,py]=M(POND.x,POND.z);x.fillStyle='#3a8fd8';x.beginPath();x.arc(px,py,POND.r*k,0,7);x.fill()}
+      // Bäume, Büsche
+      x.fillStyle='#2f6b2a';for(const p of MAPTREES){const [px,py]=M(p[0],p[1]);x.beginPath();x.arc(px,py,(p[3]||1)*.55*k,0,7);x.fill()}
+      x.fillStyle='#3f8a35';for(const p of MAPBUSH){const [px,py]=M(p[0],p[1]);x.beginPath();x.arc(px,py,.6*k,0,7);x.fill()}
+      // Zaun / Wald
+      const [gx,gy]=M(GATE.x,GATE.z);x.strokeStyle=G.orden.includes('Wiese')?'rgba(138,90,43,.35)':'#8a5a2b';x.lineWidth=k*.35;x.setLineDash(G.orden.includes('Wiese')?[k*.5,k*.5]:[]);x.beginPath();x.moveTo(gx-3.8*k,gy);x.lineTo(gx+3.8*k,gy);x.stroke();x.setLineDash([]);
+      const fs=Math.round(N*.034);x.textAlign='center';x.textBaseline='middle';
+      const lab=(t,px,py,f=fs,bg='rgba(255,255,255,.88)',col='#2b2410')=>{x.font=`bold ${f}px system-ui,sans-serif`;const w=x.measureText(t).width+f*.8;x.fillStyle=bg;x.beginPath();x.moveTo(px-w/2+f*.4,py-f*.75);x.arcTo(px+w/2,py-f*.75,px+w/2,py+f*.75,f*.4);x.arcTo(px+w/2,py+f*.75,px-w/2,py+f*.75,f*.4);x.arcTo(px-w/2,py+f*.75,px-w/2,py-f*.75,f*.4);x.arcTo(px-w/2,py-f*.75,px+w/2,py-f*.75,f*.4);x.fill();x.fillStyle=col;x.fillText(t,px,py+1)};
+      lab(G.orden.includes('Wiese')?'🌲 Zum Wald (bald)':'🔒 Wald',gx,gy-fs*1.4,fs*.9);
+      // Orte
+      {const [px,py]=M(POND.x,POND.z);lab('Teich',px,py,fs*.85,'rgba(255,255,255,.75)')}
+      for(const z of ZONES){const [px,py]=M(z.x,z.z);lab('hohes Gras',px,py,fs*.7,'rgba(20,60,15,.55)','#eaffd8')}
+      {const [px,py]=M(STATION.x,STATION.z);x.fillStyle='#2f6fbf';x.fillRect(px-2.3*k,py-2.3*k,4.6*k,4.6*k);x.font=`${fs*1.5}px system-ui`;x.fillText('🏥',px,py);lab('Naturschutzstation',px,py+3.6*k,fs*.8)}
+      for(const sg of SIGNS){const [px,py]=M(sg.x,sg.z);x.font=`${fs*1.1}px system-ui`;x.fillText('📜',px,py)}
+      {const [px,py]=M(PROF.x,PROF.z);x.font=`${fs*1.2}px system-ui`;x.fillText('👩‍🔬',px,py);lab('Prof. Linde',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(RANGER.x,RANGER.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
+      // Quest-Ziel (pulsierend)
+      const qt=W===IN?{x:DOOR.x,z:DOOR.z}:questTarget();
+      if(qt&&!(W===IN)){const [px,py]=M(qt.x,qt.z),r=(1.6+.5*Math.sin(t*4))*k;x.strokeStyle='#ffd766';x.lineWidth=k*.45;x.beginPath();x.arc(px,py,r,0,7);x.stroke();x.fillStyle='#ffd766';x.beginPath();x.arc(px,py-r-fs*.9,fs*.7,0,7);x.fill();x.fillStyle='#3a2400';x.font=`bold ${fs}px system-ui`;x.fillText('!',px,py-r-fs*.85)}
+      // Spieler
+      {const p=W===IN?{x:DOOR.x,z:DOOR.z-1}:P.g.position,[px,py]=M(p.x,p.z),a=W===IN?Math.PI:P.g.rotation.y,dx=Math.sin(a),dy=Math.cos(a),s=k*1.4;
+        x.fillStyle='rgba(230,40,40,.25)';x.beginPath();x.arc(px,py,(1.3+.4*Math.sin(t*5))*k*1.4,0,7);x.fill();
+        x.fillStyle='#e62828';x.strokeStyle='#fff';x.lineWidth=k*.25;x.beginPath();x.moveTo(px+dx*s*1.2,py+dy*s*1.2);x.lineTo(px-dy*s*.75-dx*s*.6,py+dx*s*.75-dy*s*.6);x.lineTo(px-dx*s*.2,py-dy*s*.2);x.lineTo(px+dy*s*.75-dx*s*.6,py-dx*s*.75-dy*s*.6);x.closePath();x.fill();x.stroke()}
+      // Kompass
+      lab('N ↑',N-fs*2,fs*1.4,fs*.8);
+      requestAnimationFrame(draw)};
+    draw();
+    ov.onclick=e=>{if(e.target.closest('[data-c]')){run=false;closeOv()}};
+  }
   async function talkProf(){
-    if(G.q===0){await talk('Prof. Linde',['Hallo! Schön, dass du da bist. Ich bin Professorin Linde und erforsche das Wiesental.','Auf dieser Wiese leben Blumen, Käfer, Bienen, Vögel und sogar Maulwürfe. Aber viele Arten werden seltener – sie brauchen Forscherinnen und Forscher wie dich!','Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b> – mit einem Foto in der App. Hier auf der Reise trainierst du mit ihnen.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest. Viel Glück!']);questDone('prof');return}
+    if(G.q===0){await talk('Prof. Linde',['Hallo! Schön, dass du da bist. Ich bin Professorin Linde und erforsche das Wiesental.','Auf dieser Wiese leben Blumen, Käfer, Bienen, Vögel und sogar Maulwürfe. Aber viele Arten werden seltener – sie brauchen Forscherinnen und Forscher wie dich!','Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b> – mit einem Foto in der App. Hier auf der Reise trainierst du mit ihnen.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
+    if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
     await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
   }
