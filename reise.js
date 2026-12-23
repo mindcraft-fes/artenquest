@@ -103,7 +103,7 @@ async function start2(host,api,step,showErr){
     const hurt=new Set(G.hurt);
     openOv(`<div class="card list"><h2>🐾 Deine Arten</h2><p style="opacity:.85;font-size:14px">Das sind die Arten aus deinem ArtenDex. Vor jedem Duell wählst du deinen Starter und bis zu 2 davon. Durch Siege steigen sie im Level. Neue Arten fängst du nur draußen mit einem Foto.</p>
       ${G.exhausted?'<p><span class="tag red">Dein Team ist erschöpft – ab in die Naturschutzstation!</span></p>':hurt.size?`<p><span class="tag red">🩹 ${hurt.size} verletzt – Pfleger Ole hilft</span></p>`:''}
-      <p style="margin:10px 0 4px;font-weight:800">Deine Spielfigur</p><div class="chs">${Object.entries(PCH).map(([k,c])=>`<button class="btn sm ${(G.char||'wanderer')===k?'gold':''}" data-ch="${k}">${c.e} ${c.n}</button>`).join('')}</div>
+      ${Object.keys(PCH).length>1?`<p style="margin:10px 0 4px;font-weight:800">Deine Spielfigur</p><div class="chs">${Object.entries(PCH).map(([k,c])=>`<button class="btn sm ${(G.char||'wanderer')===k?'gold':''}" data-ch="${k}">${c.e} ${c.n}</button>`).join('')}</div>`:''}
       <p style="margin:12px 0 0;font-weight:800">Dein Team</p><div class="ag">${SI?`<button class="st" data-st="1"><span class="ph" style="background-image:url('${esc(api.stImg(SI.id,SI.g))}')"></span><b>${esc(SI.name)}</b><small>Starter · Lv ${SI.lv}</small></button>`:''}
       ${A.map(s=>`<button data-sci="${esc(s.sci)}" class="${hurt.has(s.sci)?'hurt':''}"><span class="ph" data-ph="${esc(s.sci)}">${GE[s.g]||'🌿'}</span>${hurt.has(s.sci)?'<span class="hu">🩹</span>':''}<b>${esc(s.de)}</b><small>Lv ${lv(s.sci)}</small></button>`).join('')||'<p style="grid-column:1/-1">Noch keine Funde. Geh raus und fotografiere deine erste Art!</p>'}</div>
       <div class="btns"><button class="btn gold" data-c="1">Zurück zur Wiese</button></div></div>`);
@@ -116,7 +116,7 @@ async function start2(host,api,step,showErr){
       <button class="btn gold" data-m="go">▶ Weiterspielen</button>
       <button class="btn" data-m="quests">📖 Questbuch</button>
       ${G.map?'<button class="btn" data-m="map">🗺️ Karte</button>':''}
-      <button class="btn" data-m="tiere">🐾 Deine Arten &amp; Spielfigur</button>
+      <button class="btn" data-m="tiere">🐾 Deine Arten</button>
       <button class="btn" data-m="mus">${mus?'🔊 Musik und Töne: an':'🔇 Musik und Töne: aus'}</button>
       <button class="btn green" data-m="home">🏠 Zurück zum Hauptmenü</button></div>
       <p style="font-size:12.5px;opacity:.8;margin-top:10px">Dein Fortschritt wird automatisch gespeichert.</p></div>`);
@@ -313,7 +313,9 @@ async function start2(host,api,step,showErr){
      try{cache[who]=c.toDataURL('image/jpeg',.88)}catch(e){return null}return cache[who]}}
   // ---------- Spieler ----------
   let P=figure(1.7),mix=new THREE.AnimationMixer(P.fig),walk=mix.clipAction(SWAG);walk.play();walk.timeScale=0;walk.time=IDLE_T;
-  const PCH={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62},jonas:{n:'Jonas',e:'😎',u:'3d/rivale-jonas.glb',h:1.66}};
+  const PCH_ALL={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62},jonas:{n:'Jonas',e:'😎',u:'3d/rivale-jonas.glb',h:1.66}};
+  const PCH={wanderer:PCH_ALL.wanderer}; // vorerst nur der Wanderer (fehlerfrei)
+  if(G.char&&!PCH[G.char]){G.char='wanderer';save()}
   async function setPlayer(id){if(!PCH[id])id='wanderer';let f,clip;
     if(id==='wanderer'){f=figure(1.7);clip=SWAG}else{const gl=await loader.loadAsync(PCH[id].u);f=fitFig(gl.scene,PCH[id].h);clip=retarget(wan.scene,SWAG,gl.scene)}
     const op=P.g.position.clone(),or=P.g.rotation.y,par=P.g.parent;if(par)par.remove(P.g);mix.stopAllAction();
@@ -563,14 +565,14 @@ async function start2(host,api,step,showErr){
     setupMode=true;busy=true;const camB=q$('.r-cam');camB.style.display='none';const ids=Object.keys(PCH);let i=Math.max(0,ids.indexOf(G.char||'wanderer'));
     const box=document.createElement('div');box.className='r-setup';host.appendChild(box);
     const cur=api.name?api.name():'';
-    box.innerHTML=`<h2>Wer bist du?</h2><p class="sub">Wähle deine Figur und gib dir einen Forschernamen.</p>
-      <div class="chsel"><button class="btn sm" data-d="-1" aria-label="vorherige Figur">◀</button><b class="chn"></b><button class="btn sm" data-d="1" aria-label="nächste Figur">▶</button></div>
-      <div class="chdots">${ids.map((k,j)=>`<button data-i="${j}" aria-label="${esc(PCH[k].n)}">${PCH[k].e}</button>`).join('')}</div>
+    const one=ids.length<2;box.innerHTML=`<h2>Wer bist du?</h2><p class="sub">${one?'Gib deinem Forscher einen Namen.':'Wähle deine Figur und gib dir einen Forschernamen.'}</p>
+      ${one?'':`<div class="chsel"><button class="btn sm" data-d="-1" aria-label="vorherige Figur">◀</button><b class="chn"></b><button class="btn sm" data-d="1" aria-label="nächste Figur">▶</button></div>
+      <div class="chdots">${ids.map((k,j)=>`<button data-i="${j}" aria-label="${esc(PCH[k].n)}">${PCH[k].e}</button>`).join('')}</div>`}
       <label class="nm"><span>Dein Forschername</span><input maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(cur)}" placeholder="z. B. Waldfee oder Käferprofi"></label>
       <p class="warn">⚠️ Bitte <b>nicht</b> deinen echten Namen! Denk dir einen Forschernamen aus. Andere sehen ihn in Duellen und in der Liga.</p>
       <p class="err" aria-live="polite"></p><button class="btn gold go">Los geht's!</button>`;
     const inp=box.querySelector('input'),err=box.querySelector('.err');
-    const show=async()=>{box.querySelector('.chn').textContent=PCH[ids[i]].n;box.querySelectorAll('[data-i]').forEach((b,j)=>b.classList.toggle('on',j===i));if((G.char||'wanderer')!==ids[i]){try{await setPlayer(ids[i])}catch(e){}}P.g.rotation.y=0};
+    const show=async()=>{if(one){P.g.rotation.y=0;return}box.querySelector('.chn').textContent=PCH[ids[i]].n;box.querySelectorAll('[data-i]').forEach((b,j)=>b.classList.toggle('on',j===i));if((G.char||'wanderer')!==ids[i]){try{await setPlayer(ids[i])}catch(e){}}P.g.rotation.y=0};
     await show();
     return new Promise(res=>{box.onclick=async e=>{const d=e.target.closest('[data-d]'),k=e.target.closest('[data-i]');
       if(d){i=(i+ +d.dataset.d+ids.length)%ids.length;snd('tick');show();return}if(k){i=+k.dataset.i;snd('tick');show();return}
