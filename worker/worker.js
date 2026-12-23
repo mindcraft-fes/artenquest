@@ -26,6 +26,17 @@ const RANK_DAYS = 180;               // Funde ohne Ort f\u00fcr das Ranking ein 
 const ADJ = ['Flinker','Stiller','Wacher','Mutiger','Schlauer','Leiser','Schneller','Kluger','Wilder','Tapferer','Neugieriger','Listiger','Geduldiger','Munterer','Scharfer','Heller'];
 const TIER = ['Dachs','Falke','Igel','Luchs','Specht','Fuchs','Molch','Kauz','Biber','Otter','Hirsch','Reiher','Uhu','Wiesel','K\u00e4fer','Frosch'];
 const NAME_RE = new RegExp('^(' + ADJ.join('|') + ') (' + TIER.join('|') + ') [1-9][0-9]$');
+// Seit 6.34: eigener Forschername (3-16 Zeichen) mit Wortfilter (gleiche Liste wie in der App)
+const BADW = ['arsch','fick','fuck','fuk','scheis','shit','hure','nutte','wichs','wix','fotze','schlampe','penis','vagina','sex','porn','nazi','hitler','hitla','heil ','nigg','neger','schwuchtel','spast','mongo','behindert','missgeb','idiot','kack','pimmel','titte','bitch','slut','cock','cunt','hurens','kanake','isis','terror','koks','kiffe','bastard','vergewalt','toete','kill','mord','loser','lappen','dumm','doof','bloed','pisse','kotz','furz','sau ','schwein','ss ','kz '];
+const normName = n => String(n || '').toLowerCase().replace(/\u00e4/g, 'ae').replace(/\u00f6/g, 'oe').replace(/\u00fc/g, 'ue').replace(/\u00df/g, 'ss').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/[^a-z ]/g, '');
+const FREE_RE = /^[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df0-9][A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df0-9 \-]{1,14}[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df0-9]$/;
+function nameOK(n) {
+  n = String(n || '');
+  if (NAME_RE.test(n)) return true;
+  if (!FREE_RE.test(n) || /\s\s/.test(n)) return false;
+  const z = ' ' + normName(n) + ' ', zz = z.replace(/ /g, '');
+  return !BADW.some(w => w.endsWith(' ') ? z.includes(' ' + w) : zz.includes(w));
+}
 // Seltenheit legt der Server fest (nicht das Handy): Arten aus dem ArtenDex mit Stufe 2\u20134, alle anderen Stufe 1
 const RARITY = {"Vespa crabro":2,"Fringilla coelebs":2,"Troglodytes troglodytes":2,"Psittacula krameri":2,"Dendrocopos major":2,"Picus viridis":2,"Buteo buteo":2,"Ardea cinerea":2,"Apus apus":2,"Falco tinnunculus":3,"Strix aluco":3,"Alcedo atthis":3,"Dryocopus martius":3,"Falco peregrinus":4,"Aglais io":2,"Aglais urticae":2,"Gonepteryx rhamni":2,"Chrysoperla carnea":2,"Aeshna cyanea":2,"Macroglossum stellatarum":3,"Lucanus cervus":4,"Zoropsis spinimana":2,"Argiope bruennichi":3,"Ficaria verna":2,"Anemone nemorosa":2,"Cardamine pratensis":2,"Allium ursinum":2,"Arum maculatum":3,"Ophrys apifera":4,"Amanita muscaria":2,"Coprinus comatus":2,"Auricularia auricula-judae":2,"Fuligo septica":2,"Flammulina velutipes":3,"Erinaceus europaeus":2,"Talpa europaea":2,"Vulpes vulpes":3,"Pipistrellus pipistrellus":3,"Bufo bufo":2,"Rana temporaria":2,"Ichthyosaura alpestris":3,"Lacerta agilis":4,"Helix pomatia":2,"Ardea alba":2,"Cygnus atratus":3,"Prunella modularis":2,"Myocastor coypus":2,"Lissotriton vulgaris":2,"Typhaeus typhoeus":3,"Viscum album":2,"Ganoderma adspersum":2};
 // Haustiere, Nutztiere und Menschen: werden weder unterschrieben noch gespeichert
@@ -753,7 +764,7 @@ export default {
       const rl = v => +(Math.round(v / GRID) * GRID).toFixed(4);
       const now = Date.now();
       const pid = /^[a-z0-9]{8,32}$/.test(b.pid || '') ? b.pid : null;
-      const name = NAME_RE.test(b.name || '') ? b.name : null;
+      const name = nameOK(b.name) ? b.name : null;
       const cls = /^[A-Za-z0-9\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\- ]{1,12}$/.test(String(b.cls || '').trim()) ? String(b.cls).trim().toLowerCase() : null;
       await ensureTable(env.DB);
       try {
@@ -791,15 +802,30 @@ export default {
       if (!/^[a-z0-9]{8,32}$/.test(b.pid || '') || !CODE_RE.test(b.code || '') || typeof b.data !== 'string' || b.data.length > MAX_SAVE) return json({ error: 'ung\u00fcltig' }, 400);
       const hash = await hmac(env.SECRET, 'code|' + b.code);
       await ensureTable(env.DB);
-      const row = (await env.DB.prepare('SELECT code_hash, data FROM players WHERE pid = ?').bind(b.pid).all()).results[0];
+      const row = (await env.DB.prepare('SELECT code_hash, data, name, cls FROM players WHERE pid = ?').bind(b.pid).all()).results[0];
       if (row && !(await codeOK(env, b.pid, b.code, row))) return json({ error: 'Code passt nicht' }, 403);
-      const name = NAME_RE.test(b.name || '') ? b.name : null;
+      if (b.name && !nameOK(b.name)) return json({ error: 'Name nicht erlaubt' }, 400);
+      const name = nameOK(b.name) ? b.name : null;
+      if (name && (!row || row.name !== name)) {
+        const dup = (await env.DB.prepare('SELECT pid FROM players WHERE school = ? AND lower(name) = lower(?) AND pid <> ? LIMIT 1').bind(b.school, name, b.pid).all()).results.length;
+        if (dup) return json({ error: 'Name schon vergeben' }, 409);
+      }
       const cls = /^[A-Za-z0-9\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\- ]{1,12}$/.test(String(b.cls || '').trim()) ? String(b.cls).trim().toLowerCase() : null;
       try {
         await env.DB.prepare(`INSERT INTO players (pid, school, code_hash, name, cls, data, updated) VALUES (?,?,?,?,?,?,?)
           ON CONFLICT(pid) DO UPDATE SET name = excluded.name, cls = excluded.cls, data = excluded.data, updated = excluded.updated`)
           .bind(b.pid, b.school, hash, name, cls, b.data, Date.now()).run();
       } catch (e) { return json({ error: 'Code schon vergeben' }, 409); }
+      // Umbenannt: alte Funde, Duell-Ergebnisse und Herzen auf den neuen Namen umstellen
+      if (row && row.name && name && row.name !== name) {
+        try {
+          const ocls = row.cls || '', ncls = cls || '', ok = row.name + '|' + ocls, nk = name + '|' + ncls;
+          await env.DB.prepare('UPDATE finds SET name = ? WHERE pid = ? AND school = ?').bind(name, b.pid, b.school).run();
+          await env.DB.prepare('UPDATE duel_results SET a_key = ?, a_name = ? WHERE school = ? AND a_key = ?').bind(nk, name, b.school, ok).run();
+          await env.DB.prepare('UPDATE duel_results SET b_key = ?, b_name = ? WHERE school = ? AND b_key = ?').bind(nk, name, b.school, ok).run();
+          await env.DB.prepare('UPDATE likes SET to_key = ? WHERE school = ? AND to_key = ?').bind(nk, b.school, ok).run();
+        } catch (e) { /* nicht kritisch */ }
+      }
       return json({ ok: true, saved: Date.now() });
     }
 
