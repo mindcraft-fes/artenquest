@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {SPD} from './reise-daten.js';
+import {retarget} from './retarget.js';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0], wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -39,7 +40,7 @@ async function start2(host,api,step,showErr){
   // ---------- Spielstand ----------
   const RK='aq.reise2';
   let G;try{G=JSON.parse(localStorage.getItem(RK))}catch(e){}
-  G=Object.assign({q:0,fp:0,studiert:[],hurt:[],exhausted:false,orden:[],pos:null},G||{});
+  G=Object.assign({q:0,fp:0,studiert:[],hurt:[],exhausted:false,orden:[],pos:null,lea:0,badges:[]},G||{});
   const save=()=>{try{localStorage.setItem(RK,JSON.stringify(G))}catch(e){}};
   const finds=()=>{try{return api.S().finds||{}}catch(e){return {}}};
 
@@ -66,6 +67,7 @@ async function start2(host,api,step,showErr){
   })}
 
   // ---------- Quests ----------
+  const insektStudiert=()=>G.studiert.filter(s=>SP[s]&&SP[s].g==='I').length;
   const wieseStudiert=()=>G.studiert.filter(s=>WILD.includes(s)).length;
   const realDone=()=>{const f=finds();return ALB_WIESE.some(s=>f[s])};
   function questText(){const Q=QUESTS[G.q];if(!Q)return '';if(Q.id==='forsch')return `${Q.t} (${Math.min(3,wieseStudiert())}/3)`;return Q.t}
@@ -88,7 +90,7 @@ async function start2(host,api,step,showErr){
   function questBook(){
     openOv(`<div class="card list"><h2>📖 Questbuch – Wiesental</h2><p style="opacity:.85;font-size:14px">Folge den Quests der Reihe nach. 🌍 = Aufgabe in der echten Welt.</p><ul class="ql">${QUESTS.map((Q,i)=>{const st=i<G.q?'ok':i===G.q?'cur':'lock';
       const bar=Q.id==='forsch'&&i===G.q?`<div class="qbar"><i style="width:${Math.min(100,wieseStudiert()/3*100)}%"></i></div>`:'';
-      return `<li class="${st}${Q.real?' real':''}"><i>${st==='ok'?'✅':st==='cur'?(Q.real?'🌍':'🎯'):'🔒'}</i><div><b>${esc(Q.t)}</b>${st!=='lock'?`<small>${esc(Q.d)}</small>`:''}${bar}</div></li>`}).join('')}</ul>
+      return `<li class="${st}${Q.real?' real':''}"><i>${st==='ok'?'✅':st==='cur'?(Q.real?'🌍':'🎯'):'🔒'}</i><div><b>${esc(Q.t)}</b>${st!=='lock'?`<small>${esc(Q.d)}</small>`:''}${bar}</div></li>`}).join('')}</ul>${G.lea?`<h2 style="font-size:17px;margin-top:14px">Nebenquests</h2><ul class="ql"><li class="${G.lea>=2?'ok':'cur'}"><i>${G.lea>=2?'✅':'🐞'}</i><div><b>Lea: Erforsche 2 Insekten (${Math.min(2,insektStudiert())}/2)</b><small>Erforsche im hohen Gras zwei Insekten und erzähl Insektenforscherin Lea davon. Sie steht bei den Blumen.</small></div></li></ul>`:''}
       <div class="btns"><button class="btn gold" data-c="1">Weiter erkunden</button></div></div>`);
     ov.onclick=e=>{if(e.target.closest('[data-c]'))closeOv()};
   }
@@ -116,7 +118,7 @@ async function start2(host,api,step,showErr){
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   const C=new THREE.PerspectiveCamera(42,1,.1,200);
   const loader=new GLTFLoader();
-  step('Lade 3D-Modelle …');let nL=0;const [kit,wan,sta]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb'].map(u=>loader.loadAsync(u).then(r=>{step(`Lade 3D-Modelle … ${++nL}/3`);return r}).catch(e=>{throw new Error(u+': '+(e&&e.message||e))})));
+  step('Lade 3D-Modelle …');let nL=0;const [kit,wan,sta,bru,lea]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb','3d/entdecker.glb','3d/insektenforscherin.glb'].map(u=>loader.loadAsync(u).then(r=>{step(`Lade 3D-Modelle … ${++nL}/5`);return r}).catch(e=>{throw new Error(u+': '+(e&&e.message||e))})));
   step('Baue die Wiese …');
   if(!alive)return;
   const KM={};kit.scene.traverse(o=>{if(o.isMesh){let n=o;while(n.parent&&n.parent!==kit.scene)n=n.parent;KM[n.name]=o}});
@@ -143,7 +145,12 @@ async function start2(host,api,step,showErr){
       for(let i=0;i<=N;i++){mx.setTime(D*i/N);f.g.updateMatrixWorld(true);lf.getWorldPosition(a);rf.getWorldPosition(b);const d=Math.abs(a.z-b.z);if(d<best){best=d;IDLE_T=D*i/N}
         if(prev){const lo=a.y<b.y?[a,prev[0]]:[b,prev[1]];const v=(lo[1].z-lo[0].z)/(D/N);if(v>0){vs+=v;vn++}}prev=[a.clone(),b.clone()]}
       if(vn){const n=vs/vn;if(n>.3&&n<3)NAT=n}}}
-  function npc(tint,h=1.72){const f=figure(h,tint);const mx=new THREE.AnimationMixer(f.fig);mx.clipAction(SWAG).play();mx.setTime(IDLE_T);return f}
+  const NPCS=[];
+  function npcModel(gl,h=1.72){const fig=gl.scene;fig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
+    const b=new THREE.Box3().setFromObject(fig);fig.scale.setScalar(h/(b.max.y-b.min.y));const b2=new THREE.Box3().setFromObject(fig);fig.position.y-=b2.min.y;const g=new THREE.Group();g.add(fig);
+    try{const clip=retarget(wan.scene,SWAG,fig);const mx=new THREE.AnimationMixer(fig);mx.clipAction(clip).play();mx.setTime(IDLE_T)}catch(e){console.warn(e)}
+    const f={g,fig,sy:fig.scale.y,ph:Math.random()*6};NPCS.push(f);return f}
+  function npc(tint,h=1.72){const f=figure(h,tint);const mx=new THREE.AnimationMixer(f.fig);mx.clipAction(SWAG).play();mx.setTime(IDLE_T);f.sy=f.fig.scale.y;f.ph=Math.random()*6;NPCS.push(f);return f}
 
   // ---------- Welt draußen ----------
   const OUT={scene:new THREE.Scene(),obst:[],acts:[],bounds:[-26.5,26.5,-26.5,26.5]};
@@ -229,6 +236,13 @@ async function start2(host,api,step,showErr){
   {const l=label('Ranger Mia','#fff','#2f6fbf',2.4);l.position.set(RANGER.x,2.3,RANGER.z);O.add(l)}
   OUT.acts.push({id:'prof',x:PROF.x,z:PROF.z,r:2,label:'💬 Sprechen',face:prof,run:talkProf});
   OUT.acts.push({id:'ranger',x:RANGER.x,z:RANGER.z,r:2,label:'💬 Sprechen',face:rang,run:talkRanger});
+  const BRUNO={x:-1.9,z:GATE.z+1.9},LEA={x:-5,z:2.8};
+  const bruno=npcModel(bru,1.8);bruno.g.position.set(BRUNO.x,0,BRUNO.z);O.add(bruno.g);OUT.obst.push({x:BRUNO.x,z:BRUNO.z,r:.45});
+  {const l=label('Förster Bruno','#fff','#5a3a1a',2.4);l.position.set(BRUNO.x,2.35,BRUNO.z);O.add(l)}
+  const leaF=npcModel(lea,1.62);leaF.g.position.set(LEA.x,0,LEA.z);leaF.g.rotation.y=.6;O.add(leaF.g);OUT.obst.push({x:LEA.x,z:LEA.z,r:.45});
+  {const l=label('Insektenforscherin Lea','#fff','#1f7a8c',3);l.position.set(LEA.x,2.15,LEA.z);O.add(l)}
+  OUT.acts.push({id:'bruno',x:BRUNO.x,z:BRUNO.z,r:2,label:'💬 Sprechen',face:bruno,run:talkBruno});
+  OUT.acts.push({id:'lea',x:LEA.x,z:LEA.z,r:2,label:'💬 Sprechen',face:leaF,run:talkLea});
   OUT.acts.push({id:'door',x:DOOR.x,z:DOOR.z,r:1.3,label:'🚪 Eintreten',run:()=>go(IN,{x:0,z:3.1},Math.PI)});
 
   step('Baue die Naturschutzstation …');
@@ -315,6 +329,8 @@ async function start2(host,api,step,showErr){
       {const [px,py]=M(STATION.x,STATION.z);x.fillStyle='#2f6fbf';x.fillRect(px-2.3*k,py-2.3*k,4.6*k,4.6*k);x.font=`${fs*1.5}px system-ui`;x.fillText('🏥',px,py);lab('Naturschutzstation',px,py+3.6*k,fs*.8)}
       for(const sg of SIGNS){const [px,py]=M(sg.x,sg.z);x.font=`${fs*1.1}px system-ui`;x.fillText('📜',px,py)}
       {const [px,py]=M(PROF.x,PROF.z);x.font=`${fs*1.2}px system-ui`;x.fillText('👩‍🔬',px,py);lab('Prof. Linde',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(BRUNO.x,BRUNO.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🌲',px,py);lab('Förster Bruno',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(LEA.x,LEA.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🐞',px,py);lab('Lea',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(RANGER.x,RANGER.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
       // Quest-Ziel (pulsierend)
       const qt=W===IN?{x:DOOR.x,z:DOOR.z}:questTarget();
@@ -334,6 +350,19 @@ async function start2(host,api,step,showErr){
     if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
     await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
+  }
+  async function talkBruno(){
+    if(G.orden.includes('Wiese'))await talk('Förster Bruno',['Ah, der Wiesen-Orden! Dann darfst du bald mit in meinen Wald.','Dort leben Eichhörnchen, Spechte, Pilze und Käfer, die nur im Totholz wohnen. Ich bereite gerade alles vor – komm bald wieder!']);
+    else await talk('Förster Bruno',['Grüß dich! Ich bin Förster Bruno und kümmere mich um den Wald hinter diesem Zaun.','Der Wald ist ein besonderer Lebensraum: Ein einziger alter Baum kann Hunderten Arten ein Zuhause geben.','Rein lasse ich nur, wer den <b>Wiesen-Orden</b> von Ranger Mia hat. Streng dich an!']);
+  }
+  async function talkLea(){
+    const n=insektStudiert();
+    if(G.lea>=2){await talk('Lea',['Danke noch mal für deine Hilfe! Wusstest du, dass Schwebfliegen aussehen wie Wespen, aber gar nicht stechen können? Tarnung ist alles!']);return}
+    if(!G.lea){await talk('Lea',['Psst – nicht so laut, hier sitzt ein Marienkäfer! Ich bin Lea und erforsche Insekten.','Insekten sind die fleißigsten Tiere der Wiese: Sie bestäuben Blumen und sind Futter für Vögel, Igel und Spinnen.','Hilfst du mir? Erforsche im hohen Gras <b>zwei Insekten</b> und erzähl mir davon. Dann bekommst du mein Abzeichen!']);G.lea=1;save();toast('📖 Neue Nebenquest: Erforsche 2 Insekten für Lea');return}
+    if(n<2){await talk('Lea',[`Du hast schon ${n} von 2 Insekten erforscht. Lauf weiter durchs hohe Gras – Bienen, Hummeln und Käfer verstecken sich dort!`]);return}
+    G.lea=2;G.fp+=50;G.badges.push('Insektenkenner');save();hud();
+    await talk('Lea',['Super, zwei Insekten erforscht! Du bist ein echtes Insekten-Ass.','Hier ist mein Abzeichen <b>„Insektenkenner“</b> 🐞 – und 50 Forscherpunkte obendrauf!']);
+    toast('🐞 Abzeichen „Insektenkenner“ erhalten! +50 FP',3600);
   }
   async function talkRanger(){
     if(G.orden.includes('Wiese')){await talk('Ranger Mia',['Du hast mich fair besiegt! Der Zaun zum Wald ist offen. Das nächste Gebiet wird gerade vorbereitet – bald geht es weiter.']);return}
@@ -447,6 +476,8 @@ async function start2(host,api,step,showErr){
     if(busy&&actB.classList.contains('on'))actB.classList.remove('on');
     const qt=questTarget();if(qt){if(qMark.parent!==W.scene)W.scene.add(qMark);qMark.visible=true;qMark.position.set(qt.x,qt.y+Math.sin(WIND.value*3)*.12,qt.z)}else qMark.visible=false;
     for(let i=spark.length-1;i>=0;i--){const m=spark[i];m.userData.t+=dt;m.position.y+=m.userData.v*dt;m.scale.setScalar(Math.max(.01,1-m.userData.t/1.4));if(m.userData.t>1.4){m.userData.sc.remove(m);spark.splice(i,1)}}
+    for(const f of NPCS){if(f.g.parent!==W.scene)continue;f.fig.scale.y=f.sy*(1+.007*Math.sin(WIND.value*2.1+f.ph));
+      const dx=p.x-f.g.position.x,dz=p.z-f.g.position.z;if(dx*dx+dz*dz<16){let da=Math.atan2(dx,dz)-f.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));f.g.rotation.y+=da*Math.min(1,dt*3)}}
     mix.update(dt);
     if(W===OUT){camOff.set(0,portrait?12.5:7.6,portrait?12:8.4);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
     else{camOff.set(0,portrait?8.2:6.2,portrait?8.6:7.2);look.set(p.x*.6,1,Math.max(-1.5,p.z*.6))}
