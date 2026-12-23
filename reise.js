@@ -350,9 +350,21 @@ async function start2(host,api,step,showErr){
   function stopMove(){target=null;holding=false;mark.visible=false}
   function setTarget(e){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,C);const h=ray.intersectObject(W.ground)[0];
     if(h){target={x:h.point.x,z:h.point.z};if(W===OUT){mark.position.x=target.x;mark.position.z=target.z;mark.visible=true}}}
-  cv.addEventListener('pointerdown',e=>{if(busy)return;holding=true;setTarget(e);hint(null)});
-  cv.addEventListener('pointermove',e=>{if(holding&&!busy)setTarget(e)});
-  const up=()=>holding=false;addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  // Steuerung: Daumen auf den Bildschirm und in die Richtung ziehen (Joystick erscheint dort).
+  // Kurzes Antippen: hinlaufen. Antippen einer Figur, eines Schildes oder der Tür: hinlaufen und ansprechen.
+  const joyEl=document.createElement('div');joyEl.className='r-joy';joyEl.innerHTML='<i></i>';host.appendChild(joyEl);const knob=joyEl.firstChild;
+  let joy=null,autoAct=null;const JR=55;
+  cv.addEventListener('pointerdown',e=>{if(busy||joy)return;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,dy:0,t:performance.now(),on:false};hint(null)});
+  cv.addEventListener('pointermove',e=>{if(!joy||e.pointerId!==joy.id||busy)return;joy.dx=e.clientX-joy.x0;joy.dy=e.clientY-joy.y0;const L=Math.hypot(joy.dx,joy.dy);
+    if(!joy.on&&L>10){joy.on=true;autoAct=null;holding=true;joyEl.style.left=joy.x0+'px';joyEl.style.top=joy.y0+'px';joyEl.classList.add('on')}
+    if(joy.on){const k=Math.min(1,JR/L);knob.style.transform=`translate(${joy.dx*k}px,${joy.dy*k}px)`}});
+  const up=e=>{if(!joy||(e&&e.pointerId!==undefined&&e.pointerId!==joy.id))return;const j=joy;joy=null;holding=false;joyEl.classList.remove('on');knob.style.transform='';
+    if(j.on){target=null;return}
+    if(busy||performance.now()-j.t>600)return;
+    setTarget({clientX:j.x0,clientY:j.y0});if(!target)return;autoAct=null;
+    let b=null,bd=1.6;for(const a of W.acts){const ax=a.face?a.face.g.position.x:a.x,az=a.face?a.face.g.position.z:a.z;const d=Math.hypot(target.x-ax,target.z-az);if(d<bd){bd=d;b=a}}
+    if(b){autoAct=b;target={x:b.x,z:b.z}}};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
   let curAct=null;actB.onclick=async()=>{if(busy||!curAct)return;const a=curAct;actB.classList.remove('on');if(a.face)faceTo(a.face);await a.run();savePos();hud()};
   function push(p){for(const o of W.obst){if(o.r){const dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz),m=o.r+.3;if(d<m&&d>1e-4){p.x=o.x+dx/d*m;p.z=o.z+dz/d*m}}
       else{const [x0,z0,x1,z1]=o.b,m=.3;if(p.x>x0-m&&p.x<x1+m&&p.z>z0-m&&p.z<z1+m){const dl=p.x-(x0-m),dr=(x1+m)-p.x,dt=p.z-(z0-m),db=(z1+m)-p.z,mn=Math.min(dl,dr,dt,db);if(mn===dl)p.x=x0-m;else if(mn===dr)p.x=x1+m;else if(mn===dt)p.z=z0-m;else p.z=z1+m}}}
@@ -361,11 +373,14 @@ async function start2(host,api,step,showErr){
   // ---------- Schleife ----------
   hud();questCheck();
   const clk=new THREE.Clock();const camOff=new THREE.Vector3(),camPos=new THREE.Vector3(),look=new THREE.Vector3();let portrait=true,saveT=0;
-  function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;R.setSize(w,h,false);C.aspect=w/h;portrait=w/h<.75;C.fov=portrait?52:42;C.updateProjectionMatrix()}
-  addEventListener('resize',resize);resize();
+  const rot=document.createElement('div');rot.className='r-rot';rot.innerHTML='<div class="ph">📱</div><b>Dreh dein Handy ins Querformat</b><small>Die Forscherreise spielst du quer.</small><button class="btn gold">Querformat einschalten</button>';host.appendChild(rot);
+  rot.querySelector('button').onclick=()=>api.landscape&&api.landscape();
+  function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;rot.classList.toggle('on',h>w*1.05);R.setSize(w,h,false);C.aspect=w/h;portrait=w/h<.75;C.fov=portrait?52:42;C.updateProjectionMatrix()}
+  addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,300));resize();
   function frame(dt){
     WIND.value+=dt;
     const p=P.g.position;let moving=false;
+    if(joy&&joy.on&&!busy){const L=Math.hypot(joy.dx,joy.dy),m=Math.min(1,L/JR);if(m>.15){target={x:p.x+joy.dx/L*(.3+2*m),z:p.z+joy.dy/L*(.3+2*m)}}else target=null;mark.visible=false}
     if(target&&!busy){const dx=target.x-p.x,dz=target.z-p.z,d=Math.hypot(dx,dz);
       if(d>.12){moving=true;const sp=Math.min(1.8,.8+d*.7),stp=Math.min(d,sp*dt);const np={x:p.x+dx/d*stp,z:p.z+dz/d*stp};push(np);
         const moved=Math.hypot(np.x-p.x,np.z-p.z);p.x=np.x;p.z=np.z;if(moved<stp*.3&&!holding)target=null;
@@ -376,12 +391,13 @@ async function start2(host,api,step,showErr){
       }else{if(!holding)target=null;mark.visible=false}}
     if(!moving){walk.timeScale=0;const D=SWAG.duration;let d=IDLE_T-walk.time;if(d>D/2)d-=D;if(d<-D/2)d+=D;walk.time=(walk.time+d*Math.min(1,dt*8)+D)%D}
     let best=null,bd=1e9;if(!busy)for(const a of W.acts){const d=Math.hypot(p.x-a.x,p.z-a.z);if(d<a.r&&d<bd){bd=d;best=a}}
+    if(autoAct&&best===autoAct&&!busy){autoAct=null;target=null;curAct=best;actB.onclick();}
     if(best!==curAct){curAct=best;if(best){actB.textContent=best.label;actB.classList.add('on')}else actB.classList.remove('on')}
     if(busy&&actB.classList.contains('on'))actB.classList.remove('on');
     const qt=questTarget();if(qt){if(qMark.parent!==W.scene)W.scene.add(qMark);qMark.visible=true;qMark.position.set(qt.x,qt.y+Math.sin(WIND.value*3)*.12,qt.z)}else qMark.visible=false;
     for(let i=spark.length-1;i>=0;i--){const m=spark[i];m.userData.t+=dt;m.position.y+=m.userData.v*dt;m.scale.setScalar(Math.max(.01,1-m.userData.t/1.4));if(m.userData.t>1.4){m.userData.sc.remove(m);spark.splice(i,1)}}
     mix.update(dt);
-    if(W===OUT){camOff.set(0,portrait?12.5:9.5,portrait?12:10.5);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
+    if(W===OUT){camOff.set(0,portrait?12.5:7.6,portrait?12:8.4);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
     else{camOff.set(0,portrait?8.2:6.2,portrait?8.6:7.2);look.set(p.x*.6,1,Math.max(-1.5,p.z*.6))}
     const want=look.clone().add(camOff);if(camSnap){camPos.copy(want);camSnap=false}else camPos.lerp(want,Math.min(1,dt*4));C.position.copy(camPos);C.lookAt(look);
     R.render(W.scene,C);
@@ -389,7 +405,7 @@ async function start2(host,api,step,showErr){
   step('Erstes Bild …');try{R.compile(W.scene,C);frame(0)}catch(e){showErr('Erstes Bild: '+(e&&e.message||e));throw e}
   R.setAnimationLoop(()=>{try{frame(Math.min(clk.getDelta(),.05))}catch(e){R.setAnimationLoop(null);showErr('Bild: '+(e&&e.message||e))}});
   const ld=q$('.r-load');ld.classList.add('gone');setTimeout(()=>ld.remove(),700);
-  if(G.q===0)hint('Tippe auf den Boden, um zu laufen. Geh zu Professorin Linde ❗',6000);
-  function quit(){alive=false;savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
+  if(G.q===0)hint('Daumen auf den Bildschirm und ziehen = laufen. Oder einfach irgendwo hintippen. Geh zu Professorin Linde (!)',7000);
+  function quit(){alive=false;removeEventListener('orientationchange',resize);savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
   window.aqReise={G,encounter,go,IN,OUT,P,walk,STRIDE,NAT,questDone,talkRanger,talkOle,duel,frame,R,tiere,questBook};
 }
