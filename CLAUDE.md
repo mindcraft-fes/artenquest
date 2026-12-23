@@ -41,3 +41,8 @@ Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertsko
 - Eigene Forschernamen: `nameProblem()` in index.html und `nameOK()` im Worker (gleiche Wortliste `BADW`, 3-16 Zeichen). Der Worker lehnt doppelte Namen pro Schule ab und stellt beim Umbenennen Funde, Duell-Ergebnisse und Herzen um.
 - Quest-Start: Figur (Wanderer, Forscherin, Bachforscherin, Jonas) und Name einmalig (`G.setup` in `aq.reise2`), Wahl auch in `S.qchar`. Spielt man Jonas, heisst der Rivale Kai (blau eingefaerbt).
 - Forscher-Kamera in der Quest ruft `obsChoose()` der App auf; Quests pruefen alle 3 s die echten Funde.
+
+## Quest-Dateien: Vorschau und Live getrennt (seit 6.34)
+- Quelle: `reise.js` (+ `reise-daten.js`, `retarget.js`) und `quest-test.css`. `sh tools/build_reise.sh` baut `quest-test.bundle.js`.
+- `make_test.py` laesst die Vorschau `quest-test.bundle.js` / `quest-test.css` laden. Live (`index.html`) laedt `quest.bundle.js` / `quest.css`.
+- Bei Freigabe ("go"): `cp quest-test.bundle.js quest.bundle.js; cp quest-test.css quest.css`, Versionsnummern `?N` in index.html erhoehen, dann index.html pushen.

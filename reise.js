@@ -167,8 +167,23 @@ async function start2(host,api,step,showErr){
   function fitFig(fig,h){fig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});const b=new THREE.Box3().setFromObject(fig);fig.scale.setScalar(h/(b.max.y-b.min.y));const b2=new THREE.Box3().setFromObject(fig);fig.position.y-=b2.min.y;const g=new THREE.Group();g.add(fig);return {g,fig}}
   function npcModel(gl,h=1.72){const fig=gl.scene;fig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
     const b=new THREE.Box3().setFromObject(fig);fig.scale.setScalar(h/(b.max.y-b.min.y));const b2=new THREE.Box3().setFromObject(fig);fig.position.y-=b2.min.y;const g=new THREE.Group();g.add(fig);
-    try{const clip=retarget(wan.scene,SWAG,fig);const mx=new THREE.AnimationMixer(fig);mx.clipAction(clip).play();mx.setTime(IDLE_T)}catch(e){console.warn(e)}
-    const f={g,fig,sy:fig.scale.y,ph:Math.random()*6};NPCS.push(f);return f}
+    const f={g,fig,sy:fig.scale.y,ph:Math.random()*6,h,stride:NAT*h/1.7};
+    try{const clip=retarget(wan.scene,SWAG,fig);f.mx=new THREE.AnimationMixer(fig);f.wa=f.mx.clipAction(clip);f.wa.play();f.wa.timeScale=0;f.wa.time=IDLE_T;f.mx.update(0)}catch(e){console.warn(e)}
+    f.bn=idleBones(fig);NPCS.push(f);return f}
+  // Knochen für die Leerlauf-Bewegung (Mixamo- oder Tripo-Skelett)
+  function idleBones(root){const B={};const nm=o=>o.name.replace(/^mixamorig[:_]?/,'');
+    root.traverse(o=>{if(!o.isBone)return;const n=nm(o);
+      if(/^(Hips|Hip)$/.test(n))B.hips=B.hips||o;if(/^(Spine1|Spine01)$/.test(n))B.spine=o;if(/^(Spine2|Spine02)$/.test(n))B.chest=o;if(/^(Neck|NeckTwist01)$/.test(n))B.neck=o;if(/^Head$/.test(n))B.head=o;
+      if(/^(LeftArm|L_Upperarm)$/.test(n))B.la=o;if(/^(RightArm|R_Upperarm)$/.test(n))B.ra=o;if(/^(LeftForeArm|L_Forearm)$/.test(n))B.lf=o;if(/^(RightForeArm|R_Forearm)$/.test(n))B.rf=o});return B}
+  const _q=new THREE.Quaternion(),_pq=new THREE.Quaternion(),_ax=new THREE.Vector3();
+  function rotW(bone,axis,ang){if(!bone||!bone.parent||!ang)return;bone.parent.getWorldQuaternion(_pq).invert();_ax.copy(axis).applyQuaternion(_pq).normalize();_q.setFromAxisAngle(_ax,ang);bone.quaternion.premultiply(_q);bone.updateMatrixWorld(true)}
+  const UP=new THREE.Vector3(0,1,0),_rt=new THREE.Vector3(),_fw=new THREE.Vector3();
+  function idleMove(f,t,look){const B=f.bn;if(!B)return;const ry=f.g.rotation.y,ph=f.ph;_rt.set(Math.cos(ry),0,-Math.sin(ry));_fw.set(Math.sin(ry),0,Math.cos(ry));f.g.updateMatrixWorld(true);
+    // Gewicht verlagern, atmen, umschauen, Arme leicht bewegen
+    rotW(B.hips,_fw,.035*Math.sin(t*.45+ph));rotW(B.spine,_fw,-.03*Math.sin(t*.45+ph));
+    rotW(B.spine,_rt,.025*Math.sin(t*1.7+ph));rotW(B.chest,_rt,.02*Math.sin(t*1.7+ph+.5));
+    const yaw=look!=null?look:.45*Math.sin(t*.31+ph)+.18*Math.sin(t*.83+ph*2);rotW(B.neck,UP,yaw*.4);rotW(B.head,UP,yaw*.6);rotW(B.head,_rt,.06*Math.sin(t*.6+ph)+(look!=null?-.04:0));
+    rotW(B.la,_rt,.05*Math.sin(t*1.7+ph));rotW(B.ra,_rt,-.05*Math.sin(t*1.7+ph+.3));rotW(B.lf,_rt,.04*Math.sin(t*.9+ph));rotW(B.rf,_rt,.04*Math.sin(t*.9+ph+1))}
   function npc(tint,h=1.72){const f=figure(h,tint);const mx=new THREE.AnimationMixer(f.fig);mx.clipAction(SWAG).play();mx.setTime(IDLE_T);f.sy=f.fig.scale.y;f.ph=Math.random()*6;NPCS.push(f);return f}
 
   // ---------- Welt draußen ----------
@@ -252,22 +267,22 @@ async function start2(host,api,step,showErr){
   const prof=npcModel(linG,1.66);prof.g.position.set(PROF.x,0,PROF.z);prof.g.rotation.y=-1.6;O.add(prof.g);OUT.obst.push({x:PROF.x,z:PROF.z,r:.45});
   {const l=label('Prof. Linde','#3a2400','#ffe7a8',2.4);l.position.set(PROF.x,2.25,PROF.z);O.add(l)}
   const rang=npcModel(miaG,1.72);rang.g.position.set(RANGER.x,0,RANGER.z);rang.g.rotation.y=-1.3;O.add(rang.g);OUT.obst.push({x:RANGER.x,z:RANGER.z,r:.45});
-  {const l=label('Ranger Mia','#fff','#2f6fbf',2.4);l.position.set(RANGER.x,2.3,RANGER.z);O.add(l)}
+  {const l=label('Ranger Mia','#fff','#2f6fbf',2.4);l.position.set(RANGER.x,2.3,RANGER.z);O.add(l);rang.lab=l;rang.ly=2.3}rang.ob=OUT.obst[OUT.obst.length-1];rang.path=[[RANGER.x,RANGER.z],[2.2,-12.2],[2.4,-6.4]];
   OUT.acts.push({id:'prof',x:PROF.x,z:PROF.z,r:2,label:'💬 Sprechen',face:prof,run:talkProf});
-  OUT.acts.push({id:'ranger',x:RANGER.x,z:RANGER.z,r:2,label:'💬 Sprechen',face:rang,run:talkRanger});
+  OUT.acts.push(rang.act={id:'ranger',x:RANGER.x,z:RANGER.z,r:2,label:'💬 Sprechen',face:rang,run:talkRanger});
   const BRUNO={x:-1.9,z:GATE.z+1.9},LEA={x:-5,z:2.8};
   const bruno=npcModel(bru,1.8);bruno.g.position.set(BRUNO.x,0,BRUNO.z);O.add(bruno.g);OUT.obst.push({x:BRUNO.x,z:BRUNO.z,r:.45});
   {const l=label('Förster Bruno','#fff','#5a3a1a',2.4);l.position.set(BRUNO.x,2.35,BRUNO.z);O.add(l)}
   const leaF=npcModel(lea,1.62);leaF.g.position.set(LEA.x,0,LEA.z);leaF.g.rotation.y=.6;O.add(leaF.g);OUT.obst.push({x:LEA.x,z:LEA.z,r:.45});
-  {const l=label('Insektenforscherin Lea','#fff','#1f7a8c',3);l.position.set(LEA.x,2.15,LEA.z);O.add(l)}
+  {const l=label('Insektenforscherin Lea','#fff','#1f7a8c',3);l.position.set(LEA.x,2.15,LEA.z);O.add(l);leaF.lab=l;leaF.ly=2.15}leaF.ob=OUT.obst[OUT.obst.length-1];leaF.path=[[LEA.x,LEA.z],[-6.8,4.2],[-6.2,1.2],[-3.9,4.6]];
   const JONAS={x:4.4,z:14.2};const jon=npcModel(jonG,1.66);jon.g.position.set(JONAS.x,0,JONAS.z);jon.g.rotation.y=-1.4;O.add(jon.g);OUT.obst.push({x:JONAS.x,z:JONAS.z,r:.45});
-  const RV=()=>G.char==='jonas'?'Kai':'Jonas';const jonLab=label('Rivale '+RV(),'#fff','#d9631e',2.4);jonLab.position.set(JONAS.x,2.25,JONAS.z);O.add(jonLab);
+  const RV=()=>G.char==='jonas'?'Kai':'Jonas';const jonLab=label('Rivale '+RV(),'#fff','#d9631e',2.4);jonLab.position.set(JONAS.x,2.25,JONAS.z);O.add(jonLab);jon.lab=jonLab;jon.ly=2.25;jon.ob=OUT.obst[OUT.obst.length-1];jon.path=[[JONAS.x,JONAS.z],[6.6,12.8],[5.6,16.2]];
   const jonCol=[];jon.fig.traverse(o=>{if(o.isMesh){o.material=o.material.clone();jonCol.push([o.material,o.material.color.clone()])}});
   function rivalSync(){const kai=G.char==='jonas';jonCol.forEach(([m,c])=>m.color.copy(kai?new THREE.Color(0x9fb8ff):c));jonLab.material.map=label('Rivale '+RV(),'#fff','#d9631e',2.4).material.map;
     try{for(const k of ['Jonas','Kai'])delete PF[k];PF[RV()]=jon;portraitReset(RV())}catch(e){}}
-  OUT.acts.push({id:'jonas',x:JONAS.x,z:JONAS.z,r:2,label:'💬 Sprechen',face:jon,run:talkJonas});
+  OUT.acts.push(jon.act={id:'jonas',x:JONAS.x,z:JONAS.z,r:2,label:'💬 Sprechen',face:jon,run:talkJonas});
   OUT.acts.push({id:'bruno',x:BRUNO.x,z:BRUNO.z,r:2,label:'💬 Sprechen',face:bruno,run:talkBruno});
-  OUT.acts.push({id:'lea',x:LEA.x,z:LEA.z,r:2,label:'💬 Sprechen',face:leaF,run:talkLea});
+  OUT.acts.push(leaF.act={id:'lea',x:LEA.x,z:LEA.z,r:2,label:'💬 Sprechen',face:leaF,run:talkLea});
   OUT.acts.push({id:'door',x:DOOR.x,z:DOOR.z,r:1.3,label:'🚪 Eintreten',run:()=>go(IN,{x:0,z:3.1},Math.PI)});
 
   step('Baue die Naturschutzstation …');
@@ -330,7 +345,7 @@ async function start2(host,api,step,showErr){
     if(W===IN)return (id==='station'||G.exhausted||G.hurt.length)?{x:-.6,z:-2.75,y:3.1}:{x:0,z:3.6,y:1.2};
     if(G.exhausted)return {x:DOOR.x,z:DOOR.z,y:2.6};
     if(!G.map&&G.q>0)return {x:PROF.x,z:PROF.z,y:2.8};
-    return {prof:{x:PROF.x,z:PROF.z,y:2.8},schild:{x:2.3,z:11.2,y:2.1},forsch:nearZone(),wild:nearZone(),station:{x:DOOR.x,z:DOOR.z,y:2.6},ranger:{x:RANGER.x,z:RANGER.z,y:2.85},wald:{x:2.6,z:-21.8,y:2.1}}[id]||null}
+    return {prof:{x:PROF.x,z:PROF.z,y:2.8},schild:{x:2.3,z:11.2,y:2.1},forsch:nearZone(),wild:nearZone(),station:{x:DOOR.x,z:DOOR.z,y:2.6},ranger:{x:rang.g.position.x,z:rang.g.position.z,y:2.85},wald:{x:2.6,z:-21.8,y:2.1}}[id]||null}
 
   // ---------- Szenenwechsel ----------
   let camSnap=true,setupMode=false;
@@ -375,9 +390,9 @@ async function start2(host,api,step,showErr){
       for(const sg of SIGNS){const [px,py]=M(sg.x,sg.z);x.font=`${fs*1.1}px system-ui`;x.fillText('📜',px,py)}
       {const [px,py]=M(PROF.x,PROF.z);x.font=`${fs*1.2}px system-ui`;x.fillText('👩‍🔬',px,py);lab('Prof. Linde',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(BRUNO.x,BRUNO.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🌲',px,py);lab('Förster Bruno',px,py+fs*1.5,fs*.75)}
-      {const [px,py]=M(JONAS.x,JONAS.z);x.font=`${fs*1.2}px system-ui`;x.fillText('😎',px,py);lab(RV(),px,py+fs*1.5,fs*.75)}
-      {const [px,py]=M(LEA.x,LEA.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🐞',px,py);lab('Lea',px,py+fs*1.5,fs*.75)}
-      {const [px,py]=M(RANGER.x,RANGER.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(jon.g.position.x,jon.g.position.z);x.font=`${fs*1.2}px system-ui`;x.fillText('😎',px,py);lab(RV(),px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(leaF.g.position.x,leaF.g.position.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🐞',px,py);lab('Lea',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(rang.g.position.x,rang.g.position.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
       // Quest-Ziel (pulsierend)
       const qt=W===IN?{x:DOOR.x,z:DOOR.z}:questTarget();
       if(qt&&!(W===IN)){const [px,py]=M(qt.x,qt.z),r=(1.6+.5*Math.sin(t*4))*k;x.strokeStyle='#ffd766';x.lineWidth=k*.45;x.beginPath();x.arc(px,py,r,0,7);x.stroke();x.fillStyle='#ffd766';x.beginPath();x.arc(px,py-r-fs*.9,fs*.7,0,7);x.fill();x.fillStyle='#3a2400';x.font=`bold ${fs}px system-ui`;x.fillText('!',px,py-r-fs*.85)}
@@ -540,8 +555,17 @@ async function start2(host,api,step,showErr){
     if(busy&&actB.classList.contains('on'))actB.classList.remove('on');
     const qt=questTarget();if(qt){if(qMark.parent!==W.scene)W.scene.add(qMark);qMark.visible=true;qMark.position.set(qt.x,qt.y+Math.sin(WIND.value*3)*.12,qt.z)}else qMark.visible=false;
     for(let i=spark.length-1;i>=0;i--){const m=spark[i];m.userData.t+=dt;m.position.y+=m.userData.v*dt;m.scale.setScalar(Math.max(.01,1-m.userData.t/1.4));if(m.userData.t>1.4){m.userData.sc.remove(m);spark.splice(i,1)}}
-    for(const f of NPCS){if(f.g.parent!==W.scene)continue;f.fig.scale.y=f.sy*(1+.007*Math.sin(WIND.value*2.1+f.ph));
-      const dx=p.x-f.g.position.x,dz=p.z-f.g.position.z;if(dx*dx+dz*dz<16){let da=Math.atan2(dx,dz)-f.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));f.g.rotation.y+=da*Math.min(1,dt*3)}}
+    for(const f of NPCS){if(f.g.parent!==W.scene)continue;const gp=f.g.position;
+      const dx=p.x-gp.x,dz=p.z-gp.z,d2=dx*dx+dz*dz,near=d2<12.25||(busy&&d2<30);let walking=false;
+      if(f.path&&!near){if(f.wait==null){f.pi=1;f.wait=1+Math.random()*2}
+        if(f.wait>0)f.wait-=dt;else{const T=f.path[f.pi],tx=T[0]-gp.x,tz=T[1]-gp.z,td=Math.hypot(tx,tz);
+          if(td<.15){f.pi=(f.pi+1)%f.path.length;f.wait=1.5+Math.random()*3.5}
+          else{walking=true;const v=.75,st=Math.min(td,v*dt);gp.x+=tx/td*st;gp.z+=tz/td*st;let da=Math.atan2(tx,tz)-f.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));f.g.rotation.y+=da*Math.min(1,dt*5);if(f.wa)f.wa.timeScale=v/f.stride}}}
+      if(near){let da=Math.atan2(dx,dz)-f.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));f.g.rotation.y+=da*Math.min(1,dt*3)}
+      if(f.wa&&!walking){f.wa.timeScale=0;const D=f.wa.getClip().duration;let e=IDLE_T-f.wa.time;if(e>D/2)e-=D;if(e<-D/2)e+=D;f.wa.time=(f.wa.time+e*Math.min(1,dt*6)+D)%D}
+      if(f.mx)f.mx.update(walking?dt:0);
+      if(!walking)idleMove(f,WIND.value,near?0:null);
+      if(f.path){if(f.lab)f.lab.position.set(gp.x,f.ly,gp.z);if(f.ob){f.ob.x=gp.x;f.ob.z=gp.z}if(f.act){f.act.x=gp.x;f.act.z=gp.z}}}
     mix.update(dt);
     if(setupMode){camOff.set(portrait?0:1.05,1.25,portrait?4.6:3.6);look.set(p.x+(portrait?0:1.05),portrait?1.35:.95,p.z)}
     else if(W===OUT){camOff.set(0,portrait?12.5:7.6,portrait?12:8.4);look.set(p.x,1.1,p.z);sun.position.set(p.x+8,18,p.z+6);sun.target.position.set(p.x,0,p.z)}
