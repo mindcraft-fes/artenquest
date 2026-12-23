@@ -60,9 +60,10 @@ async function start2(host,api,step,showErr){
   async function photo(sci){if(imgCache[sci]!==undefined)return imgCache[sci];imgCache[sci]=null;if(!api.proxy)return null;try{const r=await fetch(`${api.proxy}/img?sci=${encodeURIComponent(sci)}`);const j=await r.json();imgCache[sci]=j&&j.img?(j.img.src||j.img.orig):null}catch(e){}return imgCache[sci]}
   async function picInto(el,sci){const u=await photo(sci);if(u&&el.isConnected){el.style.backgroundImage=`url("${u}")`;el.textContent=''}}
   // Sprechblase im Spielstil
+  let portraitOf=()=>null;
   function talk(who,pages,{sign=false,buttons=null}={}){return new Promise(res=>{
-    busy=true;stopMove();actB.classList.remove('on');let i=0;const box=document.createElement('div');box.className='r-talk'+(sign?' sign':'');host.appendChild(box);
-    const draw=()=>{const last=i===pages.length-1;box.innerHTML=`<span class="who">${esc(who)}</span><p>${pages[i]}</p><div class="nx">${last&&buttons?buttons.map((b,k)=>`<button class="btn sm ${b.c||''}" data-k="${k}">${esc(b.t)}</button>`).join(''):`<button class="btn sm" data-k="n">${last?'OK':'Weiter ▸'}</button>`}</div>`};
+    busy=true;stopMove();actB.classList.remove('on');let i=0;const box=document.createElement('div');let por=null;try{por=portraitOf(who)}catch(e){}box.className='r-talk'+(sign?' sign':'')+(por?' hp':'');host.appendChild(box);
+    const draw=()=>{const last=i===pages.length-1;box.innerHTML=`${por?`<img class="por" src="${por}" alt="">`:''}<span class="who">${esc(who)}</span><p>${pages[i]}</p><div class="nx">${last&&buttons?buttons.map((b,k)=>`<button class="btn sm ${b.c||''}" data-k="${k}">${esc(b.t)}</button>`).join(''):`<button class="btn sm" data-k="n">${last?'OK':'Weiter ▸'}</button>`}</div>`};
     draw();box.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='n'&&i<pages.length-1){i++;draw();return}box.remove();busy=false;res(b.dataset.k==='n'?null:+b.dataset.k)};
   })}
 
@@ -277,6 +278,20 @@ async function start2(host,api,step,showErr){
   IN.acts.push({id:'ole',x:-.6,z:-.9,r:1.6,label:'💬 Sprechen',face:ole,run:talkOle});
   IN.acts.push({id:'exit',x:0,z:3.6,r:1,label:'🚪 Hinausgehen',run:()=>go(OUT,{x:DOOR.x,z:DOOR.z+.7},0)});
 
+  // ---------- Porträts für Gespräche ----------
+  const PF={'Prof. Linde':prof,'Ranger Mia':rang,'Pfleger Ole':ole,'Förster Bruno':bruno,'Lea':leaF,'Jonas':jon};
+  {
+   const pC=new THREE.PerspectiveCamera(26,1,.05,30);const cache={};
+   portraitOf=who=>{const f=PF[who];if(!f)return null;if(cache[who])return cache[who];
+     const sc=f.g.parent;if(!sc)return null;f.g.updateMatrixWorld(true);
+     const b=new THREE.Box3().setFromObject(f.g),h=b.max.y-b.min.y,ry=f.g.rotation.y,gp=f.g.position;
+     const dx=Math.sin(ry),dz=Math.cos(ry),d=h*1.15;pC.position.set(gp.x+dx*d,h*.8,gp.z+dz*d);pC.lookAt(gp.x,h*.79,gp.z);
+     const N=256,W2=cv.width,H2=cv.height,m=Math.min(W2,H2);pC.aspect=W2/H2;pC.fov=W2<H2?26*H2/W2:26;pC.updateProjectionMatrix();
+     const vis=[];sc.traverse(o=>{if(o.isSprite&&o.visible){o.visible=false;vis.push(o)}});
+     const pv=P&&P.g.visible;if(P)P.g.visible=false;
+     R.render(sc,pC);const c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(cv,(W2-m)/2,(H2-m)/2,m,m,0,0,N,N);
+     vis.forEach(o=>o.visible=true);if(P)P.g.visible=pv;try{R.render(W.scene,C)}catch(e){}
+     try{cache[who]=c.toDataURL('image/jpeg',.88)}catch(e){return null}return cache[who]}}
   // ---------- Spieler ----------
   let P=figure(1.7),mix=new THREE.AnimationMixer(P.fig),walk=mix.clipAction(SWAG);walk.play();walk.timeScale=0;walk.time=IDLE_T;
   const PCH={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62}};
@@ -358,7 +373,11 @@ async function start2(host,api,step,showErr){
     ov.onclick=e=>{if(e.target.closest('[data-c]')){run=false;closeOv()}};
   }
   async function talkProf(){
-    if(G.q===0){await talk('Prof. Linde',['Hallo! Schön, dass du da bist. Ich bin Professorin Linde und erforsche das Wiesental.','Auf dieser Wiese leben Blumen, Käfer, Bienen, Vögel und sogar Maulwürfe. Aber viele Arten werden seltener – sie brauchen Forscherinnen und Forscher wie dich!','Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b> – mit einem Foto in der App. Hier auf der Reise trainierst du mit ihnen.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
+    if(G.q===0){const k=await talk('Prof. Linde',['Hallo! Schön, dass du da bist. Ich bin Professorin Linde und erforsche das Wiesental.','Auf dieser Wiese leben Blumen, Käfer, Bienen, Vögel und sogar Maulwürfe. Aber viele Arten werden seltener – sie brauchen Forscherinnen und Forscher wie dich!'],{buttons:[{t:'Ich helfe gern!',c:'gold'},{t:'Warum werden sie seltener?'}]});
+      if(k===1)await talk('Prof. Linde',['Gute Frage! Viele Wiesen werden zu oft gemäht oder zugebaut. Dann fehlen Blüten, Verstecke und Futter.','Und wo weniger Insekten leben, finden auch Vögel, Igel und Fledermäuse weniger zu fressen. Alles hängt zusammen – wie ein Netz.']);
+      const a=await talk('Prof. Linde',['Kleine Probe, bevor es losgeht: Was brauchen Bienen und Hummeln auf einer Wiese am meisten?'],{buttons:[{t:'🌼 Viele Blüten'},{t:'🌱 Kurz gemähten Rasen'}]});
+      if(a===0){G.fp+=10;save();hud();await talk('Prof. Linde',['Genau richtig! Blüten liefern Nektar und Pollen. +10 FP für dich.'])}else await talk('Prof. Linde',['Nicht ganz! Kurzer Rasen ohne Blüten ist für Bienen wie ein leerer Kühlschrank. Sie brauchen <b>viele Blüten</b>.']);
+      await talk('Prof. Linde',['Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b> – mit einem Foto in der App. Hier auf der Reise trainierst du mit ihnen.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
     if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
     await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
@@ -375,12 +394,14 @@ async function start2(host,api,step,showErr){
   }
   async function talkBruno(){
     if(G.orden.includes('Wiese'))await talk('Förster Bruno',['Ah, der Wiesen-Orden! Dann darfst du bald mit in meinen Wald.','Dort leben Eichhörnchen, Spechte, Pilze und Käfer, die nur im Totholz wohnen. Ich bereite gerade alles vor – komm bald wieder!']);
-    else await talk('Förster Bruno',['Grüß dich! Ich bin Förster Bruno und kümmere mich um den Wald hinter diesem Zaun.','Der Wald ist ein besonderer Lebensraum: Ein einziger alter Baum kann Hunderten Arten ein Zuhause geben.','Rein lasse ich nur, wer den <b>Wiesen-Orden</b> von Ranger Mia hat. Streng dich an!']);
+    else{let k=await talk('Förster Bruno',['Grüß dich! Ich bin Förster Bruno und kümmere mich um den Wald hinter diesem Zaun.'],{buttons:[{t:'Was lebt im Wald?'},{t:'Wie komme ich rein?'},{t:'Tschüss!'}]});
+      while(k===0||k===1){k=k===0?await talk('Förster Bruno',['Eine ganze Menge! Eichhörnchen, Buntspechte, Waldkäuze, Hirschkäfer und Pilze, die das Holz zersetzen.','Ein einziger alter Baum kann Hunderten Arten ein Zuhause geben – sogar wenn er schon umgefallen ist. Totholz ist voller Leben!'],{buttons:[{t:'Wie komme ich rein?'},{t:'Tschüss!'}]})+1:await talk('Förster Bruno',['Rein lasse ich nur, wer den <b>Wiesen-Orden</b> von Ranger Mia hat. Sie steht weiter unten am Weg. Streng dich an!'],{buttons:[{t:'Was lebt im Wald?'},{t:'Tschüss!'}]})*2;if(k===2)break}}
   }
   async function talkLea(){
     const n=insektStudiert();
     if(G.lea>=2){await talk('Lea',['Danke noch mal für deine Hilfe! Wusstest du, dass Schwebfliegen aussehen wie Wespen, aber gar nicht stechen können? Tarnung ist alles!']);return}
-    if(!G.lea){await talk('Lea',['Psst – nicht so laut, hier sitzt ein Marienkäfer! Ich bin Lea und erforsche Insekten.','Insekten sind die fleißigsten Tiere der Wiese: Sie bestäuben Blumen und sind Futter für Vögel, Igel und Spinnen.','Hilfst du mir? Erforsche im hohen Gras <b>zwei Insekten</b> und erzähl mir davon. Dann bekommst du mein Abzeichen!']);G.lea=1;save();toast('📖 Neue Nebenquest: Erforsche 2 Insekten für Lea');return}
+    if(!G.lea){const k=await talk('Lea',['Psst – nicht so laut, hier sitzt ein Marienkäfer! Ich bin Lea und erforsche Insekten.','Insekten sind die fleißigsten Tiere der Wiese: Sie bestäuben Blumen und sind Futter für Vögel, Igel und Spinnen.','Hilfst du mir? Erforsche im hohen Gras <b>zwei Insekten</b> und erzähl mir davon. Dann bekommst du mein Abzeichen!'],{buttons:[{t:'Klar, ich helfe!',c:'gold'},{t:'Vielleicht später'}]});
+      if(k!==0){await talk('Lea',['Okay! Ich bin hier bei den Blumen, falls du es dir anders überlegst.']);return}G.lea=1;save();toast('📖 Neue Nebenquest: Erforsche 2 Insekten für Lea');return}
     if(n<2){await talk('Lea',[`Du hast schon ${n} von 2 Insekten erforscht. Lauf weiter durchs hohe Gras – Bienen, Hummeln und Käfer verstecken sich dort!`]);return}
     G.lea=2;G.fp+=50;G.badges.push('Insektenkenner');save();hud();
     await talk('Lea',['Super, zwei Insekten erforscht! Du bist ein echtes Insekten-Ass.','Hier ist mein Abzeichen <b>„Insektenkenner“</b> 🐞 – und 50 Forscherpunkte obendrauf!']);
@@ -390,7 +411,8 @@ async function start2(host,api,step,showErr){
     if(G.orden.includes('Wiese')){await talk('Ranger Mia',['Du hast mich fair besiegt! Der Zaun zum Wald ist offen. Das nächste Gebiet wird gerade vorbereitet – bald geht es weiter.']);return}
     if(G.q<QI('ranger')){await talk('Ranger Mia',['Hallo! Ich bin Ranger Mia und passe auf das Wiesental auf.','Gegen mich kämpft nur, wer die Wiese wirklich kennt. Erledige erst deine Quests.',`Als Nächstes: <b>${esc(QUESTS[G.q].t)}</b>`]);return}
     if(G.exhausted){await talk('Ranger Mia',['Dein Team ist erschöpft. Bring es erst zu Pfleger Ole in die Naturschutzstation!']);return}
-    const k=await talk('Ranger Mia',['Du hast die Wiese erforscht – Respekt! Aber kennst du auch die Nahrungsnetze?','Mein Team: Marienkäfer, Grünspecht und Maulwurf. Wer frisst wen? Denk daran, bevor du dein Team wählst!'],{buttons:[{t:'⚔️ Kämpfen!',c:'gold'},{t:'Später'}]});
+    let k=await talk('Ranger Mia',['Du hast die Wiese erforscht – Respekt! Aber kennst du auch die Nahrungsnetze?','Mein Team: Marienkäfer, Grünspecht und Maulwurf. Wer frisst wen? Denk daran, bevor du dein Team wählst!'],{buttons:[{t:'⚔️ Kämpfen!',c:'gold'},{t:'💡 Gib mir einen Tipp'},{t:'Später'}]});
+    if(k===1)k=await talk('Ranger Mia',['Na gut, ein Tipp: Der Grünspecht frisst am liebsten Ameisen und andere Insekten. Gegen ihn tun sich Insekten schwer.','Der Maulwurf frisst Würmer und Larven im Boden. Ein Vogel oder eine starke Pflanze kann ihm gut Paroli bieten. Bereit?'],{buttons:[{t:'⚔️ Jetzt kämpfen!',c:'gold'},{t:'Später'}]})===0?0:2;
     if(k!==0)return;
     const r=await duel({lv:2,name:'Ranger Mia',foe:RANGER_TEAM.filter(s=>SP[s])});
     if(r&&r.win){G.orden.push('Wiese');G.fp+=100;fenceSync();questDone('ranger');save();hud();await talk('Ranger Mia',['Unglaublich! Du hast gewonnen. Hier ist dein <b>Wiesen-Orden</b> 🏅!','Ich öffne dir den Zaun zum Wald. Dort wartet bald das nächste Abenteuer.'])}
@@ -400,7 +422,8 @@ async function start2(host,api,step,showErr){
     const need=G.exhausted||G.hurt.length,first=QUESTS[G.q].id==='station';
     if(first)await talk('Pfleger Ole',['Willkommen in der Naturschutzstation! Hier pflegen wir verletzte Tiere, bis sie wieder fit sind.','Wenn deine Arten im Duell erschöpft werden, bring sie zu mir. Ein paar Sekunden in unserem Heilgerät – und weiter geht\'s!']);
     if(need){await talk('Pfleger Ole',['Oh, deine Tiere brauchen Hilfe. Einen Moment …']);await healFx();G.hurt=[];G.exhausted=false;save();hud();await talk('Pfleger Ole',['So, alle wieder fit! Pass gut auf sie auf.'])}
-    else if(!first)await talk('Pfleger Ole',['Deinem Team geht es prima. Schau wieder vorbei, wenn jemand verletzt ist!']);
+    else if(!first){const k=await talk('Pfleger Ole',['Deinem Team geht es prima. Schau wieder vorbei, wenn jemand verletzt ist!'],{buttons:[{t:'Was machst du hier genau?'},{t:'Tschüss!'}]});
+      if(k===0)await talk('Pfleger Ole',['In echten Naturschutzstationen werden zum Beispiel verletzte Igel, Vögel oder Fledermäuse gepflegt, bis sie wieder in die Freiheit können.','Wenn du draußen ein verletztes Tier findest: nicht einfach mitnehmen! Frag einen Erwachsenen und ruf eine Wildtierstation oder einen Tierarzt an.'])}
     questDone('station');
   }
   const spark=[];
@@ -514,5 +537,5 @@ async function start2(host,api,step,showErr){
   const ld=q$('.r-load');ld.classList.add('gone');setTimeout(()=>ld.remove(),700);
   if(G.q===0)hint('Daumen auf den Bildschirm und ziehen = laufen. Oder einfach irgendwo hintippen. Geh zu Professorin Linde (!)',7000);
   function quit(){alive=false;removeEventListener('orientationchange',resize);savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
-  window.aqReise={G,encounter,go,IN,OUT,P,walk,STRIDE,NAT,questDone,talkRanger,talkOle,duel,frame,R,tiere,questBook};
+  window.aqReise={portraitOf:w=>portraitOf(w),G,encounter,go,IN,OUT,P,walk,STRIDE,NAT,questDone,talkRanger,talkOle,duel,frame,R,tiere,questBook};
 }
