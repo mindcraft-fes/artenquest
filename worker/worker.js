@@ -1116,14 +1116,17 @@ export default {
           const r = RARITY[q[1]] || 1, v = hashVar(q[1]), T = DT[q[2]], k = [0.85, 1, 1.12][lv - 1];
           const max = Math.round((T.hp * v + 12) * k), atk = Math.round((T.atk * (2 - v) + 3) * k);
           bt.push({ sci: q[1], de: q[0], g: q[2], r, n: 0, bonus: 0, lv: [1, 3, 5][lv - 1], hp: max, max, atk, spd: T.spd + Math.round((v - 1) * 20), cd: 0, st: {} }); }
+        // Forscherreise: feste Gegner (wildes Tier / Ranger), sonst wie bisher
+        const foe = b.v2 && Array.isArray(b.foe) ? b.foe.slice(0, 3).map(x => QDATA.find(q => q[1] === String(x))).filter(q => q && GROUPS2.includes(q[2]) && !EXCLUDE.has(q[1])) : [];
+        if (foe.length) { bt.length = 0; for (const q of foe) bt.push(mkMon(q[1], q[0], q[2], RARITY[q[1]] || 1, 0, [1, 3, 5][lv - 1], 0, false, [0.85, 1, 1.12][lv - 1])); }
         const ck = Object.keys(CARDS), bc = [];
-        while (bc.length < Math.min(2, lv)) { const sci = ck[Math.floor(Math.random() * ck.length)]; if (!bc.some(c => c.sci === sci)) bc.push({ sci, de: CARDS[sci].de, used: 0 }); }
+        while (bc.length < Math.min(foe.length ? lv - 1 : 2, lv)) { const sci = ck[Math.floor(Math.random() * ck.length)]; if (!bc.some(c => c.sci === sci)) bc.push({ sci, de: CARDS[sci].de, used: 0 }); }
         const BN = ['Spatz-Bot', 'Fuchs-Bot', 'Uhu-Bot'], bch = ['wanderer', 'vogel', 'botanik', 'insekt', 'foto'];
         for (let i = 0; i < 20; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
           const s = { code, v2: b.v2 ? 1 : 0, school: b.school, bot: lv, status: 'fight', turn: 1, acts: [null, null], deadline: 0, log: [], ev: 0, winner: null, seen: [now, now],
             p: [{ ...me, team, cards: buildCards(), char: charId, gad, stage, tro: Math.max(0, Math.min(99999, +b.tro || 0)), act: 0 },
-                { pid: 'bot', name: BN[lv - 1], cls: '', key: 'bot', bot: lv, team: bt, cards: bc, char: bch[Math.floor(Math.random() * bch.length)], stage: lv + 1, tro: [20, 120, 300][lv - 1], act: 0 }] };
+                { pid: 'bot', name: foe.length && b.foeName ? String(b.foeName).slice(0, 30) : BN[lv - 1], cls: '', key: 'bot', bot: lv, team: bt, cards: bc, char: bch[Math.floor(Math.random() * bch.length)], stage: lv + 1, tro: [20, 120, 300][lv - 1], act: 0 }] };
           s.log.push({ t: 'start', a: team[0].de, b: bt[0].de }); (s.v2 ? startMove : startAsk)(s, now);
           try { await env.DB.prepare('INSERT INTO duel_live (code, school, data, v, updated, target) VALUES (?,?,?,0,?,?)').bind(code, b.school, JSON.stringify(s), now, null).run(); return json(view(s, 0)); } catch (e) { /* Code belegt */ }
         }
