@@ -118,3 +118,4 @@
 #reise .r-talk .por{position:absolute;left:10px;bottom:10px;width:106px;height:106px;border-radius:14px;border:3px solid #2f3a8f;object-fit:cover;background:#d9efff;box-shadow:0 3px 10px #0003}
 #reise .r-talk.hp .who{left:128px}
 @media (orientation:landscape) and (max-height:540px){#reise .r-talk.hp{padding-left:132px;min-height:122px}}
+#reise .r-menu{max-width:420px}#reise .r-menu .btns{display:flex!important;flex-direction:column}

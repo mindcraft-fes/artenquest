@@ -32,4 +32,5 @@ Worker-Aenderungen gehen sofort live, deshalb erst nach OK pushen und abwaertsko
 ## Forscherreise (seit 6.33)
 - Quelle `reise.js` (+ `reise-daten.js`, `reise.css`), die App laedt aber `reise.bundle.js` (three.js eingebaut, keine importmap noetig). Nach jeder Aenderung an reise.js: `sh tools/build_reise.sh` und die Versionsnummer im import (`reise.bundle.js?N`) erhoehen.
 - Start in index.html: `reiseOpen()` (Knopf im Duell-Bereich, oder `#reise` in der Adresse). Kaempfe laufen ueber `duelPick(...,{bot,foe,hurt})`; das Ergebnis kommt per `window._reiseCb` aus `duelClose()` zurueck.
+- Musik der Reise: `music/e-reise.mp3` (48 s Loop, erzeugt mit `python3 tools/reisemusik.py music/e-reise.mp3`), Stimmung `reise` in MTRACK.
 - Worker: `/aq/duel/bot` mit `foe` (Liste wissenschaftlicher Namen) + `foeName` = feste Gegner. Spielstand der Reise: localStorage `aq.reise2`.

@@ -46,7 +46,7 @@ async function start2(host,api,step,showErr){
 
   // ---------- Oberfläche ----------
   host.innerHTML=`<canvas class="r-w"></canvas>
-   <div class="r-top"><button class="r-ib" data-r="exit" aria-label="Reise verlassen">✕</button><button class="r-quest" data-r="quests"><small>Aktuelle Quest</small><b></b></button><button class="r-ib hide" data-r="map" aria-label="Karte">🗺️</button><button class="r-ib" data-r="tiere" aria-label="Deine Arten">🐾<span class="n hide"></span></button></div>
+   <div class="r-top"><button class="r-ib" data-r="menu" aria-label="Menü">☰</button><button class="r-quest" data-r="quests"><small>Aktuelle Quest</small><b></b></button><button class="r-ib hide" data-r="map" aria-label="Karte">🗺️</button><button class="r-ib" data-r="tiere" aria-label="Deine Arten">🐾<span class="n hide"></span></button></div>
    <div class="r-pts"></div><div class="r-hint" style="opacity:0"></div><button class="r-act"></button><div class="r-toast"></div>
    <div class="r-ov hide"></div><div class="r-fade"></div><div class="r-load"><div class="r-spin"></div><b>Die Wiese wird geladen …</b></div>`;
   const q$=s=>host.querySelector(s);
@@ -109,8 +109,22 @@ async function start2(host,api,step,showErr){
     ov.querySelectorAll('[data-ph]').forEach(el=>picInto(el,el.dataset.ph));
     ov.onclick=async e=>{if(e.target.closest('[data-c]')){closeOv();return}const c=e.target.closest('[data-ch]');if(c){if(c.dataset.ch===(G.char||'wanderer'))return;c.textContent='⏳ lädt …';try{await setPlayer(c.dataset.ch)}catch(x){toast('Figur konnte nicht geladen werden')}tiere();return}const b=e.target.closest('[data-sci]');if(b)api.detail(b.dataset.sci)};
   }
+  function menu(){
+    const mus=api.music?api.music():true;
+    openOv(`<div class="card list r-menu"><h2>⏸️ Pause</h2><div class="btns">
+      <button class="btn gold" data-m="go">▶ Weiterspielen</button>
+      <button class="btn" data-m="quests">📖 Questbuch</button>
+      ${G.map?'<button class="btn" data-m="map">🗺️ Karte</button>':''}
+      <button class="btn" data-m="tiere">🐾 Deine Arten &amp; Spielfigur</button>
+      <button class="btn" data-m="mus">${mus?'🔊 Musik und Töne: an':'🔇 Musik und Töne: aus'}</button>
+      <button class="btn green" data-m="home">🏠 Zurück zum Hauptmenü</button></div>
+      <p style="font-size:12.5px;opacity:.8;margin-top:10px">Dein Fortschritt wird automatisch gespeichert.</p></div>`);
+    ov.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+      if(m==='go')closeOv();else if(m==='quests'){closeOv();questBook()}else if(m==='map'){closeOv();showMap()}else if(m==='tiere'){closeOv();tiere()}
+      else if(m==='mus'){api.music&&api.music(true);menu()}else if(m==='home'){closeOv();quit()}};
+  }
   host.querySelector('.r-top').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||busy&&b.dataset.r!=='exit')return;
-    if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else tiere()});
+    if(b.dataset.r==='menu')menu();else if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else tiere()});
 
   // ---------- Darstellung ----------
   step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
