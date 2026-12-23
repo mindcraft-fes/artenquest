@@ -410,7 +410,7 @@ async function start2(host,api,step,showErr){
   // ---------- Duell über die App ----------
   async function duel(o){
     if(G.exhausted){toast('Dein Team ist erschöpft!<br>Ab zur Naturschutzstation 🏥');return null}
-    busy=true;stopMove();const r=await api.duel({...o,hurt:G.hurt});busy=false;
+    busy=true;stopMove();pauseWorld(true);let r;try{r=await api.duel({...o,hurt:G.hurt})}finally{pauseWorld(false)}busy=false;
     if(!alive||!r)return r;
     if(r.abort){if(r.msg)toast(esc(r.msg),3800);return r}
     if(r.end){const ko=(r.team||[]).filter(t=>!t.starter&&t.hp<=0).map(t=>t.sci);G.hurt=[...new Set([...G.hurt,...ko])];
@@ -507,7 +507,10 @@ async function start2(host,api,step,showErr){
     R.render(W.scene,C);
   }
   step('Erstes Bild …');try{R.compile(W.scene,C);frame(0)}catch(e){showErr('Erstes Bild: '+(e&&e.message||e));throw e}
-  R.setAnimationLoop(()=>{try{frame(Math.min(clk.getDelta(),.05))}catch(e){R.setAnimationLoop(null);showErr('Bild: '+(e&&e.message||e))}});
+  const loop=()=>{try{frame(Math.min(clk.getDelta(),.05))}catch(e){R.setAnimationLoop(null);showErr('Bild: '+(e&&e.message||e))}};
+  R.setAnimationLoop(loop);
+  // Während des Duells: Wiese anhalten und ausblenden (spart Grafikspeicher, wichtig fürs iPhone)
+  function pauseWorld(on){if(!alive)return;if(on){R.setAnimationLoop(null);host.style.visibility='hidden'}else{host.style.visibility='';clk.getDelta();R.setAnimationLoop(loop)}}
   const ld=q$('.r-load');ld.classList.add('gone');setTimeout(()=>ld.remove(),700);
   if(G.q===0)hint('Daumen auf den Bildschirm und ziehen = laufen. Oder einfach irgendwo hintippen. Geh zu Professorin Linde (!)',7000);
   function quit(){alive=false;removeEventListener('orientationchange',resize);savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
