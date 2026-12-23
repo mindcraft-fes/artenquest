@@ -101,11 +101,12 @@ async function start2(host,api,step,showErr){
     const hurt=new Set(G.hurt);
     openOv(`<div class="card list"><h2>🐾 Deine Arten</h2><p style="opacity:.85;font-size:14px">Das sind die Arten aus deinem ArtenDex. Vor jedem Duell wählst du deinen Starter und bis zu 2 davon. Durch Siege steigen sie im Level. Neue Arten fängst du nur draußen mit einem Foto.</p>
       ${G.exhausted?'<p><span class="tag red">Dein Team ist erschöpft – ab in die Naturschutzstation!</span></p>':hurt.size?`<p><span class="tag red">🩹 ${hurt.size} verletzt – Pfleger Ole hilft</span></p>`:''}
-      <div class="ag">${SI?`<button class="st" data-st="1"><span class="ph" style="background-image:url('${esc(api.stImg(SI.id,SI.g))}')"></span><b>${esc(SI.name)}</b><small>Starter · Lv ${SI.lv}</small></button>`:''}
+      <p style="margin:10px 0 4px;font-weight:800">Deine Spielfigur</p><div class="chs">${Object.entries(PCH).map(([k,c])=>`<button class="btn sm ${(G.char||'wanderer')===k?'gold':''}" data-ch="${k}">${c.e} ${c.n}</button>`).join('')}</div>
+      <p style="margin:12px 0 0;font-weight:800">Dein Team</p><div class="ag">${SI?`<button class="st" data-st="1"><span class="ph" style="background-image:url('${esc(api.stImg(SI.id,SI.g))}')"></span><b>${esc(SI.name)}</b><small>Starter · Lv ${SI.lv}</small></button>`:''}
       ${A.map(s=>`<button data-sci="${esc(s.sci)}" class="${hurt.has(s.sci)?'hurt':''}"><span class="ph" data-ph="${esc(s.sci)}">${GE[s.g]||'🌿'}</span>${hurt.has(s.sci)?'<span class="hu">🩹</span>':''}<b>${esc(s.de)}</b><small>Lv ${lv(s.sci)}</small></button>`).join('')||'<p style="grid-column:1/-1">Noch keine Funde. Geh raus und fotografiere deine erste Art!</p>'}</div>
       <div class="btns"><button class="btn gold" data-c="1">Zurück zur Wiese</button></div></div>`);
     ov.querySelectorAll('[data-ph]').forEach(el=>picInto(el,el.dataset.ph));
-    ov.onclick=e=>{if(e.target.closest('[data-c]')){closeOv();return}const b=e.target.closest('[data-sci]');if(b)api.detail(b.dataset.sci)};
+    ov.onclick=async e=>{if(e.target.closest('[data-c]')){closeOv();return}const c=e.target.closest('[data-ch]');if(c){if(c.dataset.ch===(G.char||'wanderer'))return;c.textContent='⏳ lädt …';try{await setPlayer(c.dataset.ch)}catch(x){toast('Figur konnte nicht geladen werden')}tiere();return}const b=e.target.closest('[data-sci]');if(b)api.detail(b.dataset.sci)};
   }
   host.querySelector('.r-top').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||busy&&b.dataset.r!=='exit')return;
     if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else tiere()});
@@ -118,7 +119,7 @@ async function start2(host,api,step,showErr){
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   const C=new THREE.PerspectiveCamera(42,1,.1,200);
   const loader=new GLTFLoader();
-  step('Lade 3D-Modelle …');let nL=0;const [kit,wan,sta,bru,lea]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb','3d/entdecker.glb','3d/insektenforscherin.glb'].map(u=>loader.loadAsync(u).then(r=>{step(`Lade 3D-Modelle … ${++nL}/5`);return r}).catch(e=>{throw new Error(u+': '+(e&&e.message||e))})));
+  step('Lade 3D-Modelle …');let nL=0;const [kit,wan,sta,bru,lea,linG,miaG,oleG,jonG]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb','3d/entdecker.glb','3d/insektenforscherin.glb','3d/prof-linde.glb','3d/ranger-mia.glb','3d/pfleger-ole.glb','3d/rivale-jonas.glb'].map(u=>loader.loadAsync(u).then(r=>{step(`Lade 3D-Modelle … ${++nL}/9`);return r}).catch(e=>{throw new Error(u+': '+(e&&e.message||e))})));
   step('Baue die Wiese …');
   if(!alive)return;
   const KM={};kit.scene.traverse(o=>{if(o.isMesh){let n=o;while(n.parent&&n.parent!==kit.scene)n=n.parent;KM[n.name]=o}});
@@ -146,6 +147,7 @@ async function start2(host,api,step,showErr){
         if(prev){const lo=a.y<b.y?[a,prev[0]]:[b,prev[1]];const v=(lo[1].z-lo[0].z)/(D/N);if(v>0){vs+=v;vn++}}prev=[a.clone(),b.clone()]}
       if(vn){const n=vs/vn;if(n>.3&&n<3)NAT=n}}}
   const NPCS=[];
+  function fitFig(fig,h){fig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});const b=new THREE.Box3().setFromObject(fig);fig.scale.setScalar(h/(b.max.y-b.min.y));const b2=new THREE.Box3().setFromObject(fig);fig.position.y-=b2.min.y;const g=new THREE.Group();g.add(fig);return {g,fig}}
   function npcModel(gl,h=1.72){const fig=gl.scene;fig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
     const b=new THREE.Box3().setFromObject(fig);fig.scale.setScalar(h/(b.max.y-b.min.y));const b2=new THREE.Box3().setFromObject(fig);fig.position.y-=b2.min.y;const g=new THREE.Group();g.add(fig);
     try{const clip=retarget(wan.scene,SWAG,fig);const mx=new THREE.AnimationMixer(fig);mx.clipAction(clip).play();mx.setTime(IDLE_T)}catch(e){console.warn(e)}
@@ -230,9 +232,9 @@ async function start2(host,api,step,showErr){
   function fenceSync(){const open=G.orden.includes('Wiese');fence.visible=!open;const i=OUT.obst.indexOf(fenceOb);if(open&&i>=0)OUT.obst.splice(i,1);if(!open&&i<0)OUT.obst.push(fenceOb)}
   fenceSync();
   // Figuren
-  const prof=npc(0xffd9b8);prof.g.position.set(PROF.x,0,PROF.z);prof.g.rotation.y=-1.6;O.add(prof.g);OUT.obst.push({x:PROF.x,z:PROF.z,r:.45});
+  const prof=npcModel(linG,1.66);prof.g.position.set(PROF.x,0,PROF.z);prof.g.rotation.y=-1.6;O.add(prof.g);OUT.obst.push({x:PROF.x,z:PROF.z,r:.45});
   {const l=label('Prof. Linde','#3a2400','#ffe7a8',2.4);l.position.set(PROF.x,2.25,PROF.z);O.add(l)}
-  const rang=npc(0xa9d8ff,1.75);rang.g.position.set(RANGER.x,0,RANGER.z);rang.g.rotation.y=-1.3;O.add(rang.g);OUT.obst.push({x:RANGER.x,z:RANGER.z,r:.45});
+  const rang=npcModel(miaG,1.72);rang.g.position.set(RANGER.x,0,RANGER.z);rang.g.rotation.y=-1.3;O.add(rang.g);OUT.obst.push({x:RANGER.x,z:RANGER.z,r:.45});
   {const l=label('Ranger Mia','#fff','#2f6fbf',2.4);l.position.set(RANGER.x,2.3,RANGER.z);O.add(l)}
   OUT.acts.push({id:'prof',x:PROF.x,z:PROF.z,r:2,label:'💬 Sprechen',face:prof,run:talkProf});
   OUT.acts.push({id:'ranger',x:RANGER.x,z:RANGER.z,r:2,label:'💬 Sprechen',face:rang,run:talkRanger});
@@ -241,6 +243,9 @@ async function start2(host,api,step,showErr){
   {const l=label('Förster Bruno','#fff','#5a3a1a',2.4);l.position.set(BRUNO.x,2.35,BRUNO.z);O.add(l)}
   const leaF=npcModel(lea,1.62);leaF.g.position.set(LEA.x,0,LEA.z);leaF.g.rotation.y=.6;O.add(leaF.g);OUT.obst.push({x:LEA.x,z:LEA.z,r:.45});
   {const l=label('Insektenforscherin Lea','#fff','#1f7a8c',3);l.position.set(LEA.x,2.15,LEA.z);O.add(l)}
+  const JONAS={x:4.4,z:14.2};const jon=npcModel(jonG,1.66);jon.g.position.set(JONAS.x,0,JONAS.z);jon.g.rotation.y=-1.4;O.add(jon.g);OUT.obst.push({x:JONAS.x,z:JONAS.z,r:.45});
+  {const l=label('Rivale Jonas','#fff','#d9631e',2.4);l.position.set(JONAS.x,2.25,JONAS.z);O.add(l)}
+  OUT.acts.push({id:'jonas',x:JONAS.x,z:JONAS.z,r:2,label:'💬 Sprechen',face:jon,run:talkJonas});
   OUT.acts.push({id:'bruno',x:BRUNO.x,z:BRUNO.z,r:2,label:'💬 Sprechen',face:bruno,run:talkBruno});
   OUT.acts.push({id:'lea',x:LEA.x,z:LEA.z,r:2,label:'💬 Sprechen',face:leaF,run:talkLea});
   OUT.acts.push({id:'door',x:DOOR.x,z:DOOR.z,r:1.3,label:'🚪 Eintreten',run:()=>go(IN,{x:0,z:3.1},Math.PI)});
@@ -266,17 +271,23 @@ async function start2(host,api,step,showErr){
    const p2=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.2),k('Wer frisst wen?','Vogel → Insekt\nInsekt → Pflanze','#2f6fbf'));p2.rotation.y=-Math.PI/2;p2.position.set(4.86,1.9,.6);I.add(p2)}
   inst(I,'K_Bush_01',[[-4.3,-3.5,0,.7],[4.3,2.9,0,.6]]);inst(I,'K_Flover_01_2',[[-.2,-1.7,0,.9,1.08],[-1.7,-1.7,0,.8,1.08]],{shadow:false});
   IN.obst.push({x:-4.3,z:-3.5,r:.6},{x:4.3,z:2.9,r:.5});
-  const ole=npc(0xbff5cf);ole.g.position.set(-.6,0,-2.75);I.add(ole.g);
+  const ole=npcModel(oleG,1.8);ole.g.position.set(-.6,0,-2.75);I.add(ole.g);
   {const l=label('Pfleger Ole','#fff','#2e9a45',2.4);l.position.set(-.6,2.25,-2.75);I.add(l)}
   {const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshStandardMaterial({color:0x9a3b2b}));m.rotation.x=-Math.PI/2;m.position.set(0,.01,3.75);I.add(m)}
   IN.acts.push({id:'ole',x:-.6,z:-.9,r:1.6,label:'💬 Sprechen',face:ole,run:talkOle});
   IN.acts.push({id:'exit',x:0,z:3.6,r:1,label:'🚪 Hinausgehen',run:()=>go(OUT,{x:DOOR.x,z:DOOR.z+.7},0)});
 
   // ---------- Spieler ----------
-  const P=figure(1.7);const mix=new THREE.AnimationMixer(P.fig);const walk=mix.clipAction(SWAG);walk.play();walk.timeScale=0;walk.time=IDLE_T;
+  let P=figure(1.7),mix=new THREE.AnimationMixer(P.fig),walk=mix.clipAction(SWAG);walk.play();walk.timeScale=0;walk.time=IDLE_T;
+  const PCH={wanderer:{n:'Wanderer',e:'🧭'},forscherin:{n:'Forscherin',e:'🎒',u:'3d/forscherin.glb',h:1.62},bachforscherin:{n:'Bachforscherin',e:'🥾',u:'3d/bachforscherin.glb',h:1.62}};
+  async function setPlayer(id){if(!PCH[id])id='wanderer';let f,clip;
+    if(id==='wanderer'){f=figure(1.7);clip=SWAG}else{const gl=await loader.loadAsync(PCH[id].u);f=fitFig(gl.scene,PCH[id].h);clip=retarget(wan.scene,SWAG,gl.scene)}
+    const op=P.g.position.clone(),or=P.g.rotation.y,par=P.g.parent;if(par)par.remove(P.g);mix.stopAllAction();
+    P=f;P.g.position.copy(op);P.g.rotation.y=or;if(par)par.add(P.g);mix=new THREE.AnimationMixer(P.fig);walk=mix.clipAction(clip);walk.play();walk.timeScale=0;walk.time=IDLE_T;G.char=id;save()}
   const STRIDE=NAT; // Meter pro Sekunde bei normaler Abspielgeschwindigkeit (an der 1,7-m-Figur gemessen)
   let W=G.pos&&G.pos.in?IN:OUT;
   W.scene.add(P.g);
+  if(G.char&&G.char!=='wanderer'){step('Lade deine Figur …');try{await setPlayer(G.char)}catch(e){console.warn(e)}}
   if(G.pos&&Number.isFinite(G.pos.x)){P.g.position.set(G.pos.x,0,G.pos.z);P.g.rotation.y=G.pos.ry||0}else{P.g.position.set(0,0,21.5);P.g.rotation.y=Math.PI}
   const qMark=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#ffd766';x.strokeStyle='#a86a00';x.lineWidth=8;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.stroke();x.fillStyle='#3a2400';x.font='bold 92px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('!',64,70);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(.6,.6,1);s.renderOrder=6;return s})();
   const mark=new THREE.Mesh(new THREE.RingGeometry(.25,.36,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));mark.rotation.x=-Math.PI/2;mark.position.y=.05;mark.visible=false;OUT.scene.add(mark);
@@ -330,6 +341,7 @@ async function start2(host,api,step,showErr){
       for(const sg of SIGNS){const [px,py]=M(sg.x,sg.z);x.font=`${fs*1.1}px system-ui`;x.fillText('📜',px,py)}
       {const [px,py]=M(PROF.x,PROF.z);x.font=`${fs*1.2}px system-ui`;x.fillText('👩‍🔬',px,py);lab('Prof. Linde',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(BRUNO.x,BRUNO.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🌲',px,py);lab('Förster Bruno',px,py+fs*1.5,fs*.75)}
+      {const [px,py]=M(JONAS.x,JONAS.z);x.font=`${fs*1.2}px system-ui`;x.fillText('😎',px,py);lab('Jonas',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(LEA.x,LEA.z);x.font=`${fs*1.2}px system-ui`;x.fillText('🐞',px,py);lab('Lea',px,py+fs*1.5,fs*.75)}
       {const [px,py]=M(RANGER.x,RANGER.z);x.font=`${fs*1.2}px system-ui`;x.fillText(G.orden.includes('Wiese')?'🏅':'🧢',px,py);lab('Ranger Mia',px,py+fs*1.5,fs*.75)}
       // Quest-Ziel (pulsierend)
@@ -350,6 +362,16 @@ async function start2(host,api,step,showErr){
     if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
     await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
+  }
+  async function talkJonas(){
+    if(G.q<1){await talk('Jonas',['Hä? Du hast ja noch nicht mal mit Professorin Linde gesprochen. Komm wieder, wenn du ein richtiger Forscher bist!']);return}
+    if(G.exhausted){await talk('Jonas',['Dein Team ist ja total platt! Geh erst mal zur Naturschutzstation – gegen Erschöpfte kämpfe ich nicht.']);return}
+    const first=!G.jonas;
+    const k=await talk('Jonas',first?['Na, auch auf Forscherreise? Ich bin Jonas – und ich war schon VIEL länger auf dieser Wiese als du!','Meine Hummel und mein Wildkaninchen sind unschlagbar. Traust du dich?']:['Revanche? Diesmal gewinne ich – ich hab trainiert!'],{buttons:[{t:'⚔️ Duell!',c:'gold'},{t:'Lieber nicht'}]});
+    if(k!==0){await talk('Jonas',['Hab ich mir gedacht. Feigling! 😜']);return}
+    const r=await duel({lv:1,name:'Rivale Jonas',foe:['Bombus terrestris','Oryctolagus cuniculus']});
+    if(r&&r.win){G.jonas=(G.jonas||0)+1;if(first){G.fp+=40;toast('Jonas besiegt! +40 FP',3000)}save();hud();await talk('Jonas',first?['Was?! Das war bestimmt Glück … Na gut, du bist nicht schlecht. Wir sehen uns wieder!']:['Schon wieder?! Okay, okay … du bist echt gut.'])}
+    else if(r&&r.end)await talk('Jonas',['Ha! Hab ich doch gesagt. Komm wieder, wenn dein Team fit ist!']);
   }
   async function talkBruno(){
     if(G.orden.includes('Wiese'))await talk('Förster Bruno',['Ah, der Wiesen-Orden! Dann darfst du bald mit in meinen Wald.','Dort leben Eichhörnchen, Spechte, Pilze und Käfer, die nur im Totholz wohnen. Ich bereite gerade alles vor – komm bald wieder!']);

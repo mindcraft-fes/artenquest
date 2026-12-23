@@ -112,3 +112,4 @@
  #reise .r-mapc .btns{display:flex!important}
  #reise .r-ov:has(.r-mapc){justify-content:center}
 }
+#reise .chs{display:flex;flex-wrap:wrap;gap:6px}
