@@ -144,3 +144,6 @@
  #reise .chdots{margin:6px 0}#reise .nm input{padding:8px 10px;font-size:16px}#reise .r-setup .warn{font-size:12px;margin:6px 0 2px}
  #reise .r-cam{width:64px;height:64px}
 }
+/* 6.34b: Forscher-Kamera rechts */
+#reise .r-cam{left:auto;right:calc(14px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:540px){#reise .r-cam{bottom:calc(104px + env(safe-area-inset-bottom));right:calc(26px + env(safe-area-inset-right))}}
