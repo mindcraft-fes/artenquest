@@ -113,8 +113,8 @@ async function start2(host,api,step,showErr){
 
   // ---------- Darstellung ----------
   step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-  const R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB||devicePixelRatio<2,powerPreference:'high-performance'});
-  R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:1.75));
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();showErr('Die 3D-Grafik wurde vom Handy beendet (zu wenig Grafikspeicher). Schließe andere Apps/Tabs und starte die Reise neu.')});R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   const C=new THREE.PerspectiveCamera(42,1,.1,200);
