@@ -28,6 +28,14 @@ const QUESTS=[
 const QI=id=>QUESTS.findIndex(q=>q.id===id);
 
 export async function start(host,api){
+  let STEP='Start';const step=t=>{STEP=t;const e=host.querySelector('.r-load b');if(e)e.textContent=t};
+  const showErr=m=>{let b=host.querySelector('.r-err');if(!b){b=document.createElement('div');b.className='r-err';b.style.cssText='position:absolute;left:8px;right:8px;bottom:90px;z-index:50;background:#b3261e;color:#fff;padding:10px 12px;border-radius:12px;font:13px/1.35 system-ui;word-break:break-word';host.appendChild(b)}b.textContent='Fehler bei „'+STEP+'“: '+m};
+  const onErr=e=>showErr(String(e&&(e.message||e.reason&&e.reason.message||e.reason)||e));
+  addEventListener('error',onErr);addEventListener('unhandledrejection',onErr);
+  const dog=setTimeout(()=>{if(host.querySelector('.r-load:not(.gone)'))showErr('hängt seit 25 Sekunden')},25000);
+  try{await start2(host,api,step,showErr)}catch(e){showErr(String(e&&e.message||e));throw e}finally{clearTimeout(dog)}
+}
+async function start2(host,api,step,showErr){
   // ---------- Spielstand ----------
   const RK='aq.reise2';
   let G;try{G=JSON.parse(localStorage.getItem(RK))}catch(e){}
@@ -100,12 +108,15 @@ export async function start(host,api){
     if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else tiere()});
 
   // ---------- Darstellung ----------
-  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-  R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB||devicePixelRatio<2,powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:1.75));
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();showErr('Die 3D-Grafik wurde vom Handy beendet (zu wenig Grafikspeicher). Schließe andere Apps/Tabs und starte die Reise neu.')});R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   const C=new THREE.PerspectiveCamera(42,1,.1,200);
   const loader=new GLTFLoader();
-  const [kit,wan,sta]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb'].map(u=>loader.loadAsync(u)));
+  step('Lade 3D-Modelle …');let nL=0;const [kit,wan,sta]=await Promise.all(['3d/natur.glb','3d/wanderer.glb','3d/station.glb'].map(u=>loader.loadAsync(u).then(r=>{step(`Lade 3D-Modelle … ${++nL}/3`);return r}).catch(e=>{throw new Error(u+': '+(e&&e.message||e))})));
+  step('Baue die Wiese …');
   if(!alive)return;
   const KM={};kit.scene.traverse(o=>{if(o.isMesh){let n=o;while(n.parent&&n.parent!==kit.scene)n=n.parent;KM[n.name]=o}});
   const WIND={value:0};
@@ -139,7 +150,7 @@ export async function start(host,api){
   {const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#5aa9f0');g.addColorStop(.55,'#a9dbff');g.addColorStop(1,'#e8f6ff');x.fillStyle=g;x.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;OUT.scene.background=t}
   OUT.scene.fog=new THREE.Fog(0xcfeaff,30,64);
   OUT.scene.add(new THREE.HemisphereLight(0xe8f4ff,0x4a6b2a,1.55));
-  const sun=new THREE.DirectionalLight(0xfff1d6,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;
+  const sun=new THREE.DirectionalLight(0xfff1d6,2.5);sun.castShadow=true;sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);sun.shadow.bias=-.0004;
   Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:60});OUT.scene.add(sun,sun.target);
   const WS=28;
   const ZONES=[{x:6.5,z:5,r:4.2},{x:-8,z:-5,r:4.6},{x:7,z:-13,r:4},{x:-3.5,z:-18,r:3.2}];
@@ -217,6 +228,7 @@ export async function start(host,api){
   OUT.acts.push({id:'ranger',x:RANGER.x,z:RANGER.z,r:2,label:'💬 Sprechen',face:rang,run:talkRanger});
   OUT.acts.push({id:'door',x:DOOR.x,z:DOOR.z,r:1.3,label:'🚪 Eintreten',run:()=>go(IN,{x:0,z:3.1},Math.PI)});
 
+  step('Baue die Naturschutzstation …');
   // ---------- Innenraum der Station ----------
   const I=IN.scene;I.background=new THREE.Color(0x2b2418);
   I.add(new THREE.HemisphereLight(0xfff6e6,0x6b5a40,1.6));
@@ -374,7 +386,8 @@ export async function start(host,api){
     const want=look.clone().add(camOff);if(camSnap){camPos.copy(want);camSnap=false}else camPos.lerp(want,Math.min(1,dt*4));C.position.copy(camPos);C.lookAt(look);
     R.render(W.scene,C);
   }
-  R.setAnimationLoop(()=>frame(Math.min(clk.getDelta(),.05)));
+  step('Erstes Bild …');try{R.compile(W.scene,C);frame(0)}catch(e){showErr('Erstes Bild: '+(e&&e.message||e));throw e}
+  R.setAnimationLoop(()=>{try{frame(Math.min(clk.getDelta(),.05))}catch(e){R.setAnimationLoop(null);showErr('Bild: '+(e&&e.message||e))}});
   const ld=q$('.r-load');ld.classList.add('gone');setTimeout(()=>ld.remove(),700);
   if(G.q===0)hint('Tippe auf den Boden, um zu laufen. Geh zu Professorin Linde ❗',6000);
   function quit(){alive=false;savePos();R.setAnimationLoop(null);removeEventListener('resize',resize);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{R.dispose();R.forceContextLoss()}catch(e){}api.close()}
