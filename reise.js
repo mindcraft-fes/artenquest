@@ -42,6 +42,7 @@ async function start2(host,api,step,showErr){
   let G;try{G=JSON.parse(localStorage.getItem(RK))}catch(e){}
   G=Object.assign({q:0,fp:0,studiert:[],hurt:[],exhausted:false,orden:[],pos:null,lea:0,badges:[]},G||{});
   const save=()=>{try{localStorage.setItem(RK,JSON.stringify(G))}catch(e){}};
+  const snd=n=>{try{api.sfx&&api.sfx(n)}catch(e){}};
   const finds=()=>{try{return api.S().finds||{}}catch(e){return {}}};
 
   // ---------- Oberfläche ----------
@@ -80,14 +81,14 @@ async function start2(host,api,step,showErr){
   }
   function questCheck(){
     let ch=false;
-    const done=Q=>{G.q++;ch=true;G.fp+=20;toast(`✅ Quest geschafft: ${esc(Q.t)}<br><small>Neu: ${esc(QUESTS[G.q].t)}</small>`,3600)};
+    const done=Q=>{G.q++;ch=true;G.fp+=20;snd('reward');setTimeout(()=>snd('quest'),1300);toast(`✅ Quest geschafft: ${esc(Q.t)}<br><small>Neu: ${esc(QUESTS[G.q].t)}</small>`,3600)};
     for(;;){const Q=QUESTS[G.q];if(!Q)break;
       if(Q.id==='forsch'&&wieseStudiert()>=3){done(Q);continue}
       if(Q.id==='real'&&realDone()){done(Q);continue}
       break}
     if(ch){save();hud()}
   }
-  function questDone(id){if(QUESTS[G.q]&&QUESTS[G.q].id===id){G.q++;G.fp+=20;save();toast(`✅ Quest geschafft!<br><small>Neu: ${esc(QUESTS[G.q].t)}</small>`,3600);questCheck();hud()}}
+  function questDone(id){if(QUESTS[G.q]&&QUESTS[G.q].id===id){G.q++;G.fp+=20;save();snd(id==='ranger'?'medal':'reward');setTimeout(()=>snd('quest'),1300);toast(`✅ Quest geschafft!<br><small>Neu: ${esc(QUESTS[G.q].t)}</small>`,3600);questCheck();hud()}}
   function questBook(){
     openOv(`<div class="card list"><h2>📖 Questbuch – Wiesental</h2><p style="opacity:.85;font-size:14px">Folge den Quests der Reihe nach. 🌍 = Aufgabe in der echten Welt.</p><ul class="ql">${QUESTS.map((Q,i)=>{const st=i<G.q?'ok':i===G.q?'cur':'lock';
       const bar=Q.id==='forsch'&&i===G.q?`<div class="qbar"><i style="width:${Math.min(100,wieseStudiert()/3*100)}%"></i></div>`:'';
@@ -339,7 +340,7 @@ async function start2(host,api,step,showErr){
   function faceTo(f){const p=P.g.position;f.g.rotation.y=Math.atan2(p.x-f.g.position.x,p.z-f.g.position.z);P.g.rotation.y=Math.atan2(f.g.position.x-p.x,f.g.position.z-p.z)}
   async function giveMap(){
     await talk('Prof. Linde',['Und hier – nimm meine <b>Wiesenkarte</b> 🗺️ mit! Darauf siehst du, wo du bist, wo das hohe Gras wächst und wohin deine nächste Quest führt.','Tippe oben auf 🗺️, um sie aufzuklappen. Viel Glück, Forscherin, Forscher!']);
-    G.map=true;save();hud();toast('🗺️ Du hast die <b>Wiesenkarte</b> bekommen!<br><small>Oben auf 🗺️ tippen</small>',3600);
+    G.map=true;save();hud();snd('unlock');toast('🗺️ Du hast die <b>Wiesenkarte</b> bekommen!<br><small>Oben auf 🗺️ tippen</small>',3600);
     const b=q$('[data-r=map]');b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),6000)}
   function showMap(){
     const vw=host.clientWidth,vh=host.clientHeight,land=vw>vh;
@@ -400,7 +401,7 @@ async function start2(host,api,step,showErr){
     if(G.q<1){await talk('Jonas',['Hä? Du hast ja noch nicht mal mit Professorin Linde gesprochen. Komm wieder, wenn du ein richtiger Forscher bist!']);return}
     if(G.exhausted){await talk('Jonas',['Dein Team ist ja total platt! Geh erst mal zur Naturschutzstation – gegen Erschöpfte kämpfe ich nicht.']);return}
     const first=!G.jonas;
-    const k=await talk('Jonas',first?['Na, auch auf Forscherreise? Ich bin Jonas – und ich war schon VIEL länger auf dieser Wiese als du!','Meine Hummel und mein Wildkaninchen sind unschlagbar. Traust du dich?']:['Revanche? Diesmal gewinne ich – ich hab trainiert!'],{buttons:[{t:'⚔️ Duell!',c:'gold'},{t:'Lieber nicht'}]});
+    const k=await talk('Jonas',first?['Na, auch auf Quest? Ich bin Jonas – und ich war schon VIEL länger auf dieser Wiese als du!','Meine Hummel und mein Wildkaninchen sind unschlagbar. Traust du dich?']:['Revanche? Diesmal gewinne ich – ich hab trainiert!'],{buttons:[{t:'⚔️ Duell!',c:'gold'},{t:'Lieber nicht'}]});
     if(k!==0){await talk('Jonas',['Hab ich mir gedacht. Feigling! 😜']);return}
     const r=await duel({lv:1,name:'Rivale Jonas',foe:['Bombus terrestris','Oryctolagus cuniculus']});
     if(r&&r.win){G.jonas=(G.jonas||0)+1;if(first){G.fp+=40;toast('Jonas besiegt! +40 FP',3000)}save();hud();await talk('Jonas',first?['Was?! Das war bestimmt Glück … Na gut, du bist nicht schlecht. Wir sehen uns wieder!']:['Schon wieder?! Okay, okay … du bist echt gut.'])}
@@ -415,9 +416,9 @@ async function start2(host,api,step,showErr){
     const n=insektStudiert();
     if(G.lea>=2){await talk('Lea',['Danke noch mal für deine Hilfe! Wusstest du, dass Schwebfliegen aussehen wie Wespen, aber gar nicht stechen können? Tarnung ist alles!']);return}
     if(!G.lea){const k=await talk('Lea',['Psst – nicht so laut, hier sitzt ein Marienkäfer! Ich bin Lea und erforsche Insekten.','Insekten sind die fleißigsten Tiere der Wiese: Sie bestäuben Blumen und sind Futter für Vögel, Igel und Spinnen.','Hilfst du mir? Erforsche im hohen Gras <b>zwei Insekten</b> und erzähl mir davon. Dann bekommst du mein Abzeichen!'],{buttons:[{t:'Klar, ich helfe!',c:'gold'},{t:'Vielleicht später'}]});
-      if(k!==0){await talk('Lea',['Okay! Ich bin hier bei den Blumen, falls du es dir anders überlegst.']);return}G.lea=1;save();toast('📖 Neue Nebenquest: Erforsche 2 Insekten für Lea');return}
+      if(k!==0){await talk('Lea',['Okay! Ich bin hier bei den Blumen, falls du es dir anders überlegst.']);return}G.lea=1;save();snd('quest');toast('📖 Neue Nebenquest: Erforsche 2 Insekten für Lea');return}
     if(n<2){await talk('Lea',[`Du hast schon ${n} von 2 Insekten erforscht. Lauf weiter durchs hohe Gras – Bienen, Hummeln und Käfer verstecken sich dort!`]);return}
-    G.lea=2;G.fp+=50;G.badges.push('Insektenkenner');save();hud();
+    G.lea=2;G.fp+=50;G.badges.push('Insektenkenner');save();hud();snd('medal');
     await talk('Lea',['Super, zwei Insekten erforscht! Du bist ein echtes Insekten-Ass.','Hier ist mein Abzeichen <b>„Insektenkenner“</b> 🐞 – und 50 Forscherpunkte obendrauf!']);
     toast('🐞 Abzeichen „Insektenkenner“ erhalten! +50 FP',3600);
   }
@@ -435,7 +436,7 @@ async function start2(host,api,step,showErr){
   async function talkOle(){
     const need=G.exhausted||G.hurt.length,first=QUESTS[G.q].id==='station';
     if(first)await talk('Pfleger Ole',['Willkommen in der Naturschutzstation! Hier pflegen wir verletzte Tiere, bis sie wieder fit sind.','Wenn deine Arten im Duell erschöpft werden, bring sie zu mir. Ein paar Sekunden in unserem Heilgerät – und weiter geht\'s!']);
-    if(need){await talk('Pfleger Ole',['Oh, deine Tiere brauchen Hilfe. Einen Moment …']);await healFx();G.hurt=[];G.exhausted=false;save();hud();await talk('Pfleger Ole',['So, alle wieder fit! Pass gut auf sie auf.'])}
+    if(need){await talk('Pfleger Ole',['Oh, deine Tiere brauchen Hilfe. Einen Moment …']);await healFx();snd('level');G.hurt=[];G.exhausted=false;save();hud();await talk('Pfleger Ole',['So, alle wieder fit! Pass gut auf sie auf.'])}
     else if(!first){const k=await talk('Pfleger Ole',['Deinem Team geht es prima. Schau wieder vorbei, wenn jemand verletzt ist!'],{buttons:[{t:'Was machst du hier genau?'},{t:'Tschüss!'}]});
       if(k===0)await talk('Pfleger Ole',['In echten Naturschutzstationen werden zum Beispiel verletzte Igel, Vögel oder Fledermäuse gepflegt, bis sie wieder in die Freiheit können.','Wenn du draußen ein verletztes Tier findest: nicht einfach mitnehmen! Frag einen Erwachsenen und ruf eine Wildtierstation oder einen Tierarzt an.'])}
     questDone('station');
@@ -460,7 +461,7 @@ async function start2(host,api,step,showErr){
   // ---------- Begegnungen ----------
   function wildPick(){const w=WILD.map(s=>[s,1/SP[s].r]);let t=w.reduce((a,b)=>a+b[1],0)*Math.random();for(const [s,x] of w){t-=x;if(t<=0)return s}return WILD[0]}
   async function encounter(sci){
-    sci=sci||wildPick();const sp=SP[sci],f=finds();
+    sci=sci||wildPick();const sp=SP[sci],f=finds();snd('appear');
     openOv(`<div class="card"><p style="opacity:.8;margin-top:0">Im hohen Gras raschelt es …</p><div class="pic" id="rPic">${GE[sp.g]||'🌿'}</div><h2>${esc(sp.de)}</h2><span class="tag">${GN[sp.g]}</span><span class="tag">${'★'.repeat(sp.r)}</span>${G.studiert.includes(sci)?'<span class="tag">📘 erforscht</span>':''}${f[sci]?'<span class="tag">✓ in deinem ArtenDex</span>':''}
      <div class="btns"><button class="btn gold" data-a="lern">🔍 Erforschen (Wissens-Probe)</button><button class="btn" data-a="kampf">⚔️ Duell wagen</button><button class="btn green" data-a="weg">🚶 Weitergehen</button></div></div>`);
     picInto(q$('#rPic'),sci);
@@ -478,7 +479,7 @@ async function start2(host,api,step,showErr){
     openOv(`<div class="card"><span class="tag">🔍 Wissens-Probe</span><h2 style="font-size:19px">${esc(q)}</h2><div class="btns">${opts.map((o,i)=>`<button class="btn" data-o="${i}">${esc(o)}</button>`).join('')}</div><p id="rQr"></p></div>`);
     ov.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||done)return;done=true;const ok=opts[+b.dataset.o]===ans;
       ov.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]===ans)x.classList.add('ok')});if(!ok)b.classList.add('no');
-      let neu=false;if(ok){neu=!G.studiert.includes(sci);if(neu)G.studiert.push(sci);G.fp+=neu?25:10;save();hud()}
+      let neu=false;snd(ok?'found':'err');if(ok){neu=!G.studiert.includes(sci);if(neu)G.studiert.push(sci);G.fp+=neu?25:10;save();hud()}
       q$('#rQr').innerHTML=ok?`✅ Richtig! ${neu?`<b>${esc(sp.de)}</b> ist jetzt erforscht.`:'+10 FP'}${finds()[sci]?'':'<br><small>Fang sie draußen mit einem Foto, dann kann sie in dein Team!</small>'}`:`❌ Leider nicht. ${esc(sp.de)} ist davongehuscht.`;
       setTimeout(()=>{closeOv();questCheck()},ok?2700:2100)};
   }
@@ -512,7 +513,7 @@ async function start2(host,api,step,showErr){
   // ---------- Schleife ----------
   hud();questCheck();
   const clk=new THREE.Clock();const camOff=new THREE.Vector3(),camPos=new THREE.Vector3(),look=new THREE.Vector3();let portrait=true,saveT=0;
-  const rot=document.createElement('div');rot.className='r-rot';rot.innerHTML='<div class="ph">📱</div><b>Dreh dein Handy ins Querformat</b><small>Die Forscherreise spielst du quer.</small><button class="btn gold">Querformat einschalten</button>';host.appendChild(rot);
+  const rot=document.createElement('div');rot.className='r-rot';rot.innerHTML='<div class="ph">📱</div><b>Dreh dein Handy ins Querformat</b><small>Die Quest spielst du quer.</small><button class="btn gold">Querformat einschalten</button>';host.appendChild(rot);
   rot.querySelector('button').onclick=()=>api.landscape&&api.landscape();
   function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;rot.classList.toggle('on',h>w*1.05);R.setSize(w,h,false);C.aspect=w/h;portrait=w/h<.75;C.fov=portrait?52:42;C.updateProjectionMatrix()}
   addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,300));resize();
