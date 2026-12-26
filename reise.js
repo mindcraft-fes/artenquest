@@ -22,7 +22,7 @@ const QUESTS=[
   {id:'forsch',t:'Erforsche 3 Arten im hohen Gras',d:'Lauf durch das dunkle, hohe Gras. Wenn sich etwas zeigt, wähle „Erforschen“ und beantworte die Wissens-Probe.',n:3},
   {id:'wild',t:'Gewinne ein Duell gegen eine wilde Art',d:'Wähle bei einer Begegnung „Duell wagen“. Du kämpfst im echten Duell mit deinem Starter und Arten aus deinem ArtenDex.'},
   {id:'station',t:'Besuche die Naturschutzstation',d:'Geh in das Haus mit dem blauen Dach und sprich mit Pfleger Ole. Dort werden verletzte Tiere wieder fit.'},
-  {id:'real',real:1,t:'Echte Welt: Fang draußen eine Wiesenart',d:'Geh nach draußen und fotografiere mit der 📷 Forscher-Kamera (unten links) eine Art von der Wiese, z. B. Gänseblümchen, Spitzwegerich, Honigbiene, Hummel oder Marienkäfer.'},
+  {id:'real',real:1,t:'Echte Welt: Fang draußen deine erste Art',d:'Geh nach draußen und fotografiere mit der 📷 Forscher-Kamera eine beliebige Art – ein Gänseblümchen, eine Amsel, ein Baum oder eine Spinne. Jede echte Art zählt und kommt in deinen ArtenDex.'},
   {id:'ranger',t:'Fordere Ranger Mia heraus',d:'Sie steht am Weg nach Norden. Besiege ihr Team und hol dir den Wiesen-Orden.'},
   {id:'wald',t:'Geschafft! Der Weg zum Wald ist offen',d:'Das nächste Gebiet kommt bald. Sammle bis dahin draußen weiter Arten und trainiere dein Team.'}
 ];
@@ -71,7 +71,7 @@ async function start2(host,api,step,showErr){
   // ---------- Quests ----------
   const insektStudiert=()=>G.studiert.filter(s=>SP[s]&&SP[s].g==='I').length;
   const wieseStudiert=()=>G.studiert.filter(s=>WILD.includes(s)).length;
-  const realDone=()=>{const f=finds();return ALB_WIESE.some(s=>f[s])};
+  const realDone=()=>Object.keys(finds()).length>0; // im ersten Gebiet zählt jede Art, später ökosystem-gebunden
   function questText(){const Q=QUESTS[G.q];if(!Q)return '';if(Q.id==='forsch')return `${Q.t} (${Math.min(3,wieseStudiert())}/3)`;return Q.t}
   function hud(){
     q$('[data-r=map]').classList.toggle('hide',!G.map);
@@ -124,9 +124,11 @@ async function start2(host,api,step,showErr){
       if(m==='go')closeOv();else if(m==='quests'){closeOv();questBook()}else if(m==='map'){closeOv();showMap()}else if(m==='tiere'){closeOv();tiere()}
       else if(m==='mus'){api.music&&api.music(true);menu()}else if(m==='home'){closeOv();quit()}};
   }
-  host.querySelector('.r-cam').addEventListener('click',()=>{if(busy)return;snd('tick');api.observe&&api.observe()});
+  host.querySelector('.r-cam').addEventListener('click',()=>{if(busy)return;snd('tick');camGo()});
+  // Kamera: Quest vorher ganz schließen (Grafikspeicher frei), sonst beendet Android die App beim Fotografieren
+  function camGo(){if(!api.observe)return;try{quit()}catch(e){}api.observe()}
   host.querySelector('.r-top').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||busy&&b.dataset.r!=='exit')return;
-    if(b.dataset.r==='menu')menu();else if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else if(b.dataset.r==='cam'){snd('tick');api.observe&&api.observe()}else tiere()});
+    if(b.dataset.r==='menu')menu();else if(b.dataset.r==='exit')quit();else if(b.dataset.r==='quests')questBook();else if(b.dataset.r==='map')showMap();else if(b.dataset.r==='cam'){snd('tick');camGo()}else tiere()});
 
   // ---------- Darstellung ----------
   step('Starte 3D-Grafik …');const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -398,10 +400,10 @@ async function start2(host,api,step,showErr){
       if(k===1)await talk('Prof. Linde',['Gute Frage! Viele Wiesen werden zu oft gemäht oder zugebaut. Dann fehlen Blüten, Verstecke und Futter.','Und wo weniger Insekten leben, finden auch Vögel, Igel und Fledermäuse weniger zu fressen. Alles hängt zusammen – wie ein Netz.']);
       const a=await talk('Prof. Linde',['Kleine Probe, bevor es losgeht: Was brauchen Bienen und Hummeln auf einer Wiese am meisten?'],{buttons:[{t:'🌼 Viele Blüten'},{t:'🌱 Kurz gemähten Rasen'}]});
       if(a===0){G.fp+=10;save();hud();await talk('Prof. Linde',['Genau richtig! Blüten liefern Nektar und Pollen. +10 FP für dich.'])}else await talk('Prof. Linde',['Nicht ganz! Kurzer Rasen ohne Blüten ist für Bienen wie ein leerer Kühlschrank. Sie brauchen <b>viele Blüten</b>.']);
-      await talk('Prof. Linde',['Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b>. Dafür hast du unten links die <b>📷 Forscher-Kamera</b>: Fotografiere Tiere, Pflanzen und Pilze oder nimm Vogelstimmen auf. Jede echte Art kommt in deinen ArtenDex.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
+      await talk('Prof. Linde',['Deine Mission: Lerne die Arten kennen, hilf verletzten Tieren in der Naturschutzstation und besteh die Prüfung bei Ranger Mia. Dann bekommst du den <b>Wiesen-Orden</b> 🏅.','Ganz wichtig: Neue Arten für dein Team fängst du nur <b>draußen in echt</b>. Dafür hast du rechts die <b>📷 Forscher-Kamera</b>: Fotografiere Tiere, Pflanzen und Pilze oder nimm Vogelstimmen auf. Jede echte Art kommt in deinen ArtenDex.','Lies als Erstes das Wegschild an der Kreuzung. Oben siehst du immer deine aktuelle Quest.']);await giveMap();questDone('prof');return}
     if(!G.map){await giveMap();return}
     const Q=QUESTS[G.q];
-    await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der App eine echte Wiesenart. Schau dich auf dem Schulhof oder im Park um – Gänseblümchen und Spitzwegerich findest du fast überall.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
+    await talk('Prof. Linde',G.q>=QI('wald')?['Wahnsinn, der Wiesen-Orden! Ich bin stolz auf dich. Im Wald warten bald neue Abenteuer – bis dahin: Augen auf draußen!']:Q.real?['Jetzt bist du draußen gefragt! Fang mit der Forscher-Kamera irgendeine echte Art – egal welche. Auf dem Schulhof, im Garten oder im Park findest du bestimmt etwas.']:[`Deine Aufgabe gerade: <b>${esc(Q.t)}</b>.`,esc(Q.d)]);
   }
   async function talkJonas(){
     if(G.q<1){await talk(RV(),['Hä? Du hast ja noch nicht mal mit Professorin Linde gesprochen. Komm wieder, wenn du ein richtiger Forscher bist!']);return}
